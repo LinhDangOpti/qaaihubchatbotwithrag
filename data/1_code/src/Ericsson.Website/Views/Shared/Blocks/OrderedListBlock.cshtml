@@ -1,0 +1,32 @@
+﻿@model Ericsson.Core.Models.Blocks.OrderedListBlock
+
+@{
+    if (Model.OrderedList?.Any() != true)
+    {
+        return;
+    }
+
+    var index = 0;
+    Html.RequireCss("ordered-list").AtFooter();
+}
+<div class="ordered-list">
+    <div class="ordered-list__row">
+
+        @foreach (var item in Model.OrderedList)
+        {
+            index++;
+            <div class="ordered-item">
+                <div class="ordered-item__wrp">
+                    <div class="ordered-item__num h2">@index</div>
+                    <div class="ordered-item__cnt">
+                        <div class="ordered-item__tle h4">@item.Title</div>
+                        <div class="ordered-item__des">
+                            @Html.Raw(item.Description)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

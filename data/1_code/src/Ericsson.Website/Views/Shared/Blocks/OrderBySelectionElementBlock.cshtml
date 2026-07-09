@@ -1,0 +1,52 @@
+﻿@using System.Globalization
+@using EPiServer.Forms.EditView.Models.Internal
+@model Ericsson.Core.Models.Blocks.Forms.OrderBySelectionElementBlock
+
+@{
+    var formElement = Model.FormElement;
+
+    var placeHolderText = string.IsNullOrWhiteSpace(Model.PlaceHolder) ? "-- Select an option --" : Model.PlaceHolder;
+
+    var multipleSelect = Model.AllowMultiSelect ? "multiple" : "";
+
+    var validationRequiredClass = Model.ValidatorMessages != null && Model.ValidatorMessages.Any() ? "ValidationRequired" : "";
+
+    var selectedAttr = !Model.AllowMultiSelect ? "select=\"selected\"" : "";
+
+    IEnumerable <OptionItem> sortedOptionItems = null;
+
+    if (Model.Items != null && Model.Items.Any())
+    {
+        if (string.IsNullOrEmpty(Model.OrderBy))
+        {
+            sortedOptionItems = Model.Items;
+        }
+        else if (Model.OrderBy.Equals("asc"))
+        {
+            sortedOptionItems = string.IsNullOrEmpty(Model.OrderByCulture) ?
+                Model.Items.OrderBy(i => i.Caption) :
+                Model.Items.OrderBy(i => i.Caption, StringComparer.Create(new CultureInfo(Model.OrderByCulture), false));
+        }
+        else if (Model.OrderBy.Equals("desc"))
+        {
+            sortedOptionItems = string.IsNullOrEmpty(Model.OrderByCulture) ?
+                Model.Items.OrderByDescending(i => i.Caption) :
+                Model.Items.OrderByDescending(i => i.Caption, StringComparer.Create(new CultureInfo(Model.OrderByCulture), false));
+        }
+    }
+
+}
+
+    <div class="Form__Element FormSelection @validationRequiredClass" data-f-element-name="@formElement.ElementName" data-f-type="selection">
+        <label for="@formElement.Guid" class="Form__Element__Caption">* @Model.Label</label>
+
+        <select name="@formElement.ElementName" id="@formElement.Guid" @Html.Raw(Model.AttributesString) @Model.AttributesString @multipleSelect 
+                data-f-datainput aria-describedby="@string.Format("{0}_desc", formElement.ElementName)" aria-invalid="false">
+            <option disabled="disabled" @selectedAttr value="">@placeHolderText</option>
+            @foreach (var item in sortedOptionItems)
+            {
+                <option value="@item.Value" data-f-datainput>@item.Caption</option>
+            }
+        </select>
+        <span class="Form__Element__ValidationError" data-f-linked-name="@formElement.ElementName" data-f-validationerror id="@string.Format("{0}_desc", formElement.ElementName)" style="display:none"></span>
+    </div>

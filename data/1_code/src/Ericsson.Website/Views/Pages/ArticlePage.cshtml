@@ -1,0 +1,125 @@
+﻿@using EPiServer.Core
+@using EPiServer.Editor
+@using EPiBootstrapArea
+@using EPiServer.ServiceLocation
+@using Ericsson.Core
+@using Ericsson.Core.Models.Interfaces
+@using Advanced.CMS.ExternalReviews
+
+@model IPageViewModel<ArticlePage>
+
+@{
+    var hasLeftMenu = Model.CurrentPage.ShowLeftMenu && Model.Layout.LeftNavigation?.AllItems != null
+                      && Model.Layout.LeftNavigation.AllItems.Any();
+    ViewBag.CustomPageClassName = "article-page-container";
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@{
+    var hasMainMedia = Model.CurrentPage.MainMedia != null && Model.CurrentPage.MainMedia.Items.Any();
+    var mainWidthClass = hasLeftMenu ? "sm-12 lg-12 mt-2 article-main-w" : "sm-10 lg-1-8";
+    var tagsWidthClass = hasLeftMenu ? "sm-12 lg-12 mt-2 article-main-w" : "sm-12 lg-1-8";
+    var metaHolderWidthClass = hasLeftMenu ? "sm-3 lg-3" : "sm-3 lg-1-2";
+    var mainHolderWidthClass = hasLeftMenu ? "sm-8 lg-8" : "sm-9 lg-1-6";
+    var areaContainerClass = hasLeftMenu ? "" : "container";
+
+    var showTags = !string.IsNullOrEmpty(Model.Layout.ContentTypeTag) || (Model.Layout.HashTags != null && Model.Layout.HashTags.Any());
+    var showContentAreaMainBodyWidth = isInEditMode || (Model.CurrentPage.ContentAreaMainBodyWidth != null && Model.CurrentPage.ContentAreaMainBodyWidth.Items.Any());
+}
+
+<div class="@areaContainerClass mt-0 mb-0">
+    <div class="row">
+        <div class="xs-12 @mainWidthClass">
+            @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                <h1 itemprop="name headline" class="standard-heading">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+            }
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+        </div>
+        <div class="xs-12 @mainWidthClass">
+            @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.Preamble))
+            {
+                <div class="preamble">
+                    @Html.PropertyFor(m => m.CurrentPage.Preamble)
+                </div>
+            }
+            @if (showTags)
+            {
+                <div class="page-meta">
+                    @if (!string.IsNullOrWhiteSpace(Model.Layout.ContentTypeTag))
+                    {
+                        <div class="page-meta__ctype">
+                            <span>@Model.Layout.ContentTypeTag</span>
+                        </div>
+                    }
+                    @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                    {
+                        <div class="page-meta__tag pills">
+                            @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                            {
+                                await Html.RenderPartialAsync("PagePartials/HashTags");
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div><!-- .container -->
+
+<div class="@areaContainerClass article mt-0" itemscope itemtype="http://schema.org/NewsArticle">
+    <div class="row">
+        <div class="@mainHolderWidthClass article-main-holder main-holder xs-12 mt-0">
+            @if (hasMainMedia || !ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage))
+            {
+                if (hasMainMedia)
+                {
+                    @Html.PropertyFor(t => t.CurrentPage.MainMedia, new { CssClass = "contentarea row", Tag = ContentAreaTags.FullWidth })
+                }
+                else if (!ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage))
+                {
+                    <div class="mainimage" @Html.EditAttributes(m => m.CurrentPage.MainImage)>
+                        @Html.ResponsiveImage(Model.CurrentPage.MainImage, Global.ResponsiveImageTypes.Wide100, true, "", Model.CurrentPage.ImageCaption, Model.CurrentPage.AltText, string.Empty, 0.5, showWatermarkIcon: true)
+                    </div>
+                    <span class="article-imagecaption smalltxt">
+                        @Html.PropertyFor(x => x.CurrentPage.ImageCaption, new { CustomTag = "p", CssClass = "article-imagecaption smalltxt" })
+                    </span>
+                }
+            }
+            
+        </div>
+    </div>
+    <div class="row">
+        <div class="@mainHolderWidthClass article-main-holder main-holder xs-12 mt-0">
+            <div itemprop="articleBody">
+                @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+            </div>
+
+            @if (showContentAreaMainBodyWidth)
+            {
+                @*show ContentAreaMainBodyWidth in the same MainBody's width*@
+                <div itemprop="articleBody">
+                    @Html.PropertyFor(m => m.CurrentPage.ContentAreaMainBodyWidth, new { CssClass = "cards" })
+                </div>
+            }
+        </div>
+            
+    </div>
+</div>
+
+@if (isInEditMode || Model.CurrentPage.ContentArea != null && Model.CurrentPage.ContentArea.FilteredItems.Any())
+{
+    <div class="@areaContainerClass mt-0">
+        @*show ContentArea in full-width is the width includes the social share on left side of the Main body*@
+        <div class="row">
+            <div class="xs-12 mt-0">
+                @Html.PropertyFor(m => m.CurrentPage.ContentArea, new { CssClass = "cards" })
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,35 @@
+﻿@using EPiServer
+@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Business.Extensions
+@model Ericsson.Core.Models.Pages.BlogPostPage
+
+@{
+    Html.RequireCss("teaserblock").AtFooter();
+    Html.RequireCss("features-content").AtFooter();
+    ExtendedImageReference listingImageData = Model.GetListingImageWithFallback();
+    var url = Url.ContentUrl(Model.ContentLink);
+
+    // Select responsive template base on unit width
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+}
+<div class="teaserblock" data-itemtype="" itemscope>
+    <div class="tag-grey-text">
+        <div class="text-with-image-block-media-top mb-3">
+            <a href="@url" title="@Model.ListHeading">@Html.ResponsiveImage(listingImageData.ContentLink, responsiveImageType, false, "", listingImageData.Title, listingImageData.AltText)</a>
+        </div>
+        <div class="small">
+            <span>
+                @Html.DisplayFor(m => m.StartPublish, "DateTimeNullable")
+            </span>
+            @if (Model.TryGetValidTagPage(out var tagPage))
+            {
+                <span class="tag">|</span>
+                <span>@Html.DisplayFor(m => tagPage.Name)</span>
+            }
+        </div>
+    </div>
+    <div itemprop="headline">
+        <h4><a href="@url" title="@Model.ListHeading">@Model.ListHeading</a></h4>
+    </div>
+</div>

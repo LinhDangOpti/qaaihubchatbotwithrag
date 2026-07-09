@@ -1,0 +1,41 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.Helpers
+
+@model Ericsson.Core.Models.ViewModels.PodcastAttendeeDataModel
+
+<div class="author">
+    <div class="row">
+        <div class="xs-12 author-name-tablet-mobile">
+            @if (@Model.IsHost)
+            {
+                <div class="author-name"><a href="@Model.Url" title="@Model.Name">@Model.Name</a></div>
+            }
+            else
+            {
+                <div class="author-name">@Model.Name</div>
+            }
+        </div>
+        <div class="xs-4 photo">
+            @if (!ContentReference.IsNullOrEmpty(Model.Image))
+            {
+                @Html.ResponsiveImage(Model.Image, Global.ResponsiveImageTypes.Contributor, false, "", Model.Name, Model.ImageAltText)
+            }
+            else
+            {
+                <image src="@Global.AuthorFallbackImagePath" title="@Model.Name" alt="@Model.ImageAltText" />
+            }
+        </div>
+        <div class="xs-8 details">
+            @if (@Model.IsHost)
+            {
+                <div class="author-name"><a href="@Model.Url" title="@Model.Name">@Model.Name</a></div>
+            }
+            else
+            {
+                <div class="author-name">@Model.Name</div>
+            }
+            <p class="grey-color-text">@Model.Title</p>
+        </div>
+    </div>
+</div>

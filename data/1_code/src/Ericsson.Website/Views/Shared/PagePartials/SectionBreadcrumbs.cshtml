@@ -1,0 +1,77 @@
+﻿@using Ericsson.Core.Models.Interfaces
+@using Ericsson.Core.Models.ViewModels.Layouts
+@model Ericsson.Core.Models.Interfaces.IPageViewModel<Ericsson.Core.Models.Pages.Abstractions.PublicContentPage>
+@inject ISettingRepository SettingRepository;
+
+@{
+    var currentPage = Model.CurrentPage;
+    var layout = Model.Layout;
+    var settingPage = SettingRepository?.SiteSettings;
+    var isOnDashboardPage = settingPage != null && currentPage?.ContentLink?.Equals(settingPage.DashboardPage) == true;
+
+    var shouldRenderBreadcrumbs = currentPage is not ICustomBreadcrumbRendering
+                                  && !isOnDashboardPage;
+}
+
+@if (shouldRenderBreadcrumbs)
+{
+    //Enable section menu on Section Start Page
+    if (currentPage is IHasSectionMenu { UseAnchorLink: true } && 
+        (currentPage is not SectionStartPage ssp || ssp.HasSectionMenu))
+    {
+        @await Html.PartialAsync("PagePartials/SectionMenu", currentPage)
+    }
+    
+    if (currentPage is EtrReportPage)
+    {
+        <div class="etr-brcr">
+            @{
+                await RenderBreadcrumbsAsync(layout, renderOtherLanguages: true);
+            }
+        </div>
+    }
+    else
+    {
+        var additionalClass = currentPage switch
+        {
+            StorytellingPage or EtrStartPage => "cse-brcr",
+            StartPage startPage => startPage.ContentArea1BackgroundColor ?? string.Empty,
+            _ => string.Empty
+        };
+
+        //Respect breadcrumb disable flag on Start Page only
+        if (currentPage is not StartPage sp || !sp.HideBreadcrumbs)
+        {
+            await RenderBreadcrumbsAsync(layout, additionalClass);
+        }
+    }
+}
+
+@if (Model.CurrentPage is PodcastPage podcastPage)
+{
+    @await Html.PartialAsync("PagePartials/PodcastHeader", new PageViewModel<PodcastPage>(podcastPage))
+
+    await RenderBreadcrumbsAsync(layout);
+}
+
+@functions
+{
+    async Task RenderBreadcrumbsAsync(LayoutModel layout, string additionalCssClass = "", bool renderOtherLanguages = false)
+    {
+        <div class="container my-0 @additionalCssClass">
+            <div class="row">
+                <div class="xs-12">
+                    @await Html.PartialAsync("PagePartials/Breadcrumbs", layout?.BreadcrumbLinks)
+                </div>
+                @if (renderOtherLanguages && layout?.LeftNavigation?.OtherLanguages?.Count > 1)
+                {
+                    <div class="xs-12 mt-0">
+                        <div class="page-language">
+                            @await Html.PartialAsync("PagePartials/OtherLanguages", layout.LeftNavigation.OtherLanguages)
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}

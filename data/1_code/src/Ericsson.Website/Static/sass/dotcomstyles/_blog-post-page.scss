@@ -1,0 +1,337 @@
+﻿.mainimage,
+.contributor-page-photo {
+    img,
+    picture {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+}
+
+.blog-authors-on-mobile {
+    display: none;
+}
+.blog-authors-on-destop {
+    display: block;
+}
+
+.blog-authors {
+    &.blog-authors-tablet-mobile {
+        display: none;
+        border-bottom: 0.0625rem solid $grey4;
+    }
+
+    img, picture {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .author {
+        padding: 0;
+
+        .author-name-tablet-mobile {
+            display: none;
+        }
+
+        .author-name {
+            margin-bottom: 0;
+            text-transform: none;
+            line-height: 1.25rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+
+            > a {
+                color: $blue;
+            }
+        }
+
+        @media only screen and (max-width: 75em) {
+            .author-name-tablet-mobile {
+                display: block;
+            }
+
+            .photo {
+                margin-top: 0;
+                margin-bottom: 0;
+                width: 71px;
+            }
+
+            .details {
+                position: relative;
+                margin-top: 0;
+                margin-bottom: 0;
+                padding: 1rem 0;
+                display: none;
+            }
+        }
+    }
+
+    .accordion-contributors-list {
+        padding: 1.5rem 0;
+        margin: 0;
+
+        .contributors-list-title {
+            position: relative;
+            font-size: 1rem;
+
+            &:after {
+                font-family: "Ericsson Icons" !important;
+                content: "\e920";
+                font-size: 1.2rem;
+                position: absolute;
+                top: 0;
+                right: 0
+            }
+
+            &.open:after {
+                font-family: "Ericsson Icons" !important;
+                content: "\e923";
+                font-size: 1.2rem;
+                position: absolute;
+                top: 0;
+                right: 0
+            }
+        }
+
+        .contributors-list-item {
+            display: none;
+
+            div.author:first-child {
+                border-top: dashed 1px #e0e0e0;
+                margin-top: 1rem;
+            }
+
+            .author + .author {
+                margin-top: 9px;
+            }
+        }
+    }
+}
+
+
+.notification {
+    &.open {
+        z-index: 9000 !important;
+    }
+
+    &.on-blog-posts {
+        width: 100%;
+        max-width: 600px;
+        overflow: auto;
+        max-height: calc(100vh - 128px);
+    }
+}
+
+.notification {
+    &.on-blog-posts {
+        .top-row {
+            align-items: flex-start;
+
+            .description {
+                flex: 1 1 auto;
+                min-width: 0;
+                margin: 0 .5rem 0 0;
+            }
+            
+            .icon.close {
+                top: 0;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 75em) {
+    .blog-authors {
+        display: none;
+
+        &.blog-authors-tablet-mobile {
+            display: block;
+        }
+    }
+
+    .blog-authors-on-mobile {
+        display: block;
+    }
+
+    .blog-authors-on-destop {
+        display: none;
+    }
+}
+
+
+.blog-taxonomy {
+    margin-top: 1.5rem;
+
+    .title-blog-taxonomy-mobile {
+        display: none;
+    }
+
+    .cat-topic-tags {
+        display: block;
+    }
+
+    .blog-categories, .blog-topics, .blog-tags {
+        margin-top: 1.5rem;
+
+        .pills .pill {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+    }
+
+    .blog-tags {
+        padding-bottom: 1.5rem;
+        border-bottom: solid 1px $grey4;
+
+        &.hash-tag {
+            padding-bottom: 1.25rem;
+
+            .content-title {
+                margin-bottom: 1.25rem;
+            }
+        }
+    }
+
+    @include viewport(md-m) {
+        margin: 0;
+        
+        .title-blog-taxonomy-mobile {
+            display: block;
+            position: relative;
+            padding: 1.5rem 0;
+            text-transform: none;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.25rem;
+            border-top: 1px solid $grey4;
+            border-bottom: solid 1px $grey4;
+            margin-bottom: 1rem;
+
+            &.open {
+                border-bottom: 0;
+            }
+
+            &.has-no-cat-topics-tags {
+                display: none;
+            }
+
+            &:after {
+                font-family: "Ericsson Icons" !important;
+                content: "\e920";
+                font-size: 1.2rem;
+                position: absolute;
+                top: 37%;
+                right: 0
+            }
+
+            &.open:after {
+                font-family: "Ericsson Icons" !important;
+                content: "\e923";
+                font-size: 1.2rem;
+                position: absolute;
+                top: 37%;
+                right: 0;
+            }
+        }
+
+        .blog-categories, .blog-tags {
+            margin: 0;
+
+            .content-title {
+                border-top: 0;
+                padding-top: 1.5rem;
+            }
+        }
+    }
+}
+
+.blog-taxonomy .blog-tags a,
+.blog-authors .author .details {
+    word-wrap: break-word;
+}
+
+.blogfooter {
+    background-color: $grey5;
+    padding: 10px 0;
+}
+
+.blog {
+    .blog-left-side {
+        hr {
+            margin: 0.5rem;
+        }
+
+        .blog-post-date {
+            text-transform: uppercase;
+        }
+
+        .blog-authors {
+            .photo {
+                text-align: center;
+            }
+        }
+
+        .blog-dateandtags {
+            .blog-tags {
+                .blog-tags {
+                    padding: 0.5rem 1rem;
+                }
+            }
+        }
+    }
+}
+
+// blog article order
+@include viewport(lg){
+    .mainimage {
+        order: 1;
+    }
+
+    .meta-holder,
+    .main-holder,
+    .post-nav-holder {
+        order: 3
+    }
+
+    .post-nav-holder.with-mainimage {
+        order: 2;
+    }
+}
+
+.main-holder img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.content-title {
+    .meta-data-wrap {
+        line-height: 1.375rem;
+        text-transform: none;
+
+        span {
+            display: inline-block;
+            vertical-align: top;
+            line-height: 1.375rem;
+        }
+
+        i.icon {
+            display: inline-block;
+            vertical-align: top;
+            line-height: 1.375rem;
+            font-size: 1rem;
+            padding: 0 3px;
+        }
+
+        .meta-date {
+            text-transform: uppercase;
+        }
+
+        .meta-time {
+            white-space: nowrap;
+        }
+    }
+}

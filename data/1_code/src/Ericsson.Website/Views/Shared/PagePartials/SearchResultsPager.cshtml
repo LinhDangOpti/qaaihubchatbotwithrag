@@ -1,0 +1,60 @@
+﻿@using EPiServer.Shell.Web.Mvc.Html
+@model Ericsson.Core.Models.ViewModels.Paging.SearchPagingModel
+
+@{
+    var isInMiddle = (Model.CurrentPage > Model.PageSize || Model.CurrentPage > (Model.PageCount - Model.PageSize));
+    var halfSize = Model.PageSize / 2;
+}
+<ul class="pager-list">
+    @*NOTE that <RoutingOptions>().UseTrailingSlash = false is used in Global.asax then here the paging Urls have no TrailingSlash *@
+    @if (Model.CurrentPage > 1)
+    {
+        <li class="pager-listitem pager-textitem pager-previous">
+            <a href="@Model.BuildPagingUrl(Model.CurrentPage - 1)" class="pager-link pager-textlink pager-previouslink">@Html.Translate("/pager/previous")</a>
+        </li>
+    }
+    @for (var i = 1; i <= Model.PageCount; i++)
+    {
+        var classname = string.Format("pager-listitem pager-numberitem {0}", ((i == (Model.CurrentPage)) ? " is-current" : string.Empty));
+        var showNumber = i > (Model.CurrentPage - halfSize) && i < (Model.CurrentPage + halfSize);
+
+        if (showNumber == false && isInMiddle && (i == 1 || i == (Model.PageCount)))
+        {
+            showNumber = true;
+            classname += (i == 1) ? " is-first" : " is-last";
+        }
+
+        if (showNumber)
+        {
+            if (i == Model.PageCount && Model.CurrentPage < Model.PageCount - halfSize)
+            {
+                <li class="@classname" data-ismiddle="@isInMiddle">
+                    <span class="pager-link pager-numberlink">...</span>
+                </li>
+            }
+            <li class="@classname" data-pager-page="@(i - 1)" data-ismiddle="@isInMiddle">
+                @if (Model.CurrentPage == i)
+                {
+                    <span class="pager-link pager-numberlink">@i</span>
+                }
+                else
+                {
+                    <a href="@Model.BuildPagingUrl(i)" class="pager-link pager-numberlink">@i</a>
+                }
+
+            </li>
+            if (i == 1 && Model.CurrentPage > Model.PageSize)
+            {
+                <li class="@classname" data-ismiddle="@isInMiddle">
+                    <span class="pager-link pager-numberlink">...</span>
+                </li>
+            }
+        }
+    }
+    @if (Model.PageCount > 1 && Model.CurrentPage < (Model.PageCount))
+    {
+        <li class="pager-listitem pager-textitem pager-next">
+            <a href="@Model.BuildPagingUrl(Model.CurrentPage + 1)" class="pager-link pager-textlink pager-nextlink">@Html.Translate("/pager/next")</a>
+        </li>
+    }
+</ul>

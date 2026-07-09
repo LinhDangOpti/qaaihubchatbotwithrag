@@ -1,0 +1,424 @@
+@using System.Globalization
+@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.Business.Constants
+@using Ericsson.Core.Models.Pages.ProductPageComponents
+@inject ISettingRepository SettingRepository
+
+@model ProductPageModel
+
+@{
+    Html.RequireCss("products").AtHeader();
+
+    if (!string.IsNullOrEmpty(Model.CurrentPage.KalturaId))
+    {
+        Html.RequireCss("video").AtHeader();
+
+        Html.RequireExternalJs("mktoPlayerIntegration",
+            "https://cdnapisec.kaltura.com/html5/html5lib/kwidget-ps/ps/kaltura/marketo/mktoPlayerIntegration.js", "marketing").AtFooter();
+    }
+
+    var isRAppListPage = SettingRepository.SiteSettings.RAppProductListPage != null
+                         && Model.CurrentPage.ContentLink.ID == SettingRepository.SiteSettings.RAppProductListPage.ID;
+    
+    var rAppRowClass = isRAppListPage ? "row--rapp-page" : string.Empty;
+    var marginBottomClass = isRAppListPage ? "mb-0" : string.Empty;
+}
+
+<div class="container @marginBottomClass">
+    <div class="row row--product-page @rAppRowClass">
+        <div class="sm-6 xs-12">
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                <h1>@Model.CurrentPage.Heading</h1>
+            }
+            else
+            {
+                <h1>@Model.CurrentPage.Title</h1>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.ContentTags.Heading))
+            {
+                <div class="xs-12 sm-12 ml-0">
+                    <div class="page-meta">
+                        <div class="page-meta__ctype ">
+                            <span>@Model.ContentTags.Heading</span>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.CurrentPage.KalturaId))
+            {
+                var videoData = ViewModelHelpers.GetVideoDataModel(Model.CurrentPage.KalturaId);
+                <div class="product-img">
+                    <div class="videoplayer video-player js-videoplayer" tabindex="-1"
+                         data-videodisplaymode="inarticle" data-videodata='@Json.Serialize(videoData)'
+                         data-videoservice="@videoData.VideoProvider"
+                         data-additionalscript="@videoData.AdditionalScriptUrl"
+                         data-entry-id="@videoData.EntryId"
+                         itemscope itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+                        <a href="javascript:void(0);" class="videoplayer-launchplayer js-launchvideoplayer">
+                            <i class="icon icon-video-play"></i>
+                            <picture class="vid-thumbnail @(ContentReference.IsNullOrEmpty(Model.CurrentPage.ShareImage)
+                                                          && string.IsNullOrWhiteSpace(Model.CurrentPage.Image)
+                                                              ? "vid-thumbnail-notfound"
+                                                              : string.Empty)">
+                                @if (Model.CurrentPage.ShareImage != null)
+                                {
+                                    @Html.ResponsiveImage(Model.CurrentPage.ShareImage, Global.ResponsiveImageTypes.Wide50, false, null, Model.CurrentPage.ShareImageAlt, Model.CurrentPage.ShareImageAlt, null, 0.5)
+                                }
+                                else if (!string.IsNullOrEmpty(Model.CurrentPage.Image))
+                                {
+                                    var listImageMarkup = ResponsiveImageHelpers.GetHtmlMarkupProductPage(Model.CurrentPage.Image, Model.CurrentPage.ImageAlt, Global.ResponsiveImageTypes.Wide50);
+                                    @Html.Raw(listImageMarkup)
+                                }
+                            </picture>
+                        </a>
+                        @if (Model.KalturaMediaData != null)
+                        {
+                            var thumbnailUrl = Model.CurrentPage.ShareImage != null ? Url.ContentUrl(Model.CurrentPage.ShareImage) : Model.CurrentPage.Image;
+                            @(await Html.PartialAsync("LayoutElements/_VideoMicrodata", Model.KalturaMediaData.ToVideoSchema(videoData, thumbnailUrl)))
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                if (Model.CurrentPage.ShareImage != null)
+                {
+                    <div class="product-img">
+                        @Html.ResponsiveImage(Model.CurrentPage.ShareImage, Global.ResponsiveImageTypes.Wide50, true, "", Model.CurrentPage.ShareImageAlt, Model.CurrentPage.ShareImageAlt)
+                    </div>
+                }
+                else if (!string.IsNullOrEmpty(Model.CurrentPage.Image))
+                {
+                    <div class="product-img">
+                        @{
+                            var listImageMarkup = ResponsiveImageHelpers.GetHtmlMarkupProductPage(Model.CurrentPage.Image, Model.CurrentPage.ImageAlt, Global.ResponsiveImageTypes.Wide50);
+                            @Html.Raw(listImageMarkup)
+                        }
+                    </div>
+                }
+            }
+
+            @if (Model.CurrentPage.Description != null)
+            {
+                @await Html.PartialAsync("PagePartials/TruncatedProductDesc", Model.CurrentPage)
+            }
+        </div>
+
+    </div>
+</div>
+
+@if (isRAppListPage)
+{
+    @(await Component.InvokeAsync("RAppFilters"))
+}
+else
+{
+    <div class="container">
+        <div class="row">
+            <div class="xs-12">
+                @if (Model.CurrentPage.Benefits != null && Model.CurrentPage.Benefits.Any())
+                {
+                    <div class="product-benefits">
+                        <div class="h6 content-title">@Html.Translate("/productcatalogpage/benefits")</div>
+                        <div class="row">
+                            @foreach (var benefit in Model.CurrentPage.Benefits)
+                            {
+                                <div class="sm-4 xs-12">
+                                    <h4>@benefit.Title</h4>
+                                    <div>@Html.PropertyFor(t => benefit.Description)</div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (Model.CurrentPage.Highlights != null && Model.CurrentPage.Highlights.Any())
+                {
+                    var highlightsDisplay = Model.CurrentPage.Highlights.Count <= 2
+                        ? Model.CurrentPage.Highlights
+                        : Model.CurrentPage.Highlights.Take(2);
+                    <div class="product-highlights">
+                        <div class="row">
+                            @foreach (var highlight in highlightsDisplay)
+                            {
+                                <div class="lg-6 sm-6 xs-12">
+                                    <div class="row">
+                                        <div class="lg-6 sm-6 xs-12">
+                                            @if (!string.IsNullOrWhiteSpace(highlight.Url))
+                                            {
+                                                <a href="@highlight.Url">
+                                                    <img alt="" class="lazyload" data-src="@highlight.Image"
+                                                         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3C/svg%3E"/>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <img alt="" class="lazyload" data-src="@highlight.Image"
+                                                     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3C/svg%3E"/>
+                                            }
+
+                                        </div>
+                                        <div class="lg-6 sm-6 xs-12">
+                                            @if (!string.IsNullOrWhiteSpace(highlight.Url))
+                                            {
+                                                <a href="@highlight.Url">
+                                                    <h4>@highlight.Header</h4>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <h4>@highlight.Header</h4>
+                                            }
+
+                                            <div>@Html.PropertyFor(t => highlight.PreambleText)</div>
+
+                                            @if (!(string.IsNullOrWhiteSpace(highlight.Url) | string.IsNullOrWhiteSpace(highlight.UrlText)))
+                                            {
+                                                if (highlight.PreambleText != null && !highlight.PreambleText.IsEmpty)
+                                                {
+                                                    <br/>
+                                                }
+
+                                                <a href="@highlight.Url">@highlight.UrlText</a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (Model.SubProducts != null && Model.SubProducts.Any())
+                {
+                    <div class="product-families">
+                        <div class="h6 content-title">@Html.Translate("/productcatalogpage/productfamilies")</div>
+                        <div class="row">
+                            @await Component.InvokeAsync("ProductCatalog", Model.SubProducts)
+                        </div>
+                    </div>
+                }
+
+                @{
+                    var eriDocs = Model.Documents?
+                        .Where(i => !ContentReference.IsNullOrEmpty(i.File))
+                        .ToList();
+                }
+
+                <div class="product-custom-tabs">
+                    @if (Model.Tabs.CustomTabs != null || Model.Tabs.Links != null 
+                                                       || (eriDocs != null && eriDocs.Any()) 
+                                                       || Model.IsRAppProduct)
+                    {
+                        <div class="tabs" id="tabs">
+                            @if (Model.IsRAppProduct)
+                            {
+                                <span class="tab tab-title"
+                                      data-tab="tab--rapp"> @Html.Translate("/productcatalogpage/rapp/tabtitle") </span>
+                            }
+                            @if (eriDocs != null && eriDocs.Any())
+                            {
+                                <span class="tab tab-title"
+                                      data-tab="tab--eridoc"> @Html.Translate("/productcatalogpage/documents/tabtitle") </span>
+                            }
+                            @if (Model.Tabs.CustomTabs != null)
+                            {
+                                for (int i = 0; i < Model.Tabs.CustomTabs.Count; i++)
+                                {
+                                    var dataTabName = $"tab-index--{i}";
+                                    <span class="tab tab-title"
+                                          data-tab="@dataTabName">@Model.Tabs.CustomTabs[i].Name</span>
+                                }
+                            }
+
+                            @if (Model.Tabs.Links != null)
+                            {
+                                <span class="tab tab-title"
+                                      data-tab="tab--links"> @Html.Translate("/productcatalogpage/links") </span>
+                            }
+                        </div>
+                        <div class="tabscontent row">
+                            @if (Model.IsRAppProduct)
+                            {
+                                <div class="tab-body content xs-12" id="tab--rapp">
+                                    @{
+                                        RenderRAppProductFeatures();
+                                    }
+                                </div>
+                            }
+                            @if (eriDocs != null && eriDocs.Any())
+                            {
+                                List<IGrouping<string, EriDoc>> groupedDocuments = eriDocs
+                                    .OrderBy(i => i.Description)
+                                    .GroupBy(i => i.DocumentType)
+                                    .ToList();
+
+                                <div class="tab-body content xs-12" id="tab--eridoc">
+                                    <div class="pdoc-tab-content">
+                                        <div class="table-wrapper">
+                                            <table class="eds-table eds-table--pdoc">
+                                                <tbody>
+                                                @foreach (var documents in groupedDocuments.OrderBy(k => k.Key))
+                                                {
+                                                    RenderDocumentGrid(documents);
+                                                }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.Tabs.CustomTabs != null)
+                            {
+                                for (int i = 0; i < Model.Tabs.CustomTabs.Count; i++)
+                                {
+                                    var dataTabName = $"tab-index--{i}";
+                                    <div class="tab-body content xs-12 md-8"
+                                         id="@dataTabName">@Html.PropertyFor(t => @Model.Tabs.CustomTabs[i].Content)</div>
+                                }
+                            }
+                            @if (Model.Tabs.Links != null)
+                            {
+                                <div class="tab-body content xs-12 md-8" id="tab--links">
+                                    <ul>
+                                        @foreach (var link in Model.Tabs.Links)
+                                        {
+                                            var uri = link.UrlLink.GetUri();
+                                            if (uri != null)
+                                            {
+                                                <li>
+                                                    <a href="@uri"> @link.UrlText </a>
+                                                </li>
+                                            }
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+@functions {
+
+    private void RenderDocumentGrid(IGrouping<string, EriDoc> documents)
+    {
+        <tr>
+            <td colspan="6" class="pdoc-row-title">
+                <h5 class="pdoc-ct-title">@documents.Key</h5>
+            </td>
+        </tr>
+        foreach (var doc in documents.ToList())
+        {
+            <tr>
+                <td>@doc.Description</td>
+                <td>
+                    <a href="@doc.File.GetFriendlyUrl()" class="pdoc-download-icn-w-type"><i
+                            class="icon icon-download-save"></i> PDF</a>
+                </td>
+                <td>@doc.ModifyDate.ToString(Global.DateTimeFormats.DateOnlyFormat, new CultureInfo("en-US"))</td>
+            </tr>
+        }
+    }
+
+    private void RenderRAppProductFeatures()
+    {
+        if(Model.RAppFilters == null || !Model.RAppFilters.Any())
+            return;
+        
+        <div class="rapp-prd__stn">
+            <div class="row">
+                <div class="xs-12 lg-4">
+                    <div class="rapp-fet-sgl">
+                        <h4 class="rapp-fet-sgl__tle h4">@Html.Translate("/productcatalogpage/rapp/productinformationtitle")</h4>
+                        <ul class="rapp-fet-sgl__lst">
+                            @{
+                                var alreadyRenderedFilterKeys = new List<string>();
+                            }
+                            @foreach (var dictItem in Model.RAppFilters)
+                            {
+                                if (IsYesNoFilter(dictItem.Value))
+                                {
+                                    <li class="fet-row">
+                                        <div>@dictItem.Key</div>
+                                        <div>@dictItem.Value.FirstOrDefault()</div>
+                                    </li>
+
+                                    alreadyRenderedFilterKeys.Add(dictItem.Key);
+                                }
+                            }
+                            @{
+                                foreach (var key in alreadyRenderedFilterKeys)
+                                {
+                                    Model.RAppFilters.Remove(key);
+                                }
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="xs-12 lg-4">
+                    @{
+                        var totalFilterLeft = Model.RAppFilters.Count;
+                        var numberOfFilterWillBeRendered = Math.Round((totalFilterLeft)/2.0);
+                        alreadyRenderedFilterKeys = [];
+                    }
+                    
+                    @for(var i = 0; i < numberOfFilterWillBeRendered; i++)
+                    {
+                        var dictItem = Model.RAppFilters.ElementAt(i);
+                        
+                        <div class="rapp-fet-sgl">
+                            <h4 class="rapp-fet-sgl__tle h4">@dictItem.Key</h4>
+                            <ul class="rapp-fet-sgl__lst">
+                                @foreach (var item in dictItem.Value)
+                                {
+                                    <li>@item</li>
+                                }
+                            </ul>
+                        </div>
+
+                        alreadyRenderedFilterKeys.Add(dictItem.Key);
+                    }
+                    @{
+                        foreach (var key in alreadyRenderedFilterKeys)
+                        {
+                            Model.RAppFilters.Remove(key);
+                        }
+                    }
+                </div>
+                <div class="xs-12 lg-4">
+                   @foreach (var dictItem in Model.RAppFilters)
+                   {
+                       <div class="rapp-fet-sgl">
+                           <h4 class="rapp-fet-sgl__tle h4">@dictItem.Key</h4>
+                           <ul class="rapp-fet-sgl__lst">
+                               @foreach (var item in dictItem.Value)
+                               {
+                                   <li>@item</li>
+                               }
+                           </ul>
+                       </div>
+                   }
+                </div>
+            </div>
+        </div>
+    }
+
+    private bool IsYesNoFilter(List<string> values)
+    {
+        if(values == null || !values.Any())
+        {
+            return false;
+        }
+        
+        return values.All(v => v.Equals("yes", StringComparison.OrdinalIgnoreCase) || v.Equals("no", StringComparison.OrdinalIgnoreCase));
+    }
+}

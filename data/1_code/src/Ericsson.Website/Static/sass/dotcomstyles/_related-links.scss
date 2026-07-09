@@ -1,0 +1,14 @@
+﻿li.relatedlinks-filedownload {
+    &::before {
+        font-family: "Ericsson Icons" !important;
+        content: "\e934" !important;
+    }
+
+    list-style: none;
+    margin-left: -1.25rem;
+
+    a {
+        font-family: "Ericsson Hilda",Helvetica,Arial,sans-serif;
+        text-transform: uppercase;
+    }
+}

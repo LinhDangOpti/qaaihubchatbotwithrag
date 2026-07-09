@@ -1,0 +1,28 @@
+﻿@using System.Web
+@using Ericsson.Core.Models.Pages.Abstractions
+@using Ericsson.Core.Models.Interfaces;
+
+@model IPageViewModel<PublicContentPage>
+
+@if (Model.Layout.HashTags != null && Model.Layout.HashTags.Any())
+{
+    var hashTags = Model.Layout.HashTags;
+    var searchUrl = Model.Layout.SearchPageUrl;
+    int indx = 1, tagCount = hashTags.Count();
+    var noSearchUrl = string.IsNullOrWhiteSpace(searchUrl);
+
+    foreach (string htag in hashTags)
+    {
+        var tagText = $"#{htag}{(indx < tagCount ? " " : "" )}";
+        if (noSearchUrl)
+        {
+            @tagText
+        }
+        else
+        {
+            var htagEncode = HttpUtility.UrlEncode(htag);
+            <a href='@searchUrl?q=@htagEncode' rel="nofollow" class="small link-hashtag">@tagText</a>
+        }
+        indx++;
+    }
+}

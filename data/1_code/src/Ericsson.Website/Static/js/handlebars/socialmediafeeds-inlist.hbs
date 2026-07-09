@@ -1,0 +1,36 @@
+{{#SocialMediaFeeds}}
+
+    {{#if IsFacebookPost}} 
+
+        <div class="social-feed-item">
+            <div class='feed-item'>
+                <div class="sm-nav">
+                    <i class="icon icon-econ"></i>
+                    <span class="sm-date"> {{FacebookPost.FormattedDate}}</span>
+                    <i class="fab fa-facebook-square" title="Facebook"></i>
+                </div>
+                <section class="sm-content">
+                    <div class="sm-str">{{{FacebookPost.PostMessage}}}</div>
+                </section>
+            </div>
+        </div> 
+
+    {{/if}}
+
+    {{#if IsTweetPost}} 
+        <div class="social-feed-item">
+            <div class='feed-item'>
+                <div class="sm-nav">
+                    <i class="icon icon-econ" title="Ericsson logo"></i>
+                    <span class="sm-date"> {{TweetPost.FormattedTimestamp}}</span>
+                    <i class="fab fa-x-twitter" title="Twitter"></i>
+                </div>
+                <section class="sm-content twitter">
+                    <div class="sm-str">{{{TweetPost.TwitterString}}}</div>
+                </section>
+            </div>
+        </div>
+
+    {{/if}}
+
+{{/SocialMediaFeeds}}

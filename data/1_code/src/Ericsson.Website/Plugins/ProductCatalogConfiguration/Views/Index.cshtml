@@ -1,0 +1,79 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell.Web.Mvc.Html
+
+@model Ericsson.Website.Plugins.ProductCatalogConfiguration.ViewModel.ProductCatalogConfigurationViewModel
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/ProductCatalogConfig/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/ProductCatalogConfig/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/ProductCatalogConfig/description");
+}
+
+<div class="epi-contentContainer epi-padding">
+    <div class="epi-formArea epi-paddingVertical-small" id="divMainArea">
+        <table class="epi-default" cellspacing="0" id="tblData" style="border-style:None;border-collapse:collapse;">
+            <tbody>
+                <tr id="thRow">
+                    <th class="epitableheading" scope="col">@Html.Translate("/plugins/ProductCatalogConfig/sitesettingpageid")</th>
+                </tr>
+                @foreach (var config in Model.Configs)
+                {
+                    <tr>
+                        <td>
+                            @config.SiteSettingPageId
+                            <input type="hidden" name="selectedItemId" value="@config.Id.ExternalId" />
+                            @using (Html.BeginForm("Delete", "ProductCatalogConfiguration", FormMethod.Post, new { style = "display:inline;" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="selectedItemId" value="@config.Id.ExternalId" />
+                                <span class="epi-cmsButton">
+                                    <input class="btn btn-primary mb-3 btn-danger epi-cmsButton-Delete" type="submit" value="@Html.Translate("/plugins/buttons/delete")" title="@Html.Translate("/plugins/buttons/delete")" 
+                                           onclick="javascript: return confirm('@Html.Translate("/plugins/messages/confirmdeletemessage")');">
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div id="FullRegion_MainRegion_SearchDiv" class="epi-formArea epi-paddingVertical-small">
+        <div class="epi-size15">
+            @using (Html.BeginForm("Index", "ProductCatalogConfiguration", FormMethod.Post, new { }))
+            {
+                @Html.HiddenFor(c => c.SelectedItemId)
+                <div>
+                    @Html.LabelFor(c => c.SiteSettingPageId, Html.Translate("/plugins/ProductCatalogConfig/sitesettingpageid").ToString())
+                    @Html.TextBoxFor(c => c.SiteSettingPageId, new { @class = "episize240", required = "", type = "number", min = 1 })
+                </div>
+
+                @Html.AntiForgeryToken()
+
+                <div id="FullRegion_MainRegion_ToolButtonDiv" class="epi-indent">
+                    <span class="epi-cmsButton">
+                        @if (Model.SelectedItemId != Guid.Empty)
+                        {
+                            <input class="btn btn-primary mb-3 epi-cmsButton-Save" type="submit" value="@Html.Translate("/plugins/buttons/update")" title="@Html.Translate("/plugins/buttons/update")">
+                        }
+                        else
+                        {
+                            <input class="btn btn-primary mb-3 epi-cmsButton-Save" type="submit" value="@Html.Translate("/plugins/buttons/Save")" title="@Html.Translate("/plugins/buttons/Save")">
+                        }
+                    </span>
+
+                    @if (Model.SelectedItemId != Guid.Empty)
+                    {
+                        <a href="@Url.Action("Index", "ProductCatalogConfiguration")">
+                            <span class="epi-cmsButton">
+                                <input class="epi-cmsButton-text epi-cmsButton-tools epi-cmsButton-Cancel" type="button"
+                                       value="@Html.Translate("/plugins/buttons/cancel")"
+                                       title="@Html.Translate("/plugins/buttons/cancel")" />
+                            </span>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

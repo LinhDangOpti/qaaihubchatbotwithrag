@@ -1,0 +1,357 @@
+﻿@using Ericsson.Website.WebApi.Models
+@using Ericsson.Website.WebApi.Models.Entities
+
+@model MarketplaceGenericListPageModel
+
+
+@{
+    Html.RequireCss("marketplace");
+}
+
+@{
+    var selectIdList = new List<string>();
+    var selectCssClassList = new List<string>();
+
+    ListWithPagingModel<MarketplaceProductModel> listWithPaging = null;
+    if (Model.InitialList != null)
+    {
+        listWithPaging = Model.InitialList as ListWithPagingModel<MarketplaceProductModel>;
+    }
+
+    var headingText = string.IsNullOrEmpty(Model.CurrentPage.Heading) ? Html.Translate("/marketplacegenericlistgage/heading").ToString() : Model.CurrentPage.Heading;
+}
+
+@section HeroSectionContent
+    {
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+    <div class="container mt-0 filtered-contents-page">
+        <div class="mkpl-list">
+            <div class="row">
+                <div class="xs-12 lg-10">
+                    @*header*@
+                    <div class="mkpl-list__header">
+                        <h1 class="mkpl-list__title h1" id="scrollAnchor">@headingText</h1>
+                    </div>
+                    @*filterList*@
+                    <div class="filter-mklp-wrap">
+                        <div class="filter-mklp-wrap__form">
+                            <div class="filter-mklp-wrap__default">
+                                <div class="row row-md-nw row-lg-nw">
+                                    <div class="xs-12 md-f11a lg-f11a">
+                                        <div class="input-group input-group-combined icon icon-search">
+                                            <input id="hidQuery" type="hidden" />
+                                            <div class="filter-input-wrap">
+                                                <label for="search-textfield" class="sr-only">Search</label>
+                                                <input id="search-textfield" class="input-field" placeholder="@Html.Translate("/marketplacegenericlistgage/searchplaceholder").ToString()" />
+                                            </div>
+                                            <button id="search-submitbutton" type="submit" class="btn primary">@Html.Translate("/marketplacegenericlistgage/search").ToString()</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="xs-12 md-4 lg-3 col-srch select-match">
+                                        <div class="eds-select-wrapper">
+                                            <div class="select-no-input eds-select" data-type="single" id="selectMatch">
+                                                <button
+                                                    role="combobox"
+                                                    aria-haspopup="listbox"
+                                                    aria-expanded="false"
+                                                    aria-controls="options-list-selectMatch"
+                                                    class="current-options placeholder"
+                                                    type="button"
+                                                    aria-label="Select match type"
+                                                >
+                                                    @Html.Translate("/marketplacegenericlistgage/matchAny")
+                                                </button>
+
+                                                <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectMatch" aria-label="Select match type">
+                                                    <div class="item active" id="selectMatch-0" role="option" data-value="any">@Html.Translate("/marketplacegenericlistgage/matchAny")</div>
+                                                    <div class="item" id="selectMatch-1" role="option" data-value="all">@Html.Translate("/marketplacegenericlistgage/matchAll")</div>
+                                                    <div class="item" id="selectMatch-2" role="option" data-value="exact">@Html.Translate("/marketplacegenericlistgage/match_exact")</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="filter-mklp-wrap__form-option-filter">
+                                <div class="filter-mklp-wrap__form-data-pills">
+                                    <div class="search-page__form-data-pills" style="display: block">
+                                        @foreach (var feature in Model.MarketplaceFeatures)
+                                    {
+                                        var pillName = $"filter{feature.Name.Replace(" ", "")}Pills";
+
+                                        <span class="filter-pills pills" id="@pillName" name="@pillName" data-label="@feature.Name"></span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="filter-mklp-wrap__data-toggle">
+                                <a href="#" id="filterToggleOptions">
+                                    @Html.Translate("/marketplacegenericlistgage/options")
+                                    <i class="icon icon-chevron-down"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        @*filterContent*@
+                        <div class="filter-mklp-wrap__content">
+                            <div class="filter-mklp-wrap__form-options">
+                                <div class="filter-mklp-wrap__form-options-select">
+                                    <div class="row row-md-nw row-lg-nw">
+                                        <div class="xs-12 md-f11a lg-f11a">
+                                            <div class="filter-mklp-wrap__form-options-filter">
+                                                <label>Filters</label>
+                                                <div class="row">
+                                                    @foreach (var feature in Model.MarketplaceFeatures)
+                                                    {
+                                                        var containerCssClass = $"select-{feature.Name.Replace(' ', '-')}";
+                                                        var selectName = $"select{feature.Name.Replace(" ", "")}";
+                                                        var pillName = $"#filter{feature.Name.Replace(" ", "")}Pills";
+                                                        var index = 0;
+
+                                                        selectIdList.Add(selectName);
+                                                        selectCssClassList.Add(containerCssClass);
+
+                                                        var filerName = string.IsNullOrEmpty(feature.DisplayName) ? feature.Name : feature.DisplayName;
+
+                                                        <div class="xs-12 md-6 lg-3 @containerCssClass mt-0">
+                                                            <div class="eds-select-wrapper">
+                                                                <div
+                                                                    class="select-input eds-select"
+                                                                    data-type="input-multi"
+                                                                    id="@selectName"
+                                                                    data-pill-area-selector="@pillName"
+                                                                    data-inactivecategories="@feature.InactiveCategories"
+                                                                    data-featurename="@feature.Name"
+                                                                >
+                                                                    <label id="@($"label-{selectName}")" for="@($"input-{selectName}")" class="sr-only">@filerName</label>
+
+                                                                    <div class="clickable current-options">
+                                                                        <input
+                                                                            aria-autocomplete="list"
+                                                                            role="combobox"
+                                                                            aria-haspopup="listbox"
+                                                                            aria-expanded="false"
+                                                                            aria-controls="@($"options-list-{selectName}")"
+                                                                            type="text"
+                                                                            placeholder="@filerName"
+                                                                            id="@($"input-{selectName}")"
+                                                                            aria-labelledby="@($"label-{selectName}")"
+                                                                        />
+                                                                    </div>
+
+                                                                    <div class="options-list" tabindex="-1" role="listbox" id="@($"options-list-{selectName}")" aria-labelledby="@($"label-{selectName}")">
+                                                                        @foreach (var featureValue in feature.MarketplaceFeatureValues)
+                                                                        {
+                                                                            var displayText = $"{featureValue.Value} ({featureValue.NumberOfProducts})";
+
+                                                                            <div class="item" id="@($"{selectName}-{index}")" role="option" data-value="@featureValue.Value">@displayText</div>
+
+                                                                            index++;
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @*endFilter*@
+                                        <div class="xs-12 md-4 lg-3 col-srch filter-mklp-wrap__sorting">
+                                            <div class="filter-mklp-wrap__form-options-sorting">
+                                                <label>Sorting</label>
+                                                
+                                                <div class="row">
+                                                    <div class="xs-12 md-12 mt-0 select-sort">
+                                                        
+                                                <div class="eds-select-wrapper">
+                                                    <div class="select-no-input eds-select" data-type="single" id="selectSort">
+                                                        <button
+                                                            role="combobox"
+                                                            aria-haspopup="listbox"
+                                                            aria-expanded="false"
+                                                            aria-controls="options-list-selectSort"
+                                                            class="current-options placeholder"
+                                                            type="button"
+                                                            aria-label="Sort by"
+                                                        >
+                                                            @Html.Translate("/marketplacegenericlistgage/byamountofbadges")
+                                                        </button>
+
+                                                        <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectSort" aria-label="Sort by">
+                                                            <div class="item" id="selectSort-0" role="option" data-value="relevance">@Html.Translate("/marketplacegenericlistgage/byrelevance")</div>
+                                                            <div class="item active" id="selectSort-1" role="option" data-value="badge">@Html.Translate("/marketplacegenericlistgage/byamountofbadges")</div>
+                                                            <div class="item" id="selectSort-2" role="option" data-value="alphabet">@Html.Translate("/marketplacegenericlistgage/byalphabetical")</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                    </div>
+                                                    <div class="xs-12 md-12 mt-0">
+                                                        <div class="filter-mklp-wrap__form-action-button align-right-md">
+                                                            <button class="btn secondary" id="clearFilters">@Html.Translate("/marketplacegenericlistgage/clear")</button>
+                                                            <button class="btn primary" id="applyFilters">@Html.Translate("/marketplacegenericlistgage/apply")</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            @*newList*@
+            <div class="xs-12 filtered-products mt-0" data-scrollanchor="#scrollAnchor"
+                 data-emptyresultmessage="@Html.Translate("/marketplacegenericlistgage/noresults")"
+                 data-page-name="@Model.CurrentPage.Name" tabindex="0">
+                @if (listWithPaging != null)
+                {
+                    <h6 class="mb-0 mkpl-list__results-title content-title" id="search-result-total" data-messagetemplate="@Html.Translate("/marketplacegenericlistgage/numberofproductfound")">
+                        @($"{listWithPaging.Total} {Html.Translate("/marketplacegenericlistgage/numberofproductfound")}")
+                    </h6>
+                }
+
+                @*<div class="mkpl-list__results">
+
+                <div class="switch-view">
+                <a href="#">list</a>
+                <a href="#">grid</a>
+                </div>
+                </div>*@
+                <div class="mkpl-card-wrap">
+                    <div class="row contents-list">
+
+                        @if (listWithPaging != null)
+                        {
+                            if (listWithPaging.Data.Any())
+                            {
+                                for (var i = 0; i < listWithPaging.Data.Count(); i++)
+                                {
+                                    var item = listWithPaging.Data.ElementAt(i);
+
+                                    <div class="xs-12 md-6 lg-4">
+                                        <div class="card-prd">
+                                            <div class="card-prd__wrap">
+                                                <div class="wrap-top">
+                                                    <div class="card-prd__mda">
+                                                        <a href="@item.ProductUrl" title="@item.ProductId">@Html.Raw(item.Media)</a>
+                                                    </div>
+                                                    <div class="card-prd__cnt">
+                                                        <h4 class="card-prd__tle h4"><a href="@item.ProductUrl" title="@item.ProductId">@item.ProductName</a></h4>
+                                                        <div class="card-prd__stl">@item.ProductId</div>
+                                                        @if (item.Badges != null && item.Badges.Any())
+                                                        {
+                                                            <div class="card-prd__inf">
+                                                                <div class="pills">
+                                                                    @foreach (var badge in item.Badges)
+                                                                    {
+                                                                        if (badge.Icon != null)
+                                                                        {
+                                                                            <span class="pill" title="@badge.Tooltip"><img src="@badge.Icon" alt="@badge.AltText" />@badge.Name</span>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <span class="pill" title="@badge.Tooltip"><i class="icon icon-bookmark-solid"></i>@badge.Name</span>
+                                                                        }
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                        <div class="card-prd__dcr">
+                                                            @Html.Raw(item.Description)
+                                                        </div>
+                                                        @if (!string.IsNullOrEmpty(item.AdditionalInformation))
+                                                        {
+                                                            <div class="card-prd__htx grey-color-text">
+                                                                @Html.Raw(item.AdditionalInformation)
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                                @if (!string.IsNullOrEmpty(item.CompanyName))
+                                                {
+                                                    <div class="wrap-btm">
+                                                        <div class="card-prd__btm">
+                                                            <div class="cp-btm-img">
+                                                                @Html.Raw(item.CompanyImage)
+                                                            </div>
+                                                            <div class="cp-btm-btn">
+                                                                @if (!string.IsNullOrEmpty(item.PurchaseUrl))
+                                                                {
+                                                                    RenderRequestQuoteButton(item);
+                                                                    
+                                                                    <a class="btn primary" href="@item.PurchaseUrl" data-productname="@item.ProductName" data-productid="@item.ProductId" data-location="Listing page"
+                                                                        data-url="@item.ProductUrl" target="_blank">@item.PurchaseButtonText</a>
+                                                                }
+                                                                else
+                                                                {
+                                                                    RenderRequestQuoteButton(item);
+                                                                }
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                @Html.Raw(Html.Translate("/genericlistpage/messages/emptyresult"))
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="xs-12">
+                <nav aria-label="News navigation holder" class="paginator">
+                    @if (listWithPaging != null)
+                    {
+                        @(await Html.PartialAsync("PagePartials/_ListingPaginator", new Tuple<int, int, string>(listWithPaging.PageNum,
+                    (int)Math.Ceiling((decimal)listWithPaging.Total / listWithPaging.PageSize), "pageNum")))
+                    }
+                </nav>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="hidDynamicData" data-selectidlist="@string.Join(";", selectIdList)" data-selectcssclasslist="@string.Join(";", selectCssClassList)" />
+</div>
+
+<!-- .container -->
+@* <script type="text/javascript">
+    var searchInput = document.getElementById('search-textfield');
+    if (searchInput) {
+        searchInput.focus();
+    }
+</script> *@
+
+@await Html.PartialAsync("PagePartials/_MarketplaceRequestQuoteModal")
+
+@{
+    void RenderRequestQuoteButton(MarketplaceProductModel product)
+    {
+        var hasContactEmail = !string.IsNullOrEmpty(product.QuoteEmail);
+
+        if (hasContactEmail)
+        {
+            <a class="btn mkpl-request-quote-btn modal__open" href="#"
+               data-modal="Modal-RequestQuote"
+               data-productname="@product.ProductName"
+               data-productid="@product.ProductId"
+               data-location="Listing page"
+               data-url="@product.ProductUrl">@Html.Translate("/marketplaceproductpage/requestquote")</a>
+        }
+    }
+}

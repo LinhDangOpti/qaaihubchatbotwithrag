@@ -1,0 +1,159 @@
+﻿@using EPiServer.DataAbstraction
+@using EPiServer.Framework.Localization
+@using EPiServer.ServiceLocation
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/selectionelementblocksorting/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/selectionelementblocksorting/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/selectionelementblocksorting/description");
+
+    var languageBranches = ServiceLocator.Current.GetInstance<ILanguageBranchRepository>().ListEnabled();
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
+<!-- Bootstrap 4 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-fQybjgWLrvvRgtW6bFlB7jaZrFsaBXjsOMm/tB9LTS58ONXgqbR9W8oWht/amnpF" crossorigin="anonymous"></script>
+
+<div class="epi-padding">
+    
+    <div class="epi-formArea epi-paddingVertical-small">
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form class="form-inline">
+                            <div class="form-group mb-2">
+                                <label for="txtBlockId" class="mx-sm-3">Selection element block id</label>
+                                <input type="text" class="form-control" id="txtBlockId">
+                            </div>
+                            <div class="form-group mx-sm-3 mb-2">
+                                <label for="selectOrder" class="mx-sm-3">Order by</label>
+                                <select class="form-control" id="selectOrder">
+                                    <option value="asc" selected="selected">ASC</option>
+                                    <option value="desc">DESC</option>
+                                </select>
+                            </div>
+                            <div class="form-group mx-sm-3 mb-2">
+                                <label for="selectOrder" class="mx-sm-3">Culture</label>
+                                <select class="form-control" id="selectCulture">
+                                    <option value="">None</option>
+                                    @foreach (var language in languageBranches)
+                                    {
+                                        <option value="@language.Culture.Name">@language.Name</option>
+                                    }
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-primary mb-2" onclick="orderList()">Order now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <h5 class="card-header">The Old Data</h5>
+                    <div class="card-body">
+                        <table class="table" id="oldDataTable">
+                            <thead>
+                                <tr>
+                                    <th>Caption</th>
+                                    <th>Value</th>
+                                    <th>Check by default</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <h5 class="card-header">The New Data</h5>
+                    <div class="card-body">
+                        <table class="table" id="newDataTable">
+                            <thead>
+                                <tr>
+                                    <th>Caption</th>
+                                    <th>Value</th>
+                                    <th>Check by default</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <label id="labelNotice"></label>
+    </div>
+
+</div>
+
+<script>
+
+    function orderList() {
+        var blockId = $('#txtBlockId').val();
+        var order = $('#selectOrder').val();
+        var culture = $('#selectCulture').val();
+
+        if (blockId != null && order != null) {
+
+            $(".btn-primary").addClass("disabled");
+
+            var data = {
+                Id: blockId,
+                Order: order,
+                Culture: culture
+            };
+
+            $.ajax({
+                url: '@Url.Action("Order", "SelectionElementBlockSorting")',
+                type: "POST",
+                dataType: "JSON",
+                data: data,
+                success: function (response) {
+
+                    $(".btn-primary").removeClass("disabled");
+
+                    if (response != undefined && response.oldList.length > 0 && response.newList.length > 0) {
+                        displayResult(response);
+                    }
+                }
+            });
+        }
+    }
+
+    function displayResult(data) {
+
+        $('#oldDataTable tbody').empty();
+        $('#newDataTable tbody').empty();
+
+        $.each(data.oldList,
+            function (index, value) {
+
+                var markup = "<tr>";
+                markup += "<td>" + value.caption + "</td>";
+                markup += "<td>" + value.value + "</td>";
+                markup += "<td>" + value.checked + "</td>";
+                markup += "</tr>";
+
+                $("#oldDataTable tbody").append(markup);
+            });
+
+        console.log(data.newList);
+
+        $.each(data.newList,
+            function (index, value) {
+
+                var markup = "<tr>";
+                markup += "<td>" + value.caption + "</td>";
+                markup += "<td>" + value.value + "</td>";
+                markup += "<td>" + value.checked + "</td>";
+                markup += "</tr>";
+
+                $("#newDataTable tbody").append(markup);
+            });
+    }
+
+</script>

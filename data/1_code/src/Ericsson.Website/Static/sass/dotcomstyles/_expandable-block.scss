@@ -1,0 +1,179 @@
+/*
+Expandable Sections Block
+========
+
+*/
+
+
+.expandableblock-section {
+    margin-bottom: 1rem !important;
+}
+
+.expandableblock-section-contentinner {
+    margin-top: 1rem !important;
+}
+
+
+.expandableblock {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.expandableblock-section {
+    overflow: hidden;
+    margin: 0;
+    margin-bottom: 0;
+}
+
+
+.expandableblock-section-headline {
+    cursor: pointer;
+    overflow: hidden;
+    padding: 5px 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid $grey4;
+    position: relative;
+
+    &:active{
+        outline: 0;
+    }
+    &:focus-visible{
+        outline: -webkit-focus-ring-color auto 1px;
+    }
+
+    // Reset native button styles when headline is rendered as <button>.
+    &:is(button) {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid $grey4;
+        font: inherit;
+    }
+}
+
+.expandableblock-section-button {
+    display: inline-block;
+    float: right;
+    margin-left: .6875rem;
+
+    svg:first-child {
+        width: 100%;
+    }
+}
+
+.expandableblock-section-buttonopen,
+.expandableblock-section-buttonclose {
+    position: relative;
+    width: 30px;
+    height: 38px;
+    margin-right: 5px;
+    margin-top: 1px;
+
+    svg {
+        display: none;
+    }
+}
+
+.expandableblock-section-buttonopen {
+    [aria-expanded=true] & {
+        display: none;
+    }
+}
+
+.expandableblock-section-buttonclose {
+
+    [aria-expanded=false] & {
+        display: none;
+    }
+}
+
+.expandableblock-section-buttonopen::after {
+    display: block;
+    position: absolute;
+    font-family: "Ericsson Icons";
+    content: '\e920';
+    top: 5px;
+    left: 10px;
+    font-size: 1.5rem;
+}
+
+.expandableblock-section-buttonclose::after {
+    display: block;
+    position: absolute;
+    font-family: "Ericsson Icons";
+    content: '\e923';
+    top: 5px;
+    left: 10px;
+    font-size: 1.5rem;
+}
+
+.expandableblock-section-content {
+    transform-origin: top;
+    overflow: hidden;
+    position: relative;
+    display: none;
+    &.is-visible {
+        display: block;
+        margin-top: 0;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid $grey4;
+        animation: expandableblock-show .5s;
+        *{
+            &:focus-visible{
+                outline-offset: -1px;
+            }
+        }
+    }
+}
+@keyframes expandableblock-show {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.expandableblock-section-contenthr {
+    margin-bottom: 0;
+}
+
+.expandableblock {
+    .Form__MainBody .FormChoice fieldset input {
+        margin: 0 0.5rem 0 0;
+    }
+}
+
+.expandableblock-section-contentinner {
+    @include viewport(md) {
+        display: flex;
+    }
+}
+
+.expandableblock-section-main-content {
+    width: 100%;
+    margin: 0 0 1rem;
+    //@include viewport(md) {
+    //    width: 50%;
+    //    margin-right: 1rem;
+    //    flex: 0 0 50%;
+    //}
+}
+
+.expandableblock-section-main-content .expandableblock-section-img {
+    margin-bottom: 1rem;
+
+    @include viewport(md) {
+        float: left;
+        width: 50%;
+        margin-right: 1rem;
+    }
+}
+
+.expandableblock-section-contenttxt {
+    @include viewport(md) {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}

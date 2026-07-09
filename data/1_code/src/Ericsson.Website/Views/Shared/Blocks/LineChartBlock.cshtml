@@ -1,0 +1,41 @@
+﻿@using System.Globalization
+@using EPiServer.Core
+@model Ericsson.Core.Models.ViewModels.Blocks.LineChartBlockViewModel
+
+@{
+    Html.RequireCss("eds-chart").AtFooter();
+    var dataColor = String.Join(",", Model.ChartColors).ToLower();
+    var canShowTooltip = Model.CurrentBlock.DisableShowTooltip ? "false" : "true";
+    string cssClass = Model.CurrentBlock.Height;
+    var blockName = (Model.CurrentBlock as IContent).Name;
+
+    var maxValue = Model.CurrentBlock.MaxValue.HasValue ? Model.CurrentBlock.MaxValue.Value.ToString(CultureInfo.InvariantCulture) : string.Empty;
+    var minValue = Model.CurrentBlock.MinValue.HasValue ? Model.CurrentBlock.MinValue.Value.ToString(CultureInfo.InvariantCulture) : string.Empty;
+}
+<div class="chart-graph-inf">
+    @Html.PropertyFor(m => m.CurrentBlock.Description, new { CssClass = "" })
+</div>
+
+<div class="multi-line-chart @cssClass"
+    data-fd="@Model.DateFormat"
+    data-unit="@Model.CurrentBlock.Unit"
+    data-unitx="@Model.CurrentBlock.UnitX"
+    data-data="@Model.CurrentBlock.InputChartParametersBase64"
+    data-colors="@dataColor"
+    data-height="200"
+    data-tooltip="@canShowTooltip"
+    data-blockname="@blockName"
+    data-maxcommon="@Model.CurrentBlock.MaxCommon"
+    data-mincommon="@Model.CurrentBlock.MinCommon"
+    data-maxvalue="@maxValue"
+    data-minvalue="@minValue"
+    data-xtimeformat="@Model.CurrentBlock.XTimeFormat">
+</div>
+
+@if (!string.IsNullOrEmpty(@Model.CurrentBlock.Caption))
+{
+    <div class="chart-caption line-chart-caption">@Model.CurrentBlock.Caption</div>
+}
+
+
+

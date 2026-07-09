@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ericsson.Core\Ericsson.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="EPiServer">
+      <HintPath>..\packages\episerver.cms.core\12.1.0\lib\net5.0\EPiServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPiServer.Cms.AspNetCore">
+      <HintPath>..\packages\episerver.cms.aspnetcore\12.1.0\lib\net5.0\EPiServer.Cms.AspNetCore.dll</HintPath>
+    </Reference>
+    <Reference Include="EPiServer.Framework">
+      <HintPath>..\packages\episerver.framework\12.1.0\lib\net5.0\EPiServer.Framework.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

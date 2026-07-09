@@ -1,0 +1,104 @@
+﻿@using Ericsson.Core.Helpers
+
+@model Tuple<int, int, string>
+
+@{
+    // Calculate the page ranges
+    var currentPage = Model.Item1;
+    var pageCount = Model.Item2;
+
+    const int delta = 2;
+    var left = currentPage - delta;
+    var right = currentPage + delta + 1;
+    var range = new List<int>();
+    var rangeWithDots = new List<KeyValuePair<int, string>>();
+    var l = 0;
+    var offset = 2;
+    var shownItems = 7;
+
+    for (var i = 1; i <= pageCount; i++)
+    {
+
+        if (
+          i == 1 // This is the first item
+                || Math.Abs(i - currentPage) <= (offset / 2) // This is an item within offset
+                || ((currentPage - (offset / 2) <= 3) // Current is close to the start...
+                    && (i <= offset + 3)) // ... and this is an item close to the start
+                || ((currentPage + (offset / 2) > pageCount - 3) // Current is close to the end...
+                    && (i > pageCount - (offset + 3))) // ... and this is an item close to the end
+                || i == pageCount // This is the first item
+                         || pageCount <= shownItems // The amount of items is less than amount to show
+          )
+        {
+            range.Add(i);
+        }
+    }
+
+    for (var index = 0; index < range.Count; ++index)
+    {
+        var i = range[index];
+        if (l > 0)
+        {
+            if (i - l == 2)
+            {
+                rangeWithDots.Add(new KeyValuePair<int, string>(l + 1, $"{l + 1}"));
+            }
+            else if (i - l > 2 && l < currentPage)
+            {
+                rangeWithDots.Add(new KeyValuePair<int, string>(l + 1, "..."));
+            }
+            else if (i - l > 2 && l > currentPage)
+            {
+                rangeWithDots.Add(new KeyValuePair<int, string>(i - 1, "..."));
+            }
+        }
+
+        rangeWithDots.Add(new KeyValuePair<int, string>(i, $"{i}"));
+        l = i;
+    }
+}
+
+
+<div class="pagination-group pagination-group-js"></div>
+@if (pageCount > 1)
+{
+    <div class="pagination-group hidden">
+        <ul class="pagination">
+            <li class="arrow-left @(currentPage == 1 ? "disabled" : String.Empty)" data-value="left">
+                <i class="icon icon-arrow-left"></i>
+                @if (currentPage != 1)
+                {
+                    <a class="hidden" title="Previous" href="@UrlHelpers.UpdateQueryString(ViewContext.HttpContext.Request.GetUri(), Model.Item3, $"{currentPage - 1}")">
+                        <span class="icon icon-arrow-left"></span>
+                    </a>
+                }
+            </li>
+
+            @foreach (var page1 in rangeWithDots)
+            {
+                <li class="page @(currentPage == page1.Key ? "active" : String.Empty)" data-pagenum="@page1.Key">
+                    @page1.Value
+                    @if (page1.Key != currentPage)
+                    {
+                        <a class="hidden" href="@UrlHelpers.UpdateQueryString(ViewContext.HttpContext.Request.GetUri(), Model.Item3, $"{page1.Key}")">
+                            <span data-pagenum="@page1.Key">@page1.Value</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="hidden" data-pagenum="@page1.Key">@page1.Value</span>
+                    }
+                </li>
+            }
+            <li class="arrow-right @(currentPage == pageCount ? "disabled" : String.Empty)" data-value="right">
+                <i class="icon icon-arrow-right"></i>
+                @if (currentPage != pageCount)
+                {
+                    <a class="hidden" title="Next" href="@UrlHelpers.UpdateQueryString(ViewContext.HttpContext.Request.GetUri(), Model.Item3, $"{currentPage + 1}")">
+                        <span class="icon icon-arrow-right"></span>
+                    </a>
+                }
+            </li>
+        </ul>
+    </div>
+}

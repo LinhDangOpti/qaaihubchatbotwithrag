@@ -1,0 +1,82 @@
+@using Ericsson.Core
+@model SmallCarouselBlockViewModel
+
+@{
+  Html.RequireCss("small-carousel-block").AtFooter();
+  var smallCarouselTileViewModels = Model.Tiles ?? new List<SmallCarouselTileViewModel>();
+}
+
+<div class="small-carousel-block carousel-container">
+  <!-- Because css file is load at footer so add a inline style here to avoid flash of unstyled content -->
+  <style>
+    .small-carousel-block {
+      position: relative;
+    }
+
+    .small-carousel-block__placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      background: #fff;
+    }
+
+    .small-carousel-block__placeholder .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      right: 50%;
+      bottom: 50%;
+      transform: translate(-50%);
+    }
+  </style>
+
+  <div class="small-carousel-block__placeholder carousel-loading">
+    <div class="loading large"></div>
+  </div>
+
+  <div class="small-carousel-block__slider center swiper"
+       data-block-name="@((Model as EPiServer.Core.IContent)?.Name)">
+    <div class="small-carousel-block__wrapper swiper-wrapper">
+      @for (int i = 0; i < smallCarouselTileViewModels.Count; i++)
+      {
+        var currentTileViewModel = smallCarouselTileViewModels[i];
+        var tileContentTypeInfo = !string.IsNullOrEmpty(currentTileViewModel.ContentType)
+          ? $" | {currentTileViewModel.ContentType}"
+          : string.Empty;
+        var isFirstTile = i == 0;
+        <div class="swiper-slide @(isFirstTile ? "" : "hidden")">
+          <div class="small-carousel-block__item">
+            @if (currentTileViewModel.ImageContentLink != null)
+            {
+              // Get responsive image date
+              var responsiveImageData = currentTileViewModel.ImageContentLink
+                .GetResponsiveImageData(Global.ResponsiveImageTypes.Wide100, string.Empty, string.Empty, currentTileViewModel.ImageAltText);
+              <div class="small-carousel-block__img">
+                <a
+                  href="@currentTileViewModel.Url">@Html.Raw(responsiveImageData.GetHtmlMarkup(false, isLazy: true))</a>
+              </div>
+            }
+            <div class="small-carousel-block__date" data-event-date="true">
+              @currentTileViewModel.Date @tileContentTypeInfo
+            </div>
+
+            <h4 class="small-carousel-block__title" data-event-title="true">
+              <a href="@currentTileViewModel.Url">@currentTileViewModel.Heading</a>
+            </h4>
+
+            <p class="small-carousel-block__description" data-event-description="true">@currentTileViewModel.Text</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="swiper-button-prev small-carousel-block__navigation" title="Backward"></div>
+
+  <div class="swiper-button-next small-carousel-block__navigation" title="Forward"></div>
+
+  <div class="swiper-pagination small-carousel-block__pagination"></div>
+</div>

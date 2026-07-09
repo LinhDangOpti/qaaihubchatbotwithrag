@@ -1,0 +1,305 @@
+@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Ericsson.Configuration.Search
+@using Ericsson.Core
+@using Ericsson.Core.Business
+@using Ericsson.Core.WebApi.Models.Service
+
+@model PageViewModel<DefaultSearchPage>
+
+@{
+    Html.RequireCss("search-page").AtHeader();
+    var matchType = !string.IsNullOrEmpty(Model.CurrentPage.MatchType) ? Model.CurrentPage.MatchType : "any";
+}
+
+@{
+    var contentTypes = new List<SelectListItem>();
+    var categories = new List<SelectListItem>();
+    var settingsRepo = ServiceLocator.Current.GetInstance<ISettingRepository>();
+    var contentLocator = ServiceLocator.Current.GetInstance<ContentLocator>();
+    var siteSettings = settingsRepo.SiteSettings;
+    if (siteSettings != null)
+    {
+        if (!ContentReference.IsNullOrEmpty(siteSettings.ContentTypeContainer))
+        {
+            contentTypes = ViewModelHelpers.ConvertToSelectItems(contentLocator.GetDescendentPages<TagPage>(siteSettings.ContentTypeContainer, Model.CurrentPage.Language, true, true), true).ToList();
+        }
+        if (!ContentReference.IsNullOrEmpty(siteSettings.CategoryTagContainer))
+        {
+            categories = ViewModelHelpers.ConvertToSelectItems(contentLocator.GetDescendentPages<TagPage>(siteSettings.CategoryTagContainer, Model.CurrentPage.Language, true, true), true).ToList();
+        }
+    }
+
+    // Get user's all application list from View Bag
+    var allAppList = ViewBag.AllEbizApplications as List<Application>;
+
+    var gstSection = Context.RequestServices.GetService<GstSection>();
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+<div class="container mt-0 filtered-contents-page">
+    <div class="row">
+        <div class="xs-12 lg-9">
+            <div class="search-page search-page-gst" 
+                 data-page-id="@Model.CurrentPage.ContentLink.ID"
+                 data-page-name="@Model.CurrentPage.Name"
+                 data-page-size="@Model.CurrentPage.PageSize"
+                 data-scroll-size="@Model.CurrentPage.ScrollSize"
+                 data-empty-message="@Html.Translate("/searchpage/noresults")"
+                 data-empty-result-for="@Html.Translate("/searchpage/resultsfor")"
+                 data-result-for="@Html.Translate("/searchpage/resultsforgst")"
+                 data-empty-query-message="@Html.Translate("/searchpage/emptyquery")"
+                 data-available-language-message="@Html.Translate("/latestnewspage/messages/availablelanguage")">
+                <div class="search-page__top">
+                    @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+                    {
+                        <h1 itemprop="name headline" class="search-page__top-title">@Html.PropertyFor(t => t.CurrentPage.Heading)</h1>
+                    }
+                    @if (Model.CurrentPage.GlobalSearchUrl != null && !Model.CurrentPage.GlobalSearchUrl.IsEmpty())
+                    {
+                        <a href="@Url.ContentUrl(Model.CurrentPage.GlobalSearchUrl)" class="search-page__top-link">@Html.Translate("/searchpage/gotoglobal") <i class="icon icon-launch"></i></a>
+                    }
+                </div>
+
+                <div class="search-page__form">
+                    <div class="search-page__form-wrap">
+                        <div class="search-page__form-default">
+                            <div class="row">
+                                <div class="xs-12 md-9">
+                                    <div class="input-group input-group-combined icon icon-search">
+                                        <div class="search-input-wrap">
+                                            <label for="search-textfield" class="sr-only">Search</label>
+                                            <input id="search-textfield" name="q" type="text" value="" class="input-field" placeholder="@Html.Translate("/searchpage/search")" @(gstSection != null && gstSection.UseAutocomplete ? "autocomplete='off'" : string.Empty)>
+                                            <input id="hidQuery" type="hidden" />
+                                            @if (gstSection != null && gstSection.UseAutocomplete)
+                                            {
+                                                <ul class="sac-results" role="listbox" aria-label="Search suggestions">
+                                                </ul>
+                                            }
+                                        </div>
+                                        <button id="search-submitbutton" name="Search" type="submit" class="btn primary">@Html.Translate("/searchpage/search")</button>
+                                    </div>
+                                </div>
+                                <div class="xs-12 md-3 select-match">
+                                    <div class="eds-select-wrapper">
+                                        <div class="select-no-input eds-select" data-type="single" id="selectMatch" data-match-type="@matchType">
+                                            <button
+                                                role="combobox"
+                                                aria-haspopup="listbox"
+                                                aria-expanded="false"
+                                                aria-controls="options-list-selectMatch"
+                                                class="current-options placeholder"
+                                                type="button"
+                                                aria-label="Select match type">
+                                                @switch (matchType)
+                                                {
+                                                    case Global.SearchMatch.All:
+                                                        @Html.Translate("/searchpage/matchAll")
+                                                        break;
+                                                    case Global.SearchMatch.Exact:
+                                                        @Html.Translate("/searchpage/match_exact")
+                                                        break;
+                                                    case Global.SearchMatch.Any:
+                                                        @Html.Translate("/searchpage/matchAny")
+                                                        break;
+                                                }
+                                            </button>
+
+                                            <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectMatch" aria-label="Select match type">
+                                                <div class="item @(matchType == Global.SearchMatch.Any ? "active" : "")" id="selectMatch-0" role="option" data-value="any">@Html.Translate("/searchpage/matchAny")</div>
+                                                <div class="item @(matchType == Global.SearchMatch.All ? "active" : "")" id="selectMatch-1" role="option" data-value="all">@Html.Translate("/searchpage/matchAll")</div>
+                                                <div class="item @(matchType == Global.SearchMatch.Exact ? "active" : "")" id="selectMatch-2" role="option" data-value="exact">@Html.Translate("/searchpage/match_exact")</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="search-page__form-bottom">
+                            <div class="search-page__form-data">
+                                <div class="search-page__form-data-pills" style="display: block">
+                                    <span class="filter-pills pills" id="sourcePills" name="sourcePills" data-label="Source pills holder">
+                                    </span><span class="filter-pills pills" id="contentTypePills" name="contentTypePills" data-label="Content type pills holder">
+                                    </span><span class="filter-pills pills" id="categoryPills" name="categoryPills" data-label="Category pills holder">
+                                    </span>
+                                </div>
+                                <div class="search-page__form-data-toggle">
+                                    <a href="#" class="js-form-data-toggle" id="searchToggleOptions">@Html.Translate("/searchpage/options") <i class="icon icon-chevron-down hidden-tablet-desktop"></i> <i class="icon icon-chevron-up hidden-mobile"></i></a>
+                                </div>
+                            </div>
+                            <div class="search-page__form-options">
+                                <div class="search-page__form-options-wrap">
+                                    <div class="search-page__form-options-select">
+                                        <div class="row">
+                                            <div class="xs-12 md-9 mt-0 mb-0">
+                                                <div class="search-page__form-options-filter">
+                                                    <label>@Html.Translate("/searchpage/filters")</label>
+                                                    <div class="row">
+                                                        <div class="xs-12 md-4 mt-0 select-source">
+                                                            <div class="eds-select-wrapper">
+                                                                <div class="select-input eds-select" data-type="input-multi" id="selectSource">
+                                                                    <label id="label-selectSource" for="input-selectSource" class="sr-only">@Html.Translate("/searchpage/source")</label>
+
+                                                                    <div class="clickable current-options">
+                                                                        <input
+                                                                            aria-autocomplete="list"
+                                                                            role="combobox"
+                                                                            aria-haspopup="listbox"
+                                                                            aria-expanded="false"
+                                                                            aria-controls="options-list-selectSource"
+                                                                            type="text"
+                                                                            placeholder="@Html.Translate("/searchpage/source")"
+                                                                            id="input-selectSource"
+                                                                            aria-labelledby="label-selectSource"
+                                                                        />
+                                                                    </div>
+
+                                                                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectSource" aria-labelledby="label-selectSource">
+                                                                        @if (Model.CurrentPage.Sources != null && Model.CurrentPage.Sources.Any())
+                                                                        {
+                                                                            var options = allAppList == null ? Model.CurrentPage.Sources.Where(t => !t.SystemId.HasValue || t.SystemId.Value == 0) :
+                                                                                Model.CurrentPage.Sources.Where(t => !t.SystemId.HasValue || t.SystemId.Value == 0 || allAppList.Exists(x => x.SystemId == t.SystemId.Value));
+                                                                            var index = 0;
+
+                                                                            foreach (var option in options)
+                                                                            {
+                                                                                <div class="item" id="@($"selectSource-{index}")" role="option" data-value="@option.Value">@option.LabelText</div>
+
+                                                                                index++;
+                                                                            }
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="xs-12 md-4 mt-0 select-content-type">
+                                                            <div class="eds-select-wrapper">
+                                                                <div class="select-input eds-select" data-type="input-multi" id="selectContentType">
+                                                                    <label id="label-selectContentType" for="input-selectContentType" class="sr-only">@Html.Translate("/searchpage/contentType")</label>
+
+                                                                    <div class="clickable current-options">
+                                                                        <input
+                                                                            aria-autocomplete="list"
+                                                                            role="combobox"
+                                                                            aria-haspopup="listbox"
+                                                                            aria-expanded="false"
+                                                                            aria-controls="options-list-selectContentType"
+                                                                            type="text"
+                                                                            placeholder="@Html.Translate("/searchpage/contentType")"
+                                                                            id="input-selectContentType"
+                                                                            aria-labelledby="label-selectContentType"
+                                                                        />
+                                                                    </div>
+
+                                                                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectContentType" aria-labelledby="label-selectContentType">
+                                                                        @if (contentTypes.Any())
+                                                                        {
+                                                                            var index = 0;
+
+                                                                            foreach (var contentType in contentTypes)
+                                                                            {
+                                                                                <div class="item" id="@($"selectContentType-{index}")" role="option" data-value="@contentType.Text">@contentType.Text</div>
+
+                                                                                index++;
+                                                                            }
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="xs-12 md-4 mt-0 select-category">
+                                                            <div class="eds-select-wrapper">
+                                                                <div class="select-input eds-select" data-type="input-multi" id="selectCategory">
+                                                                    <label id="label-selectCategory" for="input-selectCategory" class="sr-only">@Html.Translate("/searchpage/category")</label>
+
+                                                                    <div class="clickable current-options">
+                                                                        <input
+                                                                            aria-autocomplete="list"
+                                                                            role="combobox"
+                                                                            aria-haspopup="listbox"
+                                                                            aria-expanded="false"
+                                                                            aria-controls="options-list-selectCategory"
+                                                                            type="text"
+                                                                            placeholder="@Html.Translate("/searchpage/category")"
+                                                                            id="input-selectCategory"
+                                                                            aria-labelledby="label-selectCategory"
+                                                                        />
+                                                                    </div>
+
+                                                                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectCategory" aria-labelledby="label-selectCategory">
+                                                                        @if (categories.Any())
+                                                                        {
+                                                                            var index = 0;
+
+                                                                            foreach (var category in categories)
+                                                                            {
+                                                                                <div class="item" id="@($"selectCategory-{index}")" role="option" data-value="@category.Text">@category.Text</div>
+
+                                                                                index++;
+                                                                            }
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="xs-12 md-3 mt-0 mb-0">
+                                                <div class="search-page__form-options-sorting">
+                                                    <label>@Html.Translate("/searchpage/sorting")</label>
+                                                    <div class="row">
+                                                        <div class="xs-12 md-12 mt-0 select-sort">
+                                                            <div class="eds-select-wrapper">
+                                                                <div class="select-no-input eds-select" data-type="single" id="selectSort">
+                                                                    <button
+                                                                        role="combobox"
+                                                                        aria-haspopup="listbox"
+                                                                        aria-expanded="false"
+                                                                        aria-controls="options-list-selectSort"
+                                                                        class="current-options placeholder"
+                                                                        type="button"
+                                                                        aria-label="Select sort type"
+                                                                    >
+                                                                        @Html.Translate("/searchpage/byrelevance")
+                                                                    </button>
+
+                                                                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectSort" aria-label="Select sort type">
+                                                                        <div class="item active" id="selectSort-0" role="option" data-value="score">@Html.Translate("/searchpage/byrelevance")</div>
+                                                                        <div class="item" id="selectSort-1" role="option" data-value="date">@Html.Translate("/searchpage/bydate")</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="search-page__form-options-action text-right">
+                                        <button class="btn secondary" id="clearFilters">@Html.Translate("/searchpage/clear")</button><button class="btn primary" id="applyFilters">@Html.Translate("/searchpage/apply")</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="search-page__results">
+                    <div class="h6 search-page__results-title content-title search-total-results" id="scrollAnchor"></div>
+                    <div class="search-page__results-list">
+                    </div>
+                    <div class="search-page__results-more">
+                        <a href="#" class="btn btn-secondary" id="btnMore" style="display: none;">@Html.Translate("/searchpage/more")</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var searchInput = document.getElementById('search-textfield');
+    if (searchInput) {
+        searchInput.focus();
+    }
+</script>

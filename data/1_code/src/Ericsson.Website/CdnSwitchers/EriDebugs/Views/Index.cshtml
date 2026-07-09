@@ -1,0 +1,41 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Ericsson.Website.CdnSwitchers.EriDebugs
+
+@{
+    ViewData["Title"] = ViewData["Headline"] = "Debug routes";
+    string controllerName = nameof(EriDebugController).Replace("Controller", string.Empty);
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+
+<div class="container-fluid d-flex">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Function</th>
+                <th scope="col">Description</th>
+                <th scope="col">Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Request headers</td>
+                <td></td>
+                <td>@Html.ActionLink("Link", nameof(EriDebugController.RequestHeaders), controllerName)</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>HttpCode</td>
+                <td></td>
+                <td>@Html.ActionLink("200", nameof(EriDebugController.HttpCode), controllerName, new { code = 200 })</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>Application Info</td>
+                <td></td>
+                <td>@Html.ActionLink("Link", nameof(EriDebugController.ApplicationInfo), controllerName)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

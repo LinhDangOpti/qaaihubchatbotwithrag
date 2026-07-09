@@ -1,0 +1,837 @@
+﻿// =========================================================================
+// Left to Right styling for languages such as Arabic
+// Top navigation, mega menus, more menu, footer and left-side menu should remain left-justified.
+// Location, News, PR, BlogPost, Contributor, Event, SectionStart, Article and TopNavigation pages and all block types.
+// ==========================================================================
+//
+//
+
+// Page headings and block headings
+// Preambles and main body text
+// Buttons
+// Page elements
+// Blocks
+// Share
+// Breadcrumb.
+
+// 04 JAN, 2022 Update in the ticket #6271:
+// Top navigation and footer should remain left-aligned.
+// Breadcrumb should move to the right.
+// Left-side menu should move to the right.
+// App icons should move to the left.
+// Hero images should be mirrored.
+
+.rtl {
+    .carousel-item__hidden {
+        text-align: right !important;
+        //direction: ltr !important; // carousel block has its own rtl implementation
+    }
+
+    .e-header,
+    .header {
+        &, *{
+            direction: ltr;
+        }
+    }
+
+    footer {
+        direction: ltr;
+    }
+
+    .modal--open {
+        direction: ltr;
+    }
+
+    .highlighted-block {
+        float: none;
+        width: 100%;
+        margin: 0;
+
+        @include viewport(md) {
+            float: right;
+            /*width: calc(50% - 1rem);*/
+            width: 50%;
+            margin-left: 1rem;
+        }
+    }
+
+    .counterblock {
+        .counter-block-item {
+            margin-right: 0;
+            margin-left: 1rem;
+
+            &:last-child {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+    }
+
+    #page {
+        & > main {
+            // Base
+            text-align: right;
+
+            * {
+                direction: rtl;
+            }
+
+            .swiper-pagination {
+                direction: ltr;
+            }
+
+            .carousel-block {
+                direction: ltr;
+
+                * {
+                    direction: ltr;
+                }
+
+                .carousel-item__heading,
+                .carousel-item__description,
+                .carousel-item__button-container,
+                .open-readmore {
+                    display: inline-block;
+                    width: 100%;
+                    direction: rtl;
+                }
+
+                .item-none-img {
+                    flex-direction: row;
+                    justify-content: flex-end;
+                }
+            }
+            // Grid
+            .container {
+                .row {
+
+                    &--no-rtl {
+                        direction: ltr;
+
+                        * {
+                            direction: rtl;
+                        }
+                    }
+                    /*flex-direction: row-reverse;*/
+                    [class^="xs"],
+                    [class^="sm"],
+                    [class^="md"],
+                    [class^="lg"] {
+                        margin-left: .75rem;
+                        margin-right: .75rem;
+
+                        @media (min-width: 48em) {
+                            margin-left: 1rem;
+                            margin-right: 1rem;
+                        }
+                    }
+
+                    @for $i from 1 through 12 {
+                        @for $y from 1 through 12 {
+                            $percent: calc(100% / 12) * $i;
+
+                            .xs-#{$i}-#{$y} {
+                                margin-right: calc(#{$percent} + 1rem);
+                            }
+                        }
+                    }
+
+                    @include viewport(sm) {
+                        @for $i from 1 through 12 {
+                            @for $y from 1 through 12 {
+                                $percent: calc(100% / 12) * $i;
+
+                                .sm-#{$i}-#{$y} {
+                                    margin-right: calc(#{$percent} + 1rem);
+                                }
+                            }
+                        }
+                    }
+
+                    @include viewport(md) {
+                        @for $i from 1 through 12 {
+                            @for $y from 1 through 12 {
+                                $percent: calc(100% / 12) * $i;
+
+                                .md-#{$i}-#{$y} {
+                                    margin-right: calc(#{$percent} + 1rem);
+                                }
+                            }
+                        }
+                    }
+
+                    @include viewport(lg) {
+                        @for $i from 1 through 12 {
+                            @for $y from 1 through 12 {
+                                $percent: calc(100% / 12) * $i;
+
+                                .lg-#{$i}-#{$y} {
+                                    margin-right: calc(#{$percent} + 1rem);
+                                }
+                            }
+                        }
+                    }
+
+                    @media only screen and (min-width: 90em) {
+                        @for $i from 1 through 12 {
+                            @for $y from 1 through 12 {
+                                $percent: calc(100% / 12) * $i;
+
+                                .xl-#{$i}-#{$y} {
+                                    margin-right: calc(#{$percent} + 1rem);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            @include viewport(md) {
+                .hero .hero-content .h1,
+                .hero .hero-content h1 {
+                    width: 100%;
+                    padding-left: 25%;
+                }
+            }
+            // Left Nav
+            .page-leftnavcontainer {
+                //
+            }
+            // Breadcrumb
+            .breadcrumb-container {
+                direction: rtl;
+
+                .breadcrumb {
+                    unicode-bidi: bidi-override;
+
+                    * {
+                        unicode-bidi: plaintext;
+                    }
+
+                    &:after {
+                        display: none;
+                    }
+
+                    &:before {
+                        display: inline;
+                        height: .75rem;
+                        font-family: "Ericsson Icons" !important;
+                        font-style: normal;
+                        content: "\e921";
+                        margin-left: .5rem;
+                        margin-right: .5rem;
+                        vertical-align: bottom;
+                    }
+
+                    &:first-child {
+                        &:before {
+                            display: none;
+                        }
+                    }
+                }
+            }
+            // Section Menu
+            .section-menu {
+                &__dropdown {
+                    @media (min-width: 48rem) {
+                        right: 0;
+                        left: auto;
+                    }
+                }
+
+                &__wrap {
+                    @media (min-width: 48rem) {
+                        left: auto;
+                        right: -1.25rem;
+                    }
+                }
+            }
+            // Table
+            .eds-table {
+                direction: rtl;
+
+                th, td {
+                    text-align: right;
+                }
+            }
+            // Meta
+            .page-meta {
+                direction: rtl;
+
+                &__ctype {
+                    &:not(:last-child):after {
+                        padding: 0 .25rem 0 0;
+                    }
+                }
+            }
+            // Pills
+            .pills .pill {
+                margin: 0 0 8px 8px;
+            }
+            // Input
+            .input-group.icon::before {
+                order: 0;
+            }
+            // MKT
+            .marketing-landing-header {
+                &.has-hero-section-content {
+                    .marketing-landing-logo {
+                        .ericsson-logo {
+                            top: 0;
+                            left: auto;
+                            right: 0;
+                        }
+                    }
+                }
+
+                &.without-hero-section-content {
+                    .marketing-landing-logo {
+                        background: $black;
+
+                        .ericsson-logo {
+                            text-align: right;
+                        }
+                    }
+                }
+            }
+
+            .marketing-landing-content {
+                .row {
+                    .textwithkalturavideoblock .xs-12 {
+                        margin: 1rem 0;
+                    }
+                }
+            }
+            // Blog
+            .notification.on-blog-posts {
+                text-align: left;
+
+                .top-row {
+                    direction: ltr;
+
+                    .description {
+                        direction: ltr;
+                    }
+                }
+
+                .actions {
+                    > a {
+                        direction: ltr;
+                    }
+                }
+            }
+            // Contributor page
+            .contributor-page-social > div > a i {
+                margin-right: 0;
+                margin-left: 1rem;
+            }
+            // ETR Article
+            #Modal-CTOview {
+                .modalalt-close {
+                    float: left;
+                    margin-left: -1rem;
+                }
+            }
+            // ETR Volume
+            .eb-aih {
+                padding: 0 2rem 0 0;
+
+                .eb-aih__wrp {
+                    &:after {
+                        inset: 0 -2rem;
+                    }
+                }
+            }
+
+            .blog-taxonomy {
+                .title-blog-taxonomy-mobile {
+                    &:after {
+                        content: none;
+                    }
+
+                    &:before {
+                        font-family: "Ericsson Icons" !important;
+                        content: "\e920";
+                        font-size: 1.2rem;
+                        position: absolute;
+                        top: 37%;
+                        left: 0;
+                    }
+
+                    &.open:before {
+                        font-family: "Ericsson Icons" !important;
+                        content: "\e923";
+                        font-size: 1.2rem;
+                        position: absolute;
+                        top: 37%;
+                        left: 0;
+                    }
+                }
+            }
+
+            .blog-authors, .podcast-authors {
+                .accordion-contributors-list {
+                    .contributors-list-title {
+                        &:after {
+                            content: none;
+                        }
+
+                        &:before {
+                            font-family: "Ericsson Icons" !important;
+                            content: "\e920";
+                            font-size: 1.2rem;
+                            position: absolute;
+                            top: 37%;
+                            left: 0;
+                        }
+
+                        &.open:before {
+                            font-family: "Ericsson Icons" !important;
+                            content: "\e923";
+                            font-size: 1.2rem;
+                            position: absolute;
+                            top: 37%;
+                        }
+                    }
+                }
+            }
+            // hash tags
+            .blog-taxonomy .blog-tags a {
+                display: inline-flex;
+                margin-right: 0 !important;
+                margin-left: 0 !important;
+            }
+            // Event page
+            .event-entry .event-datetime,
+            .event-location .event-datetime,
+            .event-webinar .event-datetime {
+                margin-right: 1rem;
+                margin-left: 0;
+            }
+            // Form
+            .Form__MainBody .FormChoice fieldset input {
+                margin: 0 0 0 .5rem;
+            }
+            .FormSelection{
+                .eds-select-wrapper{
+                    .eds-select{
+                        .current-options{
+                            input,
+                            &[type=button]{
+                                text-align: right;
+                                padding: .5rem .5rem .5rem 2.5rem;
+                            }
+                            &:after,
+                            i.icon{
+                                right: auto;
+                                left: 0;
+                            }
+                        } 
+                        .options-list{
+                            .item{
+                                label{
+                                    padding: .5rem .5rem .5rem 2.5rem;
+                                    text-align: right;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .EPiServerForms .Form__MainBody .Form__Element .FormTextbox__Input {
+                margin-right: 0;
+                margin-left: 0;
+            }
+
+            .EPiServerForms .Form__MainBody .Form__Element.FormSelection::after {
+                right: auto;
+                left: 0;
+            }
+            // Tilteaser
+            .tileteasersblock .teaser-block-container .teaser-block-content {
+                left: auto;
+                right: 0;
+            }
+            // highlighted
+            .highlightedtextblock {
+                .textblock-wrap {
+                    text-align: right;
+                    direction: rtl;
+                }
+            }
+
+            .expandableblock-section-button {
+                float: left;
+                margin-left: 0;
+                margin-right: .6875rem;
+            }
+            //.expandableblock-section-image {
+            //    @include viewport(md) {
+            //        float: right;
+            //        margin-right: 0;
+            //        margin-left: 1rem;
+            //    }
+            //}
+
+            .expandableblock-section-main-content .expandableblock-section-img {
+                @include viewport(md) {
+                    float: right;
+                    margin-right: 0;
+                    margin-left: 1rem;
+                }
+            }
+
+            .blog-taxonomy {
+                @media only screen and (max-width: 75em) {
+                    .title-blog-taxonomy-mobile {
+                        &:after,
+                        &.open:after {
+                            right: auto;
+                            left: 0;
+                        }
+                    }
+                }
+            }
+
+            .left-menu {
+                ul{
+                    li{
+                        .skip-left-navigation{
+                            padding-left: 1rem;
+                            padding-right: 1.75rem;
+                        }
+                    }
+                }
+            }
+            .tree {
+                ul {
+                    padding-left: 0;
+                    padding-right: 0;
+                    padding-top: 0;
+                    @mixin loop($level) {
+                        @if $level < 4 {
+                            $paddingright: 1.75rem + (1.5rem * ($level + 1));
+                            @if $level > 0 {
+                                $paddingright: 1.75rem + (1.25rem * ($level + 1));
+                            }
+                        
+                            ul li .item,
+                            ul li .title {
+                                padding-left: 0;
+                                padding-right: $paddingright;
+                        
+                                .icon {
+                                    left: auto;
+                                    right: 1.5rem * ($level + 1);
+                                    &:before {
+                                        content: "\e921";
+                                    }
+                                }
+                            }
+                        
+                            ul li {
+                                @include loop($level + 1);
+                            }
+                        }
+                    }
+                    @include loop(0);
+                    li {
+                        .icon {
+                            right: .125rem;
+                        }
+                        
+                        // .title {
+                        //     padding-left: 1rem;
+                        //     padding-right: 1.75rem;
+
+                        //     &:not(.opened) {
+                        //         .icon {
+                        //             left: auto;
+                        //             right: 0;
+                        //             margin-right: 0;
+                        //         }
+                        //     }
+
+                        //     &.opened {
+                        //         .icon {
+                        //             left: auto;
+                        //             right: 0;
+                        //             margin-right: 0;
+
+                        //             &:before {
+                        //                 content: "\e920";
+                        //             }
+                        //         }
+                        //     }
+                        // }
+                        // .item {
+                        //     padding: .75rem 1.75rem .75rem 1rem;
+                        // }
+                    }  
+                    .icon::before {
+                        content: "\e921";
+                    }
+                    .opened > .icon::before {
+                        content: "\e920" !important;
+                    }
+                    .item,
+                    .title {
+                        padding-left: 1rem;
+                        padding-right: 1.75rem;
+                    }
+                }
+            }
+
+            .podcast-header {
+                .header-detail {
+                    display: flex;
+                    flex-wrap: wrap;
+
+                    > span {
+                        margin-left: 0.25rem;
+                    }
+
+                    > span:nth-child(2), span:nth-child(3) {
+                        margin-right: 0.25rem;
+                    }
+                }
+            }
+
+            .hero {
+                --bg-image-linear: linear-gradient(-140deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 75%);
+                &.theme-light{
+                    --bg-image-linear: linear-gradient(-140deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 75%);
+                }
+
+                &.hero-video {
+                    transform: inherit;
+
+                    .hero-content {
+                        transform: inherit;
+                    }
+                }
+            }
+
+            .sticky-share-fn,
+            .pause-element {
+                left: 16px;
+                right: auto;
+            }
+            // highlighted texblock
+            .textblock-wrap {
+                text-align: right;
+            }
+
+            .content-title {
+                .meta-data-wrap {
+                    direction: ltr !important;
+
+                    .meta-time {
+                        direction: ltr !important;
+                    }
+                }
+            }
+
+
+            .tsr-blk-wrap {
+
+                &.bgc-blue {
+                    .tsr-blk-lft {
+                        .lg-6 {
+                            @include viewport(lg) {
+                                &:first-child {
+                                    margin-right: 1rem;
+                                    margin-left: 0;
+                                }
+
+                                &:last-child {
+                                    width: 50%;
+                                    margin-left: 1rem;
+                                    margin-right: 0;
+                                }
+                            }
+                        }
+
+                        .tsr-blk-cnt {
+                            min-height: 100%;
+                        }
+                    }
+
+                    .tsr-blk-rgt {
+                        .lg-6 {
+                            margin-bottom: 0;
+
+                            @include viewport(lg) {
+                                &:first-child {
+                                    width: 50%;
+                                    margin-right: 1rem;
+                                    margin-left: 0;
+                                }
+
+                                &:last-child {
+                                    margin-left: 1rem;
+                                    margin-right: 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            // event-block
+            .event-block {
+                .feed-item {
+                    .feed-item-info {
+                        > a {
+                            margin-left: unset;
+                            margin-right: auto;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .avaamo__chat__widget.avm-messenger {
+        .avaamo__icon {
+            left: 72px;
+            right: auto !important;
+        }
+    }
+
+    .mcj-page {
+
+        .mcj-sidebar {
+            left: auto;
+            right: 0;
+            direction: ltr;
+
+            &__tgl {
+                direction: ltr;
+            }
+        }
+
+        &__mcnt {
+            @media (min-width: 64rem) {
+                padding-right: 15rem;
+                padding-left: 0;
+                height: 100vh;
+                overflow: auto;
+            }
+
+            .mcj-content .section-menu.is-fixed .section-menu__inner {
+                right: 15rem;
+                left: 0;
+            }
+        }
+
+        .mcj-content-nav {
+            direction: rtl;
+
+            .mcj-nav-item {
+                &__icn {
+                    margin: 0 0 0 .5rem;
+                }
+            }
+        }
+    }
+
+    .mcj-next {
+
+        &__btn {
+            left: 0.5rem;
+            right: auto;
+
+            @include viewport(md) {
+                left: 1.5rem;
+                right: auto;
+            }
+
+            @media (min-width: 64rem) {
+                left: 2rem;
+                right: auto;
+            }
+        }
+    }
+
+    .facade-chatbot-icon {
+        left: 72px;
+        right: inherit;
+    }
+
+    .avaamo__icon {
+        .notification_image {
+            right: -72px !important;
+            background: none !important;
+            &::before {
+                content: '';
+                background-image: url("https://extranet-ericsson-assests.s3.amazonaws.com/Extranet_Notification_Icon_new.png");
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                z-index: -9999;
+                transform: scaleX(-1);
+                background-size: contain;
+                width: 100%;
+                height: 100%;
+                background-repeat: no-repeat;
+            };
+            .txt {
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                background-color: #cc2828 !important;
+            }
+        }
+    }
+
+    &.no-sticky-share {
+        .facade-chatbot-icon {
+            left: 16px;
+            right: inherit;
+        }
+
+        .avaamo__chat__widget.avm-messenger {
+            .avaamo__icon {
+                left: 16px !important;
+            }
+        }
+    }
+
+    .etr-h-atc {
+        @media only screen and (max-width: 90em) {
+            &__prv {
+                margin: 0 0 0 0.75rem;
+            }
+        }
+        &:hover{
+            .etr-h-atc__atn{
+                .icon{
+                    right: 12px;
+                }
+            }
+        }
+    }
+
+    .eb-box {
+        &__tle:after {
+            left: 0;
+            right: -1.5rem;
+        }
+    }
+
+    .counterblock-container {
+        .counter-block-item {
+            margin-right: 0;
+            margin-left: 0.75rem;
+        }
+    }
+
+    .Form__MainBody .Form__Element.FormSelection select {
+        padding: .5rem .5rem .5rem 1rem !important;
+        background-position: center left .25rem !important;
+    }
+
+    .g-recaptcha-bubble-arrow {
+        display: none;
+    }
+}

@@ -1,0 +1,295 @@
+
+.section-menu {
+    height: 3.25rem;
+    transition: all .1s ease-in-out;
+    position: relative;
+    z-index: 900;
+
+    &.vtc-view {
+        .section-menu {
+            //xx
+            &__wrap {
+                opacity: 1;
+            }
+
+            &__dropdown {
+                display: none;
+                visibility: visible;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                height: calc(100vh - 6.75rem);
+                overflow: auto;
+
+                @include viewport(md) {
+                    max-height: calc(100vh - 6.75rem);
+                    height: auto;
+                    margin: 0;
+                    right: auto;
+                    background-color: $grey4;
+                }
+
+                li {
+                    display: block;
+
+                    a {
+                        white-space: normal;
+                        max-width: 100%;
+
+                        @include viewport(sm-m) {
+                            padding: .75rem 5%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &.hoz-view {
+        .section-menu {
+            //xx
+            &__wrap {
+                opacity: 1;
+            }
+
+            &__toggle {
+                display: none;
+            }
+
+            &__dropdown {
+                display: block;
+                visibility: visible;
+                position: relative;
+                top: 0;
+                height: auto;
+                overflow: visible;
+                background-color: transparent;
+
+                li {
+                    display: inline-block;
+
+                    a {
+                        height: 3.25rem;
+                        line-height: 3.25rem;
+                        padding: 0 1.25rem;
+                    }
+
+                    &:not(.active) {
+                        a {
+                            &:hover {
+                                background-color: $grey4;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &.is-fixed {
+
+        .section-menu {
+            //xx
+            &__inner {
+                position: fixed;
+                top: 56px;
+                left: 0;
+                right: 0;
+                z-index: 8900;
+                /*transform: translateY(-100%);
+                transition: transform .1s ease-in-out;*/
+            }
+        }
+        /*&.is-showed {
+            .section-menu {
+                //xx
+                &__inner {
+                    transform: translateY(0);
+                }
+            }
+        }*/
+    }
+
+    &.enable-dropdown {
+        z-index: 985;
+
+        .section-menu {
+            //xx
+            &__dropdown {
+                display: block !important;
+            }
+
+            &__toggle {
+                background-color: $grey4;
+
+                .sm-toggle {
+                    //xx
+                    &-dicon {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+        }
+
+        &.is-fixed {
+            .section-menu {
+                //xx
+                &__inner {
+                    transform: translateY(0);
+                }
+            }
+        }
+    }
+
+    .container {
+        padding-top: 0;
+        padding-bottom: 0;
+        padding-left: 0;
+        padding-right: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        width: 100%;
+
+        @include viewport(md) {
+            width: 90%;
+        }
+
+        @media (min-width: 64rem) {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+    }
+
+    & {
+        height: 3.25rem;
+    }
+
+    &__inner {
+        height: 3.25rem;
+        background-color: $grey5;
+    }
+
+    &__wrap {
+        position: relative;
+        z-index: 500;
+        height: 3.25rem;
+        /*opacity: 0;*/
+
+        @media (min-width: 48rem) {
+            left: -1.25rem;
+        }
+    }
+
+    &__toggle {
+        display: flex;
+        align-items: center;
+        height: 3.25rem;
+        padding: 1.25rem 5%;
+        color: $black1;
+        cursor: pointer;
+        max-width: 100%;
+
+        @include viewport(md) {
+            display: inline-flex;
+            vertical-align: top;
+            padding: 1.25rem 1.25rem;
+        }
+
+        &:hover {
+            background-color: $grey4;
+        }
+
+        .sm-toggle {
+            //xx
+            &-current {
+                min-width: 0;
+                display: block;
+                line-height: 1.25rem;
+                font-size: 1rem;
+                font-weight: 300;
+                letter-spacing: normal;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: calc(100% - 22px);
+            }
+
+            &-dicon {
+                flex: 0 0 auto;
+                margin: 0 0 0 .25rem;
+                line-height: 1.25rem;
+                width: 1.25rem;
+                font-size: 1.25rem;
+                font-weight: 400;
+                text-align: center;
+
+                &, &:before {
+                    display: inline-block;
+                    vertical-align: top;
+                    line-height: 1.25rem;
+                }
+            }
+        }
+    }
+
+    &__dropdown {
+        display: block;
+        position: absolute;
+        left: 0;
+        z-index: 500;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        background-color: $grey5;
+        font-size: 0;
+        white-space: nowrap;
+        visibility: hidden;
+
+        li {
+            margin: 0;
+            display: inline-block;
+            vertical-align: top;
+            font-size: 1rem;
+
+            &.item-active {
+                //
+            }
+
+            a {
+                display: block;
+                padding: .75rem 1.25rem;
+                font-weight: 300;
+                color: $black1;
+                background-color: transparent;
+                outline-offset: -2px;
+
+                &:hover {
+                }
+
+                &, &:hover, &:focus, &:active {
+                    border: 0;
+                }
+            }
+
+            &:hover {
+                a {
+                    background-color: $grey5;
+                }
+            }
+
+            &.active {
+                a {
+                    color: #fff;
+                    background-color: $blue-2;
+                }
+            }
+        }
+    }
+}
+
+.section-menu-target{
+    &:focus,
+    &:focus-within{
+        outline: none;
+    }
+}

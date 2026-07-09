@@ -1,0 +1,198 @@
+﻿.header {
+    &__nav {
+        .tab-body {
+            &.search {
+                @media only screen and (max-width: 71.99em) {
+                    overflow: visible;
+                }
+            }
+        }
+    }
+
+    .search {
+        @media only screen and (min-width: 72rem) {
+            overflow: visible !important;
+        }
+
+        .input-group-combined {
+            overflow: visible !important;
+
+            .search {
+                //xx
+                &__input-wrap {
+                    position: relative;
+                    width: 100%;
+
+                    @media (min-width: 72rem) {
+                        flex: 1 1 auto;
+                        min-width: 0;
+                        width: auto;
+                    }
+
+                    .icon-cross {
+                        right: 1.125rem;
+                        z-index: 30;
+                    }
+
+
+                    .sac-results {
+                        list-style: none;
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        right: 0;
+                        margin: -1px 0 0;
+                        padding: .25rem 0;
+                        z-index: 50;
+                        background-color: $grey1;
+                        border: 1px solid $grey2;
+                        display: none;
+                        max-height: calc(100vh - 160px);
+                        overflow: auto;
+
+                        @media (min-width: 75em) {
+                            max-height: calc(100vh - 56px);
+                        }
+
+                        &.active {
+                            display: block;
+                        }
+
+                        &__item {
+                            &.selected {
+                                border: solid 1px;
+                            }
+
+                            margin: 0;
+                            padding: 0;
+
+                            a {
+                                display: block;
+                                margin: 0;
+                                padding: .375rem .75rem;
+                                line-height: 1.25;
+                                font-size: 1rem;
+
+                                &:hover {
+                                    color: $grey4;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &__input {
+                    position: relative;
+                    z-index: 20;
+                }
+
+                &__transparent {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    left: 0;
+                    bottom: 0;
+                    z-index: 10;
+                    margin: 0;
+                    padding: .625rem 4rem .625rem .75rem;
+                    -webkit-appearance: none;
+                    font-family: "Ericsson icons","Ericsson Hilda";
+                    font-size: 1rem;
+                    color: $grey3;
+                    border: 1px solid transparent;
+                    outline: none;
+                    pointer-events: none;
+                }
+            }
+        }
+    }
+}
+
+.search-page {
+    &__form-default {
+        .input-group.input-group-combined {
+            position: relative;
+
+            * {
+                box-sizing: border-box;
+            }
+
+            .search-input-wrap {
+                position: relative;
+                flex: 1 1 auto;
+                min-width: 0;
+                background-color: transparent;
+            }
+
+            .search-transparent {
+                position: absolute;
+                top: 0;
+                right: 0;
+                left: 0;
+                z-index: 10;
+                margin: 0;
+                padding: .5rem 2.5rem .5rem .75rem;
+                line-height: 1.25rem;
+                font-size: 1rem;
+                -webkit-appearance: none;
+                font-size: 1rem;
+                color: $grey3;
+                border: 1px solid transparent;
+                outline: none;
+                pointer-events: none;
+            }
+
+            .input-field {
+                position: relative;
+                background-color: transparent;
+                z-index: 20;
+                padding: .5rem 2.5rem .5rem .75rem;
+            }
+
+            .sac-results {
+                z-index: 50;
+                list-style: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                margin: -1px 0 0;
+                padding: .25rem 0;
+                font-family: "Ericsson icons","Ericsson Hilda";
+                z-index: 50;
+                background-color: #fff;
+                border: 1px solid $blue;
+                display: none;
+
+                &.active {
+                    display: block;
+                }
+
+                &__item {
+                    margin: 0;
+                    padding: 0;
+
+                    &.selected {
+                        border: solid 1px;
+                    }
+
+                    a {
+                        display: block;
+                        margin: 0;
+                        padding: .375rem .75rem;
+                        line-height: 1.25;
+                        font-size: 1rem;
+                        border: 0;
+                        color: $black1;
+
+                        &:hover {
+                            color: $blue;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+

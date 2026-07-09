@@ -1,0 +1,21 @@
+﻿@using Ericsson.Core;
+@model ImageGalleryBlock
+
+@{
+    Html.RequireCss("gallery").AtFooter();
+
+    var galleryTypeCssClass = Model.GalleryType == Global.ImageGalleryTypes.Large ? "justified-gallery" : "inline-gallery";
+}
+
+<div class="egallery-block">
+    <div class="egallery-wrap @galleryTypeCssClass">
+        @foreach (var image in Model.Images)
+        {
+            <a href=""
+               class="egallery-item"
+               data-sub-html="<h5>@image.Heading</h5><p>@image.Description</p>">
+                @Html.ResponsiveImage(image.Image, Global.ResponsiveImageTypes.Wide100, true, "", "", image.AltText)
+            </a>
+        }
+    </div>
+</div>

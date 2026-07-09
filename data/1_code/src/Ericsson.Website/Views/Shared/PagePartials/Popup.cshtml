@@ -1,0 +1,34 @@
+﻿@using EPiServer.Core
+@model Ericsson.Core.Models.Interfaces.IPageViewModel<Ericsson.Core.Models.Pages.Abstractions.PublicContentPage>
+
+@if (Model.Layout.Popup != null &&
+    Model.Layout.Popup.TimeToDisplay > 0)
+{
+    var buttonLink = @Model.Layout.Popup.ButtonLink != null && !@Model.Layout.Popup.ButtonLink.IsEmpty() ? Url.ContentUrl(@Model.Layout.Popup.ButtonLink).BuildAbsoluteUrl() : "";
+    var haveHeading = !string.IsNullOrEmpty(@Model.Layout.Popup.Heading);
+    var blockName = ((IContent)@Model.Layout.Popup).Name;
+
+    <div class="notification popup-block" data-showafter="@Model.Layout.Popup.TimeToDisplay"
+         data-pageid="@Model.CurrentPage.ContentLink.ID"
+         data-language="@Model.CurrentPage.Language.Name"
+         data-blockid="@Model.Layout.Popup.BlockId"
+         data-blockname="@blockName"
+         data-buttonlink="@buttonLink">
+        <div class="top-row @( haveHeading ? "" : "no-title" )">
+            @if (haveHeading)
+            {
+                <div class="title">@Model.Layout.Popup.Heading</div>
+            }
+            <i class="icon icon-cross close" title="Close"></i>
+        </div>
+        <div class="description">@if (!string.IsNullOrEmpty(@Model.Layout.Popup.Preamble)) @Model.Layout.Popup.Preamble</div>
+        @if (!string.IsNullOrEmpty(@Model.Layout.Popup.ButtonText))
+        {
+            <div class="actions">
+                <a href="@buttonLink" class="btn primary">@Model.Layout.Popup.ButtonText</a>
+            </div>
+        }
+    </div>
+
+    Html.RequireJs("popup").AtFooter();
+}

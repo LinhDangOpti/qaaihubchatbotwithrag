@@ -1,0 +1,38 @@
+﻿@using Ericsson.Core.Models.Pages.Abstractions
+@using EPiServer.Core
+@model Ericsson.Core.Models.Blocks.BoxBlock
+
+@{
+    if (Model.TargetContent == null)
+    {
+        return;
+    }
+
+    var targetLinkUrl = Model.TargetContent.GetUrl(out IContent targetContent);
+    var targetPage = targetContent as PublicContentPage;
+    if (string.IsNullOrWhiteSpace(targetLinkUrl))
+    {
+        return;
+    }
+
+    var boxStyle = targetPage switch
+    {
+        EtrStartPage { IsEtrVolumePage: true } etrStartPage => $"eb-box--c ea-cat-{etrStartPage.Theme}",
+        EtrReportPage etrReportPage => $"eb-box--g ea-cat-{etrReportPage.ThemeColor}",
+        _ => "eb-box--g"
+        };
+}
+<div class="eb-box @boxStyle">
+    <a href="@targetLinkUrl" class="eb-box__wrp">
+        <div class="eb-box__inr">
+            @if (targetPage?.StartPublish != null)
+            {
+                <div class="eb-box__time">@targetPage.StartPublish.Value.ToString("MMM dd, yyyy")</div>
+            }
+            <h4 class="eb-box__tle">
+                <span>@Model.TargetContent.Text</span>
+            </h4>
+            <i class="icon icon-arrow-right"></i>
+        </div>
+    </a>
+</div>

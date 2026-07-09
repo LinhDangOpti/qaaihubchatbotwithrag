@@ -1,0 +1,646 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<languages>
+  <language name="English" id="en">
+    <contenttypes>
+
+      <OrderedListBlock>
+        <name>Ordered list block</name>
+        <description>Ordered list block designed to organize your content with modern typography and clear visual hierarchy.</description>
+      </OrderedListBlock>
+
+      <OrderedListItemBlock>
+        <name>Ordered list item block</name>
+      </OrderedListItemBlock>
+      
+      <hubHeroBlock>
+        <name>Hub hero</name>
+        <description>Interactive hero with responsive background motion for an immersive event experience.</description>
+      </hubHeroBlock>
+
+      <hubHeroSmallBlock>
+        <name>Small hub hero</name>
+        <description>Hero component for Event hub page with eyebrow, heading, preamble text, and background image options.</description>
+      </hubHeroSmallBlock>
+      
+      <bigHeroBlock>
+        <name>Big hero</name>
+        <description>Hero with preamble, CTA button and video option - height: 500px.</description>
+      </bigHeroBlock>
+
+      <smallHeroBlock>
+        <name>Small hero</name>
+        <description>
+          Hero with preamble and CTA button options - height: 350px.
+        </description>
+      </smallHeroBlock>
+
+      <simpleHeroBlock>
+        <name>Simple hero</name>
+        <description>
+          Hero with solo heading. Quick links option - height: 350px.
+        </description>
+      </simpleHeroBlock>
+
+      <imageblock>
+        <name>Image block</name>
+        <description>
+          Image fetched from QBank. Caption option - several widths.
+        </description>
+      </imageblock>
+
+      <dividerblock>
+        <name>Divider block</name>
+        <description>
+          Page divider to group content on page.
+        </description>
+      </dividerblock>
+
+      <expandableblock>
+        <name>Expandable block</name>
+        <description>
+          Short text chunk is displayed when expanding the block. Image option - several widths.
+        </description>
+      </expandableblock>
+
+      <headingblock>
+        <name>Heading block</name>
+        <description>
+          H2, H3 and H4 font size options.
+        </description>
+      </headingblock>
+
+      <highlightedtextblock>
+        <name>Highlighted text block</name>
+        <description>
+          Background colored highlight. Different text size and background color options - several widths.
+        </description>
+      </highlightedtextblock>
+
+      <highlightedteaserblock>
+        <name>Highlighted teaser block</name>
+        <description>
+          Highlight with gray background and optional CTA button.
+        </description>
+      </highlightedteaserblock>
+
+      <teaserEditorialWithImageBlock>
+        <name>Teaser editorial with image block</name>
+        <description>
+          General teaser with options for button, link and image placements - several widths.
+        </description>
+      </teaserEditorialWithImageBlock>
+
+      <teaserEditorialWithVideoBlock>
+        <name>Teaser editorial block</name>
+        <description>
+          General teaser with button, link and media placement options - several widths.
+        </description>
+      </teaserEditorialWithVideoBlock>
+
+      <socialmedialinksBlock>
+        <name>Social media links block</name>
+        <description>
+          Default icons with links to optional social media accounts.
+        </description>
+      </socialmedialinksBlock>
+
+      <SocialMediaFeedsBlock>
+        <name>Social media feeds block</name>
+        <description>
+          Selectable feed of social media - several widths.
+        </description>
+      </SocialMediaFeedsBlock>
+
+      <TileTeasersBlock>
+        <name>Tile teaser block</name>
+        <description>
+          Image teaser with 2 or 4 tiles. Background color option.
+        </description>
+      </TileTeasersBlock>
+
+      <kalturaVideoBlock>
+        <name>Media block</name>
+        <description>
+          Kaltura video or audio fetched from Qbank, or directy via its Kaltura ID. Caption option - several widths.
+        </description>
+      </kalturaVideoBlock>
+
+      <youtubeVideoBlock>
+        <name>YouTube video block</name>
+        <description>
+          Youtube video player, not visible in all countries - several widths.
+        </description>
+      </youtubeVideoBlock>
+
+      <genericFeedsBlock>
+        <name>Generic feeds block</name>
+        <description>
+          Selectable feed. Preamble, button and various combinations of tag options - several widths.
+        </description>
+      </genericFeedsBlock>
+
+      <ListEditorialBlock>
+        <name>List editorial block</name>
+        <description>
+          Selectable listing. Files picked manually or from root page - several widths.
+        </description>
+      </ListEditorialBlock>
+
+      <EmbeddableApplicationBlock>
+        <name>Embeddable application block</name>
+        <description>
+          Embedded code for dynamic display, e.g. graphs, statistics.
+        </description>
+      </EmbeddableApplicationBlock>
+
+      <PressReleaseSubscriptionFormBlock>
+        <name>PR subscription block</name>
+        <description>
+          Form with various options for subscription to Cision's press releases.
+        </description>
+      </PressReleaseSubscriptionFormBlock>
+
+      <TextWithImageBlock>
+        <name>Text with image block</name>
+        <description>
+          General layout block. Options for headline, text and media in various combinations and widths.
+        </description>
+      </TextWithImageBlock>
+
+      <TextWithKalturaVideoBlock>
+        <name>Text with media block</name>
+        <description>
+          General layout block. Headline, text and media options in various combinations - several widths.
+        </description>
+      </TextWithKalturaVideoBlock>
+
+      <TextWithYoutubeVideoBlock>
+        <name>Text with YouTube video block</name>
+        <description>
+          Options for text, media and headline in various combinations and widths.
+        </description>
+      </TextWithYoutubeVideoBlock>
+
+      <containerpage>
+        <name>Container</name>
+        <description>Used to logically group pages in the content tree</description>
+      </containerpage>
+
+      <startpage>
+        <name>Start page</name>
+        <description>Main page for website with 10 content areas for page design. Options for Quick links, Big and Carousel heroes.</description>
+      </startpage>
+
+      <sectionstartpage>
+        <name>Section start page</name>
+        <description>Generic template that provides 15 content areas for page design. Options for section menu, left-side menu, big, small and simple hero. </description>
+      </sectionstartpage>
+
+      <imagefile>
+        <name>Image file</name>
+        <description>Used for image files (BMP, GIF, ICO, JPEG, PNG)</description>
+      </imagefile>
+
+      <videofile>
+        <name>Video file</name>
+        <description>Used for video files (FLV, MP4, WEBM)</description>
+      </videofile>
+
+      <genericmedia>
+        <name>Generic file</name>
+        <description>Used for media which doesn't have a specific content type</description>
+      </genericmedia>
+
+      <markettagpage>
+        <name>Market tag page</name>
+        <description>For tagging page templates with which market/country the content should be visible for.</description>
+      </markettagpage>
+
+      <tagpage>
+        <name>Tag page</name>
+        <description>For tagging page templates with category tag.</description>
+      </tagpage>
+
+      <blogstartpage>
+        <name>Blog start page</name>
+        <description>Main page with blog post listing and filtering capabilities. Option for featured content and small hero.</description>
+      </blogstartpage>
+
+      <blogpostpage>
+        <name>Blog post page</name>
+        <description>Blog article with its contributors. Area for automatic display of related content.</description>
+      </blogpostpage>
+
+      <contributorpage>
+        <name>Contributor page</name>
+        <description>
+          Detailed information about a contributor, i.e. blog author or podcast host. Area for automatic display of related posts.
+        </description>
+      </contributorpage>
+
+      <articlepage>
+        <name>Article page</name>
+        <description>Generic template for all types of articles. Option for left-side menu. 2 content areas with different widths.</description>
+      </articlepage>
+
+      <eventpage>
+        <name>Event page</name>
+        <description>Upcoming events - exhibitions, showcases, webinar, etc. Option for small hero.</description>
+      </eventpage>
+
+      <marketingLandingPage>
+        <name>Marketing landing page</name>
+        <description>For marketing purposes - campaigns, registrations, surveys, etc. Option to add form and simple hero.</description>
+      </marketingLandingPage>
+
+      <newsItemPage>
+        <name>News item page</name>
+        <description>News article with visible publication date. Area for automatic display of related content. Options for links and video.</description>
+      </newsItemPage>
+
+      <productPage>
+        <name>Portfolio page</name>
+        <description>Displaying product info and related product family from PCAT/eShop.</description>
+      </productPage>
+
+      <pressReleasePage>
+        <name>Press release page</name>
+        <description>Automatic and manually published with date, time and related content area. Options for links and files.</description>
+      </pressReleasePage>
+
+      <latestnewspage>
+        <name>Latest news page</name>
+        <description>Lists all news articles and PR's in a feed with filtering capabilities. Option for PR subscription link.</description>
+      </latestnewspage>
+
+      <locationpage>
+        <name>Location page</name>
+        <description>Information and contact details for local markets and offices.</description>
+      </locationpage>
+
+      <topnavigationpage>
+        <name>Top navigation page</name>
+        <description>Storefront with 10 content areas for top narratives. Options for big hero.</description>
+      </topnavigationpage>
+
+      <videoPage>
+        <name>Video page</name>
+        <description>Options for Kaltura and YouTube videos, as well as Qbank audio files. No content areas.</description>
+      </videoPage>
+
+      <channelPartnerListPage>
+        <name>Channel partner list page</name>
+        <description>Lists channel partners in a table that offers filtering by location and product area. Option for left-side menu.</description>
+      </channelPartnerListPage>
+
+      <channelPartnerPage>
+        <name>Channel partner page</name>
+        <description>Info about channel partner, e.g. product areas, market and website URL. Not visible on site.</description>
+      </channelPartnerPage>
+
+      <eventmainpage>
+        <name>Event start page</name>
+        <description>Main page for events and webinars with featured content and teasers. Option for small hero.</description>
+      </eventmainpage>
+
+      <genericlistpage>
+        <name>Generic list page</name>
+        <description>Lists selected content types in a feed with filtering capabilities. Options for featured content and simple hero.</description>
+      </genericlistpage>
+
+      <placeholderpage>
+        <name>Placeholder</name>
+        <description>Folder to group pages and files in editor GUI's navigation panel. Not a page.</description>
+      </placeholderpage>
+
+      <defaultsearchpage>
+        <name>Search page</name>
+        <description>Lists search result with filtering capabilities. Option for search provider, paging and scroll sizes and link to other search page. </description>
+      </defaultsearchpage>
+
+      <sitesettingspage>
+        <name>Site settings</name>
+        <description>System administration</description>
+      </sitesettingspage>
+
+      <systemTagPage>
+        <name>System tag page</name>
+        <description>For tagging channel partner pages with product area.</description>
+      </systemTagPage>
+
+      <MenuPlaceholderPage>
+        <name>Menu placeholder</name>
+        <description>Root node for the navigation.</description>
+      </MenuPlaceholderPage>
+
+      <MenuItemPage>
+        <name>Menu item</name>
+        <description>First level item in navigation, i.e. for top navigation, mega menus and more menu.</description>
+      </MenuItemPage>
+
+      <MenuSubItemPage>
+        <name>Menu sub item</name>
+        <description>Second level item in navigation, i.e. for top navigation, mega menus and more menu.</description>
+      </MenuSubItemPage>
+
+      <DashboardPage>
+        <name>eBusiness Portal - Dashboard</name>
+        <description>Main page for eBusiness portal with 4 content areas for personalized content for authorized users.</description>
+      </DashboardPage>
+
+      <PodcastPage>
+        <name>Podcast page</name>
+        <description>Podcast episode with its host and guests in an assigned podcast series. Area for automatic display of previous episodes.</description>
+      </PodcastPage>
+
+      <ApplicationPage>
+        <name>Application page</name>
+        <description>Campaign template for Emb appl block. Requires full-width application with separate grid and style sheet.</description>
+      </ApplicationPage>
+
+      <recaptchaelementblock>
+        <name>reCAPTCHA element</name>
+      </recaptchaelementblock>
+
+      <formcontainerblock>
+        <name>Epi form block</name>
+        <description>Form created in Optimizely, with several options.</description>
+        <properties>
+          <SendEmailWithAttachmentsAfterSubmissionActor>
+            <caption see="/episerver/forms/submissionactors/Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor/displayname" />
+          </SendEmailWithAttachmentsAfterSubmissionActor>
+        </properties>
+      </formcontainerblock>
+
+      <marketoblock>
+        <name>Marketo block</name>
+        <description>Marketo ID generates a form from Marketo - several widths.</description>
+      </marketoblock>
+
+      <MiniContentJourneyPage>
+        <name>Mini-content journey page</name>
+        <description>Compilation of different types of information, e.g. web pages, infographics and pdf files, for a specific target group. </description>
+      </MiniContentJourneyPage>
+
+      <CarouselHeroBlock>
+        <name>Carousel hero</name>
+        <description>Hero with 3-4 tiles. Heading, text, image and CTA button options - height: 500px.</description>
+      </CarouselHeroBlock>
+
+      <CarouselBlock>
+        <name>Carousel block</name>
+        <description>3-7 tiles. Background color, image and button options.</description>
+      </CarouselBlock>
+
+      <BarChartBlock>
+        <name>Bar chart block</name>
+        <description>Horizontal bars displayed as a visual representation of nominal, non-sequential data - several widths.</description>
+      </BarChartBlock>
+
+      <DonutChartBlock>
+        <name>Donut chart block</name>
+        <description>Circular visualization of proportions. The sum of all variables must be 100% - several widths.</description>
+      </DonutChartBlock>
+
+      <LineChartBlock>
+        <name>Line chart block</name>
+        <description>Data series such as time, distance and frequency displayed as lines - several widths. </description>
+      </LineChartBlock>
+
+      <AreaChartBlock>
+        <name>Area chart block</name>
+        <description>Multiple data series displayed as area graphics on top of each other - several widths.</description>
+      </AreaChartBlock>
+
+      <CounterBlock>
+        <name>Counter/Ticker block</name>
+        <description>1-4 animated tickers. Background color and text size options - several widths.</description>
+      </CounterBlock>
+
+      <CounterCollectionBlock>
+        <name>Counter/Ticker collection block</name>
+        <description>Title and 1-10 animated tickers with background image.</description>
+      </CounterCollectionBlock>
+      
+      <GlobalGoalsBlock>
+        <name>Global goals block</name>
+        <description>UN badges. 1-4 predefined goals options - several widths.</description>
+      </GlobalGoalsBlock>
+
+      <AutomatedHighlightBlock>
+        <name>Automated highlight block</name>
+        <description>Selectable feed with 2 or 3 images. Various combinations of tag options. </description>
+      </AutomatedHighlightBlock>
+
+      <NotificationBlock>
+        <name>Notification widget</name>
+        <description>Personalized notifications for the users. Options for heading and button text.</description>
+      </NotificationBlock>
+
+      <CustomerServiceRequestBlock>
+        <name>CSR widget</name>
+        <description>Customer service requests for authorized users.</description>
+      </CustomerServiceRequestBlock>
+
+      <CommunitiesBlock>
+        <name>SPO widget</name>
+        <description>Ericsson's Sharepoint sites for authorized users. Options for heading and button text.</description>
+      </CommunitiesBlock>
+
+      <ContainerBlock>
+        <name>Container block</name>
+        <description>Two-column container that allows the display of vertically stacked blocks, instead of showing them side by side.</description>
+      </ContainerBlock>
+
+      <SearchBlock>
+        <name>Marketplace search block</name>
+        <description>Basic search block customized for Marketplace pages.</description>
+      </SearchBlock>
+      <GenericSearchBlock>
+        <name>Search block</name>
+        <description>Generic autocomplete search block with filtering based on selected tags - several widths.</description>
+      </GenericSearchBlock>
+
+      <PgpCertificate>
+        <properties>
+          <publickey>Public Key</publickey>
+        </properties>
+      </PgpCertificate>
+
+      <EncryptionFormContainerBlock>
+        <name>Encryption form block</name>
+        <description>End-to-end encrypted form data using PGP method.</description>
+      </EncryptionFormContainerBlock>
+      <storytellingpage>
+        <name>Storytelling page</name>
+        <description>Special template for experimental storytelling design. Options for different page widths, text alignments, fade in and parallax.</description>
+      </storytellingpage>
+      <OneColumnContainerBlock>
+        <name>Row block</name>
+        <description>Row container for storytelling design. Allows display of blocks aligned left, center, right or full width.</description>
+      </OneColumnContainerBlock>
+
+      <FreeTextBlock>
+        <name>Free text block</name>
+        <description>Text decoration and layout for storytelling design. Font size and font weight options - several widths.</description>
+      </FreeTextBlock>
+      <QuoteBlock>
+        <name>Quote block</name>
+        <description>Text with image layout with fixed styling. Background color and media placement options.</description>
+      </QuoteBlock>
+
+      <MarketplaceGenericListPage>
+        <name>Marketplace list page</name>
+        <description>Lists partner products, solutions and services in a feed with filtering capabilities. Option for simple hero.</description>
+      </MarketplaceGenericListPage>
+
+      <PopupBlock>
+        <name>Pop-up block</name>
+        <description>Enhanced notification e.g. for subscription, information, and offer purposes.</description>
+      </PopupBlock>
+      <MicrodataFaqBlock>
+        <name>FAQ block</name>
+        <description>Expandable layout for Q&amp;A with microdata eligible for rich results on search engines - several widths.</description>
+      </MicrodataFaqBlock>
+      <EventBlock>
+        <name>Event calendar block</name>
+        <description>Selectable feed of events with calendar object. Preamble and various combinations of tag options - several widths.</description>
+      </EventBlock>
+      <EtrStartPage>
+        <name>ETR volume page</name>
+        <description>Specific template for collecting Ericsson Technology Review articles in a volume</description>
+      </EtrStartPage>
+      <BoxBlock>
+        <name>Box block</name>
+        <description>Single link with box layout and fixed styling. If linked to ETR content, the box will have a colored highlight - several widths.</description>
+      </BoxBlock>
+      <BubbleChartBlock>
+        <name>Bubble chart block</name>
+        <description>Visualization of separate data points where a third variable increases the point size (bubble) - several widths.</description>
+      </BubbleChartBlock>
+
+      <PromoBlock>
+        <name>Promo block</name>
+        <description>Image teaser with optional CTA button.</description>
+      </PromoBlock>
+      <MenuFeaturedItemBlock>
+        <name>Menu featured item block</name>
+        <description>Image, heading and text options for featured item in mega menus.</description>
+      </MenuFeaturedItemBlock>
+
+      <SmallCarouselBlock>
+        <name>Small carousel block</name>
+        <description>4-7 tiles for highlights with date and content type</description>
+      </SmallCarouselBlock>
+      
+      <CurtainBlock>
+        <name>Curtain block</name>
+        <description>Highlights three key aspects of a topic in an interactive, full-width layout with headings, sub-headings, preambles, on background image.</description>
+      </CurtainBlock>
+
+      <FadingTextBlock>
+        <name>Fading text block</name>
+        <description>Text fades in letter by letter. This is available on the Start page only.</description>
+      </FadingTextBlock>
+      
+      <CurtainItemDetailBlock>
+        <name>Curtain item block</name>
+      </CurtainItemDetailBlock>
+
+      <ExpandingHighlightBlock>
+        <name>Expanding highlight block</name>
+        <description>A way to show three highlights, that expand when you click the and give you more information about the topic.</description>
+      </ExpandingHighlightBlock>
+
+      <ExpandingHighlightItemBlock>
+        <name>Expanding highlight item block</name>
+      </ExpandingHighlightItemBlock>
+
+        <StoryBlock>
+            <name>Story Block</name>
+            <description>
+                Block displays a story slider (text + image, switchable left/right).
+            </description>
+        </StoryBlock>
+        <StorySlideItemBlock>
+            <name>Story slide item</name>
+            <description>
+                Block displays a story slider (text + image, switchable left/right).
+            </description>
+        </StorySlideItemBlock>
+
+      <ImageGalleryBlock>
+        <name>Image gallery block</name>
+        <description>
+          Block for creating image galleries with multiple images.
+        </description>
+      </ImageGalleryBlock>
+        <GalleryImageItemBlock>
+            <name>Gallery image item</name>
+        </GalleryImageItemBlock>
+		<SpeakerPage>
+			<name>Speaker page</name>
+			<description>Detailed information about a speaker. Sessions associated with the speaker are listed automatically</description>
+		</SpeakerPage>
+      <SessionPage>
+        <name>Session page</name>
+        <description>Detailed information about a session along with brief introduction about the speaker of the session. Related sessions with short intro can be included too.</description>
+      </SessionPage>
+      
+      <SubmenuBlock>
+        <name>Submenu block</name>
+        <description>
+          A menu component to add pages and labels
+        </description>
+      </SubmenuBlock>
+      
+      <VideoTeaserWithTextBlock>
+        <name>Video teaser with text</name>
+        <description>
+          A video teaser block with video and text on top.
+        </description>
+      </VideoTeaserWithTextBlock>
+      <MediaWithOffsetInfoBlock>
+        <name>Media with offset info block</name>
+        <description>
+          Block for displaying media (image or video) alongside offset text information.
+        </description>
+      </MediaWithOffsetInfoBlock>
+      <QuoteWithHighlightedBackgroundBlock>
+        <name>Quote with highlighted background block</name>
+        <description>
+          Block for displaying a quote with a highlighted background.
+        </description>
+      </QuoteWithHighlightedBackgroundBlock>
+        <TeaserWithBackgroundImageBlock>
+            <name>Teaser with background image block</name>
+            <description>
+                Teaser block with background image, heading, text and optional CTA button.
+            </description>
+        </TeaserWithBackgroundImageBlock>
+      <EventHubPage>
+        <name>Event hub page</name>
+        <description>
+         The Event hub page have connections to the speaker and the session pages. It contains a hero section and content areas where you can pull in speaker or session pages or blocks.
+        </description>
+      </EventHubPage>
+      <EventTopicPage>
+        <name>Event topic page</name>
+        <description>Dedicated page template for event topics with configurable hero section (eyebrow, heading, preamble), submenu area, main image, and flexible content areas to present topic information.</description>
+      </EventTopicPage>
+      
+      <ExpandingTextBlock>
+        <name>Expanding text block</name>
+        <description>A block that visitors can choose if they want to dig deeper into the subject or scroll by easily.</description>
+      </ExpandingTextBlock>
+      <TextWithIconBlock>
+        <name>Text with icon block</name>
+        <description>A block to show text with an icon on the left side.</description>
+      </TextWithIconBlock>
+      <TextWithIconBlockItem>
+        <name>Text with icon block item</name>
+        <description>An item block for the Text with icon block, containing text and an icon.</description>
+      </TextWithIconBlockItem>
+    </contenttypes>
+  </language>
+</languages>

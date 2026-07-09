@@ -1,0 +1,110 @@
+﻿@using Ericsson.Core
+@using Ericsson.Core.Models.Properties.PropertyLists.CarouselTiles
+@model CarouselBlock
+
+@{
+    Html.RequireCss("carousel-blocks").AtFooter();
+    var tiles = Model.Tiles ?? new List<CarouselTile>();
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+}
+
+<div class="carousel-block-container carousel-container">
+    <style>
+        .carousel-block-container {
+            position: relative;
+        }
+
+        .carousel-block-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: #fff;
+        }
+
+        .carousel-block-placeholder:before {
+            display: block;
+            content: "";
+            max-height: 37.5rem;
+            min-height: 37.5rem
+        }
+
+        .carousel-block-placeholder .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            right: 50%;
+            bottom: 50%;
+            transform: translate(-50%);
+        }
+    </style>
+
+    <div class="carousel-block-placeholder carousel-loading">
+        <div class="loading large"></div>
+    </div>
+    <div class="carousel-block center swiper" data-block-name="@((Model as EPiServer.Core.IContent)?.Name)">
+        <div class="carousel-block__wrapper swiper-wrapper">
+            @{
+                var i = 0;
+            }
+
+            @foreach (CarouselTile tile in tiles)
+            {
+                bool isFirstTile = i == 0;
+                <div class="carousel-item swiper-slide @(isFirstTile ? "" : "hidden")">
+                    <div class="item @tile.Theme @(tile.HasImage ? string.Empty : "item-none-img")">
+                        <div class="item-content">
+                            <div class="wrapp-content">
+                                <div class="content-slide">
+                                    <div class="h2 carousel-item__heading" data-event-title="true">@tile.Heading</div>
+                                    <p class="carousel-item__description" style="white-space:pre-line" data-event-description="true">@tile.Text</p>
+                                    @*<a class="modal__open btn--close modal__open btn--close" data-modal="contentModalReadMore" href="#">Read more</a>*@
+                                    @if (tile.Button != null)
+                                    {
+                                        <div class="carousel-item__button-container">
+                                            <a class="btn ghost carousel-item__button"
+                                               href="@Url.ContentUrl(tile.Button)"
+                                               tabindex="0">
+                                                @tile.ButtonText
+                                            </a>
+                                        </div>
+                                    }
+                                </div>
+
+                            </div>
+                        </div>
+                        @if (tile.HasImage)
+                        {
+                            if (tile.ImageCropOneOne)
+                            {
+                                <div class="wrapp-img">
+                                    <div class="item-img lazyload" @Html.BackgroundImage(tile.Image.GetResponsiveImageData(Global.ResponsiveImageTypes.Contributor, string.Empty, string.Empty, tile.ImageAltText))>
+
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="wrapp-img">
+                                    <div class="item-img lazyload" @Html.BackgroundImage(tile.Image.GetResponsiveImageData(responsiveImageType, string.Empty, string.Empty, tile.ImageAltText))>
+
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+
+                i++;
+            }
+        </div>
+
+        <div class="swiper-button-prev carousel-block__navigation" title="Backward"></div>
+        <div class="swiper-button-next carousel-block__navigation" title="Forward"></div>
+    </div>
+
+    <div class="swiper-pagination carousel-block__pagination"></div>
+
+</div>

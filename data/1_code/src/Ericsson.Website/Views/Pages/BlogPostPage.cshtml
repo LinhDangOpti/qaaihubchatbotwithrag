@@ -1,0 +1,248 @@
+﻿@using EPiServer
+@using EPiServer.AddOns.Helpers
+@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Global = Ericsson.Core.Global
+@using Advanced.CMS.ExternalReviews
+@model Ericsson.Core.Models.ViewModels.Pages.BlogPostPageModel
+
+@{
+    Html.RequireCss("blog-post-page").AtHeader();
+}
+
+@{
+    var contentRepository = Context.RequestServices.GetInstance<IContentRepository>();
+
+    var blogStartPage = contentRepository.GetAncestors(Model.CurrentPage.ContentLink).Where(t => t is BlogStartPage).Cast<BlogStartPage>().FirstOrDefault();
+
+    var categoryHashtags = "";
+
+    if (Model.CurrentPage.HashTags != null
+             && Model.CurrentPage.HashTags.Any())
+    {
+        categoryHashtags = Html.Translate("/tagged/hashtags").ToString();
+    }
+
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+
+    var cssClassCatTopicsTags = (Model.CurrentPage.HashTags == null || !Model.CurrentPage.HashTags.Any()) ? "has-no-cat-topics-tags" : "";
+}
+
+<div class="container blog-post-page mt-3">
+
+    @if (blogStartPage != null &&
+    !string.IsNullOrEmpty(blogStartPage.SubscriptionText) &&
+    blogStartPage.TimeToDisplayPopup > 0 &&
+    blogStartPage.CTAButtonLink != null &&
+    !blogStartPage.CTAButtonLink.IsEmpty())
+    {
+        <div class="notification on-blog-posts" data-showafter="@blogStartPage.TimeToDisplayPopup">
+            <div class="top-row">
+                <div class="description">@blogStartPage.SubscriptionText</div>
+                <i class="icon icon-cross close" title="Close"></i>
+            </div>
+            <div class="actions">
+                <a href="@Url.ContentUrl(blogStartPage.CTAButtonLink)" class="btn primary">@blogStartPage.CTAButtonText</a>
+            </div>
+        </div>
+    }
+
+
+    <div class="row">
+        <div class="xs-12 lg-9">
+            @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                <h1 itemprop="name headline" class="standard-heading mb-0">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+            }
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+        </div>
+        <div class="xs-12 lg-9 mt-0 mb-2">
+            @if (Model.CurrentPage.PreambleHtml != null)
+            {
+                @Html.CustomPropertyFor(m => m.CurrentPage.PreambleHtml, new {CssClass = "preamble"})
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="xs-12 md-12 lg-3 meta-holder blog-authors-on-destop">
+            <div class="h6 content-title">
+
+                <div class="meta-data-wrap">
+                    <span class="meta-date">@Html.PropertyFor(m => m.CurrentPage.StartPublish, "DateTimeNullable")</span>
+                    <span class="tag">|</span>
+                    <span class="meta-time"><i class="icon icon-time" title="Reading time"></i> @Model.CurrentPage.AutomaticReadTimeEstimate min.</span>
+                </div>
+            </div>
+            <div class="blog-authors" @Html.EditAttributes(m => m.CurrentPage.ContributorTags)>
+                @if (Model.Contributors.Any())
+                {
+                    for (int i = 0; i < Model.Contributors.Count(); i++)
+                    {
+                        await Html.RenderPartialAsync("PagePartials/AuthorPageSimple", Model.Contributors.ElementAt(i));
+                    }
+                }
+            </div>
+
+            @if (isInEditMode || Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+            {
+                <div class="blog-taxonomy">
+
+                    <div class="title-blog-taxonomy-mobile @cssClassCatTopicsTags">@categoryHashtags</div>
+
+                    <div class="cat-topic-tags">
+                        <div class="blog-tags hash-tag" @Html.EditAttributes(m => m.CurrentPage.HashTags)>
+                            <div class="h6 content-title">@Html.Translate("/tagged/hashtags")</div>
+                            @await Html.PartialAsync("PagePartials/HashTags")
+                        </div>
+                    </div>
+                </div>
+            }
+        </div><!-- .xs-3.meta-holder -->
+
+        <div class="xs-12 md-12 lg-6 main-holder mt-0">
+            <div class="row">
+                <div class="xs-12">
+                    @if (isInEditMode || !ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage))
+                    {
+                        <div class="mainimage" @Html.EditAttributes(m => m.CurrentPage.MainImage)>
+                            @Html.ResponsiveImage(Model.CurrentPage.MainImage, Global.ResponsiveImageTypes.Wide100, false, "", Model.CurrentPage.ImageCaption, Model.CurrentPage.AltText, string.Empty, 0.5)
+                        </div>
+                        <span class="article-imagecaption smalltxt">
+                            @Html.PropertyFor(x => x.CurrentPage.ImageCaption)
+                        </span>
+                    }
+                </div>
+
+            </div>
+
+
+            @*//copy*@
+            <div class="row">
+                <div class="xs-12 md-12 lg-3 meta-holder blog-authors-on-mobile">
+                    <div class="h6 content-title">
+                        <div class="meta-data-wrap">
+                            <span class="meta-date">@Html.PropertyFor(m => m.CurrentPage.StartPublish, "DateTimeNullable")</span>
+                            <span class="tag">|</span>
+                            <span class="meta-time"><i class="icon icon-time" title="Reading time"></i> @Model.CurrentPage.AutomaticReadTimeEstimate min.</span>
+                        </div>
+                    </div>
+                    <div class="blog-authors" @Html.EditAttributes(m => m.CurrentPage.ContributorTags)>
+                        @if (Model.Contributors.Any())
+                        {
+                            for (int i = 0; i < Model.Contributors.Count(); i++)
+                            {
+                                await Html.RenderPartialAsync("PagePartials/AuthorPageSimple", Model.Contributors.ElementAt(i));
+                            }
+                        }
+                    </div>
+                    <div class="blog-authors blog-authors-tablet-mobile" @Html.EditAttributes(m => m.CurrentPage.ContributorTags)>
+                        @if (Model.Contributors.Any())
+                        {
+                            var firstElement = Model.Contributors.First();
+                            await Html.RenderPartialAsync("PagePartials/AuthorPageSimple", firstElement);
+
+                            if (Model.Contributors.Count() > 1)
+                            {
+                                <div class="accordion-contributors-list">
+                                    <div class="contributors-list-title">@Html.Translate("/blogpostpage/contributor") (+@(Model.Contributors.Count() - 1))</div>
+                                    <div class="contributors-list-item">
+                                        @for (int i = 1; i < Model.Contributors.Count(); i++)
+                                        {
+                                            await Html.RenderPartialAsync("PagePartials/AuthorPageSimple", Model.Contributors.ElementAt(i));
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    @if (isInEditMode || Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                    {
+                        <div class="blog-taxonomy">
+                            <div class="cat-topic-tags">
+                                <div class="blog-tags hash-tag" @Html.EditAttributes(m => m.CurrentPage.HashTags)>
+                                    <div class="h6 content-title">@Html.Translate("/tagged/hashtags")</div>
+
+                                    @await Html.PartialAsync("PagePartials/HashTags")
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @*end*@
+
+            <div class="row">
+                <div class="xs-12 md-12 meta-holder">
+                    <div>
+                        @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- .xs-6.main-holder -->
+
+    </div>
+</div><!-- .container -->
+@if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentAreaHeading)
+   || Model.CurrentPage.ContentArea != null && Model.CurrentPage.ContentArea.FilteredItems.Any())
+{
+    <div class="container mt-0 mb-0">
+        <div class="row">
+            <div class="xs-12">
+                @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentAreaHeading))
+                {
+                    <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.ContentAreaHeading)</div>
+                }
+
+                @if (isInEditMode || Model.CurrentPage.ContentArea != null && Model.CurrentPage.ContentArea.FilteredItems.Any())
+                {
+                    @Html.PropertyFor(m => m.CurrentPage.ContentArea, new { CssClass = "cards" })
+                }
+            </div>
+        </div>
+    </div>
+}
+
+
+<div class="container mt-0 mb-0 related-blogs-container">
+    <div class="row">
+        @await Html.PartialAsync("PagePartials/RelatedContents", Model.RelatedSection,
+        new ViewDataDictionary(ViewData) { { "placeHolderCss", "related-blogs" } })
+    </div>
+</div>
+
+@if (Model.FooterModel != null)
+{
+    <div class="blogfooter">
+        <div class="container">
+            <div class="row">
+                <div class="xs-12 sm-6">
+                    <div class="h6 content-title">@Html.PropertyFor(t => t.FooterModel.FooterLeftHeading)</div>
+                    <p>@Html.PropertyFor(t => t.FooterModel.FooterLeftText)</p>
+                    @if (Model.FooterModel.FooterLeftButtonLink != null && !Model.FooterModel.FooterLeftButtonLink.IsEmpty())
+                    {
+                        <a href="@Url.ContentUrl(Model.FooterModel.FooterLeftButtonLink)" class="btn"
+                   @Html.Raw(ContentReference.IsNullOrEmpty(Model.FooterModel.FooterLeftButtonLink.GetContentReference()) ? "target=\"_blank\"" : string.Empty)>@Html.PropertyFor(t => t.FooterModel.FooterLeftButtonText)</a>
+                    }
+                </div>
+                <div class="xs-12 sm-6">
+                    <div class="h6 content-title">@Html.PropertyFor(t => t.FooterModel.FooterRightHeading)</div>
+                    <p>@Html.PropertyFor(t => t.FooterModel.FooterRightText)</p>
+                    @if (Model.FooterModel.FooterRightButtonLink != null && !Model.FooterModel.FooterRightButtonLink.IsEmpty())
+                    {
+                        <a href="@Url.ContentUrl(Model.FooterModel.FooterRightButtonLink)" class="btn"
+                   @Html.Raw(ContentReference.IsNullOrEmpty(Model.FooterModel.FooterRightButtonLink.GetContentReference()) ? "target=\"_blank\"" : string.Empty)>@Html.PropertyFor(t => t.FooterModel.FooterRightButtonText)</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

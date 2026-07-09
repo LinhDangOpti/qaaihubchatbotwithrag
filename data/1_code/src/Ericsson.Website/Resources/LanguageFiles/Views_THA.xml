@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="Thai" id="th">
+
+    <mainnavigation>
+      <signin>Sign in</signin>
+      <home>Home</home>
+      <search>ค้นหา</search>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>ดัชนี</anchorindex>
+    </sectionstartpage>
+
+    <blogstartpage>
+      <filtering>การกรอง</filtering>
+      <search>ค้นหา</search>
+      <clearallfilters>รีเซ็ต</clearallfilters>
+      <searchplaceholdertext>ค้นหา</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;ไม่มีรายการที่ตรงกับตัวกรองที่คุณเลือกไว้ โปรดลองลบตัวกรองหรือไปที่ &lt;a href=&quot;/en/search&quot;&gt;การค้นหาเว็บไซต์&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>สมัครสมาชิกเพื่อกรองผลลัพธ์</subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>เนื้อหาที่เกี่ยวข้อง</relatedcontent>
+      <labels>
+        <blogpost>โพสต์บนบล็อก</blogpost>
+      </labels>
+    </blogpostpage>
+
+    <contributorpage>
+      <relatedcontent>เนื้อหาที่เกี่ยวข้อง</relatedcontent>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>เนื้อหาที่เกี่ยวข้อง</relatedcontent>
+      <categories>หมวดหมู่</categories>
+      <hashtags>แฮชแท็ก</hashtags>
+    </tagged>
+
+    <searchpage>
+      <search>ค้นหา</search>
+      <noresults>ไม่มีผลการค้นหา</noresults>
+      <resultsfor>ผลการค้นหาสำหรับ</resultsfor>
+      <emptyquery>โปรดป้อนวลีที่ต้องการค้นหา</emptyquery>
+    </searchpage>
+
+    <pager>
+      <next>ถัดไป</next>
+      <previous>ก่อนหน้า</previous>
+    </pager>
+
+    <channelpartner>
+      <title>พันธมิตรช่องทางการตลาด</title>
+      <industry>อุตสาหกรรม</industry>
+      <country>ประเทศ</country>
+      <location>ตำแหน่งที่ตั้ง</location>
+      <geographicalfocus>จุดเน้นทางภูมิศาสตร์</geographicalfocus>
+      <founded>ก่อตั้งเมื่อ</founded>
+      <headquarters>สำนักงานใหญ่</headquarters>
+      <ceo>CEO</ceo>
+      <contactemail>ติดต่อทางอีเมล</contactemail>
+      <website>เว็บไซต์</website>
+      <partner>พันธมิตร</partner>
+      <productarea>พื้นที่ผลิตภัณฑ์</productarea>
+      <productareas>พื้นที่ผลิตภัณฑ์</productareas>
+      <noresulttext>ไม่พบพันธมิตรช่องทางการตลาดใดๆ</noresulttext>
+      <description>รายละเอียด</description>
+      <filterbuttontext>ตัวกรอง</filterbuttontext>
+      <clearfilterbuttontext>รีเซ็ต</clearfilterbuttontext>
+      <chooseitem>--- เลือก ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>ขยาย</expand>
+      <collapse>ยุบ</collapse>
+      <benefits>ลักษณะเด่นที่สำคัญของเรา</benefits>
+      <productfamilies>ผลิตภัณฑ์ที่หลายหลายของเรา</productfamilies>
+      <seeallcategories>ดูทั้งหมด</seeallcategories>
+      <links>ลิงก์</links>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>ผลิตภัณฑ์ที่หลายหลายของเรา</productfamilies>
+    </productcataloglisting>
+
+    <relatedLinks>
+      <defaultHeading>ลิงก์ที่เกี่ยวข้อง</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>แชร์เพจนี้</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>เนื้อหาที่เกี่ยวข้อง</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>ไฟล์ที่เกี่ยวข้อง</relatedFiles>
+      <relatedImages>รูปที่เกี่ยวข้อง</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>เหตุการณ์ดิจิทัล</webinar>
+      <timeto> ถึง </timeto>
+      <tags>หมวดหมู่</tags>
+      <localtime>เวลาท้องถิ่น</localtime>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>ฉันเห็นสิ่งนี้ในเว็บไซต์ Ericsson และคิดว่าคุณอาจอต้องการอ่าน</isawthis>
+	  <lg_isawthis>ฉันเห็นสิ่งนี้ในเว็บไซต์ Ericsson LG และคิดว่าคุณอาจอต้องการอ่าน</lg_isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>ชื่อ</label>
+          <validations>
+            <required>ชื่อเป็นฟิลด์บังคับ</required>
+          </validations>
+        </name>
+        <email>
+          <label>อีเมล</label>
+          <validations>
+            <required>อีเมลเป็นฟิลด์บังคับ</required>
+            <email>ป้อนอีเมลที่ถูกต้อง</email>
+          </validations>
+        </email>
+        <company>
+          <label>บริษัท</label>
+        </company>
+        <regulatoryPR>
+          <label>สมัครสมาชิกเฉพาะข่าวประชาสัมพันธ์ด้านกฎระเบียบเท่านั้น</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>โปรดตรวจสอบฟิลด์บังคับนี้</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>ส่ง</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>ค้นหา</searchplaceholdertext>
+      <search>ค้นหา</search>
+      <labels>
+        <viewall>ดูทั้งหมด</viewall>
+        <generalpressreleases>ข่าวประชาสัมพันธ์ทั่วไป</generalpressreleases>
+        <regulatoryreleases>ประชาสัมพันธ์ด้านกฎระเบียบ</regulatoryreleases>
+        <news>ข่าว</news>
+        <clearfilter>รีเซ็ต</clearfilter>
+        <subcribetopressreleases>สมัครสมาชิกข่าวประชาสัมพันธ์</subcribetopressreleases>
+        <subscribetofilteredresults>สมัครสมาชิกเพื่อกรองผลลัพธ์</subscribetofilteredresults>
+        <filtering>การกรอง</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>ยังมีอยู่ใน</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;ไม่มีรายการที่ตรงกับตัวกรองที่คุณเลือกไว้ โปรดลองลบตัวกรองหรือไปที่  &lt;a href=&quot;/en/search&quot;&gt;การค้นหาเว็บไซต์&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt;โปรดเลือกข่าวอย่างน้อยหนึ่งประเภท&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>โปรดป้อนวันที่ที่ถูกต้อง (yyyy-mm-dd)</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>การกรอง</filtering>
+        <clearfilter>รีเซ็ต</clearfilter>
+      </labels>
+      <search>ค้นหา</search>
+      <searchplaceholdertext>ค้นหา</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;ไม่มีรายการที่ตรงกับตัวกรองที่คุณเลือกไว้ โปรดลองลบตัวกรองหรือไปที่ &lt;a href=&quot;/en/search&quot;&gt;การค้นหาเว็บไซต์&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices>สำนักงานของเรา</ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <otherlanguage>ภาษาอื่น</otherlanguage>
+      <availablelanguage>มีอยู่ใน</availablelanguage>
+      <inthissection>ในส่วนนี้</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        ฉันยินยอมให้จัดเก็บและประมวลผลข้อมูลส่วนบุคคลของฉันเพื่อวัตถุประสงค์ในการรับข้อมูลและเนื้อหาจาก Ericsson*&lt;br /&gt;
+        ฉันยอมรับว่าข้อมูลของฉันได้รับการดำเนินการในลักษณะที่อธิบายไว้ในนโยบายความเป็นส่วนตัวของ Ericsson&#8217; และฉันเข้าใจว่าสามารถยกเลิกการสมัคร และเพิกถอนข้อมูลได้ตลอดเวลา
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs>จำเป็นต้องใช้ JavaScript ในการแสดงผล reCAPTCHA </requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>การกรอง</filtering>
+      <clearallfilters>รีเซ็ต</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;ไม่มีรายการที่ตรงกับตัวกรองที่คุณเลือกไว้ โปรดลองลบตัวกรองหรือไปที่ &lt;a href=&quot;/en/search&quot;&gt;การค้นหาเว็บไซต์&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>ตำแหน่งที่ตั้งของคุณแสดงรายการเป็น</locationstring>
+        <changelocationtext>เปลี่ยนตำแหน่งที่ตั้ง</changelocationtext>
+        <selectlocationtext>เลือกตำแหน่งที่ตั้ง</selectlocationtext>
+        <selectbuttontext>เลือก</selectbuttontext>
+        <cancelbuttontext>ยกเลิก</cancelbuttontext>
+        <visitstartpage>เยี่ยมชมเพจของตำแหน่งที่ตั้ง</visitstartpage>
+      </globalizationdialog>
+      <labels>
+        <signin>Sign in</signin>
+        <signout>Sign out</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>ยกเลิก</cancel>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>บล็อก</blogheading>
+      <contactusheading>ติดต่อเรา</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>ส่งอีเมลหลังจากยื่นแบบฟอร์ม (พร้อมไฟล์ที่อัพโหลดเป็นสิ่งที่แนบ และลบไฟล์หลังจากนั้น) หมายเหตุ: สูงสุดหนึ่งไฟล์ต่ออิลิเมนต์ที่อัพโหลด</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>See all</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+  </language>
+
+</languages>

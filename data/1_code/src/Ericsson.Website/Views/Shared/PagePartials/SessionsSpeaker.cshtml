@@ -1,0 +1,53 @@
+@model Ericsson.Core.Models.ViewModels.Pages.Speaker.SessionViewModel
+
+<div class="sessions-speaker-item">
+    <p class="sessions-speaker-item__date fw-700 @(Model.EventLocation.IsNotNullOrWhiteSpace() ? "mb-0" : "")">
+        @Model.DateString
+    </p>
+    
+    @if (Model.EventLocation.IsNotNullOrWhiteSpace())
+    {
+        <p>
+            <strong>@Html.Translate("/SessionPage/LocationHeading"):</strong> @Model.EventLocation
+        </p>
+    }
+
+    <h3 class="sessions-speaker-item__title mb-3">
+        @Model.Title
+    </h3>
+
+    @if (Model.Tags.Count != 0)
+    {
+        <div class="sessions-speaker-item__tags pills mb-2">
+            @foreach (var tag in Model.Tags)
+            {
+                <span class="pill" data-tag-id="@tag.ContentId">@tag.Name</span>
+            }
+        </div>
+    }
+    
+    @if (Model.SpeakerNames.Count != 0)
+    {
+        var speakerLabel = Model.SpeakerNames.Count == 1 
+            ? Html.TranslateFallback("/SpeakerPage/Speaker", "Speaker") 
+            : Html.TranslateFallback("/SpeakerPage/Speakers", "Speakers");
+        
+        <p class="@(Model.EventHostedBy.IsNotNullOrWhiteSpace() ? "mb-0" : "")">
+            <strong>@speakerLabel: </strong>
+            @string.Join(", ", Model.SpeakerNames)
+        </p>
+    }
+
+    @if (Model.EventHostedBy.IsNotNullOrWhiteSpace())
+    {
+        <p>
+            <strong>@Html.Translate("/SessionPage/EventHostedByHeading"):</strong> @Model.EventHostedBy
+        </p>
+    }
+
+    <p>@Model.Description</p>
+  
+    <a href="@Model.Url" class="sessions-speaker-item__link">
+        @Html.TranslateFallback("/sessionPage/ViewSessionLinkText", "View session")
+    </a>
+</div>

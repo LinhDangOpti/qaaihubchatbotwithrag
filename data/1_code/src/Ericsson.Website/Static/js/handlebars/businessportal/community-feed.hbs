@@ -1,0 +1,15 @@
+<div class="accordion">
+    {{#each this.Sites}}
+    <div class="accordion-item" data-isread="{{this.IsRead}}" data-id="{{this.Id}}">
+        <div class="accordion-title">
+            {{this.SiteName}}
+            <a href="{{this.SiteUrl}}" target="_blank" rel="noopener" title="Toggle content">
+                <i class="icon icon-launch"></i>
+            </a>
+            <i class="icon  {{#unless this.IsRead}} icon-alarm-level3 {{/unless}}"></i>
+        </div>
+        <div class="accordion-details">
+        </div>
+    </div>
+    {{/each}}
+</div>

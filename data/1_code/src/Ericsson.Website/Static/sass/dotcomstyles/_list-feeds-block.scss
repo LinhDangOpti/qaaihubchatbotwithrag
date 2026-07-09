@@ -1,0 +1,173 @@
+﻿.listeditorialblock {
+    .heading {
+        /*font-weight: 600;*/
+    }
+}
+
+// Fixed for ticket #3032
+// Edge browser issue https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/15637241/
+
+.container {
+    .article {
+        @include viewport(sm) {
+            .row .sm-9 {
+                width: calc(75% - (2.01rem));
+                margin: 1rem 1rem;
+            }
+
+            .row .sm-3 {
+                width: calc(25% - (2.01rem));
+                margin: 1rem 1rem;
+            }
+        }
+
+        @include viewport(lg) {
+            .row .lg-9 {
+                width: calc(75% - 2.01rem);
+                margin: 1rem 1rem;
+            }
+
+            .row .lg-6 {
+                width: calc(50% - (2.01rem));
+                margin: 1rem 1rem;
+            }
+        }
+    }
+}
+
+.list-editorial-block {
+    .social-feed-item {
+        margin: .5rem 0;
+    }
+
+    .feed-item {
+        padding-top: 0.5rem;
+        padding-bottom: 0.75rem;
+        border-top: solid 1px var(--e-divider-border-color) !important;
+        .h5{
+            margin-bottom: .5rem;
+        } 
+        a:not(.btn) {
+            color: var(--e-text-color);
+
+            &:hover {
+                color: var(--e-link-color);
+            }
+        }
+        .feed-item-info {
+            font-size: .875em;
+            margin-bottom: 0.5rem;
+
+            &.align-icon {
+                line-height: 1rem;
+                margin: 0 0 0 auto;
+            }
+
+
+            /*.date {
+                text-transform: uppercase;
+            }*/
+        }
+
+        /*.feed-item-preamble {
+            font-size: 1rem !important;
+
+            * {
+                font-size: 1rem !important;
+                font-family: "Ericsson Hilda", Helvetica, Arial, sans-serif !important;
+            }
+        }*/
+
+        .filedownload::before {
+            font-family: "Ericsson Icons" !important;
+            content: "\e934" !important;
+        }
+
+        .filedownload {
+            &.icon--download {
+                a {
+                    &:before {
+                        font-family: "Ericsson Icons";
+                        content: "\e934";
+                    }
+                }
+
+                &:before {
+                    display: none;
+                }
+
+                /*.icon {
+                    padding-left: .3125rem;
+                }*/
+            }
+        }
+
+        .filedownload a {
+            font-family: "Ericsson Hilda",Helvetica,Arial,sans-serif;
+            text-transform: uppercase;
+            color: var(--e-text-color);
+
+            &:hover {
+                color: var(--e-link-color);
+            }
+        }
+    }
+}
+
+.list-editorial-block {
+    .feed-item {
+        word-wrap: break-word;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        /*h4 {
+            margin-bottom: 0;
+            padding: 0;
+        }*/
+
+        .feed-item-info {
+            margin: 3px 0 0 0;
+            padding: 0 !important;
+
+            .filedownload {
+                float: right;
+            }
+        }
+
+        /*.date {
+            text-transform: uppercase;
+        }*/
+
+        &__title {
+            @media (min-width: 768px) {
+                width: 80%;
+                float: left;
+            }
+        }
+
+        &__icon {
+            @media (min-width: 768px) {
+                width: 20%;
+                float: right;
+                text-align: right;
+                padding-left: 1rem;
+            }
+        }
+    }
+
+    .filedownload {
+        float: right;
+    }
+}
+
+.generic-feeds-block .feed-item,
+.list-editorial-block .feed-item {
+    border-top-color: var(--e-divider-border-color) !important;
+}
+
+
+@media only screen and (min-width: 48em) {
+    .list-editorial-block .feed-item .feed-item-info.align-icon .filedownload {
+        float: right !important;
+    }
+}

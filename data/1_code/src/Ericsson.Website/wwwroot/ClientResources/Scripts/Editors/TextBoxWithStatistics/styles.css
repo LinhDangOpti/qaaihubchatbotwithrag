@@ -1,0 +1,14 @@
+﻿.extended-textbox .textbox-wrapper {
+    display: inline-block;
+}
+
+.extended-textbox input {
+    width: 500px;
+}
+
+.extended-textbox .statistics {
+    display: inline-block;
+    vertical-align: top;
+    color: #999;
+    font-style: italic;
+}

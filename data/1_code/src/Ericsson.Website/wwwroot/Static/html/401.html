@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>401 Unauthorized</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <style>
+* {
+	padding: 0;
+	margin: 0
+}
+html {
+	font-size: 100%;
+	-webkit-text-size-adjust: 100%;
+	-ms-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	height: 100%
+}
+html * {
+	-ms-box-sizing: border-box;
+	box-sizing: border-box
+}
+@media screen and (min-width: 750px),print {
+	html {
+		font-size: 93.75%
+	}
+}
+
+@font-face {
+    font-family: "Ericsson Hilda";
+    src: url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-light.eot");
+    src: local("Ericsson Hilda Light"), local("ericsson-hilda-light"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-light.eot?#iefix") format("embedded-opentype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-light.woff2") format("woff2"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-light.woff") format("woff"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-light.ttf") format("truetype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-light.svg#ericsson-hilda-light") format("svg");
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Ericsson Hilda";
+    src: url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.eot");
+    src: local("Ericsson Hilda Regular"), local("ericsson-hilda-regular"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.eot?#iefix") format("embedded-opentype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.woff2") format("woff2"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.woff") format("woff"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.ttf") format("truetype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.svg#ericsson-hilda-regular") format("svg");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Ericsson Hilda";
+    src: url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-medium.eot");
+    src: local("Ericsson Hilda Medium"), local("ericsson-hilda-medium"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-medium.eot?#iefix") format("embedded-opentype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-medium.woff2") format("woff2"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-medium.woff") format("woff"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-medium.ttf") format("truetype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-medium.svg#ericsson-hilda-medium") format("svg");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Ericsson Hilda";
+    src: url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.eot");
+    src: local("Ericsson Hilda Bold"), local("ericsson-hilda-bold"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.eot?#iefix") format("embedded-opentype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.woff2") format("woff2"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.woff") format("woff"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.ttf") format("truetype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.svg#ericsson-hilda-bold") format("svg");
+    font-weight: 700;
+    font-style: normal;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	overflow-y: scroll
+	font-size: 16px;
+	line-height: 1.4;
+	font-family: "Ericsson Hilda", Helvetica, Arial, sans-serif;
+	font-smoothing: antialiased;
+	-webkit-font-smoothing: antialiased;
+    color: #181818;
+    background-color: #fff;
+
+}
+
+
+@media screen and (min-width: 550px) {
+	.preamble,blockquote,h4 {
+		font-size:1.375rem
+	}
+}
+
+a {
+	color: #0072D6;
+	text-decoration: none
+}
+.preamble,blockquote {
+	font-size: 1.25rem;
+	line-height: 1.71875rem
+}
+.preamble {
+	margin-bottom: .75625rem
+}
+p {
+	margin-bottom: 1.44375rem;
+}
+
+em.alert,p {
+	font-style: normal
+}
+
+.fakeheadline,h1 {
+	font-weight: 100
+}
+.fakeh1,h1 {
+	font-size: 2.8rem;
+	line-height: 2.75rem;
+	margin-bottom: 1.2375rem
+}
+
+@media screen and (max-width: 549px) {
+	.fakeh1,h1 {
+		font-family:inherit;
+		font-size: 2.2rem;
+		line-height: 2.5rem;
+		letter-spacing: 0
+	}
+}
+
+@media screen and (min-width: 550px) {
+	.fakeh1,h1 {
+		font-size:3rem;
+		line-height: 3.09375rem
+	}
+}
+
+@media screen and (min-width: 750px),print {
+	.fakeh1,h1 {
+		font-size:4.5rem;
+		line-height: 1.2;
+		letter-spacing: 0
+	}
+}
+body {
+    overflow: auto;
+    position: relative;
+    z-index: -2;
+}
+
+
+
+#container {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
+
+#container .main-content {
+	position: relative;
+	z-index: 5;
+	margin: 0 auto;
+	max-width: 850px;
+	width: calc(100% - 1.375rem);
+}
+
+h1 {
+    margin-top: 130px;
+}
+
+h1, .preamble {
+    margin-bottom: 48px;
+}
+.elogo {
+    position: absolute;
+    z-index: 10;
+    left: 20px;
+    top: 20px;
+}
+
+.elogo a, .elogo a:hover, .elogo a:visited {
+    text-decoration: none;
+    border-bottom: none;
+}
+
+
+@media screen and (max-width: 980px) {
+    #container .main-content {
+        width: calc(66.6667% - 1.375rem);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #container .main-content {
+        padding: 0 94px;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    #container {
+        min-height: 100%;
+        height: auto;
+    }
+
+	#container .main-content {
+		padding: 0 30px;
+	}
+
+    h1 {
+        margin-top: 110px;
+    }
+}
+@media screen and (min-width: 750px) {
+    .page-404 h1,
+    .page-500 h1 {
+        font-size: 64px;
+    }
+}
+
+    </style>
+</head>
+<body class="page-404">
+    <noscript>
+        <iframe src="//www.googletagmanager.com/ns.html?id=GTM-WDW3F5&nojscript=true" height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <div class="image-bg">
+        <div class="image-bg image-bg-inner"></div>
+    </div>
+    <div id="container">
+        <div class="overlay"></div>
+        <div class="elogo">
+            <a href="https://www.ericsson.com/en">
+                <svg baseProfile="tiny" xmlns="http://www.w3.org/2000/svg" width="71" height="62.8" viewBox="-37 -15.8 71 62.8"><path d="M-12 .6c-2.1.8-4.5-.3-5.3-2.5-.8-2.1.3-4.5 2.5-5.3l22.7-8.4c2.1-.8 4.5.3 5.3 2.5.8 2.1-.3 4.5-2.5 5.3L-12 .6zm0 12.3c-2.1.8-4.5-.3-5.3-2.5-.8-2.1.3-4.5 2.5-5.3L7.9-3.3C10-4 12.4-3 13.2-.8c.8 2.1-.3 4.5-2.5 5.3L-12 12.9zm0 12.3c-2.1.8-4.5-.3-5.3-2.5-.8-2.1.3-4.5 2.5-5.3L7.9 9.2c2.1-.8 4.5.3 5.3 2.5.8 2.1-.3 4.5-2.5 5.3L-12 25.2zm-25 10.2h7.7v2h-5v1.8h4.8v2.2h-4.8v1.8h5v2.1H-37m19.4-9.9h2.8v9.9h-2.8M-5 35.8l-.2 2.1c-2.2-1.3-5.6-.9-5.6 2.5-.1 3.3 3.5 3.8 5.7 2.7l.1 2.2c-4 1.2-8.7 0-8.7-4.9.2-4.8 5-6.1 8.7-4.6zm8-.2l-.2 2.1c-1.4-.8-4-.8-4 .4 0 1.8 4.6.5 4.6 4.3C3.4 46-1 46-3.9 45.2l.2-2.2c1.8.8 4.3 1 4.3-.4 0-1.6-4.7-.7-4.7-4.3.2-2.9 3.8-3.7 7.1-2.7zm8.2 0l-.2 2c-1.4-.8-4-.8-4 .4 0 1.8 4.6.5 4.6 4.3 0 3.7-4.4 3.7-7.3 2.9l.2-2.2c1.8.8 4.3 1 4.3-.4 0-1.6-4.7-.7-4.7-4.3.2-2.9 3.8-3.7 7.1-2.7zm12.5-.2h3.4l3.3 6.4v-6.4h2.5v9.9h-3.2l-3.5-6.5v6.5h-2.5m-6.3-10.1c2.8 0 5 1.7 5 5.3 0 3.5-2.2 5.2-5 5.2s-5-1.7-5-5.2c.1-3.7 2.2-5.3 5-5.3zm-2.2 5.2c0 1.5.7 3.3 2.2 3.3 1.5 0 2.2-1.7 2.2-3.3 0-1.4-.7-3.2-2.2-3.3-1.5.1-2.2 1.7-2.2 3.3zm-40.1-.9h1.5c.7 0 1.3-.4 1.3-1.1 0-.7-.5-1.1-1.2-1.1h-1.5l-.1 2.2zm-2.5-4.1h4.9c1.3 0 3.2.6 3.2 2.7 0 1.3-.6 2.1-1.8 2.4.1 0 .7.3.9 1l1.4 3.9h-2.9l-1-3c-.2-.5-.5-.8-1-.8h-1.1v3.8h-2.6v-10z" fill="#181818" /></svg>
+            </a>
+        </div>
+        <div class="main-content">
+            <h1>Sorry, you do not have permission to view this page.</h1>
+            <p class="preamble">
+                This page is not publically available and you currently do not have access to view its contents. To change this, either ask for a new account or register an access issue via the links below.
+                <br>
+                <a title="https://www.ericsson.com/en/contact/extranet-support/request-an-account" href="https://www.ericsson.com/en/contact/extranet-support/request-an-account">Request an account</a>
+                <br>    
+                <a title="https://www.ericsson.com/en/contact/extranet-support/portal-application-problem" href="https://www.ericsson.com/en/contact/extranet-support/portal-application-problem" rel="noopener noreferrer" target="_blank">Application access or issue</a>
+            </p>
+            <p>
+                <a href="https://www.ericsson.com/en"><b>Home</b></a><br />
+                Ericsson.com main start page.
+            </p>
+            <p>
+                <a href="https://www.ericsson.com/en/newsroom"><b>Latest news</b></a><br />
+                Stay on top of the latest Ericsson news.
+            </p>
+            <p>
+                <a href="https://www.ericsson.com/en/portfolio"><b>Portfolio</b></a><br />
+                Our comprehensive portfolio of products, services and solutions.
+            </p>
+            <p>
+                <a href="https://www.ericsson.com/en/careers"><b>Careers</b></a><br />
+                Find out more about working at Ericsson.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

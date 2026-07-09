@@ -1,0 +1,66 @@
+@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.Models.Interfaces
+@inject ISettingRepository SettingRepository
+@model IPageViewModel<Ericsson.Core.Models.Pages.Abstractions.PublicContentPage>
+
+@{
+    var startPage = Model.CurrentPage as StartPage;
+    var hasTopBanner = startPage is { ShowTopBanner: true };
+    var siteSettings = SettingRepository.SiteSettings;
+
+    var anniversaryLogotype = ContentReference.IsNullOrEmpty(siteSettings.AnniversaryLogotype)
+        ? Global.AnniversaryFallbackLogotypePath
+        : siteSettings.AnniversaryLogotype.GetResponsiveImageData(Global.ResponsiveImageTypes.Wide100).Path;
+
+    var anniversaryBackground = startPage != null && !ContentReference.IsNullOrEmpty(startPage.TopBanner)
+        ? startPage.TopBanner.GetResponsiveImageData(Global.ResponsiveImageTypes.Wide100).Path
+        : Global.AnniversaryFallbackBackgroundPath;
+
+    var anniversaryLink = ContentReference.IsNullOrEmpty(siteSettings.AnniversaryLink)
+        ? "#"
+        : siteSettings.AnniversaryLink.GetFriendlyUrl();
+
+    var logotypeAltText = string.IsNullOrWhiteSpace(siteSettings.AnniversaryLogotypeAltText)
+        ? string.Empty
+        : siteSettings.AnniversaryLogotypeAltText;
+
+    var logotypeTitle = string.IsNullOrWhiteSpace(siteSettings.AnniversaryLogotypeTitle)
+        ? string.Empty
+        : siteSettings.AnniversaryLogotypeTitle;
+    
+    var anniversaryLinkLabel = !string.IsNullOrWhiteSpace(logotypeAltText)
+        ? logotypeAltText
+        : !string.IsNullOrWhiteSpace(logotypeTitle)
+            ? logotypeTitle
+            : "Ericsson 150th anniversary promotion";
+
+    var a150LinkClass = !ContentReference.IsNullOrEmpty(siteSettings.AnniversaryLink) && siteSettings.ShowPromotionLinkInMenu ? "has-a150-link" : string.Empty;
+}
+
+@if (hasTopBanner)
+{
+    <div class="a150-banner">
+        <link rel="preload" href="@anniversaryLogotype" as="image">
+        <link rel="preload" href="@anniversaryBackground" as="image">
+        <a href="@anniversaryLink" class="a150-banner__wrp" aria-label="@anniversaryLinkLabel">
+            <div class="a150-background">
+                @if (!ContentReference.IsNullOrEmpty(startPage.TopBanner))
+                {
+                    <img src="@anniversaryBackground" alt=""/>
+                }
+            </div>
+            <div class="a150-logotype">
+                <img data-gif="@anniversaryLogotype" data-png="@Global.AnniversaryFallbackBackgroundPath" alt="@logotypeAltText" title="@logotypeTitle"/>
+            </div>
+        </a>
+    </div>
+}
+
+<div id="eTopNavigation" class="e-header @a150LinkClass">
+    <div class="e-header__row" role="menubar">
+        @await Html.PartialAsync("_TopNavigation", Model.Layout.MegaMenu)
+        <button id="eHeader-MenuToggle" class="e-header__toggle" title="Open menu"></button>
+    </div>
+    <div class="e-header__backdrop"></div>
+</div>

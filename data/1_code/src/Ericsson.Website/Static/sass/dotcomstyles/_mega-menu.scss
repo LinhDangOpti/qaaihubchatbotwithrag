@@ -1,0 +1,208 @@
+﻿.menu li a.hover, .menu li span.hover {
+    background-color: $grey1;
+}
+
+.menu li {
+    a {
+        text-decoration: none;
+        border-bottom: 0;
+
+        &:hover {
+            text-decoration: none;
+            border-bottom: 0;
+            color: $white;
+        }
+    }
+}
+
+.menu-option-category > ul > li > span > a {
+    margin-right: 15px;
+}
+
+.menu .menu-option-category > a.hover::before, .menu .menu-option-category > span.hover::before {
+    vertical-align: bottom;
+    font-family: "Ericsson Icons" !important;
+    font-size: 1.5rem;
+    content: "\e923";
+    margin-left: -2rem;
+    margin-right: .5rem;
+    font-weight: 300;
+}
+
+.menu {
+    .icon-launch {
+        display: inline;
+    }
+
+    @media only screen and (max-width: 63.95em) {
+        .hidden-mobile {
+            display: none;
+        }
+    }
+
+    @media only screen and (min-width: 64em) {
+        .hidden-desktop {
+            display: none;
+        }
+    }
+}
+
+header {
+    .is-visible {
+        display: block !important;
+    }
+
+    .current-market {
+        text-transform: uppercase;
+        margin-right: 10px;
+    }
+
+    .search-holder {
+        right: 8rem !important;
+    }
+
+    .menu-login {
+        color: #fff;
+
+        &:hover {
+            color: #fff;
+            border-bottom: 1px solid transparent;
+        }
+    }
+}
+
+#globalize-dialog {
+    .langlist-wrapper {
+        padding: 15px;
+        height: 300px;
+        overflow-y: auto;
+        background: $white;
+
+        ul {
+            padding-left: 0px;
+
+            li {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                color: $black1;
+
+                a {
+                    text-decoration: none;
+                    color: #0066B3;
+                    cursor: pointer;
+                    padding: 0 0 5px 5px;
+                    display: inline-block;
+                    transition: all 0.5s;
+                }
+            }
+        }
+    }
+
+    .global {
+        color: $white;
+    }
+
+    .search-wrapper {
+        input {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 10px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            width: 100%;
+            display: block;
+            outline: none;
+        }
+    }
+
+    #global-dropdown {
+        padding: 0.25rem
+    }
+
+    .btn.primary {
+        justify-content: center;
+        padding: 0.5rem;
+    }
+
+    a {
+        color: $white !important;
+        padding-top: 30px;
+        border-bottom: 1px solid transparent;
+
+        &:hover {
+            color: $white;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+    }
+
+    #siteLinksPlaceholder {
+        display: none;
+
+        a {
+            display: block;
+        }
+    }
+
+    .location-label {
+        padding-right: 30px;
+    }
+
+    .current-area {
+        padding-top: 10px;
+        font-size: 1.5rem;
+        display: block;
+        margin-top: .5rem;
+        line-height: 1.75rem;
+    }
+
+    hr {
+        margin: 1.0rem 0;
+        width: 100%;
+        border-top-color: $white !important;
+    }
+}
+
+#search-holder {
+    #search:before {
+        content: "\e98a";
+        margin: 0 1rem;
+        position: relative;
+        top: 0px;
+    }
+
+    #search {
+        background-color: transparent;
+        color: $grey5;
+        border: 0;
+        margin: 0;
+        padding: 0.25rem;
+        width: calc(100% - 8rem) !important;
+        display: none;
+    }
+
+    .btn.close {
+        display: none;
+    }
+}
+
+
+/* ===== == = === 20em (320px) === = == ===== */
+@media only screen and (min-width : 20em) {
+    header .search-holder.open {
+        width: calc(100% - 8rem) !important;
+        background-color: $grey1;
+        right: 6rem;
+    }
+}
+
+/* ===== == = === 48em (768px) === = == ===== */
+@include viewport(md) {
+
+    header .search-holder.open {
+        width: calc(100% - 18rem) !important;
+        background-color: $grey1;
+        right: 6rem;
+    }
+}
+

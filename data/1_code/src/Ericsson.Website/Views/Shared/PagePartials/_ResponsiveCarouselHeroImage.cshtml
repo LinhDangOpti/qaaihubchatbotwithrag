@@ -1,0 +1,27 @@
+﻿@using System.Web
+@model ResponsiveCarouselHeroImage
+
+@if (Model == null || Model.ResponsiveImageData == null)
+{
+    return;
+}
+
+@{
+    var imageData = Model.ResponsiveImageData;
+    string title = HttpUtility.HtmlAttributeEncode(imageData.Title ?? string.Empty);
+}
+
+<picture class="">
+    @foreach (var viewport in Model.ResponsiveImageData.ImageType.Viewports)
+    {
+        <source media="@viewport.Media" srcset="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int)viewport.Width, (int)viewport.Width, imageData.ImageType.FixedHeight, false)" />
+    }
+    <img class="carousel-hero-item__background" src="@Model.ResponsiveImageData.Path"
+         alt="@HttpUtility.HtmlAttributeEncode(imageData.Alt ?? string.Empty)"
+         title="@title"
+         fetchpriority="high"
+         data-title="@title"
+         itemprop="@imageData.Itemprop"
+         data-alwaysshow="@(imageData.AlwaysShow ? "true" : "false")" />
+
+</picture>

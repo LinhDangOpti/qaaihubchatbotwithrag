@@ -1,0 +1,19 @@
+﻿@using EPiServer.Shell.Web
+@using EPiServer.Shell.Web.Mvc.Html
+
+@model Ericsson.Website.Reports.LinkStatus.Models.LinkViewData
+<td class="td-link">
+    @Html.Anchor(Model.ReferredUrl, "EPiServerLinkPreview", "", Model.ReferredUrl, 50)
+</td>
+<td>@Model.PropertyName</td>
+<td><a href="@Model.EditLink">@Model.OwnerLanguage</a></td>
+<td>@Model.StatusText</td>
+<td>@Model.ErrorType</td>
+<td title="@Model.BrokenSince">@Model.BrokenSince.ToFriendlyDateString()</td>
+<td title="@Model.LastChecked">@Model.LastChecked.ToFriendlyDateString()</td>
+<td>
+    <input type="text" placeholder="Enter replace Url" class="replaceLinkInput">
+</td>
+<td>
+    <button class="btn btn-primary open-modal-btn" data-origin-soft-link="@Model.OriginSoftLink" data-property-id="@Model.PropertyId" data-broken-link-id="@Model.BrokenLinkId" data-content-id="@Model.ContentId" data-broken-link="@Model.OriginSoftLink" data-owner-language="@Model.OwnerLanguage">Replace</button>
+</td>

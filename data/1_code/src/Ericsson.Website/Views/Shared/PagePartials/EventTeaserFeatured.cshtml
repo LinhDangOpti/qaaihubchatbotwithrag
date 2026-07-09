@@ -1,0 +1,98 @@
+﻿@using System.Globalization
+@using EPiServer.Framework.Localization
+@using Ericsson.Core
+@using Ericsson.Core.Business.Extensions
+@using Ericsson.Core.Models.Pages.Abstractions
+@model Ericsson.Core.Models.Pages.Abstractions.PublicContentPage
+
+@{
+    Html.RequireCss("event-featured").AtFooter();
+    ExtendedImageReference imageLink = Model.GetListingImageWithFallback();
+    var url = Url.ContentUrl(Model.ContentLink);
+
+    var videoCssClass = Model is VideoPage ? "videoplayer-launchplayer" : "";
+
+    var featuredEventTitle = (ViewBag.FeaturedEventTitle != null) ? ViewBag.FeaturedEventTitle.ToString() : "Featured event";
+}
+
+@if (Model is EventPage eventPage)
+{
+    <div class="xs-12 lg-6 sm-6">
+        <div class="teaser-image">
+            <a href="@url" title="@eventPage.ListHeading">@Html.ResponsiveImage(imageLink.ContentLink, Global.ResponsiveImageTypes.Wide50, true, "", eventPage.ImageCaption, !string.IsNullOrEmpty(eventPage.AltText) ? eventPage.AltText : imageLink.AltText)</a>
+        </div>
+    </div>
+    <div class="xs-12 lg-6 sm-6 featured-event featured-contents-right">
+        <div class="h6 content-title">@featuredEventTitle</div>
+        <div>
+            <h3><a href="@url" title="@eventPage.ListHeading">@eventPage.ListHeading</a></h3>
+            <p class="event-preamble">@eventPage.Preamble</p>
+        </div>
+        <div class="featured-event-info">
+            @if (eventPage.ConvertedEventStartTime != DateTime.MinValue)
+            {
+                var timeZone = string.IsNullOrEmpty(eventPage.TimeZone) ? LocalizationService.Current.GetString("/eventpage/localtime") : eventPage.TimeZone;
+
+                <div class="event-entry">
+                    <div class="event-icon" title="Event date"><i class="icon icon-calendar"></i></div>
+                    <div class="event-datetime date">
+                        @eventPage.ConvertedEventStartTime.ToString(Global.DateTimeFormats.DateTimeFormat, new CultureInfo("en-US"))&nbsp;(@timeZone)
+                    </div>
+                </div>
+            }
+
+            @if (eventPage.IsWebinar)
+            {
+                <div class="event-webinar">
+                    <div class="event-icon" title="Event type">
+                        <svg version="1.1" x="0px" y="0px" viewBox="0 0 16 16" style="enable-background:new 0 0 16 16; width: 16px; height: 16px;" xml:space="preserve"><g><path class="st0" d="M14.5,1.5h-13C0.7,1.5,0,2.2,0,3v8c0,0.8,0.7,1.5,1.5,1.5h6v1H4v1h8v-1H8.5v-1h6c0.8,0,1.5-0.7,1.5-1.5V3 C16,2.2,15.3,1.5,14.5,1.5z M15,11c0,0.3-0.2,0.5-0.5,0.5h-13C1.2,11.5,1,11.3,1,11V3c0-0.3,0.2-0.5,0.5-0.5h13 C14.8,2.5,15,2.7,15,3V11z" /><polygon class="st0" points="7,8.5 9.6,7 7,5.5" /></g></svg>
+                    </div>
+                    <div class="event-datetime">@Html.Translate("/eventpage/webinar")</div>
+                </div>
+            }
+            else if (!string.IsNullOrEmpty(eventPage.EventLocation))
+            {
+                <div class="event-location">
+                    <div class="event-icon" title="Event location"><i class="icon icon-position"></i></div>
+                    <div class="event-datetime">@Html.DisplayFor(m => eventPage.EventLocation, "MultilineString")</div>
+                </div>
+            }
+        </div>
+        @if (eventPage.RegisterLink != null && !eventPage.RegisterLink.IsEmpty() && !string.IsNullOrEmpty(eventPage.RegisterButtonText))
+        {
+            <div class="register-action">
+                <a href="@Url.ContentUrl(eventPage.RegisterLink)" class="btn primary"><span>@eventPage.RegisterButtonText</span>&nbsp;&nbsp;<i class="fas"></i></a>
+            </div>
+        }
+    </div>
+}
+else if (Model is ListablePage listablePage)
+{
+    <div class="xs-12 lg-6 sm-6">
+        <div class="teaser-image @videoCssClass">
+            <a href="@url" title="@listablePage.ListHeading">@Html.ResponsiveImage(imageLink.ContentLink, Global.ResponsiveImageTypes.Wide50, true, "", "", imageLink.AltText)</a>
+        </div>
+    </div>
+    <div class="xs-12 lg-6 sm-6 featured-event featured-contents-right">
+        <div class="h6 content-title">@featuredEventTitle</div>
+        <div>
+            <h3><a href="@url" title="@listablePage.ListHeading">@listablePage.ListHeading</a></h3>
+            <p class="event-preamble">@listablePage.Preamble</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="xs-12 lg-6 sm-6">
+        <div class="teaser-image">
+            <a href="@url" title="@Model.Heading">@Html.ResponsiveImage(imageLink.ContentLink, Global.ResponsiveImageTypes.Wide50, true, "", "", imageLink.AltText)</a>
+        </div>
+    </div>
+    <div class="xs-12 lg-6 sm-6 featured-event featured-contents-right">
+        <div class="h6 content-title">@featuredEventTitle</div>
+        <div>
+            <h3><a href="@url" title="@Model.Heading">@Model.Heading</a></h3>
+            <p class="event-preamble">@Model.Preamble</p>
+        </div>
+    </div>
+}

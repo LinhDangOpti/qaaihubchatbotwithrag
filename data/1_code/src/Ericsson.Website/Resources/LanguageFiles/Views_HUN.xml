@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+	<language name="Hungarian" id="hu">
+
+		<mainnavigation>
+			<signin>Sign in</signin>
+			<home>Home</home>
+			<search>Keresés</search>
+			<navigation>Navigáció</navigation>
+		</mainnavigation>
+
+		<sectionstartpage>
+			<anchorindex>Tartalom</anchorindex>
+		</sectionstartpage>
+
+		<blogstartpage>
+			<filtering>Filtering</filtering>
+			<search>Search</search>
+			<clearallfilters>Clear</clearallfilters>
+			<searchplaceholdertext>Search</searchplaceholdertext>
+			<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+			<subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+		</blogstartpage>
+
+		<blogpostpage>
+			<relatedcontent>KAPCSOLÓDÓ TARTALOM</relatedcontent>
+			<labels>
+				<blogpost>Blogbejegyzések</blogpost>
+			</labels>
+			<subscriptiontext>Like what you're reading? Please sign up for email updates on your favorite topics.</subscriptiontext>
+			<subscribebuttontext>Subscribe now</subscribebuttontext>
+			<contributor>Közreműködő</contributor>
+		</blogpostpage>
+
+		<contributorpage>
+			<relatedcontent>KAPCSOLÓDÓ TARTALOM</relatedcontent>
+			<seeallbuttontitle>Továbbiak</seeallbuttontitle>
+			<follow>Követem</follow>
+		</contributorpage>
+
+		<tagged>
+			<relatedcontent>KAPCSOLÓDÓ TARTALOM</relatedcontent>
+			<categories>Kategória</categories>
+			<hashtags>Hashtagek</hashtags>
+			<categoryhashtags>Kategóriák, hashtagek</categoryhashtags>
+			<categoryandhashtags>Kategóriák és hashtagek</categoryandhashtags>
+		</tagged>
+
+		<searchpage>
+			<search>Search</search>
+			<gotoglobal>Go to Global search</gotoglobal>
+			<matchAny>Match ANY search term</matchAny>
+			<matchAll>Match ALL search term</matchAll>
+			<options>Options</options>
+			<filters>Filters</filters>
+			<source>Source</source>
+			<contentType>Content Type</contentType>
+			<category>Category</category>
+			<sorting>Sorting</sorting>
+			<byrelevance>By relevance</byrelevance>
+			<bydate>By date</bydate>
+			<clear>Clear</clear>
+			<apply>Apply</apply>
+			<noresults>No results</noresults>
+			<resultsfor>results for</resultsfor>
+			<resultsforgst>About {0} results for</resultsforgst>
+			<emptyquery>Please enter a search phrase</emptyquery>
+			<more>Show more</more>
+			<match_exact>Match EXACT search term</match_exact>
+		</searchpage>
+
+		<pager>
+			<next>Next</next>
+			<previous>Previous</previous>
+		</pager>
+
+		<channelpartner>
+			<title>Channel Partner</title>
+			<industry>Industry</industry>
+			<country>Country</country>
+			<location>Location</location>
+			<geographicalfocus>Geographical focus</geographicalfocus>
+			<founded>Founded</founded>
+			<headquarters>Headquarters</headquarters>
+			<ceo>CEO</ceo>
+			<contactemail>Contact e-mail</contactemail>
+			<website>Website</website>
+			<partner>Partner</partner>
+			<productarea>Product area</productarea>
+			<productareas>Product areas</productareas>
+			<noresulttext>Could not find any channel partners</noresulttext>
+			<description>Description</description>
+			<filterbuttontext>Filter</filterbuttontext>
+			<clearfilterbuttontext>Clear</clearfilterbuttontext>
+			<chooseitem>--- Select ---</chooseitem>
+		</channelpartner>
+
+		<productcatalogpage>
+			<expand>Expand</expand>
+			<collapse>Collapse</collapse>
+			<benefits>OUR KEY BENEFITS</benefits>
+			<productfamilies>Included portfolio</productfamilies>
+			<seeallcategories>Továbbiak</seeallcategories>
+			<links>Links</links>
+			<documents>
+				<tabtitle>Downloads</tabtitle>
+				<title>Title</title>
+				<type>Type</type>
+				<date>Date</date>
+				<revision>Revision</revision>
+				<size>Size</size>
+				<documentnumber>Document Number</documentnumber>
+			</documents>
+		</productcatalogpage>
+
+		<productcataloglisting>
+			<productfamilies>Our range of products</productfamilies>
+		</productcataloglisting>
+		
+		<relatedLinks>
+			<defaultHeading>KAPCSOLÓDÓ LINKEK</defaultHeading>
+		</relatedLinks>
+
+		<sharelinks>
+			<defaultHeading>Share this page</defaultHeading>
+		</sharelinks>
+
+		<relatedContents>
+			<defaultHeading>KAPCSOLÓDÓ TARTALOM</defaultHeading>
+		</relatedContents>
+
+		<pressReleasePage>
+			<relatedFiles>KAPCSOLÓDÓ FÁJLOK</relatedFiles>
+			<relatedImages>KAPCSOLÓDÓ KÉPEK</relatedImages>
+		</pressReleasePage>
+
+		<eventpage>
+			<webinar>Digitális esemény</webinar>
+			<timeto> - </timeto>
+			<tags>KATEGORÍA</tags>
+			<localtime>helyi idő</localtime>
+		</eventpage>
+
+		<socialmediashare>
+			<isawthis>Az Ericsson weboldalán találtam és gondoltam, hogy szívesen elolvasnád.</isawthis>
+			<lg_isawthis>Az Ericsson LG weboldalán találtam és gondoltam, hogy szívesen elolvasnád.</lg_isawthis>
+		</socialmediashare>
+
+		<pressreleasesubscriptionformblock>
+			<fields>
+				<name>
+					<label>Name</label>
+					<validations>
+						<required>Name is a mandatory field.</required>
+					</validations>
+				</name>
+				<email>
+					<label>E-mail</label>
+					<validations>
+						<required>E-mail is a mandatory field.</required>
+						<email>Enter a valid email address.</email>
+					</validations>
+				</email>
+				<company>
+					<label>Company</label>
+				</company>
+				<regulatoryPR>
+					<label>Subscribe to regulatory press releases only</label>
+				</regulatoryPR>
+				<consent>
+					<validations>
+						<required>Please check this mandatory field.</required>
+					</validations>
+				</consent>
+				<submit>
+					<label>Submit</label>
+				</submit>
+			</fields>
+		</pressreleasesubscriptionformblock>
+
+		<latestnewspage>
+			<searchplaceholdertext>Search</searchplaceholdertext>
+			<search>Search</search>
+			<labels>
+				<viewall>View all</viewall>
+				<generalpressreleases>General press releases</generalpressreleases>
+				<regulatoryreleases>Regulatory releases</regulatoryreleases>
+				<news>News</news>
+				<clearfilter>Clear</clearfilter>
+				<subcribetopressreleases>Subscribe to press releases</subcribetopressreleases>
+				<subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+				<filtering>Filtering</filtering>
+			</labels>
+			<messages>
+				<availablelanguage>Also available in</availablelanguage>
+				<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+				<emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt;Please select at least one type of news.&lt;/div&gt;</emptytypefilter>
+				<invalidDateFormat>Please enter a valid date (yyyy-mm-dd).</invalidDateFormat>
+			</messages>
+		</latestnewspage>
+
+		<genericlistpage>
+			<labels>
+				<filtering>Filtering</filtering>
+				<clearfilter>Clear</clearfilter>
+			</labels>
+			<search>Search</search>
+			<searchplaceholdertext>Search</searchplaceholdertext>
+			<messages>
+				<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+			</messages>
+			<subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+		</genericlistpage>
+
+		<locationPage>
+			<ourOffices>Our offices</ourOffices>
+		</locationPage>
+
+		<leftnavigation>
+			<otherlanguage>Other language</otherlanguage>
+			<availablelanguage>Available in</availablelanguage>
+			<inthissection>Ebben a szekcióban</inthissection>
+		</leftnavigation>
+
+		<consentelementblock>
+			<consent>
+				Beleegyezem, hogy a személyes adataimat feldolgozzák és tárolják azért, hogy az Ericssontól információt kapjak.*&lt;br /&gt;
+				Beleegyezem, hogy a személyes adataimat az Ericsson adatvédelmi szabályainak megfelelően feldolgozzák és tudomásul veszem, hogy bármikor leiratkozhatok és az adataimat visszavonhatom.
+			</consent>
+		</consentelementblock>
+
+		<recaptchaelementblock>
+			<requirejs>JavaScript szükséges a reCAPTCHA megjelenítéséhez.</requirejs>
+		</recaptchaelementblock>
+
+		<tagpage>
+			<filtering>FILTERING</filtering>
+			<clearallfilters>Clear</clearallfilters>
+			<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+		</tagpage>
+
+		<topnavigation>
+			<globalizationdialog>
+				<locationstring>Az Ön aktuális helye</locationstring>
+				<changelocationtext>Aktuális hely változtatása</changelocationtext>
+				<selectlocationtext>Aktuális hely kiválasztása</selectlocationtext>
+				<selectbuttontext>Választ</selectbuttontext>
+				<cancelbuttontext>Mégse</cancelbuttontext>
+				<visitstartpage>A helyi weboldal megtekintése</visitstartpage>
+			</globalizationdialog>
+			<labels>
+				<signin>Sign in</signin>
+				<signout>Sign out</signout>
+				<manageapplication>Manage app launcher</manageapplication>
+				<ericssoncom>ericsson.com</ericssoncom>
+				<myericsson>My Ericsson</myericsson>
+				<search>Search...</search>
+				<cancel>Cancel</cancel>
+			</labels>
+		</topnavigation>
+
+		<ebusiness>
+			<profilemenu>
+				<notifications>Notifications</notifications>
+				<userpreferences>User reports</userpreferences>
+				<contactus>Contact us</contactus>
+				<support>Support</support>
+				<accountreportlink>Account reports</accountreportlink>
+			</profilemenu>
+			<switchaccountmodal>
+				<heading>Sign in to My Ericsson</heading>
+				<description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+				<promptlabel>Portal account</promptlabel>
+			</switchaccountmodal>
+		</ebusiness>
+
+		<visitorgroup>
+			<criteria>
+				<market>
+					<marketId>Market name</marketId>
+				</market>
+			</criteria>
+		</visitorgroup>
+
+		<socialmedialinkblock>
+			<twitterheading>X</twitterheading>
+			<linkedinheading>LinkedIn</linkedinheading>
+			<youtubeheading>Youtube</youtubeheading>
+			<facebookheading>Facebook</facebookheading>
+			<flickrheading>Flickr</flickrheading>
+			<instagramheading>Instagram</instagramheading>
+			<wechatheading>WeChat</wechatheading>
+			<weiboheading>Weibo</weiboheading>
+			<blogheading>Blog</blogheading>
+			<contactusheading>Lépjen kapcsolatba velünk</contactusheading>
+		</socialmedialinkblock>
+
+		<episerver>
+			<forms>
+				<submissionactors>
+					<Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+						<displayname>Küldjön emailt az űrlap beküldését követően (a feltöltött fájlokat csatolja és utána törölje). Megjegyzés: max. egy fájlt csatoljon feltöltésenként.</displayname>
+					</Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+				</submissionactors>
+			</forms>
+		</episerver>
+
+		<!-- Ebiz -->
+		<customerServiceRequestBlock>
+			<labels>
+				<myCsrs>My CSRs</myCsrs>
+				<companyCsrs>Company CSRs</companyCsrs>
+				<seeAll>Továbbiak</seeAll>
+			</labels>
+			<message>
+				<apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+			</message>
+		</customerServiceRequestBlock>
+
+		<minicontentjourneypage>
+			<labels>
+				<contactus>Contact us</contactus>
+			</labels>
+		</minicontentjourneypage>
+
+		<advancedreviews>
+			<emailedittemplate>Hi,&#10;&#10;Please review the following content:&#10;[#link#]&#10;&#10;This message contains confidential information and is intended only for the individual named. If you are not the named addressee, you should not disseminate, distribute or copy this email. Please notify the sender immediately by email if you have received this email by mistake and delete this email from your system.&#10;&#10;Best regards&#10;Ericsson web team</emailedittemplate>
+			<emailviewtemplate>Hi,&#10;&#10;Please review the following content:&#10;[#link#]&#10;&#10;This message contains confidential information and is intended only for the individual named. If you are not the named addressee, you should not disseminate, distribute or copy this email. Please notify the sender immediately by email if you have received this email by mistake and delete this email from your system.&#10;&#10;Best regards&#10;Ericsson web team</emailviewtemplate>
+		</advancedreviews>
+
+		<podcast>
+			<relatedcontent>KORÁBBI EPIZÓDOKS</relatedcontent>
+			<episode>Episode</episode>
+			<category>Kategória</category>
+			<categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+			<listenhere>Listen Here</listenhere>
+			<host>Host</host>
+			<guests>Vendégek</guests>
+			<hostguests>Házigazda, vendégek</hostguests>
+			<hostandguests>Házigazda és vendégek</hostandguests>
+			<previousepisodes>KORÁBBI EPIZÓDOKS</previousepisodes>
+		</podcast>
+	</language>
+
+</languages>

@@ -1,0 +1,420 @@
+.exp-hl-row{
+    $item: '.exp-hl-item';
+    @include viewport(md-m){
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+    @include viewport(md-only){
+        flex-wrap: wrap;
+    }
+    @include viewport(lg){
+        --row-width: 100%;
+        --row-height: 480px;
+        position: relative;
+        height: var(--row-height);
+        min-height: 300px;
+    }
+    .container &{
+        @include viewport(sm-m){
+            margin: 0 -5vw;
+            padding: 0 5vw;
+        }
+        @include viewport(md-only){
+            margin: 0 -.5rem;
+            padding: 0;
+        }
+    }
+    .container-wide & {
+        @include viewport(sm-m){
+            margin: 0 -1rem;
+            padding: 0 1rem;
+        }
+        @include viewport(md-only){
+            margin: 0 -.5rem;
+            padding: 0;
+        }
+    }
+
+    // helpers for .has-3
+    @mixin _exp-hl-stack-slot-3($slot, $side, $gap: 1rem) {
+        // horizontal
+        @if $side == right {
+            left: calc(66.66% + #{$gap});
+            width: calc(33.33% - #{$gap});
+        } @else {
+            left: 0;
+            width: calc(33.33% - #{$gap});
+        }
+
+        // vertical
+        @if $slot == 1 {
+            top: 0;
+            bottom: calc(50% + #{$gap});
+        } @else if $slot == 2 {
+            top: calc(50% + #{$gap});
+            bottom: 0;
+        }
+    }
+
+    // expanded block for .has-3
+    @mixin _exp-hl-expand-3($side, $gap: 1rem) {
+        @if $side == left {
+            left: 0;
+        } @else {
+            left: calc(33.33% + #{$gap});
+        }
+        top: 0;
+        bottom: 0;
+        width: calc(66.66% - #{$gap});
+
+        .exp-hl-item__tgl { display: none; }
+        .exp-hl-item__prv { opacity: 0; }
+        .exp-hl-item__cnt { opacity: 1; }
+    }
+
+    // helpers for .has-4
+    @mixin _exp-hl-stack-slot-4($slot, $side, $gap: 1rem) {
+        // horizontal
+        @if $side == right {
+            left: calc(75% + #{$gap});
+            width: calc(25% - #{$gap});
+        } @else {
+            left: 0;
+            width: calc(25% - #{$gap});
+        }
+
+        // vertical
+        @if $slot == 1 {
+            top: 0;
+            bottom: calc(66.66% + #{$gap});
+        } @else if $slot == 2 {
+            top: calc(33.33% + #{$gap});
+            bottom: calc(33.33% + #{$gap});
+        } @else if $slot == 3 {
+            top: calc(66.66% + #{$gap});
+            bottom: 0;
+        }
+    }
+
+    // expanded block for .has-4
+    @mixin _exp-hl-expand-4($side, $gap: 1rem) {
+        @if $side == left {
+            left: 0;
+        } @else {
+            left: calc(25% + #{$gap});
+        }
+        top: 0;
+        bottom: 0;
+        width: calc(75% - #{$gap});
+
+        .exp-hl-item__tgl { display: none; }
+        .exp-hl-item__prv { opacity: 0; }
+        .exp-hl-item__cnt { opacity: 1; }
+    }
+
+    // .has-3 block
+    &.has-3 {
+        .exp-hl-item {
+            @include viewport(md-only){
+                flex: 0 0 calc(33.33% - 1rem);
+                margin: 0 .5rem 1rem;
+                width: calc(33.33% - 1rem);
+            }
+            @include viewport(lg) {
+                &__prv {
+                    .exp-hl-item {
+                        &__tle,
+                        &__sub,
+                        &__des,
+                        &__atn {
+                            width: calc(var(--row-width) * 0.33 - 6rem);
+                        }
+                    }
+                }
+                &__cnt {
+                    .exp-hl-item {
+                        &__tle,
+                        &__sub,
+                        &__des,
+                        &__atn {
+                            width: calc(var(--row-width) * 0.66 - 6rem);
+                        }
+                    }
+                }
+            }
+        }
+
+        @include viewport(lg) {
+            $gap: 1rem;
+
+            @for $i from 1 through 3 {
+                &.active-#{$i} {
+                    .exp-hl-item {
+                        // expanded item
+                        &:nth-child(#{$i}) {
+                            @include _exp-hl-expand-3(if($i % 2 == 1, left, right), $gap);
+                        }
+
+                        // stacked others
+                        @if $i == 1 {
+                            &:nth-child(2) { @include _exp-hl-stack-slot-3(1, right, $gap); }
+                            &:nth-child(3) { @include _exp-hl-stack-slot-3(2, right, $gap); }
+                        } @else if $i == 2 {
+                            &:nth-child(1) { @include _exp-hl-stack-slot-3(1, left, $gap); }
+                            &:nth-child(3) { @include _exp-hl-stack-slot-3(2, left, $gap); }
+                        } @else if $i == 3 {
+                            &:nth-child(1) { @include _exp-hl-stack-slot-3(1, right, $gap); }
+                            &:nth-child(2) { @include _exp-hl-stack-slot-3(2, right, $gap); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // .has-4 block
+    &.has-4 {
+        .exp-hl-item {
+            @include viewport(md-only){
+                flex: 0 0 calc(50% - 1rem);
+                margin: 0 .5rem 1rem;
+                width: calc(50% - 1rem);
+                max-width: calc(50% - 1rem);
+            }
+            @include viewport(lg) {
+                &__prv {
+                    .exp-hl-item {
+                        &__tle,
+                        &__sub,
+                        &__des,
+                        &__atn {
+                            width: calc(var(--row-width) * 0.25 - 6rem);
+                        }
+                    }
+                    .exp-hl-item__tle{
+                        font-size: 1.375rem;
+                        line-height: 1.75rem;
+                    }
+                    .exp-hl-item__sub{
+                        font-size: 1rem;
+                        line-height: 1.25rem;
+                    }
+                }
+                &__cnt {
+                    .exp-hl-item {
+                        &__tle,
+                        &__sub,
+                        &__des,
+                        &__atn {
+                            width: calc(var(--row-width) * 0.75 - 6rem); 
+                        }
+                    }
+                }
+            }
+        }
+
+        @include viewport(lg) {
+            $gap: 1rem;
+
+            @for $i from 1 through 4 {
+                &.active-#{$i} {
+                    .exp-hl-item {
+                        // expanded item
+                        &:nth-child(#{$i}) {
+                            @include _exp-hl-expand-4(if($i % 2 == 1, left, right), $gap);
+                        }
+
+                        // stacked others
+                        @if $i == 1 {
+                            &:nth-child(2) { @include _exp-hl-stack-slot-4(1, right, $gap); }
+                            &:nth-child(3) { @include _exp-hl-stack-slot-4(2, right, $gap); }
+                            &:nth-child(4) { @include _exp-hl-stack-slot-4(3, right, $gap); }
+                        } @else if $i == 2 {
+                            &:nth-child(1) { @include _exp-hl-stack-slot-4(1, left, $gap); }
+                            &:nth-child(3) { @include _exp-hl-stack-slot-4(2, left, $gap); }
+                            &:nth-child(4) { @include _exp-hl-stack-slot-4(3, left, $gap); }
+                        } @else if $i == 3 {
+                            &:nth-child(1) { @include _exp-hl-stack-slot-4(1, right, $gap); }
+                            &:nth-child(2) { @include _exp-hl-stack-slot-4(2, right, $gap); }
+                            &:nth-child(4) { @include _exp-hl-stack-slot-4(3, right, $gap); }
+                        } @else if $i == 4 {
+                            &:nth-child(1) { @include _exp-hl-stack-slot-4(1, left, $gap); }
+                            &:nth-child(2) { @include _exp-hl-stack-slot-4(2, left, $gap); }
+                            &:nth-child(3) { @include _exp-hl-stack-slot-4(3, left, $gap); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.exp-hl-item{
+    position: relative;
+    color: #fff;
+    overflow: hidden;
+    line-height: 1.5;
+    font-size: 1rem;
+    @include viewport(lg){
+        font-size: 1.25rem;
+    }
+    a:not(.btn){
+        color: var(--brand-blue2);
+        &:hover{
+            border-bottom-color: var(--brand-blue2); 
+        }
+    }
+    h2,.h2{
+        @include viewport(md-only){
+            font-size: 1.75rem;
+            line-height: 2.125rem;
+        }
+    }
+    @include viewport(md-m){
+        flex: 0 0 auto;
+        margin: 0 1rem 1rem 0;
+        width: 80vw;
+        max-width: 360px;
+        background-color: var(--brand-black);
+        &:last-child{
+            margin-right: 0;
+        }
+    }
+    @include viewport(lg){
+        margin: 0;
+        position: absolute;
+        background-color: var(--brand-black);
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        transition-property: top, left, bottom, width;
+        transition-duration: .4s;
+        transition-timing-function: ease-in-out;
+        &:hover{
+            .exp-hl-item__prv{
+                background-image: linear-gradient(to top, #000 0%, rgba(#000,.65) 50%, transparent);
+            }
+        }
+    }
+    &__tgl{
+        position: absolute;
+        inset: 0;
+        z-index: 100;
+        background-color: transparent;
+        display: none;
+        cursor: pointer;
+        @include viewport(lg){
+            display: block;
+        }
+        &:focus-visible{
+            outline-offset: -1px;
+            outline: var(--brand-blue) auto 2px;
+        }
+    }
+    &__img{
+        @include viewport(md-m){
+            position: relative;
+            &:after {
+                content: "";
+                display: block;
+                padding-bottom: 56.25%;
+            }
+        }
+        @include viewport(lg){
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+        }
+        .image-wrapper{
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            &:after{
+                @include viewport(md-m){
+                    content: "";
+                    position: absolute;
+                    inset: 25% 0 0;
+                    z-index: 6;
+                    background-image: linear-gradient(to top, var(--brand-black), transparent);
+                }
+            }
+        }
+        img{
+            position: relative;
+            z-index: 5;
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+        }
+    }
+    &__prv,
+    &__cnt{
+        padding: 1rem;
+        @include viewport(lg){
+            padding: 8rem 2rem 2rem;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            z-index: 20;
+            transition: opacity .2s ease-in-out;
+            background-image: linear-gradient(to top, #000 0%, rgba(#000,.6) 50%, transparent);
+            width: 100%;
+        }
+    }
+    &__cnt{
+        z-index: 20;
+        @include viewport(lg){
+            opacity: 0;
+            padding: 12rem 2rem 2rem;
+        }
+    }
+    &__prv{
+        z-index: 10;
+        display: none;
+        @include viewport(md-m){
+            display: none;
+        }
+        @include viewport(lg){
+            display: block;
+            opacity: 1;
+        }
+        .exp-hl-item__tle{
+            margin: 0 0 .25rem;
+            font-size: 1.75rem;
+            line-height: 2.125rem;
+        }
+        .exp-hl-item__sub{
+            font-size: 1.375rem;
+            font-weight: 500;
+            line-height: 1.75rem;
+        }
+    }
+    &__tle{
+        font-weight: 400;
+    }
+    &__sub{
+        font-weight: 400;
+        color: var(--brand-gray3);
+    }
+    &__des{
+        margin: 1rem 0 0;
+        @include viewport(lg){
+            margin: .75rem 0 0;
+        }
+    }
+    &__atn{
+        margin: .5rem 0 0;
+        @include viewport(lg){
+            margin: .5rem 0 0;
+        }
+    }
+}

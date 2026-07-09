@@ -1,0 +1,18 @@
+﻿@model IList<string>
+
+@{
+    if (Model == null || Model.Count == 0 || User?.Identity?.IsAuthenticated == true)
+    {
+        // Do nothing if Model is empty or if the user is already authenticated
+        return;
+    }
+}
+<script>
+    if (document.referrer) {
+        const referrersTriggerSignIn = @Html.Raw(Json.Serialize(Model));
+        const url = new URL(document.referrer);
+        if (referrersTriggerSignIn.indexOf(url.hostname) >= 0) {
+            window.location.href = "/restrictedportal?returnUrl=" + encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
+        }
+    }
+</script>

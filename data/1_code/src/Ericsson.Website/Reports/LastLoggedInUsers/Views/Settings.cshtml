@@ -1,0 +1,69 @@
+﻿@using EPiServer.Data.Dynamic
+@using Ericsson.Core.Schedulers.RemoveOldUsers.Models
+@using Ericsson.Website.Reports.LastLoggedInUsers.ViewModels
+
+@{
+    Layout = null;
+}
+@{
+    var settingFromStore = typeof(LastLoginUserSettingStore).GetOrCreateStore()
+        .LoadAll<LastLoginUserSettingStore>().FirstOrDefault()
+                           ?? new LastLoginUserSettingStore();
+    var model = LastLoginSetting.FromStore(settingFromStore);
+}
+<div class="error-area" id="error-area" style="color:red"></div>
+    <div class="title">
+        <i class="fas fa-pencil-alt"></i>
+        <h2>Last user login configuration</h2>
+    </div>
+    <div class="info">
+        <span>
+            <label> Max interval days from last login</label>
+            @Html.TextBoxFor(m => model.MaxDaysIntervalFromNow, new { id = "maxDaysIntervalFromNow", placeholder = "Keep user from X days ago" })
+        </span>
+    </div>
+    <button id="save-setting" type="button" href="/">Save Settings</button>
+    <button id="back-to-list" type="button" href="/">Back</button>
+<script>
+(function () {
+    const saveButton = document.querySelector('#save-setting');
+    saveButton?.addEventListener('click', e => {
+        e.preventDefault();
+        const formData = { 'maxDaysIntervalFromNow': document.querySelector('#maxDaysIntervalFromNow')?.value ?? 0 }
+        saveData(formData)
+    })
+    const saveData = async (data) => {
+        const saveResponse =await fetch('/api/last-login-user/settings', {
+            method: "POST",
+            body: JSON.stringify(data),
+            headers: {
+                "Content-Type":"application/json"
+            }
+        });
+        if (saveResponse.ok) {
+            backToListing();
+            return;
+        }
+        showingError(["Fail to save settings"]);
+    }
+    const errorArea = document.querySelector('#error-area');
+    const showingError = (errors = []) => {
+        if (!errorArea) {
+            return;
+        }
+        let errorHtml = '';
+        errors.forEach(err => {
+            errorHtml += `<p><span>${err}</span></p>`
+        });
+        errorArea.innerHTML = errorHtml;
+    }
+    const backButton = document.querySelector('#back-to-list');
+    backButton?.addEventListener('click', () => {
+        backToListing();
+    })
+    const backToListing = () => {
+        const url = window.lastLink ?? '/last-login-user/index';
+        window.location.href = url;
+    }
+})()
+</script>

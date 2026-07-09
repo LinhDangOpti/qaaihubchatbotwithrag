@@ -1,0 +1,317 @@
+﻿@using EPiServer
+@using EPiServer.Core
+@using EPiServer.Data.Dynamic
+@using EPiServer.DataAbstraction
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Models.Pages.Abstractions
+@using Ericsson.Website.Plugins.MetadataGeneratorAddOn.Constants;
+@using Ericsson.Website.Plugins.MetadataGeneratorAddOn.Initialization.Jobs.ContentAnalysisWordCloud;
+@using Ericsson.Website.Plugins.MetadataGeneratorAddOn.Initialization.Jobs.PopulateWordCloud
+@using Ericsson.Website.Plugins.MetadataGeneratorAddOn.Models.DynamicStore
+@using Ericsson.Website.Plugins.MetadataGeneratorAddOn.ViewModels
+@using Newtonsoft.Json
+@model MetadataConfigViewModel
+@inject ILanguageBranchRepository LanguageBranchRepository;
+@{
+    Layout = Context.Request.Query.ContainsKey("addonMode") ? null : "~/Plugins/_AdminLayout.cshtml";
+    ViewData["Title"] = ViewData["Headline"] = "Content analysis configuration";
+    ViewData["Description"] = "Configuration for content analysis scheduled job.";
+    var generatingAncestorIds = new List<string>();
+
+    if (!string.IsNullOrWhiteSpace(Model.Settings.RootIdForGeneratingJob))
+    {
+        generatingAncestorIds = ServiceLocator.Current.GetInstance<IContentRepository>()
+            .GetAncestors(new ContentReference(Model.Settings.RootIdForGeneratingJob))
+            .Select(m => m.ContentLink.ID.ToString()).Reverse().ToList();
+
+        generatingAncestorIds.Add(Model.Settings.RootIdForGeneratingJob);
+    }
+
+    var listSiteLanguages = LanguageBranchRepository.ListEnabled()
+        .Select(m => new LauguageSelectedModel()
+                {
+                    IsEnable = Model.Settings.Languages?.Contains(m.LanguageID) == true,
+                    LanguageCode = m.LanguageID,
+                    LanguageDisplayName = m.Name
+                });
+}
+<link type="text/css" rel="stylesheet" href="~/ClientResources/Scripts/widgets/Metadata/styles/settings.css" />
+<script>
+    window.wordCloud = { isConfigMode: true };
+    window.wordCloud.mappingDictionary = @Html.Raw(Model.Settings.MappingDictionaryJson ?? "{}") || {};
+</script>
+
+<div id="metadata-generator-settings" runat="server">
+    @if (!string.IsNullOrWhiteSpace(Model.ReturnUrl))
+    {
+        <div>
+            <a href="javascript:void(window.history.back())">Back</a>
+        </div>
+    }
+    <form method="post" id="save-config-form" action="/metadataConfiguration/Index">
+        @Html.HiddenFor(m => m.ReturnUrl)
+        <div class="summary-area">
+            @if (ViewData["successfully"] != null)
+            {
+                <p class="update-success">Save settings successfully</p>
+            }
+            else
+            {
+                @Html.ValidationSummary(false, "", new { @class = "update-error" })
+            }
+
+        </div>
+        <div class="item">
+            <p>Summary </p>
+            <div class="question-answer">
+                <div>
+                    <label class="alert alert-warning">
+                        <span>Total Items will generate word cloud with current configuration : @(ViewBag.TotalDescendants ?? 0)</span> 
+                        <span id="total-descendants"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="item">
+            <p>Word cloud Mapping Dictionary</p>
+            <div class="question-answer checkbox-item">
+                <div>
+                    @Html.CheckBoxFor(m => m.Settings.IgnoreUpperCase, new {id = "check_2"})
+                    <label for="check_2" class="check">
+                        <span>Ignore dictionary uppercase</span>
+                    </label>
+                </div>
+            </div>
+            @Html.TextBoxFor(m => m.Settings.MappingDictionaryJson, new {type = "hidden", id = "map-dictionary"})
+            <button id="myBtn" class="btn-blue btn btn-primary" type="button">Edit dictionary</button>
+        </div>
+        <div class="item">
+            <p>Word cloud API endpoint<span class="required">*</span></p>
+            @Html.EditorFor(m => m.Settings.WordCloudApi, new {required = true})
+        </div>
+
+        <div class="item">
+            <p>Client Secret</p>
+            <small>Word cloud client secret</small>
+            @Html.EditorFor(m => m.Settings.ClientSecret)
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+
+        <div class="item">
+            <p>Client Id</p>
+            <small>Word cloud client Id</small>
+            @Html.EditorFor(m => m.Settings.ClientId)
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+
+        <div class="item">
+            <p>Duration to get latest changes(seconds)<span class="required">*</span></p>
+            @Html.EditorFor(m => m.Settings.RefreshInterval)
+        </div>
+        <div class="item">
+            <p>Delay minutes to run generate contents<span class="required">*</span></p>
+            <small>Only content published before the job runs a certain amount of time (in minutes),to ensure the content is cleared CF cache</small>
+            @Html.EditorFor(m => m.Settings.DelayMinutesRunGenerate)
+        </div>
+        <div class="item">
+            <p>
+                Days to keep Log of
+                <a href="/EPiServer/EPiServer.Cms.UI.Admin/default#/ScheduledJobs/detailScheduledJob/@MetadataPopulateWordCloudJob.JobId">
+                    Content analysis bulk update word cloud
+                </a> <span class="required">*</span>
+            </p>
+            @Html.EditorFor(m => m.Settings.DaysToKeepBulkJobLog)
+        </div>
+
+        <div class="item">
+            <p>
+                Days to keep Log of
+                <a href="/EPiServer/EPiServer.Cms.UI.Admin/default#/ScheduledJobs/detailScheduledJob/@ContentAnalysisWordCloud.Guid">
+                    Content analysis update word cloud on publish
+                </a> <span class="required">*</span>
+            </p>
+            @Html.EditorFor(m => m.Settings.DaysToKeepPublishJobLog)
+        </div>
+        <div class="item hidden">
+            <p>Number of items per page<span class="required">*</span></p>
+            @Html.EditorFor(m => m.Settings.PageSize)
+        </div>
+
+        <div class="question">
+            <p>Forced Published Pages<span class="required">*</span></p>
+            <small>The page will ignore validation</small>
+            <div class="question-answer checkbox-item">
+                <div>
+                    @Html.CheckBoxFor(m => m.Settings.ForcePublish, new {id = "check_1"})
+                    <label for="check_1" class="check">
+                        <span>Forced Published </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="language question hidden">
+            <p>List enable language<span class="required">*</span></p>
+            <small>Select language will be display</small>
+            <div class="question-answer checkbox-item">
+                <div>
+                    @foreach (var languageSetting in listSiteLanguages)
+                    {
+                        <input type="checkbox" value="@languageSetting.LanguageCode" @(languageSetting.IsEnable ? "checked" : "") id="@languageSetting.LanguageCode" name="@($"{nameof(Model.Settings)}.{nameof(Model.Settings.Languages)}")" />
+                        <label for="@languageSetting.LanguageCode" class="check">
+                            <span>@languageSetting.LanguageDisplayName (@languageSetting.LanguageCode)</span>
+                        </label>
+                    }
+                </div>
+            </div>
+        </div>
+        @{
+            var types = ServiceLocator.Current.GetInstance<IContentTypeRepository>().List()
+            .Where(m => typeof(PublicContentPage).IsAssignableFrom(m.ModelType))
+            .Where(m => PopulateWordCloudConstants.AllowTypes.Contains(m.ModelType)).ToList();
+
+            var migratedTypes = typeof(MetadataGeneratorMigratedDDSSetting).GetOrCreateStore()
+            .LoadAll<MetadataGeneratorMigratedDDSSetting>()
+            .FirstOrDefault()?.MigratedTypes ?? new List<int>();
+
+            var selectedTypes = Model.Settings.TypesForGeneratingJob ?? new List<int>();
+        }
+        <div class="language question">
+            <p>Types for generating</p>
+            <small>Select types to create word cloud</small>
+            <div class="question-answer checkbox-item">
+                <div>
+                    @foreach (var contentType in types)
+                    {
+                        var isGeneratedType = migratedTypes.Contains(contentType.ID);
+                        var isSelected = selectedTypes.Contains(contentType.ID);
+                        <input type="checkbox" value="@contentType.ID" @(isSelected ? "checked" : "") id="@contentType.ID" name="@($"{nameof(Model.Settings)}.{nameof(Model.Settings.TypesForGeneratingJob)}")" />
+                        <label for="@contentType.ID" class=@($"check {(isGeneratedType ? "generated-type" : "")}")>
+                            <span>@contentType.LocalizedName @(isGeneratedType ? "(migrated)" : "")</span>
+                        </label>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="">
+            <p>Specific root id to generate word cloud <span class="required">*</span></p>
+            <div class="episerver-pagetree-selfcontained">
+                <div id="contentTree" style="margin-top: 1em; min-height: 200px;"></div>
+            </div>
+            <input type="hidden" id="root-generating-id" name="@($"{nameof(Model.Settings)}.{nameof(Model.Settings.RootIdForGeneratingJob)}")" />
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+
+        @* <div class="question">
+        <p>Site To Run Job</p>
+        <div class="question-answer checkbox-item">
+        <div>
+        @{
+        var sites = ServiceLocator.Current.GetInstance<ISiteDefinitionRepository>().List().ToList();
+        var checkId = Model.Settings.SiteGuidForGeneratingJob == Guid.Empty ? sites.FirstOrDefault()?.Id : Model.Settings.SiteGuidForGeneratingJob;
+        }
+        <select name=@($"{nameof(Model.Settings)}.{nameof(Model.Settings.SiteGuidForGeneratingJob)}")>
+        @foreach (var siteDefinition in sites)
+        {
+        <option value="@(siteDefinition.Id)" @(siteDefinition.Id == checkId ? "selected" : "")>@siteDefinition.Name </option>
+        }
+        </select>
+        </div>
+        </div>
+        </div>*@
+        <div class="question">
+            <p>Should re-generating types</p>
+            <small>Forced Re-Generating Pages Of Types event if page types were generated before</small>
+            <div class="question-answer checkbox-item">
+                <div>
+                    @Html.CheckBoxFor(m => m.Settings.GenereateOldType, new {id = $"re-generate"})
+                    <label for="re-generate" class="check">
+                        <span>Forced Re-Generating Pages Of Types </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="question">
+            <p>Only generating Page doesn't have word cloud</p>
+            <small>When checked, only page that never generates or generated fail before will be generated</small>
+            <div class="question-answer checkbox-item">
+                <div>
+                    @Html.CheckBoxFor(m => m.Settings.OnlyGenerateNoWordCloudPage, new { id = $"only-generate-no-word-cloud-page" })
+                    <label for="only-generate-no-word-cloud-page" class="check">
+                        <span>Only generating Page doesn't have word cloud</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="item hidden">
+            <p>Time To Live</p>
+            <small> Time To For An Un Published Page Existed In Database (days)</small>
+            @Html.EditorFor(m => m.Settings.TimeToLiveOfPage)
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="question">
+            <p>Disable gadget word cloud </p>
+            <div class="question-answer checkbox-item">
+                <div>
+                    @Html.CheckBoxFor(m => m.Settings.DisablePlugin, new {id = $"disable-plugin"})
+                    <label for="disable-plugin" class="check">
+                        <span>Disable gadget word cloud </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="btn-block">
+            <button type="button" id="submit-trigger" class="btn btn-primary">Save settings</button>
+        </div>
+
+    </form>
+</div>
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close">x</span>
+        <div id="mapping-detail-template" style="display: none">
+            <div class="mapping-row detail-row">
+                <div class="mapping-col mapping-text">
+                    @*<label class="display">{{originText}}</label>*@
+                    <input class="edit origin" value="{{originText}}">
+                </div>
+                <div class="mapping-col mapping-text">
+                    @*<label class="display">{{replaceText}}</label>*@
+                    <input class="edit replacement" value="{{replaceText}}">
+                </div>
+                <div class="action mapping-col">
+                    @*  <img class="edit-item display" src="~/ClientResources/Scripts/widgets/Metadata/assets/edit.svg" />
+                    <img class="save-item edit" src="~/ClientResources/Scripts/widgets/Metadata/assets/save.svg" />*@
+                    <img class="remove-item" src="~/ClientResources/Scripts/widgets/Metadata/assets/remove.svg" />
+
+                </div>
+            </div>
+        </div>
+        <div class="mapping-area">
+            <div class="added-area">
+                <button class="btn-dark add-new-item common-button">+</button>
+            </div>
+            <div class="mapping-heading mapping-row">
+                <label class="heading mapping-col">Origin</label>
+                <label class="heading mapping-col">Replacement</label>
+                <label class="heading mapping-col action">Action</label>
+            </div>
+            <div class="mapping-detail-list">
+            </div>
+            <div class="action-area">
+                <button class="btn btn-primary btn-blue save action-button" type="button">Save</button>
+                <button class="btn btn-danger cancel action-button" type="button">Cancel</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="~/ClientResources/Scripts/widgets/Metadata/metadata-setting.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
+
+<script>
+    window.selectedNodes = @Html.Raw(JsonConvert.SerializeObject(generatingAncestorIds));
+</script>

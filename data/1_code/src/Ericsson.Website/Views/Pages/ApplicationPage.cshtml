@@ -1,0 +1,8 @@
+﻿@model PageViewModel<Ericsson.Core.Models.Pages.ApplicationPage>
+
+@if(ViewDataHelper.IsInEditMode() || Model.CurrentPage.ContentArea != null)
+{
+<div class="mt-0 mb-0 no-gap container-fluid">
+    @Html.PropertyFor(x => x.CurrentPage.ContentArea, new { CssClass = "contentarea row" })
+</div>
+}

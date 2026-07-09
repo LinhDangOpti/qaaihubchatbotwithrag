@@ -1,0 +1,12 @@
+@model Ericsson.Core.Models.Pages.SiteSettingsPage
+
+@if (Model.OldBrowserWarning != null && !string.IsNullOrEmpty(Model.OldBrowserWarning.ToString()))
+{
+    <!--Display a yellow warning banner if user is on a legacy browser-->
+    <div class="legacy-banner hidden">
+        <div class="legacy-banner__msg">@Html.PropertyFor(m => m.OldBrowserWarning)</div>
+        <div class="legacy-banner__atn"><a href="#" title="Close Warning"><i class="icon icon-cross"></i></a></div>
+    </div>
+
+    <script defer src="@Html.VersionResource("/static/js/browser-detection-manager.js")"></script>
+}

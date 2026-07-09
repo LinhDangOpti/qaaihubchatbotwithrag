@@ -1,0 +1,31 @@
+.header .header__top-item-logo.header__top-item--open {
+  background: none;
+}
+
+.skip-navigation {
+    display: none;
+    position: fixed;
+    top: -999rem;
+    left: 0;
+    z-index: 920;
+    padding: 0.5rem 1rem;
+    line-height: 1.25rem;
+    font-size: 1rem;
+    color: $blue;
+    background-color: #fff;
+    border: 0 !important;
+    border-radius: 0 0 3px 3px;
+
+    @include viewport(lg) {
+        display: block;
+    }
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:focus {
+        top: 3.5rem;
+        outline: none;
+    }
+}

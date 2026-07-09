@@ -1,0 +1,20 @@
+{
+    "name": "views",
+    "version": "1.0.0",
+    "description": "",
+    "main": "main.js",
+    "scripts": {
+        "watch": "cross-env NODE_ENV=development babel --watch react-src --out-dir ./scripts",
+        "build": "cross-env NODE_ENV=production babel react-src --out-dir ./scripts"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "@babel/cli": "^7.18.9",
+        "@babel/preset-react": "^7.18.6",
+        "cross-env": "^7.0.3",
+        "eslint": "^8.26.0",
+        "eslint-plugin-react": "^7.31.10"
+    }
+}

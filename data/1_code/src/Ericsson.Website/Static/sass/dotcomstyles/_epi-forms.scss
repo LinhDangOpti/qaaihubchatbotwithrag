@@ -1,0 +1,791 @@
+﻿.EPiServerForms{
+	color: var(--e-text-color);
+}
+
+button, input, select, textarea {
+	font-family: $font-family--hilda;
+}
+
+button, select {
+	text-transform: none;
+}
+
+input, button, select, optgroup, textarea {
+	margin: 0;
+}
+
+.error-block-div {
+	color: $red;
+}
+
+select.form-control:not([size]):not([multiple]) {
+	height: calc(2.25rem + 2px);
+}
+
+.form-control:not(select) {
+	display: block;
+	width: 100%;
+	padding: 0.375rem 0.75rem;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: var(--e-input-color);
+	background-color: var(--e-input-background-color);
+	background-clip: padding-box;
+	border: 1px solid var(--e-input-border-color);
+	border-radius: 0.25rem;
+	transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+	&:focus {
+		color: var(--e-input-color--focus);
+		background-color: var(--e-input-background-color--focus);
+		border-color: var(--e-input-border-color--focus);
+		outline: 0;
+		box-shadow: none;
+	}
+}
+
+.Form__MainBody {
+	.predefinedhiddenelementblock{
+		margin: 0 !important;
+		width: 0 !important;
+		height: 0 !important;
+		visibility: hidden;
+	}
+
+	.Form__Element {
+		& > .block{
+			margin-top: 0 !important;
+		}
+		
+		& > .block:has(.Form__Element.hide) {
+			display: none;
+		}
+		
+		.submitbuttonelementblock{
+			margin-top: 1rem !important;
+		}
+
+		button, input, select, textarea {
+			font-family: $font-family--hilda !important;
+			outline: 0;
+		}
+
+		button {
+			color: $white;
+			background-color: $button-blue;
+			border-color: $button-blue;
+			text-transform: none !important;
+		
+			&:hover {
+				background-color: $button-blue-hover;
+				border-color: $button-blue-hover;
+			}
+		}
+
+		select {
+			display: block;
+			width: 100%;
+			padding: .3rem;
+			color: var(--e-input-color);
+			background-color: var(--e-input-background-color);
+			border-color: var(--e-input-border-color);
+			text-transform: none !important;
+
+			&::placeholder{
+				color: var(--e-input-placeholder-color);
+			}
+			option:not(:first-of-type) {
+				background-color: #fff;
+				color: $black;
+			}
+			&:focus {
+				color: var(--e-input-color--focus);
+				background-color: var(--e-input-background-color--focus);
+				border: 1px solid var(--e-input-border-color--focus);
+				outline: 0;
+			}
+		}
+		input {
+			outline: 0;
+
+			&:focus {
+				border: 1px solid var(--e-input-border-color--focus) !important;
+			}
+			&[type=text],
+			&[type=number],
+			&[type=email],
+			&[type=password],
+			&[type=search],
+			&[type=tel],
+			&[type=url],
+			&[type=date],
+			&[type=month],
+			&[type=week],
+			&[type=time],
+			&[type=datetime-local]{
+				color: var(--e-input-color);
+				background-color: var(--e-input-background-color);
+				border: 1px solid var(--e-input-border-color);
+				&::placeholder{
+					color: var(--e-input-placeholder-color);
+				}
+				&:hover{
+					color: var(--e-input-color--hover);
+					background-color: var(--e-input-background-color--hover);
+					border: 1px solid var(--e-input-border-color--hover) !important;
+				}
+				&:focus {
+					color: var(--e-input-color--focus);
+					background-color: var(--e-input-background-color--focus);
+					border: 1px solid var(--e-input-border-color--focus) !important;
+				}
+			}
+			&[type=file],
+			&[type=files]{
+				color: var(--e-input-color);
+				background-color: var(--e-input-background-color);
+				border: 0 !important;
+				&:focus{
+					outline-offset: 1px;
+					outline: 1px solid var(--e-input-border-color--focus) !important;
+				}
+			}
+		}
+		
+		textarea{
+			display: block;
+			width: 100%;
+			color: var(--e-input-color);
+			background-color: var(--e-input-background-color);
+			border: 1px solid var(--e-input-border-color);
+			&::placeholder{
+				color: var(--e-input-placeholder-color);
+			}
+			&:hover{
+				color: var(--e-input-color--hover);
+				background-color: var(--e-input-background-color--hover);
+				border: 1px solid var(--e-input-border-color--hover) !important;
+			}
+			&:focus {
+				color: var(--e-input-color--focus);
+				background-color: var(--e-input-background-color--focus);
+				border: 1px solid var(--e-input-border-color--focus) !important;
+			}
+		}
+	}
+
+	.FormSelection {
+		position: relative;
+
+		select {
+			border-radius: 0;
+			background-color: transparent;
+			padding: 0.5rem 1rem 0.5rem 0.5rem !important;
+			line-height: 1.25rem;
+			box-shadow: none;
+			font-size: 1rem;
+			width: 100%;
+			appearance: none;
+			background-color: var(--e-input-background-color);
+			color: var(--e-input-color);
+			border: 1px solid var(--e-input-border-color);
+			background-repeat: no-repeat;
+			background-position: center right .5rem;
+			background-size: 1.25rem 1.25rem;
+			background-image: url('data:image/svg+xml, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%236a6a6a" d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" /></svg>' );
+			> option {
+				color: $grey1;
+				&[disabled],
+				&:disabled,
+				&::placeholder{
+					color: $greyText;
+				}
+			}
+			&[multiple]{
+				> option {
+					color: var(--e-input-color);
+					background-color: var(--e-input-background-color);
+				}
+				> option[disabled],
+				> option:disabled,
+				&::placeholder{
+					color: var(--e-input-placeholder-color);
+				}
+			}
+		}
+		.eds-select-wrapper{
+			.eds-select{
+				.current-options{
+					input,
+					&[type=button]{
+						color: var(--e-input-color);
+						background-color: var(--e-input-background-color);
+						border: 1px solid var(--e-input-border-color);
+						&::placeholder{
+							color: var(--e-input-color);
+						}
+					}
+				}
+			}
+		}
+		.options_container{
+			display: none;
+		}
+	}
+
+	.FormTextbox {
+		> label, input {
+			display: block;
+			width: 100%;
+		}
+
+		input[type=number] {
+			-webkit-box-sizing: border-box;
+			box-sizing: border-box;
+		}
+
+		> input {
+			padding: 0.5rem !important;
+			color: var(--e-input-color);
+			background-color: var(--e-input-background-color);
+			border-color: var(--e-input-border-color);
+			outline: 0;
+
+			&:hover{
+				color: var(--e-input-color--hover);
+				background-color: var(--e-input-background-color--hover);
+				border-color: var(--e-input-border-color--hover);
+			}
+
+			&:focus {
+				color: var(--e-input-color--focus);
+				background-color: var(--e-input-background-color--focus);
+				border-color: var(--e-input-border-color--focus);
+			}
+		}
+		& > textarea {
+			outline: 0;
+		}
+		.Form__Element__Caption{
+			display: block;
+		}
+
+		.FormTextbox__Input {
+			width: 100%;
+			border: 1px solid var(--e-input-border-color);
+			position: relative;
+		}
+	}
+	.FormSelection{
+		.eds-select-wrapper{
+			.options_container{
+				display: none !important;
+			}
+		}
+	}
+
+	.FormChoice {
+		margin-left: 1.8rem;
+
+		.Form__Element__Caption {
+			margin: 0 0 .5rem !important;
+			line-height: 1.25;
+		}
+
+		fieldset {
+			& > div{
+				display: flex;
+				align-items: flex-start;
+				margin-bottom: 0.5rem;
+			}
+			.FormChoice__Label {
+				margin: 0;
+				display: block;
+				line-height: 1.25rem;
+				cursor: pointer;
+				border: 1px solid transparent;
+				border: 0 !important;
+			}
+
+			.FormChoice__Input {
+				display: block;
+				margin: 0.0625rem 0.5rem 0 0;
+				background-color: #fff;
+				&:focus + .FormChoice__Label{
+					border: 0 !important;
+				}
+				&:focus-visible + .FormChoice__Label{
+					border: 0 !important;
+					outline: var(--e-input-border-color) auto 1px;
+				}
+			}
+		}
+		&.ValidationRequired{
+			fieldset{
+				label{
+					display: flex;
+					align-items: flex-start;
+				}
+			}
+		}
+	}
+
+	.FormFileUpload {
+		min-height: 1.5rem;
+
+		input[type="file"] {
+			width: 280px;
+			color: var(--e-input-color);
+		}
+
+		label {
+			display: inline-block;
+			vertical-align: top;
+			margin: 3px 3px 0 0;
+		}
+
+		.FormFileUpload__Input {
+			max-width: 80%;
+			vertical-align: top;
+		}
+	}
+
+	.FormRange{
+		&__Wrapper{
+			position: relative;
+			display: block !important;
+			width: 100% !important;
+		}
+		&__Slider{
+			&__Wrapper{
+				margin: 0 -10px !important;
+				align-items: center;
+			}
+			&__Button{
+				font-size: 0 !important;
+				background-color: $button-blue !important;
+				&:hover{
+					background-color: $button-blue-hover !important;
+				}
+				&__Disable{
+					background-color: map-get($colors, gray3) !important;
+					user-select: none;
+					&:hover{
+						background-color: map-get($colors, gray3) !important;
+					}
+				}
+				&:first-child,
+				&:last-child{
+					&:after{
+						display: inline-block;
+						vertical-align: top;
+						line-height: 32px;
+						content: "\e921";
+						font-family: "Ericsson Icons" !important;
+						font-size: 1rem;
+					}
+				}
+				&:first-child{
+					&:after{
+						content: "\e921";
+					}
+				}
+				&:last-child{
+					&:after{
+						content: "\e922";
+					}
+				}
+			}
+		}
+		&__Input{
+			&:focus{
+				outline: none !important;
+			}
+		}
+		&__Output{
+			&__Wrapper{
+				position: absolute !important;
+				top: -.25rem;
+				left: 50%;
+				transform: translateX(-50%);
+			}
+		}
+	}
+
+	.FormCaptcha{
+		.Form__Element__Caption{
+			display: block;
+		}
+		.FormCaptcha__Refresh{
+			display: block;
+			width: 100% !important;
+			max-width: 400px !important;
+			font-size: .75rem;
+			text-align: right;
+			border: 0 !important;
+			&:hover{
+				border: 0 !important;
+				text-decoration: underline !important;
+			}
+		}
+		.FormCaptcha__Image{
+			width: 100% !important;
+			max-width: 400px !important;
+			order: 3;
+		}
+		.FormCaptcha__Input{
+			display: block;
+			width: 100% !important;
+			max-width: 400px !important;
+
+		}
+		.Form__Element__ValidationError{
+			display: block;
+		}
+	}
+
+	.FormChoice--Image{
+		font-size: 0;
+		.fieldset{
+			margin: 0 -.25rem;
+		}
+		.Form__Element__Caption{
+			margin-left: .25rem !important;
+			margin-right: .25rem !important;
+			font-size: 1rem;
+			display: block;
+		}
+		&__Item{
+			display: inline-flex !important;
+			flex-wrap: wrap;
+			position: relative;
+			margin: 0 !important;
+			width: calc(50% - 1rem) !important;
+			max-width: 217px !important;
+			background-color: var(--e-input-background-color);
+			cursor: pointer;
+			margin: 0 .75rem 1rem .25rem  !important;
+			&:hover{
+				img{
+					opacity: .9;
+				}
+			}
+			img{
+				flex: 0 0 100%;
+				display: block;
+				width: calc(100% - .25rem);
+				height: calc(100% - 1.75rem);
+				position: absolute;
+				inset: 1.6125rem .125rem .125rem .125rem;
+				object-fit: cover;
+				background-color: var(--e-input-background-color) !important;
+				border: 0 !important;
+				z-index: 190;
+			}
+			.FormChoice--Image__Item__Caption{
+				display: block;
+				flex: 0 0 100%;
+				line-height: 1.25;
+				text-indent: 1.5rem;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				text-align: left;
+				font-size: 1rem;
+				color: var(--e-input-color) !important;
+				&:after {
+					margin-top: .25rem;
+					content: "";
+					display: block;
+					padding-bottom: 100%;
+					background-color: var(--e-input-background-color);
+				}
+				&:before{
+					content: "";
+					position: absolute;
+					inset: 1.5rem 0 0 0;
+					border: 1px solid var(--e-input-border-color) !important;
+				}
+			}
+			.FormChoice__Input{
+				&:focus ~ .FormChoice__Label{
+					outline: 1px solid map-get($colors, 'blue') !important;
+				}
+				&:checked ~ img{
+					border: 0;
+				}
+				&:checked ~ .FormChoice--Image__Item__Caption:before{
+					border: 1px solid var(--e-input-border-color--focus) !important;
+				}
+				&:not(.visually-hidden){
+					position: absolute;
+					top: 0.0625rem;
+					left: 0;
+				}
+				&.visually-hidden{
+					position: absolute;
+					visibility: hidden;
+					& ~ .FormChoice--Image__Item__Caption{
+						text-indent: 0;
+					}
+				}
+			}
+			
+		}
+	}
+
+	.js-delete-file {
+		display: inline;
+		position: relative;
+		margin-left: .75rem;
+		display: inline-block !important;
+
+		.pill {
+			width: 1.5rem;
+			height: 1.5rem;
+			padding: 0;
+			line-height: 1.5rem;
+			display: inline-block;
+			vertical-align: top;
+			margin: 0rem;
+			text-align: center;
+			border-radius: 0;
+			opacity: .25;
+			background-color: transparent !important;
+			color: var(--e-input-color);
+			border-color: transparent;
+			&:hover {
+				background-color: transparent;
+				color: var(--e-input-color--hover);
+				border-color: var(--e-input-border-color--hover);
+			}
+			&:focus-visible{
+				color: var(--e-input-color--focus);
+				border-color: var(--e-input-border-color--focus);
+				outline: none !important;
+			}
+			&.removable {
+				&:after {
+					margin-left: 0rem;
+					content: "\e9aa";
+				}
+			}
+		}
+	}
+
+	.FormSubmitButton, .FormResetButton {
+		display: inline-flex;
+		font-size: 1rem;
+		padding: 0.5rem 1rem;
+		align-items: center;
+		border-radius: 3px;
+		vertical-align: bottom;
+		line-height: 1.25rem;
+		cursor: pointer;
+		outline: none !important;
+	}
+	.FormSubmitButton{
+		color: var(--e-button-primary-color);
+		background-color: var(--e-button-primary-background-color);
+		border: 1px solid var(--e-button-primary-border-color);
+		&:focus-visible{
+			outline: var(--e-input-border-color--focus) auto 1px !important;
+		}
+		&:hover {
+			color: var(--e-button-primary-color--hover);
+			background-color: var(--e-button-primary-background-color--hover);
+			border: 1px solid var(--e-button-primary-border-color--hover);
+		}
+		&:active {
+			color: var(--e-button-primary-color--active);
+			background-color: var(--e-button-primary-background-color--active);
+			border: 1px solid var(--e-button-primary-border-color--active);
+		}
+	}
+	.FormResetButton{
+		color: var(--e-button-color);
+		background-color: var(--e-button-background-color);
+		border: 1px solid var(--e-button-border-color);
+		&:focus-visible{
+			outline: var(--e-input-border-color--focus) auto 1px !important;
+		}
+		&:hover {
+			color: var(--e-button-color--hover);
+			background-color: var(--e-button-background-color--hover);
+			border: 1px solid var(--e-button-border-color--hover);
+		}
+		&:active {
+			color: var(--e-button-color--active);
+			background-color: var(--e-button-background-color--active);
+			border: 1px solid var(--e-button-border-color--active);
+		}
+	}
+	.Form__NavigationBar{
+		display: flex;
+		align-items: center;
+		&__ProgressBar{
+			flex: 1 1 auto;
+			min-width: 0;
+			margin: 0 8px;
+			border-color: var(--e-button-border-color--focus) !important;
+			border-radius: 3px;
+			overflow: hidden;
+			&--Progress{
+				background-color: var(--e-button-border-color--focus) !important;
+			}
+		}
+		&__Action{
+			display: block;
+			height: auto !important;
+			width: auto !important;
+			background-image: none !important;
+			font-size: 1rem !important;
+			padding: .5rem 1rem !important;
+			align-items: center;
+			border-radius: 3px !important;
+			line-height: 1.25rem !important;
+			color: var(--e-button-color) !important;
+			background-color: var(--e-button-background-color) !important;
+			border: 1px solid var(--e-button-border-color) !important;
+			cursor: pointer;
+			&:not(:disabled):hover {
+				color: var(--e-button-color--hover);
+				background-color: var(--e-button-background-color--hover);
+				border: 1px solid var(--e-button-border-color--hover);
+			}
+			&:active {
+				color: var(--e-button-color--active);
+				background-color: var(--e-button-background-color--active);
+				border: 1px solid var(--e-button-border-color--active);
+			}
+		}
+	}
+}
+
+.EPiServerForms {
+	.Form__Element {
+		margin: 0 0 0 0 !important;
+		&.FormChoice--Image{
+			margin: 0 -.5rem !important;
+		}
+	}
+	.Form__Element{
+		.Form__Element__ValidationError{
+			color: $red1;
+		}
+	}
+
+	.Form__Status{
+		.Form__Warning__Message {
+			color: $red1;
+			background: $yellow1;
+		}
+		.Form__Status__Message.hide {
+			display: none;
+		}
+		.Form__Success__Message {
+			background-color: #85CCFF !important;
+		}
+	} 
+
+	.Form__MainBody {
+		.selectionelementblock, 
+		.textareaelementblock, 
+		.textboxelementblock,
+		.numberelementblock,
+		.urlelementblock {
+			margin-top: 0 !important;
+		}
+		.row{
+			margin: 0 -1rem !important;
+		}
+
+		.captchaelementblock {
+			.FormCaptcha {
+				> button {
+					background: none;
+					color: var(--e-text-color);
+					cursor: pointer;
+					text-decoration: none;
+					border-bottom: 1px solid transparent;
+					padding-left: 0;
+					padding-right: 0;
+
+
+					&:hover {
+						text-decoration: none;
+						border-bottom: 1px solid var(--e-input-border-color--focus);
+					}
+				}
+
+				> img {
+					margin-bottom: 0.5rem;
+				}
+			}
+		}
+	}
+
+	.ValidationFail {
+		color: inherit !important;
+		span {
+			color: var(--e-form-error-color) !important;
+		}
+	}
+	.ValidationRequired{
+		.Form__Element__Caption:after {
+			content: " *" !important;
+		}
+	} 
+}
+
+.no-gap{
+	.EPiServerForms {
+		.Form__MainBody {
+			.row{
+				margin: 0 !important;
+			}
+		}
+	}
+}
+
+.tooltip-container {
+	position: relative;
+	display: inline-block;
+	cursor: pointer;
+	border-bottom: 1px dotted;
+	&:hover {
+	  .tooltip-box {
+		visibility: visible;
+		opacity: 1;
+	  }
+	}
+  }
+  .tooltip-box {
+	position: absolute;
+	bottom: 100%;
+	left: 40%;
+	max-width: 40vw;
+	transform: translateX(-50%);
+	margin-bottom: 8px;
+	background-color: #333;
+	color: #fff;
+	padding: 6px 12px;
+	border-radius: 4px;
+	// white-space: nowrap;
+	font-size: 13px;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.2s ease-in-out;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+	z-index: 1000;
+	&::after {
+	  content: "";
+	  position: absolute;
+	  top: 100%;
+	  left: 50%;
+	  transform: translateX(-50%);
+	  border-width: 6px;
+	  border-style: solid;
+	  border-color: #333 transparent transparent transparent;
+	}
+  }

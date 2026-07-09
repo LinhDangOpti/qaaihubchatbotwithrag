@@ -1,0 +1,427 @@
+﻿@using EPiServer.Core
+@using EPiServer.Find.Helpers.Text
+@using EPiServer.Framework.Localization
+@using EPiServer.Web.Routing
+@using Ericsson.Core
+@using Ericsson.Core.Models.ViewModels.Pages.Marketplaces
+@using Ericsson.Core.Business.Constants
+
+@model MarketplaceProductPageViewModel
+@{
+    Html.RequireCss("marketplace");
+}
+
+@{
+    var hasEBizAccess = User.Identity.HasEBizAccess();
+    var signInUrl = ContentReference.IsNullOrEmpty(Model.DashboardPage)
+        ? "/"
+        : UrlResolver.Current.GetUrl(Model.DashboardPage);
+    var returnUrl = UrlResolver.Current.GetUrl(Model.CurrentPage);
+
+    var purchaseButtonText = string.IsNullOrEmpty(Model.SettingRepository.SiteSettings.MarketplacePurchaseButtonText) ? LocalizationService.Current.GetString("/marketplaceproductpage/purchasebuttontext") : Model.SettingRepository.SiteSettings.MarketplacePurchaseButtonText;
+
+    var hasContactEmail = !string.IsNullOrEmpty(Model.CurrentPage.QuoteEmail) || !string.IsNullOrEmpty(Model.CompanyInformation?.MainContactEmail);
+}
+
+<div class="container my-0">
+    <div class="mkpl-prd">
+        <div class="row">
+            <div class="xs-12 lg-9 mb-0">
+                <div class="mkpl-prd__hdr">
+                    <h1 class="h1">@Html.PropertyFor(x => x.CurrentPage.ProductName)</h1>
+                    <div class="mkpl-prd__stl">
+                        <span class="mp-stl-lbl">ID</span>
+                        <span class="mp-stl-val">
+                            <b>@Html.PropertyFor(x => x.CurrentPage.ProductId)</b>
+                        </span>
+                    </div>
+                    <div class="mkpl-prd__tag">
+                        @{
+                            RenderBadgeList(Model.Badges);
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mkpl-prd__desc">
+        <div class="row">
+            <div class="xs-12 md-6 lg-4 my-xs-0 my-md-0">
+                @if (Model.CurrentPage.Thumbnail != null)
+                {
+                    <div class="mp-desc-img">
+                        @{
+                            @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkup(Model.CurrentPage.Thumbnail.ToString(), Model.CurrentPage.ProductId, Model.CurrentPage.ProductName, Global.ResponsiveImageTypes.Wide50))
+                        }
+                    </div>
+                }
+                else if (Model.SettingRepository.SiteSettings.MarketplaceProductImageFallback != null)
+                {
+                    <div class="product-img">
+                        @Html.ResponsiveImage(Model.SettingRepository.SiteSettings.MarketplaceProductImageFallback, Global.ResponsiveImageTypes.Wide50, true)
+                    </div>
+                }
+
+            </div>
+            <div class="xs-12 md-6 lg-6">
+                <div class="mp-desc-cxt">
+                    @if (Model.CurrentPage.DescriptionHtml != null)
+                    {
+                        @await Html.PartialAsync("PagePartials/TruncatedProductDesc", Model.CurrentPage)
+                    }
+                    @if (!string.IsNullOrEmpty(Model.CurrentPage.DataSheet))
+                    {
+                        <p>
+                            @Html.Translate("/marketplaceproductpage/refertodatasheet") <a href="@Model.CurrentPage.DataSheet" target="_blank">@Html.Translate("/marketplaceproductpage/productdatasheet")</a>
+                        </p>
+                    }
+                </div>
+                <div class="mp-desc-rq">
+                    @if (Model.CompanyInformation != null && !string.IsNullOrEmpty(Model.CurrentPage.GetPurchasePageUrl()))
+                    {
+                        if (hasContactEmail)
+                        {
+                            <a class="btn mkpl-request-quote-btn modal__open" href="#"
+                               data-modal="Modal-RequestQuote"
+                               data-productname="@Model.CurrentPage.ProductName"
+                               data-productid="@Model.CurrentPage.ProductId"
+                               data-location="Product page"
+                               data-url="@UrlResolver.Current.GetUrl(Model.CurrentPage)"
+                               data-requesturl="@Url.Action("RequestQuote", "MarketplaceProductPage")">
+                                @Html.Translate("/marketplaceproductpage/requestquote")
+                            </a>
+                        }
+
+
+                        <a href="@Model.CurrentPage.PurchasesPageUrl" class="btn primary mkpl-buy-now-btn" target="_blank"
+                           data-productid="@Model.CurrentPage.ProductId"
+                           data-location="Product page"
+                           data-url="@UrlResolver.Current.GetUrl(Model.CurrentPage)">
+                            @purchaseButtonText
+                        </a>
+                    }
+                    else
+                    {
+                        if (Model.CompanyInformation != null && hasContactEmail)
+                        {
+                            <a class="btn primary mkpl-request-quote-btn modal__open" href="#"
+                               data-modal="Modal-RequestQuote"
+                               data-productname="@Model.CurrentPage.ProductName" data-productid="@Model.CurrentPage.ProductId" data-location="Product page"
+                               data-url="@UrlResolver.Current.GetUrl(Model.CurrentPage)">
+                                @Html.Translate("/marketplaceproductpage/requestquote")
+                            </a>
+                        }
+
+                        if (!string.IsNullOrEmpty(Model.CurrentPage.GetPurchasePageUrl()))
+                        {
+                            <a href="@Model.CurrentPage.PurchasesPageUrl" class="btn primary" target="_blank"
+                               data-productid="@Model.CurrentPage.ProductId"
+                               data-location="Product page"
+                               data-url="@UrlResolver.Current.GetUrl(Model.CurrentPage)">
+                                @purchaseButtonText
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mkpl-prd__cnt">
+        <div class="mkpl-prd__tabs tabs" id="tabs">
+            <span class="selected tab-title" data-tab="first">@Html.Translate("/marketplaceproductpage/productfeatures")</span>
+            @if (Model.CompanyInformation != null)
+            {
+                <span class="tab-title" data-tab="second">@Html.Translate("/marketplaceproductpage/companyinformation")</span>
+            }
+            @if (Model.CurrentPage.AdditionalInformation != null && !Model.CurrentPage.AdditionalInformation.IsEmpty)
+            {
+                <span class="tab-title" data-tab="third">@Html.Translate("/marketplaceproductpage/additionalinformation")</span>
+            }
+        </div>
+        <div class="tab-body selected" id="first">
+            <div class="mkpl-prd__stn">
+                <div class="row">
+                    @foreach (var column in Model.ProductFeatureColumns)
+                    {
+                        <div class="xs-12 lg-4">
+                            @foreach (var feature in column)
+                            {
+                                RenderProductFeature(feature.Key, feature.Value);
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        @if (Model.CompanyInformation != null)
+        {
+            <div class="tab-body" id="second">
+                <div class="mkpl-prd__stn">
+                    <div class="row">
+                        <div class="xs-12 md-6">
+                            @if (Model.CompanyInformation.Url != null)
+                            {
+                                <h3 style="cursor: pointer" class="mp-stn-tle">
+                                    <a href="@Model.CompanyInformation.Url">@Model.CompanyInformation.Name</a>
+                                </h3>
+                            }
+                            else
+                            {
+                                <h3 class="mp-stn-tle">@Model.CompanyInformation.Name</h3>
+                            }
+                            <div class="mp-stn-cnt">
+                                <p>@Model.CompanyInformation.Statement</p>
+                            </div>
+                        </div>
+                        <div class="xs-12 md-6 lg-3-3">
+                            <div class="image-in-block">
+                                <a href="@Model.CompanyInformation.Url">
+                                    @if (!string.IsNullOrEmpty(Model.CompanyInformation.Logo))
+                                    {
+                                        @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkup(Model.CompanyInformation.Logo, Model.CompanyInformation.Name + " logotype", Html.Translate("/marketplaceproductpage/visitpartnerpage").ToString()))
+                                    }
+                                    else if (Model.SettingRepository.SiteSettings.MarketplaceCompanyImageFallback != null)
+                                    {
+                                        @Html.ResponsiveImage(Model.SettingRepository.SiteSettings.MarketplaceCompanyImageFallback, Global.ResponsiveImageTypes.Wide50, true, "", Html.Translate("/marketplaceproductpage/visitpartnerpage").ToString())
+                                    }
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.CurrentPage.AdditionalInformation != null && !Model.CurrentPage.AdditionalInformation.IsEmpty)
+        {
+            <div class="tab-body" id="third">
+                <div class="mkpl-prd__stn">
+                    <div class="row">
+                        <div class="xs-12 lg-6">
+                            <h3 class="mp-stn-tle">@Html.Translate("/marketplaceproductpage/additionalproductinformation")</h3>
+                            @if (hasEBizAccess)
+                            {
+                                <div class="mp-stn-cnt">
+                                    @Html.PropertyFor(t => t.CurrentPage.AdditionalInformation)
+                                </div>
+
+                                if (Model.CompanyInformation != null && !string.IsNullOrEmpty(Model.CompanyInformation.Name))
+                                {
+                                    if (!string.IsNullOrWhiteSpace(Model.CompanyInformation.MainContactEmail) ||
+                                        !string.IsNullOrWhiteSpace(Model.CompanyInformation.MarketingContactEmail))
+                                    {
+                                        <h4 class="mp-stn-tle">@Html.Translate("/marketplaceproductpage/contactdetails")</h4>
+
+                                        if (!string.IsNullOrWhiteSpace(Model.CompanyInformation.MainContact))
+                                        {
+                                            <h5>@Model.CompanyInformation.MainContact</h5>
+                                        }
+
+                                        if (!string.IsNullOrWhiteSpace(Model.CompanyInformation.MainContactEmail))
+                                        {
+                                            <p>
+                                                <a href="mailto:@Model.CompanyInformation.MainContactEmail">@Model.CompanyInformation.MainContactEmail</a>
+                                            </p>
+                                        }
+
+                                        if (!string.IsNullOrWhiteSpace(Model.CompanyInformation.MarketingContact))
+                                        {
+                                            <h5>@Model.CompanyInformation.MarketingContact</h5>
+                                        }
+
+                                        if (!string.IsNullOrWhiteSpace(Model.CompanyInformation.MarketingContactEmail))
+                                        {
+                                            <p>
+                                                <a href="mailto:@Model.CompanyInformation.MarketingContactEmail">@Model.CompanyInformation.MarketingContactEmail</a>
+                                            </p>
+                                        }
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <div class="mp-stn-cnt">
+                                    <p>@Html.Translate("/marketplaceproductpage/loginrequiredmessage")</p>
+                                </div>
+                                <div class="mp-stn-form">
+                                    <div class="form-group">
+                                        <a class="btn" href="@signInUrl?@Global.ListingQueryStrings.ReturnUrl=@returnUrl">@Html.Translate("/marketplaceproductpage/login")</a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@{
+    void RenderProductFeature(string featureName, HashSet<string> featureValues)
+    {
+        var feature = Model.MarketplaceFeatureConfigurations.FirstOrDefault(i => i.Name.Equals(featureName, StringComparison.OrdinalIgnoreCase));
+
+        var featureDisplayName = feature != null && !string.IsNullOrEmpty(feature.DisplayName) ? feature.DisplayName : feature.Name;
+
+        //make “Product information” in the product detail page honor the sort order of “product category”
+        if (featureName.Equals(MarketplaceConstant.ProductCategoryName))
+        {
+            RenderProductInformation();
+        }
+        else
+        {
+            <div class="mp-fet-sgl">
+                <h4 class="mp-fet-sgl__tle h4">@featureDisplayName</h4>
+                <ul class="mp-fet-sgl__lst">
+                    @foreach (string featureValue in featureValues)
+                    {
+                        <li>@featureValue</li>
+                    }
+                </ul>
+            </div>
+        }
+    }
+
+    void RenderSimilarProductItem(MarketplaceSimilarProductViewModel vm)
+    {
+        <div class="xs-12 md-6 lg-4">
+            <div class="card-prd">
+                <div class="card-prd__wrap">
+                    <div class="wrap-top">
+                        <div class="card-prd__mda">
+                            <a href="@vm.Url">
+                                @if (vm.Thumbnail != null)
+                                {
+                                    @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkupProductPage(vm.Thumbnail.ToString(), vm.ProductName))
+                                }
+                                else
+                                {
+                                    @Html.ResponsiveImage(Model.SettingRepository.SiteSettings.MarketplaceProductImageFallback, Global.ResponsiveImageTypes.Wide50, true, "", vm.ProductName, vm.ProductName)
+                                }
+                            </a>
+                        </div>
+                        <div class="card-prd__cnt">
+                            <h4 class="card-prd__tle h4">
+                                <a href="@vm.Url">@vm.Heading</a>
+                            </h4>
+                            <div class="card-prd__stl">@vm.ProductName</div>
+                            <div class="card-prd__inf">
+                                @{
+                                    RenderBadgeList(vm.Badges);
+                                }
+                            </div>
+                            <div class="card-prd__dcr">
+                                @Html.Raw(vm.Description)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wrap-btm">
+                        <div class="card-prd__btm">
+                            <div class="cp-btm-img">
+                                @if (vm.CompanyLogo != null)
+                                {
+                                    @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkupProductPage(vm.CompanyLogo.ToString(), vm.CompanyName))
+                                }
+                                else
+                                {
+                                    @Html.ResponsiveImage(Model.SettingRepository.SiteSettings.MarketplaceCompanyImageFallback, Global.ResponsiveImageTypes.Wide50, true, "", vm.ProductName, vm.ProductName)
+                                }
+                            </div>
+                            <div class="cp-btm-btn">
+                                <a href="#" class="btn mkpl-request-quote-btn modal__open" data-productname="@vm.ProductName" data-productid="@vm.ProductId">@Html.Translate("/marketplaceproductpage/requestquote")</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    void RenderBadgeList(IEnumerable<BadgeViewModel> badges)
+    {
+        <div class="pills marketplace-badge-list">
+            @foreach (BadgeViewModel badge in badges)
+            {
+                if (badge.Icon != null)
+                {
+                    <span class="pill" title="@badge.Tooltip">
+                        <img src="@badge.Icon" alt="@badge.AltText" class="icon marketplace-badge-list__marketplace-badge-image"/>@badge.Name
+                    </span>
+                }
+                else
+                {
+                    <span class="pill" title="@badge.Tooltip">
+                        <i class="icon icon-bookmark-solid"></i>@badge.Name
+                    </span>
+                }
+            }
+        </div>
+    }
+
+    void RenderProductInformation()
+    {
+        if (Model.CurrentPage.ProductInformation != null && Model.CurrentPage.ProductInformation.Any())
+        {
+            <div class="mp-fet-sgl">
+                <h4 class="mp-fet-sgl__tle h4">@Html.Translate("/marketplaceproductpage/productinformation")</h4>
+                <ul class="mp-fet-sgl__lst">
+                    @foreach (var item in Model.CurrentPage.ProductInformation)
+                    {
+                        var itemName = @item.Name;
+
+                        if (itemName.Equals(MarketplaceConstant.ProductCategoryName))
+                        {
+                            var productCategoryConfig = Model.MarketplaceFeatureConfigurations.FirstOrDefault(i => i.Name.Equals(MarketplaceConstant.ProductCategoryName));
+
+                            if (productCategoryConfig != null && !string.IsNullOrEmpty(productCategoryConfig.DisplayName))
+                            {
+                                itemName = productCategoryConfig.DisplayName;
+                            }
+                        }
+                        else if (itemName.Equals(MarketplaceConstant.ProductTypeName))
+                        {
+                            var productTypeConfig = Model.MarketplaceFeatureConfigurations.FirstOrDefault(i => i.Name.Equals(MarketplaceConstant.ProductTypeName));
+
+                            if (productTypeConfig != null && !string.IsNullOrEmpty(productTypeConfig.DisplayName))
+                            {
+                                itemName = productTypeConfig.DisplayName;
+                            }
+                        }
+
+                        <li class="fet-row">
+                            <div>@itemName</div>
+                            <div>@item.Value.Fallback("-")</div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    }
+}
+
+@await Html.PartialAsync("PagePartials/_MarketplaceRequestQuoteModal")
+
+<script type="text/javascript">
+
+    document.addEventListener("DOMContentLoaded", function (event) {
+
+        const buyNowButtonList = document.getElementsByClassName('mkpl-buy-now-btn');
+
+        if (buyNowButtonList && buyNowButtonList.length > 0) {
+            buyNowButtonList[0].onclick = function () {
+
+                if (window.google_tag_manager) {
+
+                    window['dataLayer'].push({
+                        'event': 'buyDirect',
+                        'productId': this.getAttribute("data-productid"),
+                        'productURL': location.protocol + '//' + location.host + this.getAttribute("data-url"),
+                        'requestLocation': this.getAttribute("data-location")
+                    });
+                }
+            };
+        }
+    });
+
+</script>

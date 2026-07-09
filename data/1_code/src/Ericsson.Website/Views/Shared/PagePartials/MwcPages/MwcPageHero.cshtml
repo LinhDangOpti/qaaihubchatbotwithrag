@@ -1,0 +1,58 @@
+@model Ericsson.Core.Models.ViewModels.Pages.MwcPages.MwcPageHeroModel
+
+@{
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+<div class="mwc-hero small">
+    <div class="mwc-hero__cnt">
+        <div class="container mt-5 mb-5">
+            <div class="mwc-hero__txt">
+                @if (Model.EyebrowHeading.IsNotNullOrWhiteSpace())
+                {
+                    <h4 class="mwc-hero__stl">@Html.PropertyFor(m => m.EyebrowHeading)</h4>
+                }
+                
+                @if (Model.Heading is {IsEmpty: false})
+                {
+                    <h1>@Html.PropertyFor(m => m.Heading)</h1>
+                }
+
+
+                @if (Model.Preamble.IsNotNullOrWhiteSpace())
+                {
+                    <div class="mwc-hero__exc h4">@Html.PropertyFor(m => m.Preamble)</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-0">
+    <div class="row">
+        <div class="xs-12">
+            @await Html.PartialAsync("PagePartials/Breadcrumbs", Model.BreadcrumbLinks)
+        </div>
+    </div>
+</div>
+
+@if (Model.OtherLanguages.Count > 1)
+{
+    <div class="container mt-3 mb-0">
+        <div class="row">
+            <div class="xs-12 lg-6">
+                @await Html.PartialAsync("PagePartials/OtherLanguages", Model.OtherLanguages)
+            </div>
+        </div>
+    </div>
+}
+
+@if (isInEditMode || Model.SubMenuArea?.FilteredItems?.Any() == true)
+{
+    <div class="container submenu-container my-0">
+        @Html.PropertyFor(m => m.SubMenuArea, new
+        {
+            CssClass = "contentarea row"
+        })
+    </div>
+}

@@ -1,0 +1,28 @@
+@using Ericsson.Core.Models.Properties.PropertyLists.EtrReportPage
+@model IList<Reference>
+
+<div class="etr-references">
+    <h2>@Html.TranslateFallback("/etrReportPage/references", "References")</h2>
+
+    <div class="list-se-refs">
+        <div class="item-se-row">
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                <div class="item-se-ref">
+                    <div class="item-se-ref__num">@(i + 1)</div>
+                    <div class="item-se-ref__tle">
+                        @if (item.ReferenceLink != null)
+                        {
+                            <a href="@Url.ContentUrl(item.ReferenceLink)">@item.ReferenceText</a>
+                        }
+                        else
+                        {
+                            @item.ReferenceText
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

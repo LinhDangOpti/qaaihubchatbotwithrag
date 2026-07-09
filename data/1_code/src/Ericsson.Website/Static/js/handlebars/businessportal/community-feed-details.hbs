@@ -1,0 +1,17 @@
+{{#if this.Documents}}
+
+{{#each this.Documents as |doc|}}
+<div class="item-detail">
+    <p>
+        <a href="{{doc.LinkingUrl}}" target="_blank" rel="noopener">
+            {{doc.DocTitle}}
+        </a>
+    </p>
+    <div class="small">Edited {{EditedOnText}}</div>
+</div>
+{{/each}}
+
+{{else}}
+<p>No documents found for user.</p>
+
+{{/if}}

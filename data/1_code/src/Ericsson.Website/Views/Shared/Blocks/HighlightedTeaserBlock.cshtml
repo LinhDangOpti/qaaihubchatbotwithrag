@@ -1,0 +1,39 @@
+﻿@model Ericsson.Core.Models.Blocks.HighlightedTeaserBlock
+
+@{
+    Html.RequireCss("highlighted-teaser-block").AtFooter();
+    var textArr = string.IsNullOrEmpty(Model.Text) ? new string[0] : Model.Text.Split('\n');
+}
+
+<div class="row block-cta">
+    <div class="xs-12 md-6">
+        @if(!string.IsNullOrEmpty(Model.Headline)) {
+            <div class="h1">@Model.Headline</div>
+        }
+    </div>
+
+    <div class="xs-12 md-6">
+        @if (textArr.Any())
+        {
+            <p class="block-cta__subtitle">
+                @for (int i = 0; i < textArr.Length; i++)
+                {
+                    @textArr[i]
+                    if (i + 1 < textArr.Length)
+                    {
+                        @Html.Raw("<br/>")
+                    }
+                }
+            </p>
+        }
+        @if (Model.Link != null && !string.IsNullOrEmpty(Model.LinkText))
+        {
+            <p class="linkp">
+                <a class="btn primary"
+                   href="@Url.ContentUrl(Model.Link)"
+                   title="@Model.LinkText"
+                   @(Model.Link.IsMediaData() ? "target=_blank rel=noopener" : "")>@Model.LinkText</a>
+            </p>
+        }
+    </div>
+</div>

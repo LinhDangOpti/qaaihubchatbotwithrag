@@ -1,0 +1,2062 @@
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[6].rules[0].oneOf[0].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[6].rules[0].oneOf[0].use[2]!./node_modules/resolve-url-loader/index.js??ruleSet[1].rules[6].rules[1].use[0]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[6].rules[1].use[1]!./src/eds-chart.scss?ngGlobalStyle ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.chart-legend {
+  padding: 0 0.25rem;
+}
+.chart-legend .pill {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  height: 30px;
+  margin: 0 8px 8px 0;
+  padding: 4px 12px;
+  line-height: 20px;
+  font-size: 1rem;
+  color: #0c0c0c;
+  border-color: 0;
+  border-radius: 1rem;
+  border: 1px solid #242424;
+  text-decoration: none !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  cursor: pointer;
+}
+@media only screen and (max-width: 74.99em) {
+  .chart-legend .pill:hover {
+    color: #fff;
+    background-color: #242424;
+    border: 1px solid #242424;
+  }
+}
+@media only screen and (min-width: 75em) {
+  .chart-legend .pill:hover {
+    color: #0c0c0c;
+    background-color: #e0e0e0;
+    border: 1px solid #6a6a6a;
+  }
+}
+.chart-legend .pill:active {
+  cursor: pointer;
+  color: #fff;
+  background-color: #242424;
+  border-color: #242424;
+  outline: none;
+}
+.chart-legend .pill:focus {
+  outline: none;
+}
+.chart-legend .pill:focus-visible {
+  outline: #242424 dotted 1px;
+  outline-offset: 2px;
+}
+.chart-legend .pill .icon {
+  flex: 0 0 auto;
+  font-family: var(--font-icon);
+  font-size: 14px;
+  margin-right: 4px;
+}
+.chart-legend .pill span {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chart-legend .pill.toggle {
+  -webkit-user-select: none;
+          user-select: none;
+}
+.chart-legend .pill.toggle.unselected {
+  color: #6a6a6a;
+  background-color: #fff;
+  border: 1px dashed #6a6a6a;
+}
+.chart-legend .pill.toggle.unselected .icon {
+  opacity: 0.5;
+}
+.chart-legend .pill.toggle.unselected:hover {
+  color: #6a6a6a;
+  background-color: #fff;
+  border: 1px dashed #6a6a6a;
+}
+.chart-legend .pill.toggle.unselected:active {
+  cursor: pointer;
+  color: #fff;
+  background-color: #242424;
+  border-color: #242424;
+}
+.chart-legend .pill.unselected {
+  background-color: transparent;
+}
+.chart-legend .pill.unselected:focus {
+  border-color: #005499;
+}
+.chart-legend .pill:empty {
+  display: none;
+}
+.chart-legend .pill i.color-data-1,
+.chart-legend .pill i .color-data-1 {
+  color: var(--categorical1);
+}
+.chart-legend .pill i.color-data-2,
+.chart-legend .pill i .color-data-2 {
+  color: var(--categorical2);
+}
+.chart-legend .pill i.color-data-3,
+.chart-legend .pill i .color-data-3 {
+  color: var(--categorical3);
+}
+.chart-legend .pill i.color-data-4,
+.chart-legend .pill i .color-data-4 {
+  color: var(--categorical4);
+}
+.chart-legend .pill i.color-data-5,
+.chart-legend .pill i .color-data-5 {
+  color: var(--categorical5);
+}
+.chart-legend .pill i.color-data-6,
+.chart-legend .pill i .color-data-6 {
+  color: var(--categorical6);
+}
+.chart-legend .pill i.color-data-7,
+.chart-legend .pill i .color-data-7 {
+  color: var(--categorical7);
+}
+.chart-legend .pill i.color-data-8,
+.chart-legend .pill i .color-data-8 {
+  color: var(--categorical8);
+}
+.chart-legend .pill i.color-data-9,
+.chart-legend .pill i .color-data-9 {
+  color: var(--categorical9);
+}
+.chart-legend .pill i.color-data-10,
+.chart-legend .pill i .color-data-10 {
+  color: var(--categorical10);
+}
+.chart-legend .pill i.color-data-11,
+.chart-legend .pill i .color-data-11 {
+  color: var(--categorical11);
+}
+.chart-legend .pill i.color-data-12,
+.chart-legend .pill i .color-data-12 {
+  color: var(--categorical12);
+}
+.chart-legend .pill i.color-data-13,
+.chart-legend .pill i .color-data-13 {
+  color: var(--categorical13);
+}
+.chart-legend .pill i.color-data-14,
+.chart-legend .pill i .color-data-14 {
+  color: var(--categorical14);
+}
+.chart-legend .pill i.color-data-15,
+.chart-legend .pill i .color-data-15 {
+  color: var(--categorical15);
+}
+.chart-legend .pill i.color-data-16,
+.chart-legend .pill i .color-data-16 {
+  color: var(--categorical16);
+}
+.chart-legend .pill i.color-data-17,
+.chart-legend .pill i .color-data-17 {
+  color: var(--categorical17);
+}
+.chart-legend .pill i.color-data-18,
+.chart-legend .pill i .color-data-18 {
+  color: var(--categorical18);
+}
+.chart-legend .pill i.color-data-19,
+.chart-legend .pill i .color-data-19 {
+  color: var(--categorical19);
+}
+.chart-legend .pill i.color-data-20,
+.chart-legend .pill i .color-data-20 {
+  color: var(--categorical20);
+}
+@media only screen and (max-width: 74.99em) {
+  .chart-legend .pills-default .pill:hover {
+    color: #0c0c0c;
+    background-color: #fff;
+    border: 1px solid #242424;
+  }
+}
+
+.chart-tooltip {
+  position: fixed;
+  background-color: #e0e0e0;
+  border: 1px solid #d5d5d5;
+  box-shadow: 0 2px 4px 0 rgba(12, 12, 12, 0.2);
+  padding: 5px 5px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  line-height: 1.375;
+  font-size: 14px;
+  min-width: 120px;
+  max-width: 85vw;
+  z-index: 9002;
+  overflow: hidden;
+}
+@media (min-width: 480px) {
+  .chart-tooltip {
+    min-width: 150px;
+    max-width: 380px;
+  }
+}
+.chart-tooltip.visible {
+  opacity: 1;
+}
+.chart-tooltip.hide-empty-common {
+  opacity: 0 !important;
+}
+.chart-tooltip table.content {
+  border-spacing: 0;
+  max-width: 100%;
+}
+.chart-tooltip table.content .line .right-align {
+  word-break: keep-all;
+  font-size: 13px;
+}
+.chart-tooltip table.content .tt-row .right-align {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.chart-tooltip i {
+  font-size: 6px;
+  padding-right: 5px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
+.chart-tooltip i.small {
+  font-size: 6px;
+}
+.chart-tooltip i.medium {
+  font-size: 9px;
+}
+.chart-tooltip i.large {
+  font-size: 12px;
+}
+.chart-tooltip i.color-data-1,
+.chart-tooltip i .color-data-1 {
+  color: var(--categorical1);
+}
+.chart-tooltip i.color-data-2,
+.chart-tooltip i .color-data-2 {
+  color: var(--categorical2);
+}
+.chart-tooltip i.color-data-3,
+.chart-tooltip i .color-data-3 {
+  color: var(--categorical3);
+}
+.chart-tooltip i.color-data-4,
+.chart-tooltip i .color-data-4 {
+  color: var(--categorical4);
+}
+.chart-tooltip i.color-data-5,
+.chart-tooltip i .color-data-5 {
+  color: var(--categorical5);
+}
+.chart-tooltip i.color-data-6,
+.chart-tooltip i .color-data-6 {
+  color: var(--categorical6);
+}
+.chart-tooltip i.color-data-7,
+.chart-tooltip i .color-data-7 {
+  color: var(--categorical7);
+}
+.chart-tooltip i.color-data-8,
+.chart-tooltip i .color-data-8 {
+  color: var(--categorical8);
+}
+.chart-tooltip i.color-data-9,
+.chart-tooltip i .color-data-9 {
+  color: var(--categorical9);
+}
+.chart-tooltip i.color-data-10,
+.chart-tooltip i .color-data-10 {
+  color: var(--categorical10);
+}
+.chart-tooltip i.color-data-11,
+.chart-tooltip i .color-data-11 {
+  color: var(--categorical11);
+}
+.chart-tooltip i.color-data-12,
+.chart-tooltip i .color-data-12 {
+  color: var(--categorical12);
+}
+.chart-tooltip i.color-data-13,
+.chart-tooltip i .color-data-13 {
+  color: var(--categorical13);
+}
+.chart-tooltip i.color-data-14,
+.chart-tooltip i .color-data-14 {
+  color: var(--categorical14);
+}
+.chart-tooltip i.color-data-15,
+.chart-tooltip i .color-data-15 {
+  color: var(--categorical15);
+}
+.chart-tooltip i.color-data-16,
+.chart-tooltip i .color-data-16 {
+  color: var(--categorical16);
+}
+.chart-tooltip i.color-data-17,
+.chart-tooltip i .color-data-17 {
+  color: var(--categorical17);
+}
+.chart-tooltip i.color-data-18,
+.chart-tooltip i .color-data-18 {
+  color: var(--categorical18);
+}
+.chart-tooltip i.color-data-19,
+.chart-tooltip i .color-data-19 {
+  color: var(--categorical19);
+}
+.chart-tooltip i.color-data-20,
+.chart-tooltip i .color-data-20 {
+  color: var(--categorical20);
+}
+.chart-tooltip th {
+  font-size: 14px;
+  font-weight: 400;
+  padding-bottom: 5px;
+}
+.chart-tooltip tr td {
+  max-width: 180px;
+  padding: 3px 5px;
+}
+.chart-tooltip tr td:first-child {
+  min-width: 96px;
+}
+.chart-tooltip tr td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.chart-tooltip tr td.bold {
+  font-size: 14px;
+  font-weight: 700;
+}
+.chart-tooltip tr.line td {
+  font-size: 14px;
+  padding: 5px;
+  border-bottom: 1px solid #878787;
+}
+.chart-tooltip tr.line td:not(:first-child) {
+  text-align: right;
+}
+.chart-tooltip tr.line + tr td {
+  padding-top: 10px;
+}
+.chart-tooltip .content .common, .chart-tooltip .content .item,
+.chart-tooltip .content .summary-item, .chart-tooltip .content .title {
+  margin: 5px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 20px;
+}
+.chart-tooltip .content .title {
+  border-bottom: 1px solid #878787;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+.chart-tooltip .content .title .unit-title {
+  padding-right: 37px;
+}
+.chart-tooltip .content .item.empty,
+.chart-tooltip .content .summary-item.empty {
+  margin: 0;
+  display: none;
+}
+.chart-tooltip .content .item i,
+.chart-tooltip .content .summary-item i {
+  font-size: 6px;
+  padding-right: 5px;
+}
+.chart-tooltip .content .item i.small,
+.chart-tooltip .content .summary-item i.small {
+  font-size: 6px;
+}
+.chart-tooltip .content .item i.medium,
+.chart-tooltip .content .summary-item i.medium {
+  font-size: 9px;
+}
+.chart-tooltip .content .item i.large,
+.chart-tooltip .content .summary-item i.large {
+  font-size: 12px;
+}
+.chart-tooltip .content .item i.color-data-1,
+.chart-tooltip .content .item i .color-data-1,
+.chart-tooltip .content .summary-item i.color-data-1,
+.chart-tooltip .content .summary-item i .color-data-1 {
+  color: var(--categorical1);
+}
+.chart-tooltip .content .item i.color-data-2,
+.chart-tooltip .content .item i .color-data-2,
+.chart-tooltip .content .summary-item i.color-data-2,
+.chart-tooltip .content .summary-item i .color-data-2 {
+  color: var(--categorical2);
+}
+.chart-tooltip .content .item i.color-data-3,
+.chart-tooltip .content .item i .color-data-3,
+.chart-tooltip .content .summary-item i.color-data-3,
+.chart-tooltip .content .summary-item i .color-data-3 {
+  color: var(--categorical3);
+}
+.chart-tooltip .content .item i.color-data-4,
+.chart-tooltip .content .item i .color-data-4,
+.chart-tooltip .content .summary-item i.color-data-4,
+.chart-tooltip .content .summary-item i .color-data-4 {
+  color: var(--categorical4);
+}
+.chart-tooltip .content .item i.color-data-5,
+.chart-tooltip .content .item i .color-data-5,
+.chart-tooltip .content .summary-item i.color-data-5,
+.chart-tooltip .content .summary-item i .color-data-5 {
+  color: var(--categorical5);
+}
+.chart-tooltip .content .item i.color-data-6,
+.chart-tooltip .content .item i .color-data-6,
+.chart-tooltip .content .summary-item i.color-data-6,
+.chart-tooltip .content .summary-item i .color-data-6 {
+  color: var(--categorical6);
+}
+.chart-tooltip .content .item i.color-data-7,
+.chart-tooltip .content .item i .color-data-7,
+.chart-tooltip .content .summary-item i.color-data-7,
+.chart-tooltip .content .summary-item i .color-data-7 {
+  color: var(--categorical7);
+}
+.chart-tooltip .content .item i.color-data-8,
+.chart-tooltip .content .item i .color-data-8,
+.chart-tooltip .content .summary-item i.color-data-8,
+.chart-tooltip .content .summary-item i .color-data-8 {
+  color: var(--categorical8);
+}
+.chart-tooltip .content .item i.color-data-9,
+.chart-tooltip .content .item i .color-data-9,
+.chart-tooltip .content .summary-item i.color-data-9,
+.chart-tooltip .content .summary-item i .color-data-9 {
+  color: var(--categorical9);
+}
+.chart-tooltip .content .item i.color-data-10,
+.chart-tooltip .content .item i .color-data-10,
+.chart-tooltip .content .summary-item i.color-data-10,
+.chart-tooltip .content .summary-item i .color-data-10 {
+  color: var(--categorical10);
+}
+.chart-tooltip .content .item i.color-data-11,
+.chart-tooltip .content .item i .color-data-11,
+.chart-tooltip .content .summary-item i.color-data-11,
+.chart-tooltip .content .summary-item i .color-data-11 {
+  color: var(--categorical11);
+}
+.chart-tooltip .content .item i.color-data-12,
+.chart-tooltip .content .item i .color-data-12,
+.chart-tooltip .content .summary-item i.color-data-12,
+.chart-tooltip .content .summary-item i .color-data-12 {
+  color: var(--categorical12);
+}
+.chart-tooltip .content .item i.color-data-13,
+.chart-tooltip .content .item i .color-data-13,
+.chart-tooltip .content .summary-item i.color-data-13,
+.chart-tooltip .content .summary-item i .color-data-13 {
+  color: var(--categorical13);
+}
+.chart-tooltip .content .item i.color-data-14,
+.chart-tooltip .content .item i .color-data-14,
+.chart-tooltip .content .summary-item i.color-data-14,
+.chart-tooltip .content .summary-item i .color-data-14 {
+  color: var(--categorical14);
+}
+.chart-tooltip .content .item i.color-data-15,
+.chart-tooltip .content .item i .color-data-15,
+.chart-tooltip .content .summary-item i.color-data-15,
+.chart-tooltip .content .summary-item i .color-data-15 {
+  color: var(--categorical15);
+}
+.chart-tooltip .content .item i.color-data-16,
+.chart-tooltip .content .item i .color-data-16,
+.chart-tooltip .content .summary-item i.color-data-16,
+.chart-tooltip .content .summary-item i .color-data-16 {
+  color: var(--categorical16);
+}
+.chart-tooltip .content .item i.color-data-17,
+.chart-tooltip .content .item i .color-data-17,
+.chart-tooltip .content .summary-item i.color-data-17,
+.chart-tooltip .content .summary-item i .color-data-17 {
+  color: var(--categorical17);
+}
+.chart-tooltip .content .item i.color-data-18,
+.chart-tooltip .content .item i .color-data-18,
+.chart-tooltip .content .summary-item i.color-data-18,
+.chart-tooltip .content .summary-item i .color-data-18 {
+  color: var(--categorical18);
+}
+.chart-tooltip .content .item i.color-data-19,
+.chart-tooltip .content .item i .color-data-19,
+.chart-tooltip .content .summary-item i.color-data-19,
+.chart-tooltip .content .summary-item i .color-data-19 {
+  color: var(--categorical19);
+}
+.chart-tooltip .content .item i.color-data-20,
+.chart-tooltip .content .item i .color-data-20,
+.chart-tooltip .content .summary-item i.color-data-20,
+.chart-tooltip .content .summary-item i .color-data-20 {
+  color: var(--categorical20);
+}
+.chart-tooltip .content .item .key,
+.chart-tooltip .content .summary-item .key {
+  padding-right: 18px;
+  flex: 1 1 auto;
+}
+.chart-tooltip .content .item .value,
+.chart-tooltip .content .summary-item .value {
+  font-weight: 700;
+}
+.chart-tooltip .content .summary {
+  border-top: 1px solid #878787;
+  padding-top: 5px;
+  margin-top: 10px;
+}
+
+.chart-legend {
+  padding: 0 0.25rem;
+}
+.chart-legend .pill {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  height: 30px;
+  margin: 0 8px 8px 0;
+  padding: 4px 12px;
+  line-height: 20px;
+  font-size: 1rem;
+  color: #0c0c0c;
+  border-color: 0;
+  border-radius: 1rem;
+  border: 1px solid #242424;
+  text-decoration: none !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  cursor: pointer;
+}
+@media only screen and (max-width: 74.99em) {
+  .chart-legend .pill:hover {
+    color: #fff;
+    background-color: #242424;
+    border: 1px solid #242424;
+  }
+}
+@media only screen and (min-width: 75em) {
+  .chart-legend .pill:hover {
+    color: #0c0c0c;
+    background-color: #e0e0e0;
+    border: 1px solid #6a6a6a;
+  }
+}
+.chart-legend .pill:active {
+  cursor: pointer;
+  color: #fff;
+  background-color: #242424;
+  border-color: #242424;
+  outline: none;
+}
+.chart-legend .pill:focus {
+  outline: none;
+}
+.chart-legend .pill:focus-visible {
+  outline: #242424 dotted 1px;
+  outline-offset: 2px;
+}
+.chart-legend .pill .icon {
+  flex: 0 0 auto;
+  font-family: var(--font-icon);
+  font-size: 14px;
+  margin-right: 4px;
+}
+.chart-legend .pill span {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chart-legend .pill.toggle {
+  -webkit-user-select: none;
+          user-select: none;
+}
+.chart-legend .pill.toggle.unselected {
+  color: #6a6a6a;
+  background-color: #fff;
+  border: 1px dashed #6a6a6a;
+}
+.chart-legend .pill.toggle.unselected .icon {
+  opacity: 0.5;
+}
+.chart-legend .pill.toggle.unselected:hover {
+  color: #6a6a6a;
+  background-color: #fff;
+  border: 1px dashed #6a6a6a;
+}
+.chart-legend .pill.toggle.unselected:active {
+  cursor: pointer;
+  color: #fff;
+  background-color: #242424;
+  border-color: #242424;
+}
+.chart-legend .pill.unselected {
+  background-color: transparent;
+}
+.chart-legend .pill.unselected:focus {
+  border-color: #005499;
+}
+.chart-legend .pill:empty {
+  display: none;
+}
+.chart-legend .pill i.color-data-1,
+.chart-legend .pill i .color-data-1 {
+  color: var(--categorical1);
+}
+.chart-legend .pill i.color-data-2,
+.chart-legend .pill i .color-data-2 {
+  color: var(--categorical2);
+}
+.chart-legend .pill i.color-data-3,
+.chart-legend .pill i .color-data-3 {
+  color: var(--categorical3);
+}
+.chart-legend .pill i.color-data-4,
+.chart-legend .pill i .color-data-4 {
+  color: var(--categorical4);
+}
+.chart-legend .pill i.color-data-5,
+.chart-legend .pill i .color-data-5 {
+  color: var(--categorical5);
+}
+.chart-legend .pill i.color-data-6,
+.chart-legend .pill i .color-data-6 {
+  color: var(--categorical6);
+}
+.chart-legend .pill i.color-data-7,
+.chart-legend .pill i .color-data-7 {
+  color: var(--categorical7);
+}
+.chart-legend .pill i.color-data-8,
+.chart-legend .pill i .color-data-8 {
+  color: var(--categorical8);
+}
+.chart-legend .pill i.color-data-9,
+.chart-legend .pill i .color-data-9 {
+  color: var(--categorical9);
+}
+.chart-legend .pill i.color-data-10,
+.chart-legend .pill i .color-data-10 {
+  color: var(--categorical10);
+}
+.chart-legend .pill i.color-data-11,
+.chart-legend .pill i .color-data-11 {
+  color: var(--categorical11);
+}
+.chart-legend .pill i.color-data-12,
+.chart-legend .pill i .color-data-12 {
+  color: var(--categorical12);
+}
+.chart-legend .pill i.color-data-13,
+.chart-legend .pill i .color-data-13 {
+  color: var(--categorical13);
+}
+.chart-legend .pill i.color-data-14,
+.chart-legend .pill i .color-data-14 {
+  color: var(--categorical14);
+}
+.chart-legend .pill i.color-data-15,
+.chart-legend .pill i .color-data-15 {
+  color: var(--categorical15);
+}
+.chart-legend .pill i.color-data-16,
+.chart-legend .pill i .color-data-16 {
+  color: var(--categorical16);
+}
+.chart-legend .pill i.color-data-17,
+.chart-legend .pill i .color-data-17 {
+  color: var(--categorical17);
+}
+.chart-legend .pill i.color-data-18,
+.chart-legend .pill i .color-data-18 {
+  color: var(--categorical18);
+}
+.chart-legend .pill i.color-data-19,
+.chart-legend .pill i .color-data-19 {
+  color: var(--categorical19);
+}
+.chart-legend .pill i.color-data-20,
+.chart-legend .pill i .color-data-20 {
+  color: var(--categorical20);
+}
+@media only screen and (max-width: 74.99em) {
+  .chart-legend .pills-default .pill:hover {
+    color: #0c0c0c;
+    background-color: #fff;
+    border: 1px solid #242424;
+  }
+}
+
+.chart * {
+  font-family: var(--font-main);
+  font-size: 14px;
+}
+.chart .axis .domain {
+  stroke: #242424;
+}
+.chart .axis .tick line {
+  stroke-dasharray: 1, 2;
+  stroke: #242424;
+}
+.chart .axis .tick line.zero {
+  stroke-dasharray: none;
+  stroke: #242424;
+}
+.chart .axis .tick line.solid {
+  stroke-dasharray: none;
+}
+.chart .axis .tick line.threshold {
+  stroke-dasharray: 1, 2;
+}
+.chart .axis .tick line.green {
+  stroke: #0fc373;
+}
+.chart .axis .tick line.yellow {
+  stroke: #fad22d;
+}
+.chart .axis .tick line.orange {
+  stroke: #ff8c0a;
+}
+.chart .axis .tick line.red {
+  stroke: #ff3232;
+}
+.chart .axis text {
+  fill: #242424;
+  font-size: 14px;
+}
+.chart .axis text.green {
+  fill: #0fc373;
+}
+.chart .axis text.yellow {
+  fill: #fad22d;
+}
+.chart .axis text.orange {
+  fill: #ff8c0a;
+}
+.chart .axis text.red {
+  fill: #ff3232;
+}
+.chart .grid .domain {
+  opacity: 0;
+}
+.chart .grid .tick line {
+  stroke-dasharray: 1, 2;
+  stroke: #242424;
+}
+.chart .grid .tick text {
+  opacity: 0;
+}
+.chart .grid.bottom .tick:first-child {
+  display: none;
+}
+
+.chart-legend .toggle-all {
+  display: none !important;
+}
+@media only screen and (max-width: 74.99em) {
+  .chart-legend .pill.toggle:focus {
+    color: #fff !important;
+    background-color: #242424 !important;
+    border: 1px solid #242424 !important;
+  }
+  .chart-legend .pill.toggle:hover, .chart-legend .pill.toggle:active {
+    color: #242424;
+    background-color: transparent;
+    border: 1px solid #242424;
+  }
+}
+
+.empty-common {
+  opacity: 0;
+}
+
+.donut {
+  text-align: center;
+}
+.donut .active-arc path {
+  stroke: #fafafa;
+  stroke-width: 2px;
+}
+.donut path.color-data-1,
+.donut path .color-data-1 {
+  fill: var(--categorical1);
+}
+.donut path.color-data-2,
+.donut path .color-data-2 {
+  fill: var(--categorical2);
+}
+.donut path.color-data-3,
+.donut path .color-data-3 {
+  fill: var(--categorical3);
+}
+.donut path.color-data-4,
+.donut path .color-data-4 {
+  fill: var(--categorical4);
+}
+.donut path.color-data-5,
+.donut path .color-data-5 {
+  fill: var(--categorical5);
+}
+.donut path.color-data-6,
+.donut path .color-data-6 {
+  fill: var(--categorical6);
+}
+.donut path.color-data-7,
+.donut path .color-data-7 {
+  fill: var(--categorical7);
+}
+.donut path.color-data-8,
+.donut path .color-data-8 {
+  fill: var(--categorical8);
+}
+.donut path.color-data-9,
+.donut path .color-data-9 {
+  fill: var(--categorical9);
+}
+.donut path.color-data-10,
+.donut path .color-data-10 {
+  fill: var(--categorical10);
+}
+.donut path.color-data-11,
+.donut path .color-data-11 {
+  fill: var(--categorical11);
+}
+.donut path.color-data-12,
+.donut path .color-data-12 {
+  fill: var(--categorical12);
+}
+.donut path.color-data-13,
+.donut path .color-data-13 {
+  fill: var(--categorical13);
+}
+.donut path.color-data-14,
+.donut path .color-data-14 {
+  fill: var(--categorical14);
+}
+.donut path.color-data-15,
+.donut path .color-data-15 {
+  fill: var(--categorical15);
+}
+.donut path.color-data-16,
+.donut path .color-data-16 {
+  fill: var(--categorical16);
+}
+.donut path.color-data-17,
+.donut path .color-data-17 {
+  fill: var(--categorical17);
+}
+.donut path.color-data-18,
+.donut path .color-data-18 {
+  fill: var(--categorical18);
+}
+.donut path.color-data-19,
+.donut path .color-data-19 {
+  fill: var(--categorical19);
+}
+.donut path.color-data-20,
+.donut path .color-data-20 {
+  fill: var(--categorical20);
+}
+.donut path.transparent {
+  fill: rgba(0, 0, 0, 0);
+}
+.donut .value {
+  font-size: 28px;
+  fill: #242424;
+  text-anchor: middle;
+}
+.donut .unit {
+  font-size: 16px;
+  fill: #242424;
+  text-anchor: middle;
+}
+.donut .label {
+  font-size: 16px;
+  fill: #242424;
+  text-anchor: middle;
+  transition: opacity 0.3s ease-in-out;
+}
+.donut path {
+  transition: fill 0.15s ease-in-out;
+}
+
+.chart-caption {
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+.chart-caption.bar-chart-caption {
+  margin-left: 8px;
+}
+.chart-caption.line-chart-caption {
+  margin-left: 5px;
+}
+.chart-caption.donut-chart-caption {
+  margin-left: 8px;
+}
+.chart-caption.stacked-area-chart-caption {
+  margin-left: 5px;
+}
+
+.bar-chart .bar-group .bar {
+  stroke: #af78d2;
+}
+.bar-chart .bar-group .bar.color-data-1,
+.bar-chart .bar-group .bar .color-data-1 {
+  stroke: var(--categorical1);
+}
+.bar-chart .bar-group .bar.color-data-2,
+.bar-chart .bar-group .bar .color-data-2 {
+  stroke: var(--categorical2);
+}
+.bar-chart .bar-group .bar.color-data-3,
+.bar-chart .bar-group .bar .color-data-3 {
+  stroke: var(--categorical3);
+}
+.bar-chart .bar-group .bar.color-data-4,
+.bar-chart .bar-group .bar .color-data-4 {
+  stroke: var(--categorical4);
+}
+.bar-chart .bar-group .bar.color-data-5,
+.bar-chart .bar-group .bar .color-data-5 {
+  stroke: var(--categorical5);
+}
+.bar-chart .bar-group .bar.color-data-6,
+.bar-chart .bar-group .bar .color-data-6 {
+  stroke: var(--categorical6);
+}
+.bar-chart .bar-group .bar.color-data-7,
+.bar-chart .bar-group .bar .color-data-7 {
+  stroke: var(--categorical7);
+}
+.bar-chart .bar-group .bar.color-data-8,
+.bar-chart .bar-group .bar .color-data-8 {
+  stroke: var(--categorical8);
+}
+.bar-chart .bar-group .bar.color-data-9,
+.bar-chart .bar-group .bar .color-data-9 {
+  stroke: var(--categorical9);
+}
+.bar-chart .bar-group .bar.color-data-10,
+.bar-chart .bar-group .bar .color-data-10 {
+  stroke: var(--categorical10);
+}
+.bar-chart .bar-group .bar.color-data-11,
+.bar-chart .bar-group .bar .color-data-11 {
+  stroke: var(--categorical11);
+}
+.bar-chart .bar-group .bar.color-data-12,
+.bar-chart .bar-group .bar .color-data-12 {
+  stroke: var(--categorical12);
+}
+.bar-chart .bar-group .bar.color-data-13,
+.bar-chart .bar-group .bar .color-data-13 {
+  stroke: var(--categorical13);
+}
+.bar-chart .bar-group .bar.color-data-14,
+.bar-chart .bar-group .bar .color-data-14 {
+  stroke: var(--categorical14);
+}
+.bar-chart .bar-group .bar.color-data-15,
+.bar-chart .bar-group .bar .color-data-15 {
+  stroke: var(--categorical15);
+}
+.bar-chart .bar-group .bar.color-data-16,
+.bar-chart .bar-group .bar .color-data-16 {
+  stroke: var(--categorical16);
+}
+.bar-chart .bar-group .bar.color-data-17,
+.bar-chart .bar-group .bar .color-data-17 {
+  stroke: var(--categorical17);
+}
+.bar-chart .bar-group .bar.color-data-18,
+.bar-chart .bar-group .bar .color-data-18 {
+  stroke: var(--categorical18);
+}
+.bar-chart .bar-group .bar.color-data-19,
+.bar-chart .bar-group .bar .color-data-19 {
+  stroke: var(--categorical19);
+}
+.bar-chart .bar-group .bar.color-data-20,
+.bar-chart .bar-group .bar .color-data-20 {
+  stroke: var(--categorical20);
+}
+.bar-chart .bar-group .bar.active {
+  opacity: 1;
+}
+.bar-chart .bar-group .bar.inactive {
+  opacity: 0.2;
+}
+.bar-chart .bar-group .bar.green {
+  stroke: #0fc373;
+}
+.bar-chart .bar-group .bar.yellow {
+  stroke: #fad22d;
+}
+.bar-chart .bar-group .bar.orange {
+  stroke: #ff8c0a;
+}
+.bar-chart .bar-group .bar.red {
+  stroke: #ff3232;
+}
+.bar-chart .bar-group .label {
+  display: block;
+  fill: #242424;
+  font-size: 14px;
+}
+.bar-chart .bar-group .label text {
+  font-size: 14px;
+}
+@media only screen and (min-width: 48em) {
+  .bar-chart .bar-group .label {
+    font-size: 16px;
+  }
+  .bar-chart .bar-group .label text {
+    font-size: 16px;
+  }
+}
+.bar-chart .bar-group .label.value {
+  font-weight: 700;
+}
+.bar-chart .bar-group .label.active {
+  opacity: 1;
+}
+.bar-chart .bar-group .label.inactive {
+  opacity: 0.2;
+}
+.bar-chart .bar-group .label.hidden {
+  opacity: 0;
+}
+.bar-chart .bar-group .label.visible {
+  opacity: 1;
+}
+
+.multi-line-chart {
+  margin: 0 -0.5rem;
+}
+.multi-line-chart .chart-legend {
+  padding: 0 0.5rem;
+}
+
+.line-chart .line,
+.line-chart .missing {
+  fill: none;
+  stroke: #af78d2;
+  stroke-width: 2;
+}
+.line-chart .line.hidden,
+.line-chart .missing.hidden {
+  display: none;
+}
+.line-chart .line.color-data-1,
+.line-chart .line .color-data-1,
+.line-chart .missing.color-data-1,
+.line-chart .missing .color-data-1 {
+  stroke: var(--categorical1);
+}
+.line-chart .line.color-data-2,
+.line-chart .line .color-data-2,
+.line-chart .missing.color-data-2,
+.line-chart .missing .color-data-2 {
+  stroke: var(--categorical2);
+}
+.line-chart .line.color-data-3,
+.line-chart .line .color-data-3,
+.line-chart .missing.color-data-3,
+.line-chart .missing .color-data-3 {
+  stroke: var(--categorical3);
+}
+.line-chart .line.color-data-4,
+.line-chart .line .color-data-4,
+.line-chart .missing.color-data-4,
+.line-chart .missing .color-data-4 {
+  stroke: var(--categorical4);
+}
+.line-chart .line.color-data-5,
+.line-chart .line .color-data-5,
+.line-chart .missing.color-data-5,
+.line-chart .missing .color-data-5 {
+  stroke: var(--categorical5);
+}
+.line-chart .line.color-data-6,
+.line-chart .line .color-data-6,
+.line-chart .missing.color-data-6,
+.line-chart .missing .color-data-6 {
+  stroke: var(--categorical6);
+}
+.line-chart .line.color-data-7,
+.line-chart .line .color-data-7,
+.line-chart .missing.color-data-7,
+.line-chart .missing .color-data-7 {
+  stroke: var(--categorical7);
+}
+.line-chart .line.color-data-8,
+.line-chart .line .color-data-8,
+.line-chart .missing.color-data-8,
+.line-chart .missing .color-data-8 {
+  stroke: var(--categorical8);
+}
+.line-chart .line.color-data-9,
+.line-chart .line .color-data-9,
+.line-chart .missing.color-data-9,
+.line-chart .missing .color-data-9 {
+  stroke: var(--categorical9);
+}
+.line-chart .line.color-data-10,
+.line-chart .line .color-data-10,
+.line-chart .missing.color-data-10,
+.line-chart .missing .color-data-10 {
+  stroke: var(--categorical10);
+}
+.line-chart .line.color-data-11,
+.line-chart .line .color-data-11,
+.line-chart .missing.color-data-11,
+.line-chart .missing .color-data-11 {
+  stroke: var(--categorical11);
+}
+.line-chart .line.color-data-12,
+.line-chart .line .color-data-12,
+.line-chart .missing.color-data-12,
+.line-chart .missing .color-data-12 {
+  stroke: var(--categorical12);
+}
+.line-chart .line.color-data-13,
+.line-chart .line .color-data-13,
+.line-chart .missing.color-data-13,
+.line-chart .missing .color-data-13 {
+  stroke: var(--categorical13);
+}
+.line-chart .line.color-data-14,
+.line-chart .line .color-data-14,
+.line-chart .missing.color-data-14,
+.line-chart .missing .color-data-14 {
+  stroke: var(--categorical14);
+}
+.line-chart .line.color-data-15,
+.line-chart .line .color-data-15,
+.line-chart .missing.color-data-15,
+.line-chart .missing .color-data-15 {
+  stroke: var(--categorical15);
+}
+.line-chart .line.color-data-16,
+.line-chart .line .color-data-16,
+.line-chart .missing.color-data-16,
+.line-chart .missing .color-data-16 {
+  stroke: var(--categorical16);
+}
+.line-chart .line.color-data-17,
+.line-chart .line .color-data-17,
+.line-chart .missing.color-data-17,
+.line-chart .missing .color-data-17 {
+  stroke: var(--categorical17);
+}
+.line-chart .line.color-data-18,
+.line-chart .line .color-data-18,
+.line-chart .missing.color-data-18,
+.line-chart .missing .color-data-18 {
+  stroke: var(--categorical18);
+}
+.line-chart .line.color-data-19,
+.line-chart .line .color-data-19,
+.line-chart .missing.color-data-19,
+.line-chart .missing .color-data-19 {
+  stroke: var(--categorical19);
+}
+.line-chart .line.color-data-20,
+.line-chart .line .color-data-20,
+.line-chart .missing.color-data-20,
+.line-chart .missing .color-data-20 {
+  stroke: var(--categorical20);
+}
+.line-chart .point-group circle {
+  stroke-width: 1px;
+  fill: #fafafa;
+}
+.line-chart .missing {
+  stroke-width: 1px;
+}
+.line-chart .linear-gradient stop[stop-color=green] {
+  stop-color: #0fc373;
+}
+.line-chart .linear-gradient stop[stop-color=yellow] {
+  stop-color: #fad22d;
+}
+.line-chart .linear-gradient stop[stop-color=orange] {
+  stop-color: #ff8c0a;
+}
+.line-chart .linear-gradient stop[stop-color=red] {
+  stop-color: #ff3232;
+}
+.line-chart .linear-gradient stop[stop-color=line] {
+  stop-color: #242424;
+}
+.line-chart .axis.y.zero .tick line {
+  stroke: #242424;
+  stroke-width: 1;
+}
+.line-chart .tooltip {
+  fill: #242424;
+}
+.line-chart .tooltip .unit {
+  opacity: 0.6;
+}
+.line-chart .tooltip .value {
+  margin-left: 8px;
+}
+.line-chart .tooltip-line {
+  stroke: #242424;
+  stroke-width: 1px;
+}
+.line-chart .tooltip-circle {
+  stroke-width: 3px;
+  fill: #fafafa;
+}
+.line-chart .tooltip-x-axis {
+  fill: #242424;
+}
+.line-chart .tooltip-x-axis .unit {
+  opacity: 0.7;
+}
+.line-chart circle.color-data-1,
+.line-chart circle .color-data-1 {
+  stroke: var(--categorical1);
+}
+.line-chart circle.color-data-2,
+.line-chart circle .color-data-2 {
+  stroke: var(--categorical2);
+}
+.line-chart circle.color-data-3,
+.line-chart circle .color-data-3 {
+  stroke: var(--categorical3);
+}
+.line-chart circle.color-data-4,
+.line-chart circle .color-data-4 {
+  stroke: var(--categorical4);
+}
+.line-chart circle.color-data-5,
+.line-chart circle .color-data-5 {
+  stroke: var(--categorical5);
+}
+.line-chart circle.color-data-6,
+.line-chart circle .color-data-6 {
+  stroke: var(--categorical6);
+}
+.line-chart circle.color-data-7,
+.line-chart circle .color-data-7 {
+  stroke: var(--categorical7);
+}
+.line-chart circle.color-data-8,
+.line-chart circle .color-data-8 {
+  stroke: var(--categorical8);
+}
+.line-chart circle.color-data-9,
+.line-chart circle .color-data-9 {
+  stroke: var(--categorical9);
+}
+.line-chart circle.color-data-10,
+.line-chart circle .color-data-10 {
+  stroke: var(--categorical10);
+}
+.line-chart circle.color-data-11,
+.line-chart circle .color-data-11 {
+  stroke: var(--categorical11);
+}
+.line-chart circle.color-data-12,
+.line-chart circle .color-data-12 {
+  stroke: var(--categorical12);
+}
+.line-chart circle.color-data-13,
+.line-chart circle .color-data-13 {
+  stroke: var(--categorical13);
+}
+.line-chart circle.color-data-14,
+.line-chart circle .color-data-14 {
+  stroke: var(--categorical14);
+}
+.line-chart circle.color-data-15,
+.line-chart circle .color-data-15 {
+  stroke: var(--categorical15);
+}
+.line-chart circle.color-data-16,
+.line-chart circle .color-data-16 {
+  stroke: var(--categorical16);
+}
+.line-chart circle.color-data-17,
+.line-chart circle .color-data-17 {
+  stroke: var(--categorical17);
+}
+.line-chart circle.color-data-18,
+.line-chart circle .color-data-18 {
+  stroke: var(--categorical18);
+}
+.line-chart circle.color-data-19,
+.line-chart circle .color-data-19 {
+  stroke: var(--categorical19);
+}
+.line-chart circle.color-data-20,
+.line-chart circle .color-data-20 {
+  stroke: var(--categorical20);
+}
+
+.tooltip-bottom-box {
+  padding: 8px;
+  background: #dadada;
+  box-shadow: 0 2px 4px 0 rgba(12, 12, 12, 0.2);
+  width: max-content;
+  position: absolute;
+  left: 100px;
+  top: 100px;
+  opacity: 0;
+}
+
+.rtl .multi-line-chart svg.chart {
+  transform: rotate3d(0, 1, 0, 180deg);
+}
+.rtl .multi-line-chart svg.chart .left.axis .tick text {
+  transform: rotate3d(0, 1, 0, 180deg) translateX(8px);
+  direction: rtl;
+}
+.rtl .multi-line-chart svg.chart .left.axis text.unit {
+  transform: rotate3d(0, 1, 0, 180deg) translateX(70px);
+  direction: rtl;
+}
+.rtl .multi-line-chart svg.chart .bottom.axis .tick text {
+  transform: rotate3d(0, 1, 0, 180deg);
+  direction: rtl;
+}
+
+.stacked-area-chart .series.dim .fill {
+  fill-opacity: 0.1;
+}
+.stacked-area-chart .series.dim .line {
+  stroke-opacity: 0.2;
+}
+.stacked-area-chart .fill {
+  fill-opacity: 0.8;
+}
+.stacked-area-chart .fill.hidden {
+  display: none;
+}
+.stacked-area-chart .fill.color-data-1,
+.stacked-area-chart .fill .color-data-1 {
+  fill: var(--categorical1);
+}
+.stacked-area-chart .fill.color-data-2,
+.stacked-area-chart .fill .color-data-2 {
+  fill: var(--categorical2);
+}
+.stacked-area-chart .fill.color-data-3,
+.stacked-area-chart .fill .color-data-3 {
+  fill: var(--categorical3);
+}
+.stacked-area-chart .fill.color-data-4,
+.stacked-area-chart .fill .color-data-4 {
+  fill: var(--categorical4);
+}
+.stacked-area-chart .fill.color-data-5,
+.stacked-area-chart .fill .color-data-5 {
+  fill: var(--categorical5);
+}
+.stacked-area-chart .fill.color-data-6,
+.stacked-area-chart .fill .color-data-6 {
+  fill: var(--categorical6);
+}
+.stacked-area-chart .fill.color-data-7,
+.stacked-area-chart .fill .color-data-7 {
+  fill: var(--categorical7);
+}
+.stacked-area-chart .fill.color-data-8,
+.stacked-area-chart .fill .color-data-8 {
+  fill: var(--categorical8);
+}
+.stacked-area-chart .fill.color-data-9,
+.stacked-area-chart .fill .color-data-9 {
+  fill: var(--categorical9);
+}
+.stacked-area-chart .fill.color-data-10,
+.stacked-area-chart .fill .color-data-10 {
+  fill: var(--categorical10);
+}
+.stacked-area-chart .fill.color-data-11,
+.stacked-area-chart .fill .color-data-11 {
+  fill: var(--categorical11);
+}
+.stacked-area-chart .fill.color-data-12,
+.stacked-area-chart .fill .color-data-12 {
+  fill: var(--categorical12);
+}
+.stacked-area-chart .fill.color-data-13,
+.stacked-area-chart .fill .color-data-13 {
+  fill: var(--categorical13);
+}
+.stacked-area-chart .fill.color-data-14,
+.stacked-area-chart .fill .color-data-14 {
+  fill: var(--categorical14);
+}
+.stacked-area-chart .fill.color-data-15,
+.stacked-area-chart .fill .color-data-15 {
+  fill: var(--categorical15);
+}
+.stacked-area-chart .fill.color-data-16,
+.stacked-area-chart .fill .color-data-16 {
+  fill: var(--categorical16);
+}
+.stacked-area-chart .fill.color-data-17,
+.stacked-area-chart .fill .color-data-17 {
+  fill: var(--categorical17);
+}
+.stacked-area-chart .fill.color-data-18,
+.stacked-area-chart .fill .color-data-18 {
+  fill: var(--categorical18);
+}
+.stacked-area-chart .fill.color-data-19,
+.stacked-area-chart .fill .color-data-19 {
+  fill: var(--categorical19);
+}
+.stacked-area-chart .fill.color-data-20,
+.stacked-area-chart .fill .color-data-20 {
+  fill: var(--categorical20);
+}
+.stacked-area-chart .line {
+  stroke: #242424;
+  stroke-width: 2;
+  fill: none;
+}
+.stacked-area-chart .line.color-data-1,
+.stacked-area-chart .line .color-data-1 {
+  stroke: var(--categorical1);
+}
+.stacked-area-chart .line.color-data-2,
+.stacked-area-chart .line .color-data-2 {
+  stroke: var(--categorical2);
+}
+.stacked-area-chart .line.color-data-3,
+.stacked-area-chart .line .color-data-3 {
+  stroke: var(--categorical3);
+}
+.stacked-area-chart .line.color-data-4,
+.stacked-area-chart .line .color-data-4 {
+  stroke: var(--categorical4);
+}
+.stacked-area-chart .line.color-data-5,
+.stacked-area-chart .line .color-data-5 {
+  stroke: var(--categorical5);
+}
+.stacked-area-chart .line.color-data-6,
+.stacked-area-chart .line .color-data-6 {
+  stroke: var(--categorical6);
+}
+.stacked-area-chart .line.color-data-7,
+.stacked-area-chart .line .color-data-7 {
+  stroke: var(--categorical7);
+}
+.stacked-area-chart .line.color-data-8,
+.stacked-area-chart .line .color-data-8 {
+  stroke: var(--categorical8);
+}
+.stacked-area-chart .line.color-data-9,
+.stacked-area-chart .line .color-data-9 {
+  stroke: var(--categorical9);
+}
+.stacked-area-chart .line.color-data-10,
+.stacked-area-chart .line .color-data-10 {
+  stroke: var(--categorical10);
+}
+.stacked-area-chart .line.color-data-11,
+.stacked-area-chart .line .color-data-11 {
+  stroke: var(--categorical11);
+}
+.stacked-area-chart .line.color-data-12,
+.stacked-area-chart .line .color-data-12 {
+  stroke: var(--categorical12);
+}
+.stacked-area-chart .line.color-data-13,
+.stacked-area-chart .line .color-data-13 {
+  stroke: var(--categorical13);
+}
+.stacked-area-chart .line.color-data-14,
+.stacked-area-chart .line .color-data-14 {
+  stroke: var(--categorical14);
+}
+.stacked-area-chart .line.color-data-15,
+.stacked-area-chart .line .color-data-15 {
+  stroke: var(--categorical15);
+}
+.stacked-area-chart .line.color-data-16,
+.stacked-area-chart .line .color-data-16 {
+  stroke: var(--categorical16);
+}
+.stacked-area-chart .line.color-data-17,
+.stacked-area-chart .line .color-data-17 {
+  stroke: var(--categorical17);
+}
+.stacked-area-chart .line.color-data-18,
+.stacked-area-chart .line .color-data-18 {
+  stroke: var(--categorical18);
+}
+.stacked-area-chart .line.color-data-19,
+.stacked-area-chart .line .color-data-19 {
+  stroke: var(--categorical19);
+}
+.stacked-area-chart .line.color-data-20,
+.stacked-area-chart .line .color-data-20 {
+  stroke: var(--categorical20);
+}
+.stacked-area-chart .linear-gradient stop[stop-color=green] {
+  stop-color: #329864;
+}
+.stacked-area-chart .linear-gradient stop[stop-color=yellow] {
+  stop-color: #a08209;
+}
+.stacked-area-chart .linear-gradient stop[stop-color=orange] {
+  stop-color: #d46617;
+}
+.stacked-area-chart .linear-gradient stop[stop-color=red] {
+  stop-color: #ed0e00;
+}
+.stacked-area-chart .linear-gradient stop[stop-color=line] {
+  stop-color: #242424;
+}
+.stacked-area-chart .axis.y.zero .tick line {
+  stroke: #242424;
+  stroke-width: 1;
+}
+.stacked-area-chart .tooltip {
+  fill: #242424;
+}
+.stacked-area-chart .tooltip .unit {
+  opacity: 0.6;
+}
+.stacked-area-chart .tooltip .value {
+  margin-left: 8px;
+}
+.stacked-area-chart .tooltip-line {
+  stroke: #242424;
+  stroke-width: 1px;
+}
+.stacked-area-chart .tooltip-circle {
+  stroke-width: 3px;
+  fill: #fafafa;
+}
+.stacked-area-chart .tooltip-x-axis {
+  fill: #242424;
+}
+.stacked-area-chart .tooltip-x-axis .unit {
+  opacity: 0.7;
+}
+.stacked-area-chart circle.color-data-1,
+.stacked-area-chart circle .color-data-1 {
+  stroke: var(--categorical1);
+}
+.stacked-area-chart circle.color-data-2,
+.stacked-area-chart circle .color-data-2 {
+  stroke: var(--categorical2);
+}
+.stacked-area-chart circle.color-data-3,
+.stacked-area-chart circle .color-data-3 {
+  stroke: var(--categorical3);
+}
+.stacked-area-chart circle.color-data-4,
+.stacked-area-chart circle .color-data-4 {
+  stroke: var(--categorical4);
+}
+.stacked-area-chart circle.color-data-5,
+.stacked-area-chart circle .color-data-5 {
+  stroke: var(--categorical5);
+}
+.stacked-area-chart circle.color-data-6,
+.stacked-area-chart circle .color-data-6 {
+  stroke: var(--categorical6);
+}
+.stacked-area-chart circle.color-data-7,
+.stacked-area-chart circle .color-data-7 {
+  stroke: var(--categorical7);
+}
+.stacked-area-chart circle.color-data-8,
+.stacked-area-chart circle .color-data-8 {
+  stroke: var(--categorical8);
+}
+.stacked-area-chart circle.color-data-9,
+.stacked-area-chart circle .color-data-9 {
+  stroke: var(--categorical9);
+}
+.stacked-area-chart circle.color-data-10,
+.stacked-area-chart circle .color-data-10 {
+  stroke: var(--categorical10);
+}
+.stacked-area-chart circle.color-data-11,
+.stacked-area-chart circle .color-data-11 {
+  stroke: var(--categorical11);
+}
+.stacked-area-chart circle.color-data-12,
+.stacked-area-chart circle .color-data-12 {
+  stroke: var(--categorical12);
+}
+.stacked-area-chart circle.color-data-13,
+.stacked-area-chart circle .color-data-13 {
+  stroke: var(--categorical13);
+}
+.stacked-area-chart circle.color-data-14,
+.stacked-area-chart circle .color-data-14 {
+  stroke: var(--categorical14);
+}
+.stacked-area-chart circle.color-data-15,
+.stacked-area-chart circle .color-data-15 {
+  stroke: var(--categorical15);
+}
+.stacked-area-chart circle.color-data-16,
+.stacked-area-chart circle .color-data-16 {
+  stroke: var(--categorical16);
+}
+.stacked-area-chart circle.color-data-17,
+.stacked-area-chart circle .color-data-17 {
+  stroke: var(--categorical17);
+}
+.stacked-area-chart circle.color-data-18,
+.stacked-area-chart circle .color-data-18 {
+  stroke: var(--categorical18);
+}
+.stacked-area-chart circle.color-data-19,
+.stacked-area-chart circle .color-data-19 {
+  stroke: var(--categorical19);
+}
+.stacked-area-chart circle.color-data-20,
+.stacked-area-chart circle .color-data-20 {
+  stroke: var(--categorical20);
+}
+
+.stacked-area-container .chart-legend {
+  width: calc(100% - 2.5rem);
+}
+.stacked-area-container .tooltip-bottom-box {
+  padding: 8px;
+  background: #dadada;
+  box-shadow: 0 2px 4px 0 rgba(12, 12, 12, 0.2);
+  width: max-content;
+  position: absolute;
+  left: 100px;
+  top: 100px;
+  opacity: 0;
+}
+
+.scatter-plot.color-data-1 .dot,
+.scatter-plot .color-data-1 .dot {
+  fill: var(--categorical1);
+}
+.scatter-plot.color-data-2 .dot,
+.scatter-plot .color-data-2 .dot {
+  fill: var(--categorical2);
+}
+.scatter-plot.color-data-3 .dot,
+.scatter-plot .color-data-3 .dot {
+  fill: var(--categorical3);
+}
+.scatter-plot.color-data-4 .dot,
+.scatter-plot .color-data-4 .dot {
+  fill: var(--categorical4);
+}
+.scatter-plot.color-data-5 .dot,
+.scatter-plot .color-data-5 .dot {
+  fill: var(--categorical5);
+}
+.scatter-plot.color-data-6 .dot,
+.scatter-plot .color-data-6 .dot {
+  fill: var(--categorical6);
+}
+.scatter-plot.color-data-7 .dot,
+.scatter-plot .color-data-7 .dot {
+  fill: var(--categorical7);
+}
+.scatter-plot.color-data-8 .dot,
+.scatter-plot .color-data-8 .dot {
+  fill: var(--categorical8);
+}
+.scatter-plot.color-data-9 .dot,
+.scatter-plot .color-data-9 .dot {
+  fill: var(--categorical9);
+}
+.scatter-plot.color-data-10 .dot,
+.scatter-plot .color-data-10 .dot {
+  fill: var(--categorical10);
+}
+.scatter-plot.color-data-11 .dot,
+.scatter-plot .color-data-11 .dot {
+  fill: var(--categorical11);
+}
+.scatter-plot.color-data-12 .dot,
+.scatter-plot .color-data-12 .dot {
+  fill: var(--categorical12);
+}
+.scatter-plot.color-data-13 .dot,
+.scatter-plot .color-data-13 .dot {
+  fill: var(--categorical13);
+}
+.scatter-plot.color-data-14 .dot,
+.scatter-plot .color-data-14 .dot {
+  fill: var(--categorical14);
+}
+.scatter-plot.color-data-15 .dot,
+.scatter-plot .color-data-15 .dot {
+  fill: var(--categorical15);
+}
+.scatter-plot.color-data-16 .dot,
+.scatter-plot .color-data-16 .dot {
+  fill: var(--categorical16);
+}
+.scatter-plot.color-data-17 .dot,
+.scatter-plot .color-data-17 .dot {
+  fill: var(--categorical17);
+}
+.scatter-plot.color-data-18 .dot,
+.scatter-plot .color-data-18 .dot {
+  fill: var(--categorical18);
+}
+.scatter-plot.color-data-19 .dot,
+.scatter-plot .color-data-19 .dot {
+  fill: var(--categorical19);
+}
+.scatter-plot.color-data-20 .dot,
+.scatter-plot .color-data-20 .dot {
+  fill: var(--categorical20);
+}
+.scatter-plot .dot {
+  fill-opacity: 0.8;
+}
+.scatter-plot .crosshair line {
+  stroke: #242424;
+}
+.scatter-plot .crosshair text {
+  fill: #242424;
+}
+.scatter-plot .size-legend {
+  fill: #242424;
+}
+.scatter-plot .size-legend .icon::before {
+  display: none;
+}
+
+.rtl .scatter-plot svg.chart {
+  transform: rotate3d(0, 1, 0, 180deg);
+}
+.rtl .scatter-plot svg.chart .left.axis .tick text {
+  transform: rotate3d(0, 1, 0, 180deg) translateX(26px);
+  direction: rtl;
+}
+.rtl .scatter-plot svg.chart .left.axis text.unit {
+  transform: rotate3d(0, 1, 0, 180deg) translateX(48px);
+  direction: rtl;
+}
+.rtl .scatter-plot svg.chart .bottom.axis .tick text {
+  transform: rotate3d(0, 1, 0, 180deg);
+  direction: rtl;
+}
+.rtl .scatter-plot svg.chart .bottom.axis text.unit {
+  transform-origin: left;
+  transform: rotate3d(0, 1, 0, 180deg);
+  direction: rtl;
+  transform-box: fill-box;
+}
+.rtl .scatter-plot svg.chart .size-legend text {
+  transform: rotate3d(0, 1, 0, 180deg);
+  direction: rtl;
+}
+.rtl .scatter-plot svg.chart .crosshair-text {
+  transform-origin: center;
+  transform-box: fill-box;
+  transform: rotate3d(0, 1, 0, 180deg) translateX(8px);
+}
+.rtl .scatter-plot .chart-tooltip * {
+  text-align: right;
+}
+.rtl .scatter-plot .chart-tooltip .content .title .unit-value {
+  padding: 0 1.5rem 0 0;
+}
+.rtl .scatter-plot .chart-tooltip td.right-align, .rtl .scatter-plot .chart-tooltip th.right-align {
+  text-align: left;
+  padding-left: 0;
+  padding-right: 18px;
+}
+.rtl .scatter-plot .chart-tooltip td:first-child, .rtl .scatter-plot .chart-tooltip th:first-child {
+  unicode-bidi: bidi-override;
+}
+.rtl .scatter-plot .chart-tooltip td:first-child *, .rtl .scatter-plot .chart-tooltip th:first-child * {
+  unicode-bidi: plaintext;
+}
+.rtl .scatter-plot .chart-tooltip .line:first-child td, .rtl .scatter-plot .chart-tooltip .line:first-child th {
+  unicode-bidi: plaintext;
+}
+.rtl .scatter-plot .chart-tooltip i {
+  padding-left: 6px;
+  padding-right: 0;
+}
+.rtl .scatter-plot .chart-legend .pill {
+  margin: 0 0 8px 8px;
+}
+.rtl .scatter-plot .chart-legend .pill .icon {
+  margin: 0 0 0 0.25rem;
+}
+
+.bubble-chart.color-data-1 .dot,
+.bubble-chart .color-data-1 .dot {
+  fill: var(--categorical1);
+}
+.bubble-chart.color-data-2 .dot,
+.bubble-chart .color-data-2 .dot {
+  fill: var(--categorical2);
+}
+.bubble-chart.color-data-3 .dot,
+.bubble-chart .color-data-3 .dot {
+  fill: var(--categorical3);
+}
+.bubble-chart.color-data-4 .dot,
+.bubble-chart .color-data-4 .dot {
+  fill: var(--categorical4);
+}
+.bubble-chart.color-data-5 .dot,
+.bubble-chart .color-data-5 .dot {
+  fill: var(--categorical5);
+}
+.bubble-chart.color-data-6 .dot,
+.bubble-chart .color-data-6 .dot {
+  fill: var(--categorical6);
+}
+.bubble-chart.color-data-7 .dot,
+.bubble-chart .color-data-7 .dot {
+  fill: var(--categorical7);
+}
+.bubble-chart.color-data-8 .dot,
+.bubble-chart .color-data-8 .dot {
+  fill: var(--categorical8);
+}
+.bubble-chart.color-data-9 .dot,
+.bubble-chart .color-data-9 .dot {
+  fill: var(--categorical9);
+}
+.bubble-chart.color-data-10 .dot,
+.bubble-chart .color-data-10 .dot {
+  fill: var(--categorical10);
+}
+.bubble-chart.color-data-11 .dot,
+.bubble-chart .color-data-11 .dot {
+  fill: var(--categorical11);
+}
+.bubble-chart.color-data-12 .dot,
+.bubble-chart .color-data-12 .dot {
+  fill: var(--categorical12);
+}
+.bubble-chart.color-data-13 .dot,
+.bubble-chart .color-data-13 .dot {
+  fill: var(--categorical13);
+}
+.bubble-chart.color-data-14 .dot,
+.bubble-chart .color-data-14 .dot {
+  fill: var(--categorical14);
+}
+.bubble-chart.color-data-15 .dot,
+.bubble-chart .color-data-15 .dot {
+  fill: var(--categorical15);
+}
+.bubble-chart.color-data-16 .dot,
+.bubble-chart .color-data-16 .dot {
+  fill: var(--categorical16);
+}
+.bubble-chart.color-data-17 .dot,
+.bubble-chart .color-data-17 .dot {
+  fill: var(--categorical17);
+}
+.bubble-chart.color-data-18 .dot,
+.bubble-chart .color-data-18 .dot {
+  fill: var(--categorical18);
+}
+.bubble-chart.color-data-19 .dot,
+.bubble-chart .color-data-19 .dot {
+  fill: var(--categorical19);
+}
+.bubble-chart.color-data-20 .dot,
+.bubble-chart .color-data-20 .dot {
+  fill: var(--categorical20);
+}
+.bubble-chart .dot {
+  fill-opacity: 0.6;
+}
+.bubble-chart .crosshair line {
+  stroke: #242424;
+}
+.bubble-chart .crosshair text {
+  fill: #242424;
+}
+.bubble-chart .trendline {
+  stroke-width: 1;
+}
+.bubble-chart .trendline.color-data-1,
+.bubble-chart .trendline .color-data-1 {
+  stroke: var(--categorical1);
+}
+.bubble-chart .trendline.color-data-2,
+.bubble-chart .trendline .color-data-2 {
+  stroke: var(--categorical2);
+}
+.bubble-chart .trendline.color-data-3,
+.bubble-chart .trendline .color-data-3 {
+  stroke: var(--categorical3);
+}
+.bubble-chart .trendline.color-data-4,
+.bubble-chart .trendline .color-data-4 {
+  stroke: var(--categorical4);
+}
+.bubble-chart .trendline.color-data-5,
+.bubble-chart .trendline .color-data-5 {
+  stroke: var(--categorical5);
+}
+.bubble-chart .trendline.color-data-6,
+.bubble-chart .trendline .color-data-6 {
+  stroke: var(--categorical6);
+}
+.bubble-chart .trendline.color-data-7,
+.bubble-chart .trendline .color-data-7 {
+  stroke: var(--categorical7);
+}
+.bubble-chart .trendline.color-data-8,
+.bubble-chart .trendline .color-data-8 {
+  stroke: var(--categorical8);
+}
+.bubble-chart .trendline.color-data-9,
+.bubble-chart .trendline .color-data-9 {
+  stroke: var(--categorical9);
+}
+.bubble-chart .trendline.color-data-10,
+.bubble-chart .trendline .color-data-10 {
+  stroke: var(--categorical10);
+}
+.bubble-chart .trendline.color-data-11,
+.bubble-chart .trendline .color-data-11 {
+  stroke: var(--categorical11);
+}
+.bubble-chart .trendline.color-data-12,
+.bubble-chart .trendline .color-data-12 {
+  stroke: var(--categorical12);
+}
+.bubble-chart .trendline.color-data-13,
+.bubble-chart .trendline .color-data-13 {
+  stroke: var(--categorical13);
+}
+.bubble-chart .trendline.color-data-14,
+.bubble-chart .trendline .color-data-14 {
+  stroke: var(--categorical14);
+}
+.bubble-chart .trendline.color-data-15,
+.bubble-chart .trendline .color-data-15 {
+  stroke: var(--categorical15);
+}
+.bubble-chart .trendline.color-data-16,
+.bubble-chart .trendline .color-data-16 {
+  stroke: var(--categorical16);
+}
+.bubble-chart .trendline.color-data-17,
+.bubble-chart .trendline .color-data-17 {
+  stroke: var(--categorical17);
+}
+.bubble-chart .trendline.color-data-18,
+.bubble-chart .trendline .color-data-18 {
+  stroke: var(--categorical18);
+}
+.bubble-chart .trendline.color-data-19,
+.bubble-chart .trendline .color-data-19 {
+  stroke: var(--categorical19);
+}
+.bubble-chart .trendline.color-data-20,
+.bubble-chart .trendline .color-data-20 {
+  stroke: var(--categorical20);
+}
+.bubble-chart .size-legend {
+  fill: #242424;
+}
+.bubble-chart .size-legend .icon::before {
+  display: none;
+}
+
+.rtl .bubble-chart svg.chart {
+  transform: rotate3d(0, 1, 0, 180deg);
+}
+.rtl .bubble-chart svg.chart .left.axis .tick text {
+  transform: rotate3d(0, 1, 0, 180deg) translateX(26px);
+  direction: rtl;
+}
+.rtl .bubble-chart svg.chart .left.axis text.unit {
+  transform: rotate3d(0, 1, 0, 180deg) translateX(48px);
+  direction: rtl;
+}
+.rtl .bubble-chart svg.chart .bottom.axis .tick text {
+  transform: rotate3d(0, 1, 0, 180deg);
+  direction: rtl;
+}
+.rtl .bubble-chart svg.chart .bottom.axis text.unit {
+  transform-origin: left;
+  transform: rotate3d(0, 1, 0, 180deg);
+  direction: rtl;
+  transform-box: fill-box;
+}
+.rtl .bubble-chart svg.chart .size-legend text {
+  transform: rotate3d(0, 1, 0, 180deg);
+  direction: rtl;
+}
+.rtl .bubble-chart svg.chart .crosshair-text {
+  transform-origin: center;
+  transform-box: fill-box;
+  transform: rotate3d(0, 1, 0, 180deg) translateX(8px);
+}
+.rtl .bubble-chart .chart-tooltip * {
+  text-align: right;
+}
+.rtl .bubble-chart .chart-tooltip .content .title .unit-value {
+  padding: 0 1.5rem 0 0;
+}
+.rtl .bubble-chart .chart-tooltip td.right-align, .rtl .bubble-chart .chart-tooltip th.right-align {
+  text-align: left;
+  padding-left: 0;
+  padding-right: 18px;
+}
+.rtl .bubble-chart .chart-tooltip td:first-child, .rtl .bubble-chart .chart-tooltip th:first-child {
+  unicode-bidi: bidi-override;
+}
+.rtl .bubble-chart .chart-tooltip td:first-child *, .rtl .bubble-chart .chart-tooltip th:first-child * {
+  unicode-bidi: plaintext;
+}
+.rtl .bubble-chart .chart-tooltip .line:first-child td, .rtl .bubble-chart .chart-tooltip .line:first-child th {
+  unicode-bidi: plaintext;
+}
+.rtl .bubble-chart .chart-tooltip i {
+  padding-left: 6px;
+  padding-right: 0;
+}
+.rtl .bubble-chart .chart-legend .pill {
+  margin: 0 0 8px 8px;
+}
+.rtl .bubble-chart .chart-legend .pill .icon {
+  margin: 0 0 0 0.25rem;
+}
+
+/*# sourceMappingURL=edschart.css.map*/

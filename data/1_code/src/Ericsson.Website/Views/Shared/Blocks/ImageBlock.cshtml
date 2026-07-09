@@ -1,0 +1,31 @@
+﻿@using EPiServer.Core
+@model ImageBlock
+
+@{
+    Html.RequireCss("textwithimageblock").AtFooter();
+
+    if (Model.ShowHotspots)
+    {
+        Html.RequireCss("video").AtFooter();
+    }
+
+    // Select responsive template base on unit width
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+    var lightBoxCss = Model.LightBoxEffectEnabled && !Model.ShowHotspots ? "dialog" : string.Empty;
+    var blockName = (Model as IContent).Name;
+}
+
+@{
+    if (Model.MainImage != null || isInEditMode)
+    {
+        <div class="image-in-block @lightBoxCss image-with-hotspot-container" data-block="imageblock-inner" data-blockname="@blockName" @Html.EditAttributes(t => t.MainImage)>
+            @Html.AccessibilityResponsiveImage(Model, Model.MainImage, responsiveImageType, true, string.Empty, string.Empty, Model.AltText, showHotspots: Model.ShowHotspots)
+        </div>
+    }
+
+    if (!string.IsNullOrEmpty(Model.ImageCaption) || isInEditMode)
+    {
+        <p class="article-imagecaption smalltxt" @Html.EditAttributes(t => t.ImageCaption)>@Model.ImageCaption</p>
+    }
+}

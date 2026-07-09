@@ -1,0 +1,26 @@
+﻿@using EPiServer.Core
+@model Ericsson.Core.Models.ViewModels.Blocks.BarChartBlockViewModel
+
+@{
+    Html.RequireCss("eds-chart").AtFooter();
+    var dataColor = String.Join(",", Model.ChartColors).ToLower();
+    var blockName = (Model.CurrentBlock as IContent).Name;
+    var canShowTooltip = Model.CurrentBlock.DisableShowTooltip ? "false" : "true";
+}
+<div class="chart-graph-inf">
+    @Html.PropertyFor(m => m.CurrentBlock.Description, new { CssClass = "" })
+</div>
+<div class="horizontal-bar-graph"
+     data-unit="@Model.CurrentBlock.Unit"
+     data-grouped="@Model.IsGroupedChart.ToString().ToLower()"
+     data-data="@Model.CurrentBlock.InputChartParametersBase64"
+     data-colors="@dataColor"
+     data-height="@Model.ChartHeight"
+     data-stacked="@Model.CurrentBlock.IsStacked.ToString().ToLower()"
+     data-tooltip="@canShowTooltip"
+     data-blockname="@blockName">
+</div>
+@if (!string.IsNullOrEmpty(Model.CurrentBlock.Caption))
+{
+    <div class="chart-caption bar-chart-caption">@Model.CurrentBlock.Caption</div>    
+}

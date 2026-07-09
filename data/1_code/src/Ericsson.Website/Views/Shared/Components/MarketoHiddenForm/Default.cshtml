@@ -1,0 +1,84 @@
+﻿@using EPiServer.ServiceLocation;
+
+@{
+    string userEmail = User.Identity.GetCustomerEmailFromIdentity();
+    var settingPage = Context.RequestServices.GetInstance<ISettingRepository>().SiteSettings;
+    var marketoSetting = settingPage.MarketoSettings.FirstOrDefault(); // no need for null check because it has been checked in _Root.cshtml
+}
+
+<form id="mktoForm_@settingPage.HiddenMarketoFormId" style="display: none;"></form>
+<script src="@marketoSetting.MarketoScript"></script>
+<script>
+    {
+        "use strict";
+
+        function Controller(formUrl, munchkinId, formId, data) {
+            this._formUrl = formUrl;
+            this._munchkinId = munchkinId;
+            this._formId = formId;
+            this._data = Object.assign({}, data);
+
+            this.keys = {
+                HAS_SUBMITTED: "has_submitted_form_" + formId,
+            };
+        };
+
+        Controller.prototype._initMunchkin = function () {
+            const self = this;
+            let didInit = false;
+            function initMunchkin() {
+                if (didInit === false) {
+                    didInit = true;
+                    Munchkin.init(self._munchkinId);
+                }
+            }
+
+            const s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.async = true;
+            s.src = '//munchkin.marketo.net/munchkin-beta.js';
+            s.onreadystatechange = function () {
+                if (this.readyState == 'complete' || this.readyState == 'loaded') {
+                    initMunchkin();
+                }
+            };
+            s.onload = initMunchkin;
+            document.getElementsByTagName('head')[0].appendChild(s);
+        };
+
+
+        Controller.prototype.setHasSubmittedAsync = function (value) {
+            if (typeof (value) !== "boolean") {
+                throw "value must be a boolean.";
+            }
+
+            return $.post("/api/account/set-has-submitted-hidden-email-form")
+                .then(function () { }, function (response) {
+                    console.error("Unable to update claims.", response);
+                });
+        };
+
+        Controller.prototype.init = function () {
+            this._initMunchkin();
+
+            MktoForms2.loadForm(this._formUrl, this._munchkinId, this._formId, (form) => {
+                form.vals({ "Email": this._data.email });
+
+                form.onSuccess(function (values, followUpUrl) {
+                    controller.setHasSubmittedAsync(true);
+
+                    // Return false to prevent the submission handler from taking the lead to the follow up url. ref: https://developers.marketo.com/rest-api/assets/forms/examples/
+                    return false;
+                });
+
+                form.submit();
+            });
+        };
+
+        const controller = new Controller("//foryou.ericsson.com", "@marketoSetting.MarketoCode", "@settingPage.HiddenMarketoFormId", {
+            email: "@userEmail",
+        });
+
+        controller.init();
+    }
+</script>

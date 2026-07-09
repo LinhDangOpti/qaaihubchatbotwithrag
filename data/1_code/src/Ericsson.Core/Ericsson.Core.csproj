@@ -1,0 +1,109 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\QBankModule.zip" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.cms.ui.admin\12.4.0\contentFiles\any\any\modules\_protected\EPiServer.Cms.UI.Admin\EPiServer.Cms.UI.Admin.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.cms.ui.settings\12.4.0\contentFiles\any\any\modules\_protected\EPiServer.Cms.UI.Settings\EPiServer.Cms.UI.Settings.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.cms.ui\12.4.0\contentFiles\any\any\modules\_protected\CMS\CMS.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.cms.ui\12.4.0\contentFiles\any\any\modules\_protected\Shell\Shell.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.find.cms\14.0.4\contentFiles\any\any\modules\_protected\Find\Find.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.forms.ui\5.0.1\contentFiles\any\any\modules\_protected\EPiServer.Forms.UI\EPiServer.Forms.UI.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.forms\5.0.1\contentFiles\any\any\modules\_protected\EPiServer.Forms\EPiServer.Forms.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.forms\5.0.1\contentFiles\any\any\modules\_protected\EPiServer.Forms\Forms.config" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.labs.contentmanager\1.0.2\contentFiles\any\any\modules\_protected\episerver-labs-content-manager\episerver-labs-content-manager.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.labs.gridview\1.0.2\contentFiles\any\any\modules\_protected\episerver-labs-grid-view\episerver-labs-grid-view.zip" />
+    <None Remove="C:\EpiProject\EricssonNetcore\packages\episerver.telemetry.ui\2.0.1\contentFiles\any\any\modules\_protected\episerver-telemetry-ui\episerver-telemetry-ui.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.cms.ui.admin\12.4.0\contentFiles\any\any\modules\_protected\EPiServer.Cms.UI.Admin\EPiServer.Cms.UI.Admin.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.cms.ui.settings\12.4.0\contentFiles\any\any\modules\_protected\EPiServer.Cms.UI.Settings\EPiServer.Cms.UI.Settings.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.cms.ui\12.4.0\contentFiles\any\any\modules\_protected\CMS\CMS.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.cms.ui\12.4.0\contentFiles\any\any\modules\_protected\Shell\Shell.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.find.cms\14.0.4\contentFiles\any\any\modules\_protected\Find\Find.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.forms.ui\5.0.1\contentFiles\any\any\modules\_protected\EPiServer.Forms.UI\EPiServer.Forms.UI.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.forms\5.0.1\contentFiles\any\any\modules\_protected\EPiServer.Forms\EPiServer.Forms.zip" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\episerver.forms\5.0.1\contentFiles\any\any\modules\_protected\EPiServer.Forms\Forms.config" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Images\qbank-loader.gif" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Images\qbankadd.png" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Images\qbankaudio.png" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Images\qbankdocument.png" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Images\qbankvideo.png" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Scripts\Editors\QBankMediaPicker.js" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Scripts\jquery.js" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Scripts\qbank-connector.js" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Scripts\QBankResponsiveLight-1.0.js" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\ClientResources\Styles\qbankplugin.css" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\lang\QbankModule_lang.xml" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\module.config" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\TinyPlugin\editor_plugin.js" />
+    <None Remove="C:\Users\lidoa\source\repos\dotcom-net5\packages\qbankmodule6\0.6.4\contentFiles\any\any\modules\_protected\QBankModule\TinyPlugin\Img\qbank.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="automapper" Version="13.0.1" />
+    <PackageReference Include="DocumentFormat.Openxml" Version="2.20.0" />
+    <PackageReference Include="Enums.NET" Version="5.0.0" />
+    <PackageReference Include="EPiServer.CloudPlatform.Cms" Version="1.7.3" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.HtmlHelpers" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.Mvc" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.Routing" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.Templating" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.UI" Version="12.33.3" />
+    <PackageReference Include="EPiServer.CMS.UI.Core" Version="12.33.3" />
+    <PackageReference Include="EPiServer.Find.Cms" Version="16.6.0" />
+    <PackageReference Include="EPiServer.Forms" Version="5.10.4" />
+    <PackageReference Include="EPiServer.Framework" Version="12.22.8" />
+    <PackageReference Include="EPiServer.Hosting" Version="12.22.8" />
+    <PackageReference Include="EPiServer.ImageLibrary.ImageSharp" Version="2.0.5" />
+    <PackageReference Include="HangFire" Version="1.7.33" />
+    <PackageReference Include="htmlagilitypack" Version="1.8.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.7" />
+    <PackageReference Include="Microsoft.AspnetCore.Authentication.OpenIdConnect" Version="8.0.7" />
+    <PackageReference Include="Microsoft.aspnetcore.mvc" Version="2.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.7" />
+    <PackageReference Include="Microsoft.Graph" Version="4.34.0" />
+    <PackageReference Include="MimeKit" Version="4.8.0" />
+    <PackageReference Include="NPOI" Version="2.7.4" />
+    <PackageReference Include="polly" Version="8.3.1" />
+    <PackageReference Include="QBankModule6" Version="1.8.1" />
+    <PackageReference Include="QRCoder" Version="1.4.2" />
+    <PackageReference Include="Restsharp" Version="106.15.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.11" />
+    <PackageReference Include="StackExchange.Redis" Version="2.2.88" />
+    <PackageReference Include="System.Linq.Async" Version="6.0.1" />
+    <PackageReference Include="TimeZoneNames" Version="6.0.0" />
+    <PackageReference Include="Wangkanai.Detection" Version="2.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EPiBootstrapArea\EPiBootstrapArea.csproj" />
+    <ProjectReference Include="..\Ericsson.Application.Contracts\Ericsson.Application.Contracts.csproj" />
+    <ProjectReference Include="..\Ericsson.Configuration\Ericsson.Configuration.csproj" />
+    <ProjectReference Include="..\Ericsson.Shared\Ericsson.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Business\StructuredData\" />
+    <Folder Include="Models\Properties\ChartScaleTypeSelector\" />
+    <Folder Include="Models\Properties\ETR\" />
+    <Folder Include="Models\Properties\PropertyLists\MarketplaceProductFeatures\" />
+    <Folder Include="Schedulers\Marketplace\Helpers\" />
+    <Folder Include="Schedulers\Marketplace\Interfaces\" />
+    <Folder Include="Schedulers\Marketplace\Models\Service\" />
+    <Folder Include="Schedulers\UpdatePodcastDuration\" />
+    <Folder Include="Services\Implementations\MailService\" />
+    <Folder Include="WebApi\Models\Kaltura\" />
+    <Folder Include="WebApi\RelatedContents\" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<RuntimeHostConfigurationOption Include="System.Drawing.EnableUnixSupport" Value="true" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,308 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="Japanese" id="ja">
+
+    <mainnavigation>
+      <signin>サインイン</signin>
+	  <home>ホーム</home>
+	  <search>検索</search>
+	  <navigation>ナビゲーション</navigation>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>目次</anchorindex>
+    </sectionstartpage>
+
+    <blogstartpage>
+      <filtering>フィルタリング</filtering>
+      <search>検索</search>
+      <clearallfilters>リセット</clearallfilters>
+      <searchplaceholdertext>検索</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 選択されたフィルタと一致するアイテムはありません。フィルタを除去するか、 &lt;a href=&quot;/en/search&quot;&gt; ウェブサイト検索 search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>
+        フィルタが適用された結果を登録する
+      </subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>関連コンテンツ</relatedcontent>
+      <labels>
+        <blogpost>ブログ記事</blogpost>
+      </labels>
+	  <contributor>寄稿者</contributor>
+    </blogpostpage>
+
+    <contributorpage>
+      <relatedcontent>関連コンテンツ</relatedcontent>
+	  <follow>フォロー</follow>
+	  <seeallbuttontitle>すべて表示</seeallbuttontitle>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>関連コンテンツ</relatedcontent>
+      <categories>カテゴリー</categories>
+      <hashtags>ハッシュタグ</hashtags>
+	  <categoryhashtags>カテゴリー＆ハッシュタグ</categoryhashtags>
+	  <categoryandhashtags>カテゴリー＆ハッシュタグ</categoryandhashtags>
+    </tagged>
+
+    <searchpage>
+      <search>検索</search>
+      <noresults>一致する結果がありません</noresults>
+      <resultsfor>次の結果</resultsfor>
+      <emptyquery>検索語句を入力してください</emptyquery>
+    </searchpage>
+
+    <pager>
+      <next>次</next>
+      <previous>前</previous>
+    </pager>
+
+    <channelpartner>
+      <title>チャネルパートナー</title>
+      <industry>業界</industry>
+      <country>国</country>
+      <location>ロケーション</location>
+      <geographicalfocus>地理的フォーカス</geographicalfocus>
+      <founded>設立</founded>
+      <headquarters>本社</headquarters>
+      <ceo>CEO</ceo>
+      <contactemail>連絡先Eメール</contactemail>
+      <website>ウェブサイト</website>
+      <partner>パートナー</partner>
+      <productarea>製品分野</productarea>
+      <productareas>製品分野</productareas>
+      <noresulttext>チャネルパートナーが見つかりませんでした</noresulttext>
+      <description>説明</description>
+      <filterbuttontext>フィルタ</filterbuttontext>
+      <clearfilterbuttontext>リセット</clearfilterbuttontext>
+      <chooseitem>--- 選択 ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>展開</expand>
+      <collapse>折りたたむ</collapse>
+      <benefits>当社の主な利点</benefits>
+      <productfamilies>当社の製品群</productfamilies>
+      <seeallcategories>すべて表示</seeallcategories>
+      <links>リンク</links>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>当社の製品群</productfamilies>
+    </productcataloglisting>
+
+    <relatedLinks>
+      <defaultHeading>関連リンク</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>このページを共有する</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>関連コンテンツ</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>関連ファイル</relatedFiles>
+      <relatedImages>関連画像</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>デジタルイベント</webinar>
+      <timeto> まで </timeto>
+      <tags>カテゴリ</tags>
+      <localtime>現地時間</localtime>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>エリクソンのウェブサイトでこれを見て、あなたも読みたいだろうと思ったのです。</isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>名前</label>
+          <validations>
+            <required>名前は必須フィールドです。</required>
+          </validations>
+        </name>
+        <email>
+          <label> Eメール</label>
+          <validations>
+            <required> Eメールは必須フィールドです。</required>
+            <email>有効なメールアドレスを入力してください。</email>
+          </validations>
+        </email>
+        <company>
+          <label>会社</label>
+        </company>
+        <regulatoryPR>
+          <label>規制当局によるプレスリリースのみ登録します。</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>この必須フィールドを確認してください。</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>送信</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>検索</searchplaceholdertext>
+      <search>検索</search>
+      <labels>
+        <viewall>すべて表示</viewall>
+        <generalpressreleases>一般的なプレスリリース</generalpressreleases>
+        <regulatoryreleases>規制当局によるリリース</regulatoryreleases>
+        <news>ニュース</news>
+        <clearfilter>リセット</clearfilter>
+        <subcribetopressreleases>プレスリリースに登録する</subcribetopressreleases>
+        <subscribetofilteredresults>フィルタが適用された結果を登録する</subscribetofilteredresults>
+        <filtering>フィルタリング</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>次の言語でもお読みいただけます。</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 選択されたフィルタと一致するアイテムはありません。フィルタを除去するか、 &lt;a href=&quot;/en/search&quot;&gt; ウェブサイト検索&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt; 少なくとも1種類のニュースを選択してください。&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>有効な日付（yyyy-mm-dd）を入力してください。</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>フィルタリング</filtering>
+        <clearfilter>リセット</clearfilter>
+      </labels>
+      <search>検索</search>
+      <searchplaceholdertext>検索</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 選択されたフィルタと一致するアイテムはありません。フィルタを除去するか、 &lt;a href=&quot;/en/search&quot;&gt; ウェブサイト検索&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices>オフィス</ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <otherlanguage>その他の言語</otherlanguage>
+      <availablelanguage>次の言語でもお読みいただけます。</availablelanguage>
+      <inthissection>このセクション</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        私は、エリクソンから情報とコンテンツを受け取るため、個人情報が保存され、処理されることに同意します。*&lt;br /&gt;
+        私は、個人情報がエリクソンのプライバシーポリシーに記載された方法で処理されることに同意し、いつでも登録を解除し、個人情報を無効にできることを理解しています。
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs> reCAPTCHAを表示するにはJavaScriptが必要です</requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>フィルタリング</filtering>
+      <clearallfilters>リセット</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 選択されたフィルタと一致するアイテムはありません。フィルタを除去するか、 &lt;a href=&quot;/en/search&quot;&gt; ウェブサイト検索&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>ロケーションは次のように指定されています</locationstring>
+        <changelocationtext>ロケーションを変更する</changelocationtext>
+        <selectlocationtext>ロケーションを選択する</selectlocationtext>
+        <selectbuttontext>選択</selectbuttontext>
+        <cancelbuttontext>キャンセル</cancelbuttontext>
+        <visitstartpage>ロケーションのページにアクセスする</visitstartpage>
+      </globalizationdialog>
+      <labels>
+        <signin>サインイン</signin>
+        <signout>サインアウト</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>キャンセル</cancel>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>ブログ</blogheading>
+      <contactusheading>お問い合わせ</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>フォーム提出後にEメールを送信します（アップロードされたファイルは添付ファイルとなり、後でファイルを削除します）。注： アップロードされたエレメント1つにつき最大1ファイル。</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>すべて表示</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+
+    <podcast>
+	    <relatedcontent>前回のエピソード</relatedcontent>
+	    <episode>Episode</episode>
+	    <category>カテゴリー</category>
+	    <categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+	    <listenhere>Listen Here</listenhere>
+	    <host>Host</host>
+	    <guests>ゲスト</guests>
+	    <hostguests>ホスト＆ゲスト</hostguests>
+	    <hostandguests>ホスト＆ゲスト</hostandguests>
+	    <previousepisodes>前回のエピソード</previousepisodes>
+    </podcast>
+
+  </language>
+
+</languages>

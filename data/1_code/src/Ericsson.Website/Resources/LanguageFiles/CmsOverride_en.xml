@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+	<language name="English" id="en">
+		<episerver>
+			<cms>
+				<widget>
+					<editlink>
+						<linktitle>Link tooltip</linktitle>
+					</editlink>
+					<contentreferencelisteditor>
+						<allowedtypes>You can add these tags</allowedtypes>
+					</contentreferencelisteditor>
+				</widget>
+			</cms>
+		</episerver>
+		<contenttypes>
+			<blockdata>
+				<languagenotifications>
+					<missing>This block is in {1}. It does not exist in {0}.</missing>
+				</languagenotifications>
+			</blockdata>
+			<icontentdata>
+				<languagenotifications>
+					<missing>This item is in {1}. It does not exist in {0}.</missing>
+				</languagenotifications>
+			</icontentdata>
+			<pagedata>
+				<languagenotifications>
+					<missing>This page is in {1}. It does not exist in {0}.</missing>
+				</languagenotifications>
+			</pagedata>
+		</contenttypes>
+	</language>
+</languages>

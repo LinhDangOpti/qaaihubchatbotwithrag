@@ -1,0 +1,254 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.Models.Blocks
+@using Ericsson.Core.Models.ViewModels.Layouts
+@using Ericsson.Website
+
+@model HeroSectionModel
+
+@if (Model is ContentAreaHeroSectionModel contentAreaModel)
+{
+    @Html.PropertyFor(x => contentAreaModel.Content)
+}
+else
+{
+    <link rel="preload stylesheet" href="@Html.VersionResource("/static/styles/hero.css")" as="style">
+
+    var hasBackgroundImage = !ContentReference.IsNullOrEmpty(Model.BackgroundImageLink);
+    var headingTag = Model.UseHeroH1 ? "h1" : "h2";
+    var headlineCssClass = Model.UseHeroH1 ? string.Empty : "h1";
+    var preambleArr = new string[0];
+    var headingArr = new string[0];
+    var heroTypeCssClass = "small";
+    var imageType = Global.ResponsiveImageTypes.HeroLarge;
+    var altText = string.IsNullOrEmpty(Model.AltText) ? "" : Model.AltText;
+    var bigHeroStyle = string.IsNullOrEmpty(Model.BigHeroStyle) ? "" : Model.BigHeroStyle;
+
+    if (Model.BlockType == typeof(SimpleHeroBlock) && Model.EnableQuickLinks && Model.LinkItems.Any())
+    {
+        heroTypeCssClass += " hero-visible";
+    }
+
+    if (Model.BlockType == typeof(BigHeroBlock) || Model.BlockType == typeof(SimpleHeroBlock))
+    {
+        preambleArr = string.IsNullOrEmpty(Model.Preamble) ? new string[0] : Model.Preamble.Split('\n');
+        headingArr = string.IsNullOrEmpty(Model.Title) ? new string[0] : Model.Title.Split('\n');
+    }
+
+    if (Model.BlockType == typeof(BigHeroBlock))
+    {
+        heroTypeCssClass = string.IsNullOrEmpty(bigHeroStyle) ? "big" : "center-x bgi-radial";
+        imageType = Global.ResponsiveImageTypes.BigHero;
+    }
+    if (Model.HasVideo && hasBackgroundImage)
+    {
+        Html.RequireCss("video").AtFooter();
+
+        var imageData = Model.BackgroundImageLink.GetResponsiveImageData(imageType, altText: altText);
+
+        @foreach (var viewport in imageData.ImageType.Viewports)
+        {
+            <link rel="preload" as="image" media="@viewport.Media"
+                  href="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int)viewport.Width, (int)viewport.Width, imageData.ImageType.FixedHeight, false)">
+        }
+
+        <div class="hero hero-container @Model.Theme @heroTypeCssClass">
+            @{
+                await Html.RenderPartialAsync("_ResponsiveHeroImage", imageData);
+                await RenderVideoPlayer(imageType, altText);
+                RenderHeroContent(headingTag, headlineCssClass, headingArr, preambleArr, bigHeroStyle);
+            }
+        </div>
+    }
+    else if (Model.HasVideo && !hasBackgroundImage)
+    {
+        Html.RequireCss("video").AtFooter();
+
+        <div class="hero hero-container @Model.Theme @heroTypeCssClass">
+            @{
+                await RenderVideoPlayer(imageType, altText);
+                RenderHeroContent(headingTag, headlineCssClass, headingArr, preambleArr, bigHeroStyle);
+            }
+        </div>
+    }
+    else if (hasBackgroundImage && !Model.HasVideo)
+    {
+        var imageData = Model.BackgroundImageLink.GetResponsiveImageData(imageType, altText: altText);
+
+        @foreach (var viewport in imageData.ImageType.Viewports)
+        {
+            <link rel="preload" as="image" media="@viewport.Media"
+                  href="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int)viewport.Width, (int)viewport.Width, imageData.ImageType.FixedHeight, false)">
+        }
+
+        <div class="hero @Model.Theme @heroTypeCssClass">
+            @{
+                await Html.RenderPartialAsync("_ResponsiveHeroImage", imageData);
+                RenderHeroContent(headingTag, headlineCssClass, headingArr, preambleArr, bigHeroStyle);
+            }
+        </div>
+    }
+
+    @functions {
+
+        private void RenderHeroContent(string headingTag, string headlineCssClass, string[] headingArr, string[] preambleArr, string bigHeroStyle)
+        {
+            var isSimpleHeroBlock = Model.BlockType == typeof(SimpleHeroBlock);
+            var isSmallHeroBlock = Model.BlockType == typeof(SmallHeroBlock);
+            var hasLinkItems = isSimpleHeroBlock && Model.EnableQuickLinks && Model.LinkItems.Any();
+
+            if (!string.IsNullOrEmpty(bigHeroStyle))
+            {
+                <div class="hero-mwc">
+                    @Html.CustomPropertyFor(m => m.Title, new { CustomTag = headingTag, @class = "hero-mwc__tle" })
+                    @if (!string.IsNullOrEmpty(Model.Preamble))
+                    {
+                        <div class="hero-mwc__pre">@Model.Preamble</div>
+                    }
+                    @if (Model.ButtonLink != null && !string.IsNullOrEmpty(Model.ButtonText))
+                    {
+                        <div class="hero-mwc__atn">
+                            <a class="btn btn-white" href="@Url.ContentUrl(Model.ButtonLink)">@Model.ButtonText</a>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="hero-content @(hasLinkItems ? "hero-simple" : "")">
+                    @if (isSmallHeroBlock)
+                    {
+                        if (!string.IsNullOrWhiteSpace(Model.Title))
+                        {
+                            @Html.CustomPropertyFor(m => m.Title, new { CustomTag = headingTag, @class = headlineCssClass })
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(Model.Preamble))
+                        {
+                            <div
+                                class="preamble">@Html.DisplayFor(m => m.Preamble, new { CustomTag = "div", @class = "herosection-content-text" })</div>
+                        }
+                    }
+                    else if (isSimpleHeroBlock)
+                    {
+                        if (!string.IsNullOrWhiteSpace(Model.Title))
+                        {
+                            @Html.CustomPropertyFor(m => m.Title, new { CustomTag = headingTag, @class = headlineCssClass })
+                        }
+
+                        if (Model.EnableQuickLinks)
+                        {
+                            if (Model.LinkItems.Any())
+                            {
+                                var firstItem = Model.LinkItems.FirstOrDefault();
+                                var index = 1;
+
+                                <div class="simpleheroblock hero-dropdown">
+                                    <div class="eds-select-wrapper">
+                                        <div class="select-no-input eds-select" data-type="single"
+                                             id="selectMatchSimpleHero">
+                                            <button
+                                                role="combobox"
+                                                aria-haspopup="listbox"
+                                                aria-expanded="false"
+                                                aria-controls="options-list-selectMatchSimpleHero"
+                                                class="current-options placeholder"
+                                                type="button"
+                                                aria-label="highlight"
+                                            >
+                                                @firstItem.Text
+                                            </button>
+
+                                            <div class="options-list" tabindex="-1" role="listbox"
+                                                 id="options-list-selectMatchSimpleHero" aria-label="Select match type">
+                                                <div class="item active" id="selectMatchSimpleHero-0" role="option"
+                                                     data-value="ishighlight">@firstItem.Text</div>
+
+                                                @foreach (var item in Model.LinkItems.Skip(1))
+                                                {
+                                                    <div class="item" id="@("selectMatchSimpleHero-" + index)"
+                                                         role="option" data-value="@item.Href">@item.Text</div>
+
+                                                    index++;
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (Model.UseHeroH1)
+                        {
+                            <h1>
+                                @for (int i = 0; i < headingArr.Length; i++)
+                                {
+                                    @headingArr[i]
+                                    if (i + 1 < headingArr.Length)
+                                    {
+                                        @Html.Raw("<br/>")
+                                    }
+                                }
+                            </h1>
+                        }
+                        else
+                        {
+                            <h2 class="h1">
+                                @for (int i = 0; i < headingArr.Length; i++)
+                                {
+                                    @headingArr[i]
+                                    if (i + 1 < headingArr.Length)
+                                    {
+                                        @Html.Raw("<br/>")
+                                    }
+                                }
+                            </h2>
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(Model.Preamble))
+                        {
+                            <div class="herosection-content-text preamble">
+                                @for (int i = 0; i < preambleArr.Length; i++)
+                                {
+                                    @preambleArr[i]
+                                    if (i + 1 < preambleArr.Length)
+                                    {
+                                        @Html.Raw("<br/>")
+                                    }
+                                }
+                            </div>
+                        }
+                    }
+
+                    @if (Model.ButtonLink != null && !string.IsNullOrEmpty(Model.ButtonText))
+                    {
+                        <div class="call-to-action">
+                            <a class="btn hero-content-link" href="@Url.ContentUrl(Model.ButtonLink)"
+                               @(Model.ButtonLink.IsMediaData() ? "target=_blank rel=noopener" : "")>@Model.ButtonText</a>
+                        </div>
+                    }
+                </div>
+            }
+        }
+
+        private async Task RenderVideoPlayer(string imageType, string altText)
+        {
+            <div class="videoplayer videoplayerHtml5">
+                <div class="videoplayer-details"
+                     itemscope itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+                    <div class="videoplayer-inarticle-videocontainer video-placeholder"
+                         manifestUrl="@Model.VideoManifestUrl">
+                    </div>
+                    @if (Model.KalturaMediaData != null)
+                    {
+                        var thumbnailUrl = !ContentReference.IsNullOrEmpty(Model.BackgroundImageLink) ? Url.ContentUrl(Model.BackgroundImageLink) : null;
+                        var videoData = new VideoDataModel(Model.KalturaVideoId, true);
+                        @(await Html.PartialAsync("LayoutElements/_VideoMicrodata", Model.KalturaMediaData.ToVideoSchema(videoData, thumbnailUrl)))
+                    }
+                </div>
+            </div>
+        }
+    }
+}

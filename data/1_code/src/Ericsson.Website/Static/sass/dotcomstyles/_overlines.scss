@@ -1,0 +1,16 @@
+﻿// temporary until eds implements it this way
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    &.title {
+        margin-top: 0;
+    }
+}
+
+.headline {
+    text-transform: uppercase;
+}

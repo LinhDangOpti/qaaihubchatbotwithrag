@@ -1,0 +1,61 @@
+﻿@using EPiServer.Shell.Web.Mvc.Html
+
+@model PageViewModel<DefaultSearchPage>
+
+@{
+    Html.RequireCss("search-page").AtHeader();
+}
+
+<div class="container mt-0">
+    <div class="row">
+        <div class="xs-12 lg-9">
+            <div class="search-page-content search-page-default" data-page-id="@Model.CurrentPage.ContentLink.ID" data-page-size="@Model.CurrentPage.PageSize"
+                 data-result-for="@Html.Translate("/searchpage/resultsfor")"
+                 data-empty-message="@Html.Translate("/searchpage/noresults")"
+                 data-empty-query-message="@Html.Translate("/searchpage/emptyquery")"
+                 data-available-language-message="@Html.Translate("/latestnewspage/messages/availablelanguage")"
+                 data-page-name="@Model.CurrentPage.Name">
+                <div class="eGNormal">
+                    <div class="eG1Col">
+                        <div class="search-page__top">
+                            @if (ViewDataHelper.IsInEditMode() || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+                            {
+                                <h1 itemprop="name headline" class="standard-heading search-page__top-title">@Html.PropertyFor(t => t.CurrentPage.Heading)</h1>
+                            }
+                            @if (Model.CurrentPage.GlobalSearchUrl != null && !Model.CurrentPage.GlobalSearchUrl.IsEmpty())
+                            {
+                                <a href="@Url.ContentUrl(Model.CurrentPage.GlobalSearchUrl)" class="search-page__top-link">@Html.Translate("/searchpage/gotoglobal") <i class="icon icon-launch"></i></a>
+                            }
+                        </div>
+                        <div class="search-page__form py-3">
+                            <div class="search-box bsp-seach-wrap input-group input-group-combined icon icon-search">
+                                <label class="sr-only" for="search-textfield">Search</label>
+                                <input id="hidQuery" type="hidden" />
+                                <input id="search-textfield" name="q" type="text" class="input-field" placeholder="@Html.Translate("/searchpage/search")" />
+                                <button name="Search" type="submit" class="btn primary" id="search-submitbutton">
+                                    @Html.Translate("/searchpage/search")
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="content-title search-total-results h6" id="scrollAnchor"></div>
+
+                        <div class="search-results">
+                        </div>
+                    </div>
+                </div>
+                <div class="eGNormal pagination-filter-news">
+                    <nav aria-label="News navigation holder" class="paginator">
+                        <div class="pagination-group pagination-group-js"></div>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var searchInput = document.getElementById('search-textfield');
+    if (searchInput) {
+        searchInput.focus();
+    }
+</script>

@@ -1,0 +1,335 @@
+﻿// color chart
+
+
+.chart-graph-inf {
+    margin: 1rem 0;
+    padding: 0 .25rem;
+}
+
+.chart{
+    .pill{
+        &:hover{
+            text-decoration: none !important;
+        }
+    }
+}
+.horizontal-bar-graph,
+.donut-graph,
+.multi-line-chart,
+.stacked-area-chart,
+.scatter-plot,
+.bubble-chart{
+    overflow: hidden;
+}
+#page {
+    .container {
+        .row {
+            .areachartblock {
+                @include viewport(xs-m) {
+                    margin-left: 0.5rem;
+                    margin-right: 0;
+                    width: calc(100% - 0.5rem);
+                }
+            }
+        }
+    }
+}
+.rtl {
+    #page {
+        .horizontal-bar-graph,
+        .donut-graph,
+        .multi-line-chart,
+        .stacked-area-chart
+        // .bubble-chart,
+        // .scatter-plot 
+        {
+            .chart-tooltip {
+                * {
+                    text-align: right;
+                }
+
+                .content {
+                    .title {
+                        .unit-value {
+                            padding: 0 1.5rem 0 0;
+                        }
+                    }
+                }
+
+                td, th {
+                    &.right-align {
+                        text-align: left;
+                        padding-left: 0;
+                        padding-right: 18px;
+                    }
+
+                    &:first-child {
+                        unicode-bidi: bidi-override;
+
+                        * {
+                            unicode-bidi: plaintext;
+                        }
+                    }
+                }
+
+                .tt-row {
+                }
+
+
+                .line:first-child {
+                    td, th {
+                        unicode-bidi: plaintext;
+                    }
+                }
+
+
+                i {
+                    padding-left: 6px;
+                    padding-right: 0;
+                }
+            }
+
+            .chart-legend {
+                .pill {
+                    margin: 0 0 8px 8px;
+
+                    .icon {
+                        margin: 0 0 0 .25rem;
+                    }
+                }
+            }
+        }
+
+        .stacked-area-chart {
+            svg.chart {
+                transform: rotate3d(0, 1, 0, 180deg);
+
+                .left.axis {
+                    .tick {
+                        text {
+                            transform: rotate3d(0, 1, 0, 180deg) translateX(16px);
+                            direction: rtl;
+                        }
+                    }
+
+                    text.unit {
+                        transform: rotate3d(0, 1, 0, 180deg) translateX(32px);
+                        transform-origin: left;
+                        direction: rtl;
+                    }
+                }
+
+                .bottom.axis {
+                    .tick {
+                        text {
+                            transform: rotate3d(0, 1, 0, 180deg);
+                            direction: rtl;
+                        }
+                    }
+
+                    text.unit {
+                        transform-origin: center;
+                        direction: rtl;
+                    }
+                }
+            }
+        }
+
+        .donut-graph {
+            .canvas.donut {
+                transform-origin: 100% 0;
+            }
+        }
+
+        .horizontal-bar-graph {
+            svg.chart {
+                transform: rotate3d(0, 1, 0, 180deg);
+
+                g.label {
+                    text {
+                        transform: rotate3d(0, 1, 0, 180deg) translateX(-2px);
+                        direction: rtl;
+                    }
+                }
+
+                text.label.text {
+                    // transform-origin: center;
+                    transform: rotate3d(0, 1, 0, 180deg) translateX(-5px);
+                    direction: rtl;
+                }
+
+                text.unit {
+                    transform-origin: center;
+                    transform: rotate3d(0, 1, 0, 180deg);
+                    direction: rtl;
+                }
+
+                g.tick {
+                    text {
+                        transform: rotate3d(0, 1, 0, 180deg);
+                        direction: rtl;
+                    }
+                }
+            }
+
+            .chart-tooltip {
+                .content {
+                    .item {
+                        .value {
+                            margin: 0 1rem 0 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        .multi-line-chart {
+            svg.chart {
+                transform: rotate3d(0, 1, 0, 180deg);
+
+                .left.axis {
+                    .tick {
+                        text {
+                            transform: rotate3d(0, 1, 0, 180deg) translateX(8px);
+                            direction: rtl;
+                        }
+                    }
+
+                    text.unit {
+                        transform: rotate3d(0, 1, 0, 180deg) translateX(-200%);
+                        direction: rtl;
+                        transform-box: fill-box;
+                    }
+                }
+
+                .bottom.axis {
+                    .tick {
+                        text {
+                            transform: rotate3d(0, 1, 0, 180deg);
+                            direction: rtl;
+                        }
+                    }
+                    text.unit {
+                        transform: rotate3d(0, 1, 0, 180deg) translateX(0);
+                        direction: rtl;
+                        transform-box: fill-box;
+                    }
+                }
+            }
+        }
+        
+        // .bubble-chart {
+        //     svg.chart {
+        //         transform: rotate3d(0, 1, 0, 180deg);
+        //         .left.axis {
+        //             .tick {
+        //                 text {
+        //                     transform: rotate3d(0, 1, 0, 180deg) translateX(26px);
+        //                     direction: rtl;
+        //                 }
+        //             }
+        //             text.unit {
+        //                 transform: rotate3d(0, 1, 0, 180deg) translateX(48px);
+        //                 direction: rtl;
+        //             }
+        //         }
+        //         .bottom.axis {
+        //             .tick {
+        //                 text {
+        //                     transform: rotate3d(0, 1, 0, 180deg);
+        //                     direction: rtl;
+        //                 }
+        //             }
+        //             text.unit {
+        //                 transform-origin: left;
+        //                 transform: rotate3d(0, 1, 0, 180deg);
+        //                 direction: rtl;
+        //                 transform-box: fill-box;
+        //             }
+        //         }
+        //         .size-legend {
+        //             text {
+        //                 transform: rotate3d(0, 1, 0, 180deg);
+        //                 direction: rtl;
+        //             }
+        //         }
+        //         .crosshair {
+        //             &-text {
+        //                 transform-origin: center;
+        //                 transform-box: fill-box;
+        //                 transform: rotate3d(0, 1, 0, 180deg) translateX(8px);
+        //             }
+        //         }
+        //     }
+        
+        //     .chart-tooltip {
+        //         * {
+        //             text-align: right;
+        //         }
+        //         .content {
+        //             .title {
+        //                 .unit-value {
+        //                     padding: 0 1.5rem 0 0;
+        //                 }
+        //             }
+        //         }
+        
+        //         td,
+        //         th {
+        //             &.right-align {
+        //                 text-align: left;
+        //                 padding-left: 0;
+        //                 padding-right: 18px;
+        //             }
+        
+        //             &:first-child {
+        //                 unicode-bidi: bidi-override;
+        //                 * {
+        //                     unicode-bidi: plaintext;
+        //                 }
+        //             }
+        //         }
+        //         .line:first-child {
+        //             td,
+        //             th {
+        //                 unicode-bidi: plaintext;
+        //             }
+        //         }
+        //         i {
+        //             padding-left: 6px;
+        //             padding-right: 0;
+        //         }
+        //     }
+        //     .chart-legend {
+        //         .pill {
+        //             margin: 0 0 8px 8px;
+        //             .icon {
+        //                 margin: 0 0 0 0.25rem;
+        //             }
+        //         }
+        //     }
+        // }
+
+        .chart-caption {
+            text-align: right;
+            margin-left: 0;
+
+            &.bar-chart-caption {
+                margin-right: 8px;
+            }
+
+            &.line-chart-caption {
+                margin-right: 5px;
+            }
+
+            &.donut-chart-caption {
+                margin-right: 8px;
+            }
+
+            &.stacked-area-chart-caption {
+                margin-right: 5px;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,27 @@
+﻿@using EPiBootstrapArea
+@model Ericsson.Core.Models.Blocks.ContainerBlock
+
+@{
+    Html.RequireCss("containerblock").AtFooter();
+}
+
+<div class="containerblock__content containerblock--@(Model.Layout)">
+    <div class="containerblock__first-column">
+        @Html.PropertyFor(x => x.FirstColumn, new
+        {
+            HasContainer = false,
+            Tag = ContentAreaTags.FullWidth,
+            IsInsideContainerBlock = true,
+            ColumnWidth = Model.FirstColumnWidth,
+        })
+    </div>
+    <div class="containerblock__second-column">
+        @Html.PropertyFor(x => x.SecondColumn, new
+        {
+            HasContainer = false,
+            Tag = ContentAreaTags.FullWidth,
+            IsInsideContainerBlock = true,
+            ColumnWidth = Model.SecondColumnWidth,
+        })
+    </div>
+</div>

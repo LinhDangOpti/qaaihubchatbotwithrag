@@ -1,0 +1,302 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+  
+  <language name="English" id="en">
+
+    <blocks>
+
+      <buttonblockcontrol>
+        <buttondefaulttext>
+          Button Text
+        </buttondefaulttext>
+      </buttonblockcontrol>
+
+      <norenderer>
+        <message>
+          This block type does not have a renderer for this type of content area.
+        </message>
+      </norenderer>
+    </blocks>
+
+    <renderingerror>
+      <heading>Error while rendering {0} {1}</heading>
+    </renderingerror>
+    
+    <preview>
+      <heading>The block '{0}' when displayed as {1}</heading>
+      <norenderer>The block '{0}' cannot be displayed as {1}</norenderer>
+      <norendereratall>No renderer found for '{0}'</norendereratall>
+    </preview>
+
+    <countries>
+      <global>Global - All Countries</global>
+      <afghanistan>Afghanistan</afghanistan>
+      <albania>Albania</albania>
+      <algeria>Algeria</algeria>
+      <americansamoa>American Samoa</americansamoa>
+      <andorra>Andorra</andorra>
+      <angola>Angola</angola>
+      <anguilla>Anguilla</anguilla>
+      <antarctica>Antarctica</antarctica>
+      <antiguaandbarbuda>Antigua and Barbuda</antiguaandbarbuda>
+      <argentina>Argentina</argentina>
+      <armenia>Armenia</armenia>
+      <aruba>Aruba</aruba>
+      <australia>Australia</australia>
+      <austria>Austria</austria>
+      <azerbaijan>Azerbaijan</azerbaijan>
+      <bahamas>Bahamas</bahamas>
+      <bahrain>Bahrain</bahrain>
+      <bangladesh>Bangladesh</bangladesh>
+      <barbados>Barbados</barbados>
+      <belarus>Belarus</belarus>
+      <belgium>Belgium</belgium>
+      <belize>Belize</belize>
+      <benin>Benin</benin>
+      <bermuda>Bermuda</bermuda>
+      <bhutan>Bhutan</bhutan>
+      <bolivia>Bolivia</bolivia>
+      <bosniaandherzegovina>Bosnia and Herzegovina</bosniaandherzegovina>
+      <botswana>Botswana</botswana>
+      <bouvetisland>Bouvet Island</bouvetisland>
+      <brazil>Brazil</brazil>
+      <britishantarcticterritory>British Antarctic Territory</britishantarcticterritory>
+      <britishindianoceanterritory>British Indian Ocean Territory</britishindianoceanterritory>
+      <britishvirginislands>British Virgin Islands</britishvirginislands>
+      <brunei>Brunei</brunei>
+      <bulgaria>Bulgaria</bulgaria>
+      <burkinafaso>Burkina Faso</burkinafaso>
+      <burundi>Burundi</burundi>
+      <cambodia>Cambodia</cambodia>
+      <cameroon>Cameroon</cameroon>
+      <canada>Canada</canada>
+      <cantonandenderburyislands>Canton and Enderbury Islands</cantonandenderburyislands>
+      <capeverde>Cape Verde</capeverde>
+      <caymanislands>Cayman Islands</caymanislands>
+      <centralafricanrepublic>Central African Republic</centralafricanrepublic>
+      <chad>Chad</chad>
+      <chile>Chile</chile>
+      <china>China</china>
+      <christmasisland>Christmas Island</christmasisland>
+      <cis>CIS</cis>
+      <cocoskeelingislands>Cocos [Keeling] Islands</cocoskeelingislands>
+      <colombia>Colombia</colombia>
+      <comoros>Comoros</comoros>
+      <congo-brazzaville>Congo - Brazzaville</congo-brazzaville>
+      <congo-kinshasa>Congo - Kinshasa</congo-kinshasa>
+      <cookislands>Cook Islands</cookislands>
+      <costarica>Costa Rica</costarica>
+      <croatia>Croatia</croatia>
+      <cuba>Cuba</cuba>
+      <cyprus>Cyprus</cyprus>
+      <czechrepublic>Czech Republic</czechrepublic>
+      <cotedivoire>Côte d’Ivoire</cotedivoire>
+      <denmark>Denmark</denmark>
+      <djibouti>Djibouti</djibouti>
+      <dominica>Dominica</dominica>
+      <dominicanrepublic>Dominican Republic</dominicanrepublic>
+      <dronningmaudland>Dronning Maud Land</dronningmaudland>
+      <eastgermany>East Germany</eastgermany>
+      <ecuador>Ecuador</ecuador>
+      <egypt>Egypt</egypt>
+      <elsalvador>El Salvador</elsalvador>
+      <equatorialguinea>Equatorial Guinea</equatorialguinea>
+      <eritrea>Eritrea</eritrea>
+      <estonia>Estonia</estonia>
+      <ethiopia>Ethiopia</ethiopia>
+      <falklandislands>Falkland Islands</falklandislands>
+      <faroeislands>Faroe Islands</faroeislands>
+      <fiji>Fiji</fiji>
+      <finland>Finland</finland>
+      <france>France</france>
+      <frenchguiana>French Guiana</frenchguiana>
+      <frenchpolynesia>French Polynesia</frenchpolynesia>
+      <frenchsouthernterritories>French Southern Territories</frenchsouthernterritories>
+      <frenchsouthernandantarcticterritories>French Southern and Antarctic Territories</frenchsouthernandantarcticterritories>
+      <gabon>Gabon</gabon>
+      <gambia>Gambia</gambia>
+      <georgia>Georgia</georgia>
+      <germany>Germany</germany>
+      <ghana>Ghana</ghana>
+      <gibraltar>Gibraltar</gibraltar>
+      <greece>Greece</greece>
+      <greenland>Greenland</greenland>
+      <grenada>Grenada</grenada>
+      <guadeloupe>Guadeloupe</guadeloupe>
+      <guam>Guam</guam>
+      <guatemala>Guatemala</guatemala>
+      <guernsey>Guernsey</guernsey>
+      <guinea>Guinea</guinea>
+      <guinea-bissau>Guinea-Bissau</guinea-bissau>
+      <guyana>Guyana</guyana>
+      <haiti>Haiti</haiti>
+      <heardislandandmcdonaldislands>Heard Island and McDonald Islands</heardislandandmcdonaldislands>
+      <honduras>Honduras</honduras>
+      <hongkongsarchina>Hong Kong SAR China</hongkongsarchina>
+      <hungary>Hungary</hungary>
+      <iceland>Iceland</iceland>
+      <india>India</india>
+      <indonesia>Indonesia</indonesia>
+      <iran>Iran</iran>
+      <iraq>Iraq</iraq>
+      <ireland>Ireland</ireland>
+      <isleofman>Isle of Man</isleofman>
+      <israel>Israel</israel>
+      <italy>Italy</italy>
+      <jamaica>Jamaica</jamaica>
+      <japan>Japan</japan>
+      <jersey>Jersey</jersey>
+      <johnstonisland>Johnston Island</johnstonisland>
+      <jordan>Jordan</jordan>
+      <kazakhstan>Kazakhstan</kazakhstan>
+      <kenya>Kenya</kenya>
+      <kiribati>Kiribati</kiribati>
+      <kuwait>Kuwait</kuwait>
+      <kyrgyzstan>Kyrgyzstan</kyrgyzstan>
+      <laos>Laos</laos>
+      <latvia>Latvia</latvia>
+      <lebanon>Lebanon</lebanon>
+      <lesotho>Lesotho</lesotho>
+      <liberia>Liberia</liberia>
+      <libya>Libya</libya>
+      <liechtenstein>Liechtenstein</liechtenstein>
+      <lithuania>Lithuania</lithuania>
+      <luxembourg>Luxembourg</luxembourg>
+      <macausarchina>Macau SAR China</macausarchina>
+      <macedonia>Macedonia</macedonia>
+      <madagascar>Madagascar</madagascar>
+      <malawi>Malawi</malawi>
+      <malaysia>Malaysia</malaysia>
+      <maldives>Maldives</maldives>
+      <mali>Mali</mali>
+      <malta>Malta</malta>
+      <marshallislands>Marshall Islands</marshallislands>
+      <martinique>Martinique</martinique>
+      <mauritania>Mauritania</mauritania>
+      <mauritius>Mauritius</mauritius>
+      <mayotte>Mayotte</mayotte>
+      <metropolitanfrance>Metropolitan France</metropolitanfrance>
+      <mexico>Mexico</mexico>
+      <micronesia>Micronesia</micronesia>
+      <midwayislands>Midway Islands</midwayislands>
+      <moldova>Moldova</moldova>
+      <monaco>Monaco</monaco>
+      <mongolia>Mongolia</mongolia>
+      <montenegro>Montenegro</montenegro>
+      <montserrat>Montserrat</montserrat>
+      <morocco>Morocco</morocco>
+      <mozambique>Mozambique</mozambique>
+      <myanmarburma>Myanmar [Burma]</myanmarburma>
+      <namibia>Namibia</namibia>
+      <nauru>Nauru</nauru>
+      <nepal>Nepal</nepal>
+      <netherlands>Netherlands</netherlands>
+      <netherlandsantilles>Netherlands Antilles</netherlandsantilles>
+      <neutralzone>Neutral Zone</neutralzone>
+      <newcaledonia>New Caledonia</newcaledonia>
+      <newzealand>New Zealand</newzealand>
+      <nicaragua>Nicaragua</nicaragua>
+      <niger>Niger</niger>
+      <nigeria>Nigeria</nigeria>
+      <niue>Niue</niue>
+      <norfolkisland>Norfolk Island</norfolkisland>
+      <northkorea>North Korea</northkorea>
+      <northvietnam>North Vietnam</northvietnam>
+      <northernmarianaislands>Northern Mariana Islands</northernmarianaislands>
+      <norway>Norway</norway>
+      <oman>Oman</oman>
+      <pacificislandstrustterritory>Pacific Islands Trust Territory</pacificislandstrustterritory>
+      <pakistan>Pakistan</pakistan>
+      <palau>Palau</palau>
+      <palestinianterritories>Palestinian Territories</palestinianterritories>
+      <panama>Panama</panama>
+      <panamacanalzone>Panama Canal Zone</panamacanalzone>
+      <papuanewguinea>Papua New Guinea</papuanewguinea>
+      <paraguay>Paraguay</paraguay>
+      <peoplesdemocraticrepublicofyemen>People's Democratic Republic of Yemen</peoplesdemocraticrepublicofyemen>
+      <peru>Peru</peru>
+      <philippines>Philippines</philippines>
+      <pitcairnislands>Pitcairn Islands</pitcairnislands>
+      <poland>Poland</poland>
+      <portugal>Portugal</portugal>
+      <puertorico>Puerto Rico</puertorico>
+      <qatar>Qatar</qatar>
+      <romania>Romania</romania>
+      <russia>Russia</russia>
+      <rwanda>Rwanda</rwanda>
+      <reunion>Réunion</reunion>
+      <saintbarthelemy>Saint Barthélemy</saintbarthelemy>
+      <sainthelena>Saint Helena</sainthelena>
+      <saintkittsandnevis>Saint Kitts and Nevis</saintkittsandnevis>
+      <saintlucia>Saint Lucia</saintlucia>
+      <saintmartin>Saint Martin</saintmartin>
+      <saintpierreandmiquelon>Saint Pierre and Miquelon</saintpierreandmiquelon>
+      <saintvincentandthegrenadines>Saint Vincent and the Grenadines</saintvincentandthegrenadines>
+      <samoa>Samoa</samoa>
+      <sanmarino>San Marino</sanmarino>
+      <saudiarabia>Saudi Arabia</saudiarabia>
+      <senegal>Senegal</senegal>
+      <serbia>Serbia</serbia>
+      <serbiaandmontenegro>Serbia and Montenegro</serbiaandmontenegro>
+      <seychelles>Seychelles</seychelles>
+      <sierraleone>Sierra Leone</sierraleone>
+      <singapore>Singapore</singapore>
+      <slovakia>Slovakia</slovakia>
+      <slovenia>Slovenia</slovenia>
+      <solomonislands>Solomon Islands</solomonislands>
+      <somalia>Somalia</somalia>
+      <southafrica>South Africa</southafrica>
+      <southgeorgiaandthesouthsandwichislands>South Georgia and the South Sandwich Islands</southgeorgiaandthesouthsandwichislands>
+      <southkorea>South Korea</southkorea>
+      <spain>Spain</spain>
+      <srilanka>Sri Lanka</srilanka>
+      <sudan>Sudan</sudan>
+      <suriname>Suriname</suriname>
+      <svalbardandjanmayen>Svalbard and Jan Mayen</svalbardandjanmayen>
+      <swaziland>Swaziland</swaziland>
+      <sweden>Sweden</sweden>
+      <switzerland>Switzerland</switzerland>
+      <syria>Syria</syria>
+      <saotomeandprincipe>São Tomé and Príncipe</saotomeandprincipe>
+      <taiwan>Taiwan</taiwan>
+      <tajikistan>Tajikistan</tajikistan>
+      <tanzania>Tanzania</tanzania>
+      <thailand>Thailand</thailand>
+      <timor-leste>Timor-Leste</timor-leste>
+      <togo>Togo</togo>
+      <tokelau>Tokelau</tokelau>
+      <tonga>Tonga</tonga>
+      <trinidadandtobago>Trinidad and Tobago</trinidadandtobago>
+      <tunisia>Tunisia</tunisia>
+      <turkey>Turkey</turkey>
+      <turkmenistan>Turkmenistan</turkmenistan>
+      <turksandcaicosislands>Turks and Caicos Islands</turksandcaicosislands>
+      <tuvalu>Tuvalu</tuvalu>
+      <usminoroutlyingislands>U.S. Minor Outlying Islands</usminoroutlyingislands>
+      <usmiscellaneouspacificislands>U.S. Miscellaneous Pacific Islands</usmiscellaneouspacificislands>
+      <usvirginislands>U.S. Virgin Islands</usvirginislands>
+      <uganda>Uganda</uganda>
+      <ukraine>Ukraine</ukraine>
+      <unionofsovietsocialistrepublics>Union of Soviet Socialist Republics</unionofsovietsocialistrepublics>
+      <unitedarabemirates>United Arab Emirates</unitedarabemirates>
+      <unitedkingdom>United Kingdom</unitedkingdom>
+      <unitedstates>United States</unitedstates>
+      <unknownorinvalidregion>Unknown or Invalid Region</unknownorinvalidregion>
+      <uruguay>Uruguay</uruguay>
+      <uzbekistan>Uzbekistan</uzbekistan>
+      <vanuatu>Vanuatu</vanuatu>
+      <vaticancity>Vatican City</vaticancity>
+      <venezuela>Venezuela</venezuela>
+      <vietnam>Vietnam</vietnam>
+      <wakeisland>Wake Island</wakeisland>
+      <wallisandfutuna>Wallis and Futuna</wallisandfutuna>
+      <westernsahara>Western Sahara</westernsahara>
+      <yemen>Yemen</yemen>
+      <zambia>Zambia</zambia>
+      <zimbabwe>Zimbabwe</zimbabwe>
+      <alandislands>Aland Islands</alandislands>
+    </countries>
+
+  </language>
+  
+</languages>

@@ -1,0 +1,15 @@
+.heading-container{
+    display: block;
+    @include viewport(lg){
+        display: flex;
+        align-items: center;
+        justify-items: space-between;
+        .heading-more{
+            margin: 0 0 0 1rem;
+        }
+    }
+
+    .heading-more {
+        margin-bottom: 0.75rem;
+    }
+}

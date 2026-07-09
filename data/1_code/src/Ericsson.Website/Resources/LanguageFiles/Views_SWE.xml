@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="Swedish" id="sv">
+
+    <mainnavigation>
+      <signin>Sign in</signin>
+		<home>Home</home>
+	    <search>Sök</search>
+	  <navigation>Navigation</navigation>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>Innehåll</anchorindex>
+    </sectionstartpage>
+
+    <blogstartpage>
+      <filtering>Filtrering</filtering>
+      <search>Sök</search>
+      <clearallfilters>Återställ</clearallfilters>
+      <searchplaceholdertext>Sök</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Inga sökträffar med de filter du valt. Prova att tömma filtren eller gå till &lt;a href=&quot;/en/search&quot;&gt;webbplatssökningen&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>Prenumerera på filtrerade resultat</subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>RELATERAT INNEHÅLL</relatedcontent>
+      <labels>
+        <blogpost>Blogginlägg</blogpost>
+      </labels>
+	    <contributor>Medverkande</contributor>
+    </blogpostpage>
+
+    <contributorpage>
+      <relatedcontent>RELATERAT INNEHÅLL</relatedcontent>
+	  <follow>Följ</follow>
+	  <seeallbuttontitle>Se alla</seeallbuttontitle>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>RELATERAT INNEHÅLL</relatedcontent>
+      <categories>Kategori</categories>
+      <hashtags>Hashtaggar</hashtags>
+	  <categoryhashtags>Kategori, hashtaggar</categoryhashtags>
+	  <categoryandhashtags>Kategori &amp; hashtaggar</categoryandhashtags>
+    </tagged>
+
+    <searchpage>
+      <search>Sök</search>
+      <noresults>Inga resultat</noresults>
+      <resultsfor>resultat för</resultsfor>
+      <emptyquery>Ange ett sökbegrepp</emptyquery>
+	  <category>Kategori</category>
+    </searchpage>
+
+    <pager>
+      <next>Nästa</next>
+      <previous>Föregående</previous>
+    </pager>
+
+    <channelpartner>
+      <title>Samarbetspartner</title>
+      <industry>Bransch</industry>
+      <country>Land</country>
+      <location>Plats</location>
+      <geographicalfocus>Geografiskt fokus</geographicalfocus>
+      <founded>Grundad</founded>
+      <headquarters>Huvudkontor</headquarters>
+      <ceo>VD</ceo>
+      <contactemail>Kontakt via e-post</contactemail>
+      <website>Webbplats</website>
+      <partner>Partner</partner>
+      <productarea>Produktområde</productarea>
+      <productareas>Produktområden</productareas>
+      <noresulttext>Kunde inte hitta någon samarbetspartner</noresulttext>
+      <description>Beskrivning</description>
+      <filterbuttontext>Filter</filterbuttontext>
+      <clearfilterbuttontext>Återställ</clearfilterbuttontext>
+      <chooseitem>--- Välj ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>Öppna</expand>
+      <collapse>Stäng</collapse>
+      <benefits>VÅRA VIKTIGASTE FÖRDELAR</benefits>
+      <productfamilies>Vårt produktutbud</productfamilies>
+      <seeallcategories>Se alla</seeallcategories>
+      <links>Länkar</links>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>Vårt produktutbud</productfamilies>
+    </productcataloglisting>
+
+    <relatedLinks>
+      <defaultHeading>RELATERADE LÄNKAR</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>Dela den här sidan</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>RELATERAT INNEHÅLL</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>RELATERADE FILER</relatedFiles>
+      <relatedImages>RELATERADE BILDER</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>Digitalt event</webinar>
+      <timeto> till </timeto>
+      <tags>KATEGORI</tags>
+      <localtime>lokal tid</localtime>
+      <addtocalendar>Lägg till i kalendern</addtocalendar>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>Jag såg detta på Ericssons webbplats och tänkte att det kunde vara något för dig att läsa..</isawthis>
+	  <lg_isawthis>Jag såg detta på Ericssons LG webbplats och tänkte att det kunde vara något för dig att läsa..</lg_isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>Namn</label>
+          <validations>
+            <required>Namn är ett obligatoriskt fält.</required>
+          </validations>
+        </name>
+        <email>
+          <label>E-post</label>
+          <validations>
+            <required>E-post är ett obligatoriskt fält.</required>
+            <email>Ange en giltig e-postadress.</email>
+          </validations>
+        </email>
+        <company>
+          <label>Företag</label>
+        </company>
+        <regulatoryPR>
+          <label>Prenumerera endast på regulatoriska pressreleaser</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>Kontrollera detta obligatoriska fält.</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>Skicka</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>Sök</searchplaceholdertext>
+      <search>ök</search>
+      <labels>
+        <viewall>Se alla</viewall>
+        <generalpressreleases>Allmänna pressreleaser</generalpressreleases>
+        <regulatoryreleases>Regulatoriska pressreleaser</regulatoryreleases>
+        <news>Nyheter</news>
+        <clearfilter>Återställ</clearfilter>
+        <subcribetopressreleases>Prenumerera på pressreleaser</subcribetopressreleases>
+        <subscribetofilteredresults>Prenumerera på filtrerade resultat</subscribetofilteredresults>
+        <filtering>Filtrering</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>Även tillgänglig på</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Inga sökträffar med de filter du valt. Prova att tömma filtren eller gå till &lt;a href=&quot;/en/search&quot;&gt;webbplatssökningen&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt;Välj minst en typ av nyhet.&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>Ange ett giltigt datum (åååå-mm-dd).</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>Filtrering</filtering>
+        <clearfilter>Återställ</clearfilter>
+      </labels>
+      <search>Sök</search>
+      <searchplaceholdertext>Sök</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Inga sökträffar med de filter du valt. Prova att tömma filtren eller gå till &lt;a href=&quot;/en/search&quot;&gt;webbplatssökningen&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices>Våra kontor</ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <otherlanguage>Annat språk</otherlanguage>
+      <availablelanguage>Tillgänglig på</availablelanguage>
+      <inthissection>I detta avsnitt</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        Jag samtycker till att mina personuppgifter sparas och behandlas för att jag ska få information och innehåll ifrån Ericsson.*&lt;br /&gt;
+        Jag godkänner att mina uppgifter behandlas på det sätt som beskrivs i Ericssons integritetspolicy och jag förstår att jag när som helst kan säga upp prenumerationen och återkalla mina personuppgifter.
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs>JavaScript krävs för att visa reCAPTCHA.</requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>FILTRERING</filtering>
+      <clearallfilters>Återställ</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Inga sökträffar med de filter du valt. Prova att tömma filtren eller gå till &lt;a href=&quot;/en/search&quot;&gt;webbplatssökningen&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>Din position visas som</locationstring>
+        <changelocationtext>Ändra plats</changelocationtext>
+        <selectlocationtext>Välj plats</selectlocationtext>
+        <selectbuttontext>Välj</selectbuttontext>
+        <cancelbuttontext>Avbryt</cancelbuttontext>
+        <visitstartpage>Besök platsens lokala sida</visitstartpage>
+      </globalizationdialog>
+      <labels>
+        <signin>Sign in</signin>
+        <signout>Sign out</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>Avbryt</cancel>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>Blogg</blogheading>
+      <contactusheading>Kontakta oss</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>Skicka e-post när formuläret har skickats (med uppladdade filer som bilagor och radera filerna efteråt). Observera: Max. en fil per uppladdat element.</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>Följ</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+
+    <podcast>
+	    <relatedcontent>TIDIGARE AVSNITT</relatedcontent>
+	    <episode>Episode</episode>
+	    <category>Kategori</category>
+	    <categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+	    <listenhere>Listen Here</listenhere>
+	    <host>Host</host>
+	    <guests>Gäster</guests>
+	    <hostguests>Värd, gäster</hostguests>
+	    <hostandguests>Värd &amp; gäster</hostandguests>
+	    <previousepisodes>TIDIGARE AVSNITT</previousepisodes>
+    </podcast>
+    <eventblock>
+      <upcomingevents>Kommande event</upcomingevents>
+      <pastevents>Tidigare event</pastevents>
+    </eventblock>
+  </language>
+
+</languages>

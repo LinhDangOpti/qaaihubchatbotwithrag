@@ -1,0 +1,18 @@
+{{#each this}}
+    {{#if @last}}
+    <div class="app-launcher__divider"></div>
+    <div class="app-launcher__item">
+        <a href="{{Link}}" class="al-item-link" data-menu-click="{{LinkTitle}}">
+            <span class="icon icon-settings icon--left"></span>
+            <div class="al-item-link__label">{{LinkTitle}}</div>
+        </a>
+    </div>
+    {{else}}
+    <div class="app-launcher__item">
+        <a href="{{Link}}" {{#if NewTab}}target="_blank"{{/if}} class="al-item-app" data-menu-click="{{LinkTitle}}">
+            <div class="al-item-app__title">{{LinkTitle}}</div>
+            <div class="al-item-app__descr">{{Description}}</div>
+        </a>
+    </div>
+    {{/if}}
+{{/each}}

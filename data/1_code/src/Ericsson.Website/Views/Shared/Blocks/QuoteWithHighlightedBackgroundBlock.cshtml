@@ -1,0 +1,52 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Website
+@model QuoteWithHighlightedBackgroundBlock
+
+@{
+    var idleMotionClass = Model.EnableIdleMotion ? "idle-motion" : "";
+    var videoId = StringHelpers.Fallback(Model.QBankKalturaId, Model.VideoEntry);
+    var hasVideo = !string.IsNullOrEmpty(videoId);
+    var videoManifestUrl = hasVideo ? ViewModelHelpers.GetKalturaManifestUrl(entryId: videoId) : string.Empty;
+    var authorImageAltText = string.IsNullOrEmpty(Model.AuthorImageAltText) ? ((IContent)Model).Name : Model.AuthorImageAltText;
+}
+
+<div class="row">
+    <div class="xs-12">
+        <div class="card-qwhb @idleMotionClass">
+            <div class="card-qwhb__ibg">
+                @if (hasVideo)
+                {
+                    <script src="/Static/js/hls.js?v=@EpiserverApplication.Version" async></script>
+                    Html.RequireCss("video").AtFooter();
+                    <div class="qwhb-hero-container">
+                        <div class="videoplayer videoplayerHtml5">
+                            <div class="videoplayer-details"
+                                itemscope itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+                                <div class="videoplayer-inarticle-videocontainer video-placeholder"
+                                    manifestUrl="@videoManifestUrl">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @Html.ResponsiveImage(Model.BackgroundImage, Global.ResponsiveImageTypes.Wide100, true, string.Empty, string.Empty, string.Empty)
+                }
+            </div>
+            <div class="card-qwhb__wrp">
+                <div class="card-qwhb__cnt">
+                    @if (!ContentReference.IsNullOrEmpty(Model.AuthorImage))
+                    {
+                        <div class="card-qwhb__avt">
+                            @Html.ResponsiveImage(Model.AuthorImage, Global.ResponsiveImageTypes.Contributor, true, "", Model.AuthorName, authorImageAltText)
+                        </div>
+                    }
+                    <div class="card-qwhb__txt h1">@Model.QuoteText</div>
+                    <div class="card-qwhb__aut">@Model.AuthorName</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

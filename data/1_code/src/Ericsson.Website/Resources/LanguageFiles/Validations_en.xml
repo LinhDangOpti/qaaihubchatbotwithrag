@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+	<language name="English" id="en">
+		<validations>
+			<listlength>
+				<errorMessageWithMinimum>The field {0} must be a list with a minimum length of {2} and a maximum length of {1}.</errorMessageWithMinimum>
+				<errorMessage>The field {0} must be a list with a maximum length of {1}.</errorMessage>
+				<invalidMaxLength>Invalid max length</invalidMaxLength>
+				<invalidMaxMin>Min length is greater than max length</invalidMaxMin>
+			</listlength>
+			<integer>
+				<positive>This value must be a positive integer</positive>
+			</integer>
+			<startpage>
+				<invalidcontentarea>The block of type "{0}" is not allowed in content area field "{1}" (full width)</invalidcontentarea>
+			</startpage>
+			<eventpage>
+				<incorrectblocktype>The types "Practicalities block", "Event agenda block" and "Speakers block" are available only on Event page. </incorrectblocktype>
+				<invalidendtime>Event end time must be greater than Event start time</invalidendtime>
+				<invalidstarttimeformat>Event start time must be a date</invalidstarttimeformat>
+				<invalidendtimeformat>Event end time must be a date</invalidendtimeformat>
+				<buttontextshouldnotbeempty>Button text should not be empty</buttontextshouldnotbeempty>
+				<buttonlinkshouldnotbeempty>Button link should not be empty</buttonlinkshouldnotbeempty>
+			</eventpage>
+			<range>
+				<exactenum>This property must contain exactly {0} contents</exactenum>
+				<standardenum>Put a minimum of {0} and a maximum of {1} contents</standardenum>
+				<exactenumwithname>Property: {0} must contain exactly {1} items</exactenumwithname>
+				<standardenumwithname>Put a minimum of {0} and a maximum of {1} items for property: {2}</standardenumwithname>
+				<exactcontentarea>This content area must contain exactly {0} blocks </exactcontentarea>
+				<standardcontentarea>Put a minimum of {0} and a maximum of {1} blocks </standardcontentarea>
+				<exactcontentareawithname>Content area: {0} must contain exactly {1} blocks</exactcontentareawithname>
+				<exactListLengthWithPropertyName>"{0}" must contain exactly {1} items</exactListLengthWithPropertyName>
+				<standardcontentareawithname>Put a minimum of {0} and a maximum of {1} blocks for content area: {2}</standardcontentareawithname>
+				<scrollsize>Scroll size must in range of [5, 100]</scrollsize>
+				<inRange>The field '{0}' must be between {1} exclusive and {2}.</inRange>
+			</range>
+			<url>
+				Value of this field must be an url
+			</url>
+			<dateTime>
+				<invalidDateTimeFormat>{0} must be a date</invalidDateTimeFormat>
+				<mustBeGreaterThan>{0} must be greater than {1}</mustBeGreaterThan>
+			</dateTime>
+      <permission>
+        <common>You don't have permission to publish or create this content.</common>
+      </permission>
+			<required>
+				{0} is required
+			</required>
+			<mustbeentered>
+				{0} must be entered.
+			</mustbeentered>
+			<musthaveavalue>
+				{0} must have a value.
+			</musthaveavalue>
+			<requiredrelevant>
+				{0} must have a relevant value.
+			</requiredrelevant>
+			<requiredheading>
+				Heading is required
+			</requiredheading>
+			<urlstring>
+				The {0} field is not a valid fully-qualified http, https, or ftp URL.
+			</urlstring>
+			<alttext>
+				<required>Image alt text must have a relevant value.</required>
+				<requiredinpage>Alt text must have a relevant value.</requiredinpage>
+			</alttext>
+			<maxlength>
+				{0} can be max {1} characters long
+			</maxlength>
+			<shouldnotbeempty>
+				{0} should not be empty
+			</shouldnotbeempty>
+			<shouldnotbeemptylimit>
+				{0} should not be empty. {1} can be max 25 characters long.
+			</shouldnotbeemptylimit>
+			<tileteasersblock>
+				<item_count_invalid>Please add input in either 1 or 3 image tiles.</item_count_invalid>
+				<for_tile>{0} for tile {1}</for_tile>
+				<an_image_tile>An image tile</an_image_tile>
+			</tileteasersblock>
+
+			<invalidemailaddress>Invalid Email Address</invalidemailaddress>
+
+			<sitesettingspage>
+				<footercolumnnonpubliccontent>Footer links column {0} cannot contain non public content page.</footercolumnnonpubliccontent>
+				<chat_bot_url_invalid>Please enter a valid chatbot url that starts with http:// or https://</chat_bot_url_invalid>
+				<invalidexcelfile>Invalid excel file</invalidexcelfile>
+                <related_content_source_conflict>{0} {1} in both BrightEdge and WordCloud. Please select one</related_content_source_conflict>
+				<invalidJobNotificationEmail>These emails for job fail notification are not invalid email: {0}</invalidJobNotificationEmail>
+				<duplicateJobNotificationEmail>There are duplicate emails in job fail notification email: {0}</duplicateJobNotificationEmail>
+				<pageRecommendationWeightage>Total page recommendation weightage must be 100</pageRecommendationWeightage>
+			</sitesettingspage>
+			<blocknotallowedinxhtmlstringofblock>Block-in-block is not allowed. Consider using a Container block instead.</blocknotallowedinxhtmlstringofblock>
+
+			<hubHeroBlock>
+				<altTextRequired>Alt text is required when an image is present.</altTextRequired>
+			</hubHeroBlock>
+					
+			<smallheroblock>
+				<buttonisrequired>Button link and Button text should not be empty</buttonisrequired>
+				<maximumpreamblelength>You have entered more than 110 characters, please consider revising the preamble text</maximumpreamblelength>
+			</smallheroblock>
+			<bigheroblock>
+				<maximumheadingrow>Heading maximum 2 rows</maximumheadingrow>
+				<maximumpreamblerow>Preamble maximum 2 rows</maximumpreamblerow>
+				<invalidcontentarea>The block of type "{0}" is not allowed in content area field "{1}"</invalidcontentarea>
+				<requiredbackgroundimage>Hero poster image is required when adding a video</requiredbackgroundimage>
+				<conflictvideo>Please note that you have entered two conflicting values, where the value in the Qbank connector will be given first priority.</conflictvideo>
+			</bigheroblock>
+			<simpleheroblock>
+				<maximumheadingrow>Heading maximum 2 rows</maximumheadingrow>
+				<invalidcontentarea>The block of type "{0}" is not allowed in content area field "{1}"</invalidcontentarea>
+			</simpleheroblock>
+            <genericsearchblock>
+		        <invalidcontentarea>The block of type "{0}" is not allowed in field "{1}"</invalidcontentarea>
+				<invalidfiltersetting>At least one parameter for the search, i.e. root folder or a tag type, must be selected</invalidfiltersetting>
+	        </genericsearchblock>
+			<highlightedteaserblock>
+				<buttontitlerequired>Button text should not be empty</buttontitlerequired>
+				<buttonlinkrequired>Button link should not be empty</buttonlinkrequired>
+			</highlightedteaserblock>
+			<automatedHighlightBlock>
+				<limitNumberOfWordCloud>Maximum 10 word clouds are allowed</limitNumberOfWordCloud>
+			</automatedHighlightBlock>
+			<highlightedtextblock>
+				<mainbodyrequired>Main body should not be empty</mainbodyrequired>
+			</highlightedtextblock>
+			<videoblock>
+				<emptyvideoentry>In order to save a video block, you must add a video ID or url</emptyvideoentry>
+				<kalturaidnotexist>The picked QBank media does not have Kaltura Id in its metadata</kalturaidnotexist>
+				<conflictvideo>Please note that you have entered two conflicting values, where the value in the Qbank connector will be given first priority.</conflictvideo>
+				<wrongkalturaid>The picked QBank media does not have Kaltura ID in its metadata.' 'Media should be picked via the correct QBank connector</wrongkalturaid>
+				<wrongmainimage>Media should be picked via the correct QBank connector</wrongmainimage>
+				<mandatoryCaption>'Caption text' must have a value when 'Media is audio' is selected.</mandatoryCaption>
+			</videoblock>
+			<teasereditorialwithimageblock>
+				<buttonrequired>Button link and Button text should not be empty​​</buttonrequired>
+			</teasereditorialwithimageblock>
+			<teasereditorialwithvideoblock>
+				<buttontitlerequired>Button text is required</buttontitlerequired>
+				<wrong_media_type>Media should be picked via the correct QBank connector</wrong_media_type>
+				<video_audio_connector_conflicts>Please note that you have entered two conflicting values, where the value in the Qbank connector will be given first priority.</video_audio_connector_conflicts>
+			</teasereditorialwithvideoblock>
+			<articlepage>
+				<invalidcontentarea>The block of type "{0}" is not allowed in content area field "{1}" (narrow width)</invalidcontentarea>
+			</articlepage>
+			<tagrestriction>
+				<invalid_tag>The "{0}" field allows {1} only. Please consider removing "{2}" tags</invalid_tag>>
+				<trashed_tag>A tag that this page has been tagged with has been deleted from the CMS. Consider removing the tag from this page.</trashed_tag>
+			</tagrestriction>
+
+			<genericlistpage>
+				<invalidparameter>At least one parameter, i.e. tag type, must be added.</invalidparameter>
+				<podcastselected>RSS can only be used for content type 'Podcast' and 'Video'.</podcastselected>
+				<at_least_one_filter_must_be_selected>At least one filter element must be enabled.</at_least_one_filter_must_be_selected>
+			</genericlistpage>
+			<publiccontentpage>
+				<requiredmarketvisible>'Visible to market' is required.</requiredmarketvisible>
+				<metadatarequired>You have not optimized your content. Please enter metadata for search engines on the Metadata tab</metadatarequired>
+				<missing_content_owner_email>'Content owner email' must have a relevant Ericsson email address.</missing_content_owner_email>
+				<showleftmenuonlyoneparentpage>Option can only be used, if 'Show left menu' is selected.</showleftmenuonlyoneparentpage>
+        <has_multiple_microdata_faq_block>Page can only contain one FAQ block.</has_multiple_microdata_faq_block>
+			</publiccontentpage>
+
+			<videopage>
+				<conflictvideo>Please note that you have entered two conflicting values, where the value in the Qbank connector will be given first priority.</conflictvideo>
+				<wrongmainimage>Media should be picked via the correct QBank connector</wrongmainimage>
+			</videopage>
+
+			<blogpostpage>
+				<emptycontributor>
+					At least one contributor must be added to the page.
+				</emptycontributor>
+			</blogpostpage>
+			<shared>
+				<must_be_ericsson_email>Please enter an Ericsson e-mail address</must_be_ericsson_email>
+				<must_contains_items_range>{0} must contain {1} to {2} {3}.</must_contains_items_range>
+                <block_not_allowed>The block of type "{0}" is not allowed in content area field "{1}"</block_not_allowed>
+                <block_only_allowed>"{0}" is only allowed in "{1}"</block_only_allowed>
+				<must_freetextblock>Free text block is only allowed in Row block on Storytelling page or Start page.</must_freetextblock>
+				<must_menufeatureditemblock>Menu featured item block is only allowed in menu item page.</must_menufeatureditemblock>
+				<typeNotAllowInXhtmlString>{0} is not allowed in Main body.</typeNotAllowInXhtmlString>
+      </shared>
+			<menuitempage>
+				<invalidpage>
+					Only page linking within the site is allowed in the top nav menus.
+				</invalidpage>
+			</menuitempage>
+			<globalgoalsblock>
+				<uniquegoal>Goal should be unique</uniquegoal>
+				<maxlength>Goal is over the maximum of 4 </maxlength>
+				<required>Block must contain 1 to 5 goals</required>
+			</globalgoalsblock>
+			<counterblock>
+				<countermaxitem>Counter must contain 1 to 4 tickers'</countermaxitem>
+			</counterblock>
+			<counterCollectionBlock>
+				<countermaxitem>Counter must contain 1 to 10 tickers</countermaxitem>
+			</counterCollectionBlock>
+			<herosection>
+				<maximumheadingrow>{0} maximum 2 rows</maximumheadingrow>
+				<maximumpreamblerow>{0} maximum 2 rows</maximumpreamblerow>
+				<maximumpreamblelength>You have entered more than {0} characters in tile {1}, please consider revising the preamble text</maximumpreamblelength>
+				<maximumheadinglength>You have entered more than 40 characters, please consider revising the heading text</maximumheadinglength>
+			</herosection>
+			<carouselblock>
+				<maximumheadinglength>{0} more than 40 characters, please consider revising the heading text</maximumheadinglength>
+			</carouselblock>
+			<CarouselHeroBlock>
+				<shouldlargerthanthree>To make carousel working properly, the items should be larger than 3</shouldlargerthanthree>
+			</CarouselHeroBlock>
+			<podcastpage>
+				<no_host_warning>This podcast has no host, please add at least one host to this page</no_host_warning>
+				<warning_audio>Kaltura audio ID is required. Please enter ID in the 'Kaltura audio ID' field or by selecting the audio file via the QBank connector.</warning_audio>
+				<musthavevalue>Episode must have a value between 1 and 1000.</musthavevalue>
+				<atleastone>At least one contributor must be added to the page.</atleastone>
+			</podcastpage>
+			<containerblock>
+				<empty_column>Column must contain at least one block.</empty_column>
+			</containerblock>
+			<headingblock>
+				<invalid_heading_size_in_toc>H2 is required for heading to display in ToC</invalid_heading_size_in_toc>
+			</headingblock>
+			<donutchartblock>
+				<showvalueandshowfirstvaluecannotbothselected>'Show total value by default' and 'Show first value by default' can not both be selected</showvalueandshowfirstvaluecannotbothselected>
+				<invalid_data>Input chart parameter is not valid</invalid_data>
+			</donutchartblock>
+			<imageblock>
+				<hotspots_hides_lightbox>If hotspots are used, lightbox option is hidden.</hotspots_hides_lightbox>
+			</imageblock>
+			<simpleheroblock>
+				<invalidpage>
+					Only page linking within the site is allowed in the simple hero block.
+				</invalidpage>
+			</simpleheroblock>
+      <microdatafaqblock>
+        <cannotbeempty>FAQ must contain 1-5 items.</cannotbeempty>
+        <exceedmaximumitem>FAQ must contain 1-5 items.</exceedmaximumitem>
+      </microdatafaqblock>
+	<onecolumncontainerblock>
+		<atleastone>At least one block must be added.</atleastone>
+	</onecolumncontainerblock>
+			<etrreportpage>
+				<maximumCtoModalTextLength>Modal text must be max 450 characters.</maximumCtoModalTextLength>
+				<blocknotallowedinmainbody>Full width blocks are not allowed in Main body.</blocknotallowedinmainbody>
+				<alttextnotfound>The property {0} must have relevant value</alttextnotfound>
+				<containerBlockInvalidWidth>The Container block should allow 50/50 in TinyMCE</containerBlockInvalidWidth>
+				<alttextmaximumlength>You have entered more than 125 characters, please consider revising the {0}</alttextmaximumlength>
+				<authoralttextnotfound>Author number {0} image alt text must have relevant value</authoralttextnotfound>
+				<authoralttextmaximumlength>You have entered more than 125 characters, please consider revising the author number {0} image alt text</authoralttextmaximumlength>
+			</etrreportpage>
+      <etrstartpage>
+		  <incorrect_content_type>Only Section start, Article and ETR article pages are allowed in Featured items area.</incorrect_content_type>
+      </etrstartpage>
+			<sectionstartpage>
+				<invalidcontentarea>The block of type "{0}" is not allowed in content area field "{1}"</invalidcontentarea>
+				<invalidreference>The reference number {0} has invalid URL.</invalidreference>
+			</sectionstartpage>
+            <tinymce>
+                <blocknotallowedinxhtmlstring>
+                    <pagetype>{0} is not allowed in Main body.</pagetype>
+                    <blocktype>{0} is not allowed inside {1}</blocktype>
+                </blocknotallowedinxhtmlstring>
+            </tinymce>
+			<marketoblock>
+				<blocknotallowedinxhtmlstring>The block of type {0} is not allowed in text field</blocknotallowedinxhtmlstring>
+			</marketoblock>
+
+			<curtainBlock>
+				<invalidIndexRange>The active curtain item index must be between {0} and {1}.</invalidIndexRange>
+			</curtainBlock>
+			<common>
+				<requiredItemFormat>"{0}" is required and cannot be empty.</requiredItemFormat>
+				<invalidIndexRange>The index of "{0}" must be between {1} and {2}.</invalidIndexRange>
+			</common>
+            <storyblock>
+                <invalidmaxitem>Remember to validate the page on smaller desktop screens to ensure that pagination labels display correctly.</invalidmaxitem>
+            </storyblock>
+			<ImageGalleryBlock>
+				<invalid_max_item>Remember to validate the page on smaller desktop screens to ensure that pagination labels display correctly.</invalid_max_item>
+				<invalid_display_option>Image gallery with type '{0}' only allows the following display option(s): {1}.</invalid_display_option>
+			</ImageGalleryBlock>
+			<VideoTeaserWithTextBlock>
+				<emptyvideoentry>In order to save a video block, you must add a Kaltura ID or QBank video</emptyvideoentry>
+			</VideoTeaserWithTextBlock>
+    </validations>
+	</language>
+</languages>

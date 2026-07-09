@@ -1,0 +1,28 @@
+﻿@using Ericsson.Core.Models.Blocks.Forms
+@using EPiServer.ServiceLocation
+@using Ericsson.Core
+
+@model RecaptchaElementBlock
+
+@{
+    var formElement = Model.FormElement;
+    var errorMessage = Model.GetErrorMessage();
+    var settingRepo = ServiceLocator.Current.GetInstance<ISettingRepository>();
+    var siteSettings = settingRepo.SiteSettings;
+    var recaptchaConfigured = !string.IsNullOrWhiteSpace(siteSettings?.ReCaptchaPublicKey)
+        && !string.IsNullOrWhiteSpace(siteSettings?.ReCaptchaSecretKey);
+}
+
+<script data-cfasync="false" src="@Global.CaptchaEndpoint" defer></script>
+
+<div class="Form__Element Form__CustomElement FormRecaptcha" data-epiforms-element-name="@formElement.ElementName" data-epiforms-sitekey="@siteSettings.ReCaptchaPublicKey" id="@formElement.Guid">
+    @if (ViewDataHelper.IsInEditMode())
+    {
+        <span class="EditView__InvisibleElement">@Model.EditViewFriendlyTitle</span>
+    }
+    else if (recaptchaConfigured)
+    {
+        <div class="cf-turnstile" data-sitekey="@siteSettings.ReCaptchaPublicKey" data-callback="initRecaptchaElements"></div>
+        <span data-epiforms-linked-name="@formElement.ElementName" class="Form__Element__ValidationError" style="@(string.IsNullOrEmpty(errorMessage) ? "display:none" : string.Empty)">@errorMessage</span>
+    }
+</div>

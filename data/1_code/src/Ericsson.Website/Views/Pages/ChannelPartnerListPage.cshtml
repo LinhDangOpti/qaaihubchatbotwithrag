@@ -1,0 +1,142 @@
+﻿@model ChannelPartnerListPageModel
+
+@{
+    Html.RequireCss("channel-partner-list");
+
+    var hasLeftMenu = Model.CurrentPage.ShowLeftMenu && Model.Layout.LeftNavigation != null
+                      && Model.Layout.LeftNavigation.AllItems != null && Model.Layout.LeftNavigation.AllItems.Any();
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@{
+    var mainContainerClass = hasLeftMenu ? "filtered-contents-page" : "container filtered-contents-page";
+}
+
+<div class="@mainContainerClass">
+    <div class="row">
+        @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+        {
+            <div class="xs-12 lg-9 mt-2">
+                @Html.CustomPropertyFor(m => m.CurrentPage.Heading, new { CustomTag = "h1", CssClass = "standard-heading" })
+            </div>
+        }
+
+        @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Preamble))
+        {
+            <div class="xs-12 lg-9">
+                @Html.CustomPropertyFor(m => m.CurrentPage.Preamble, new { CustomTag = "p", CssClass = "preamble" })
+            </div>
+        }
+
+        @if (isInEditMode || Model.CurrentPage.MainBody != null)
+        {
+            <div class="xs-12 lg-9">
+                @Html.CustomPropertyFor(m => m.CurrentPage.MainBody, new { CustomTag = "div", CssClass = "mainbody" })
+            </div>
+        }
+    </div>
+    <div class="row channel-partner-list-container">
+        <div class="xs-12 lg-9">
+            <div class="row filter-row">
+                <div class="xs-12 md-6 filter-item mt-0 location-col">
+                    <div class="eds-select-wrapper">
+                        <div class="select-input eds-select" data-type="input-single" id="locationDropDown">
+                            <label id="label-locationDropDown" for="input-locationDropDown" class="sr-only">@Html.Translate("/channelpartner/location")</label>
+
+                            <div class="clickable current-options">
+                                <input
+                                    aria-autocomplete="list"
+                                    role="combobox"
+                                    aria-haspopup="listbox"
+                                    aria-expanded="false"
+                                    aria-controls="options-list-locationDropDown"
+                                    type="text"
+                                    placeholder="@Html.Translate("/channelpartner/location")"
+                                    id="input-locationDropDown"
+                                    aria-labelledby="label-locationDropDown"
+                                />
+                            </div>
+
+                            <div class="options-list" tabindex="-1" role="listbox" id="options-list-locationDropDown" aria-labelledby="label-locationDropDown">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="xs-12 md-6 filter-item mt-0 product-area-col">
+                    <div class="eds-select-wrapper">
+                        <div class="select-input eds-select" data-type="input-single" id="productAreaDropDown">
+                            <label id="label-productAreaDropDown" for="input-productAreaDropDown" class="sr-only">@Html.Translate("/channelpartner/productarea")</label>
+
+                            <div class="clickable current-options">
+                                <input
+                                    aria-autocomplete="list"
+                                    role="combobox"
+                                    aria-haspopup="listbox"
+                                    aria-expanded="false"
+                                    aria-controls="options-list-productAreaDropDown"
+                                    type="text"
+                                    placeholder="@Html.Translate("/channelpartner/productarea")"
+                                    id="input-productAreaDropDown"
+                                    aria-labelledby="label-productAreaDropDown"
+                                />
+                            </div>
+
+                            <div class="options-list" tabindex="-1" role="listbox" id="options-list-productAreaDropDown" aria-labelledby="label-productAreaDropDown">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="xs-12 md-12 filter-item mt-0 filter-submit-col">
+                    <input class="btn hidden" type="reset" id="clearFilterBtn" value="@Html.Translate("/channelpartner/clearfilterbuttontext")" />
+                    <input class="btn primary" type="submit" name="filterBtn" id="filterBtn" value="@Html.Translate("/channelpartner/filterbuttontext")" />
+                </div>
+            </div>
+        </div>
+        <div class="xs-12 lg-9">
+            <div class="table-wrapper">
+                <table class="eds-table">
+                    <thead>
+                        <tr>
+                            <th>@Html.Translate("/channelpartner/location")</th>
+                            <th>@Html.Translate("/channelpartner/partner")</th>
+                            <th>@Html.Translate("/channelpartner/productareas")</th>
+                        </tr>
+                    </thead>
+                    <tbody id="channel-partner-body" data-no-result-text="@Html.Translate("/channelpartner/noresulttext")">
+                        @foreach (var partner in Model.Partners)
+                        {
+                            var products = string.Join(", ", partner.ProductAreaStringList);
+
+                            var url = string.Empty;
+
+                            if (partner.Website != null)
+                            {
+                                url = partner.Website.ToString();
+                            }
+                            else if (partner.ContactEmail != null)
+                            {
+                                url = "mailto:" + partner.ContactEmail;
+                            }
+                            <tr>
+                                <td>@partner.Location</td>
+                                <td>
+                                    @if (url != string.Empty)
+                                    {
+                                        <a href="@url" target="_blank">@partner.ChannelPartnerName</a>
+                                    }
+                                    else
+                                    {
+                                        @partner.ChannelPartnerName
+                                    }
+                                </td>
+                                <td>
+                                    <span>@products</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

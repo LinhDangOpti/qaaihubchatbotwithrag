@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "es2018",
+    "lib": [ "ESNext", "dom" ],
+    "module": "esnext",
+    "moduleResolution": "node",
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noImplicitAny": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "sourceMap": false,
+    "outDir": "../wwwroot/Static/js",
+    "baseUrl": "./js",
+    "paths": {
+      "@dotcom/*": [ "./dotcom/*" ],      
+      "@eds-modules/*": ["./eds-modules/*"],
+      "@handlebars/*": [ "./handlebars/*" ]
+    }
+  },
+  "exclude": [ "node_modules" ]
+}

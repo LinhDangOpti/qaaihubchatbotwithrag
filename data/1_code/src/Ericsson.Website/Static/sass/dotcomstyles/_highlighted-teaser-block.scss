@@ -1,0 +1,121 @@
+﻿.block-cta {
+    background-color: var(--e-block-cta-bg, var(--brand-gray5));
+    padding: 64px 7rem;
+    word-wrap: break-word;
+    &__subtitle {
+        margin-bottom: 8px;
+        line-height: 1.75rem;
+        font-size: 1.25rem;
+        font-weight: 400;
+    }
+
+    .linkp {
+        margin-top: 24px;
+        margin-bottom: 0;
+
+        > a {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .h1, .h2, .h3 {
+        margin-bottom: .5rem;
+    }
+}
+
+.textblock-wrap {
+    text-align: left;
+    padding: 1.75rem;
+    line-height: 1.5rem;
+    font-size: 1.25rem;
+    margin: 0 0 .5rem;
+
+    &__heading {
+
+        .h1, .h2, .h3 {
+            margin: 0 0 1rem;
+            word-break: break-word;
+        }
+    }
+
+    &.heading-left {
+        @media (min-width: 48em) {
+            display: flex;
+            justify-content: space-between;
+
+            .textblock-wrap {
+                //xx
+                &__heading {
+                    min-height: 1px;
+                    flex: 0 0 calc((100% - 1.75rem) / 2);
+                    min-width: 0;
+                    margin: 0 1.75rem 0 0;
+
+                    .h1, .h2, .h3 {
+                        margin-bottom: .5rem;
+                    }
+                }
+
+                &__content {
+                    flex: 1 1 auto;
+                    min-width: 0;
+                }
+            }
+        }
+    }
+
+    &.blue-bg {
+        color: #ffffff;
+        background-color: #1174e6;
+    }
+
+    &.gray-bg {
+        color: #ffffff;
+        background-color: $grey1;
+    }
+
+    &.yellow-bg {
+        color: $black1;
+        background-color: #FAD22D;
+    }
+
+    &.purple-bg {
+        color: $black1;
+        background-color: #AF78D2;
+    }
+
+    &.white-bg {
+        color: $black1;
+        background-color: #ffffff;
+        border: 1px solid #000;
+    }
+
+    .story-body__introduction {
+        .pull-quote-border {
+            border: 0;
+            margin: 0;
+            padding: 0;
+        }
+    }
+}
+
+
+@media only screen and (max-width: 56.25em) {
+    .block-cta {
+        padding: 0 5rem;
+    }
+}
+
+@media only screen and (max-width: 30em) {
+    .block-cta {
+        padding: 0 3rem;
+    }
+}
+
+@media only screen and (min-width: 30em) {
+    .block-cta {
+        padding: 64px 5rem;
+    }
+}

@@ -1,0 +1,46 @@
+﻿@using EPiServer.Framework.Localization
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/searchassetpane/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/searchassetpane/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/searchassetpane/description");
+}
+
+<div class="epi-padding">
+    <div class="row">
+        <div class="col-12">
+            <table id="tableResult" class="display" width="100%">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Path</th>
+                </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#tableResult').DataTable({
+            "processing": true,
+            "serverSide": true,
+            "ajax": {
+                "url": "/SearchAssetPane/Search",
+                "type": "POST"
+            },
+            "columns": [
+                { 
+                    "data": "id",
+                    "render": function (data, type, row) {
+                        return `<a href="${row.editUrl}" target="_blank">${data}</a>`;
+                    }
+                },
+                { "data": "path" }
+            ]
+        });
+    });
+</script>

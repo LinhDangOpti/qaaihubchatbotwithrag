@@ -1,0 +1,26 @@
+﻿@using System.Web
+@model ResponsiveImageData
+
+@if (Model == null)
+{
+    return;
+}
+
+@{
+    var imageData = Model;
+    string title = HttpUtility.HtmlAttributeEncode(imageData.Title ?? string.Empty);
+}
+
+<picture>
+    @foreach (var viewport in Model.ImageType.Viewports)
+    {
+        <source media="@viewport.Media" srcset="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int)viewport.Width, (int)viewport.Width, imageData.ImageType.FixedHeight, false)" />
+    }
+    <img class="hero-image__background" src="@Model.Path"
+         alt="@HttpUtility.HtmlAttributeEncode(imageData.Alt ?? string.Empty)"
+         title="@title"
+         data-title="@title"
+         itemprop="@imageData.Itemprop"
+         data-alwaysshow="@(imageData.AlwaysShow ? "true" : "false")" />
+
+</picture>

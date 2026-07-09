@@ -1,0 +1,46 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core.Models.Blocks.Quote;
+@using Ericsson.Core.Business.Extensions;
+@model QuoteBlock
+
+@{
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+
+    if (isInEditMode)
+    {
+        var latestContent = (QuoteBlock)((IContent)Model).LoadLatestContent();
+        Render(latestContent);
+    }
+    else
+    {
+        Render(Model);
+    }
+}
+
+@functions
+{
+    private void Render(QuoteBlock block)
+    {
+        var responsiveImageType = Html.GetResponsiveImageType(block);
+        
+        <div class="quote-block @block.BackgroundColor @block.MediaPosition">
+            <div class="container">
+                <div class="row">
+                    @if (block.TextContent != null)
+                    {
+                        <div class="text-area">
+                            @Html.PropertyFor(m => block.TextContent)
+                        </div>
+                    }
+
+                    @if (block.MainImage != null)
+                    {
+                        <div class="image-in-block " data-block="imageblock-inner" @Html.EditAttributes(t => block.MainImage)>
+                            @Html.ResponsiveImage(block.MainImage, responsiveImageType, true, string.Empty, string.Empty, block.MainImageAltText)
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+}

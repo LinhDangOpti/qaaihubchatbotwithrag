@@ -1,0 +1,28 @@
+﻿@using Ericsson.Core.Models.Blocks
+@using Ericsson.Core.Models.Media
+
+@model MiniContentJourneyPageModel
+
+@if (Model.CurrentContentViewModel != null)
+{
+    // Indicate that the current content is a page.
+    await Html.RenderPartialAsync("Components/PageSection", Model.CurrentContentViewModel);
+}
+
+@if (Model.CurrentContent is PdfFile pdfFile)
+{
+    var viewData = new ViewDataDictionary(ViewData) { { "Page", Model.CurrentCard.Page } };
+    // Render the PDF viewer.
+    await Html.RenderPartialAsync("Components/PdfViewer", pdfFile, viewData);
+}
+
+@if (Model.CurrentContent is VideoBlock)
+{
+    // Render video section
+    @await Component.InvokeAsync("VideoBlock", Model.CurrentContent);
+}
+
+@if (!(Model.CurrentContent is VideoBlock) && Model.CurrentContent is SiteBlockData)
+{
+    await Html.RenderPartialAsync("Components/BlockSelector", Model.CurrentContent);
+}

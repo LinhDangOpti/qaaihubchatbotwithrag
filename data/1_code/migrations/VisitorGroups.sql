@@ -1,0 +1,2 @@
+﻿UPDATE tblSystemBigTable SET String03 = 'EPiServer.Personalization.VisitorGroups.Criteria.StartUrlCriterion, EPiServer.Cms.AspNetCore' 
+WHERE String03 = 'EPiServer.Personalization.VisitorGroups.Criteria.StartUrlCriterion, EPiServer.Cms.AspNet'

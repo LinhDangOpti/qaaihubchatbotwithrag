@@ -1,0 +1,42 @@
+﻿@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using EPiServer.Web.Routing
+@using Ericsson.Core.Models
+@using Ericsson.Core.Models.ViewModels.Blocks
+@using Ericsson.EmbeddableApplicationSupport;
+
+@model EmbeddableApplicationBlockViewModel
+
+@{
+    // Get the asset location to use in the resource file transform
+    var block = (IContent)Model.CurrentBlock;
+    var assetUrl = TemplateHelper.GetAssetLocation(block.ContentLink.ID);
+
+    var parameters = new Dictionary<string, string>();
+    parameters.Add("AssetLocation", assetUrl);
+}
+
+<div class="clearfix"></div>
+<div class="embeddable-application-block">
+    @Html.Raw(TemplateHelper.ReplaceResourceTemplate(Model.CurrentBlock.MainHtmlContent, parameters))
+</div>
+
+@{
+    if (Model.Manifest.Dependencies != null && Model.Manifest.Dependencies.Resources != null)
+    {
+        var urlResolver = ServiceLocator.Current.GetInstance<UrlResolver>();
+        foreach (var resource in Model.Manifest.Dependencies.Resources)
+        {
+            var resourcePath = TemplateHelper.PathToResource(resource, block.ContentLink.ID);
+
+            if (resource.Type == EmbeddableApplicationManifestDependencyResourceType.Css)
+            {
+                <link rel="stylesheet" type="text/css" href="@resourcePath" />
+            }
+            else if (resource.Type == EmbeddableApplicationManifestDependencyResourceType.Js)
+            {
+                <script type="text/javascript" src="@resourcePath"></script>
+            }
+        }
+    }
+}

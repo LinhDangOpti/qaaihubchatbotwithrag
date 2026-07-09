@@ -1,0 +1,74 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core.Models.ViewModels.Pages.MwcPages
+@model EventTopicPageViewModel
+
+@{
+    var page = Model.CurrentPage;
+}
+
+<div class="event-topic-page">
+    @await Html.PartialAsync("PagePartials/MwcPages/MwcPageHero", @Model.PageHeroModel)
+    
+    <div class="event-topic-page-main-image container-full mt-0 no-gap">
+        <div class="row">
+            <div class="xs-12">
+                @if (!ContentReference.IsNullOrEmpty(page.MainImage))
+                {
+                    @Html.ResponsiveImage(page.MainImage, Html.GetResponsiveImageType(page), true, string.Empty, string.Empty, page.AltText, string.Empty, showWatermarkIcon: true)
+                }
+                else if (!ContentReference.IsNullOrEmpty(page.ListImage))
+                {
+                    @Html.ResponsiveImage(page.ListImage, Html.GetResponsiveImageType(page), true, string.Empty, string.Empty, page.ListImageAltText, string.Empty, showWatermarkIcon: true)
+                }
+            </div>
+        </div>
+    </div>
+    
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel {
+        ContentArea         = page.ContentArea1,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea1, new { CssClass = "contentarea row" }),
+        Width               = page.ContentArea1Width,
+        BackgroundColor     = page.ContentArea1BackgroundColor,
+        UseStaggered        = page.ContentArea1UseStaggered,
+        HasNarrowContainer = true
+    })
+
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel {
+        ContentArea         = page.ContentArea2,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea2, new { CssClass = "contentarea row" }),
+        Width               = page.ContentArea2Width,
+        BackgroundColor     = page.ContentArea2BackgroundColor,
+        UseStaggered        = page.ContentArea2UseStaggered,
+        HasNarrowContainer  = true
+    })
+
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel {
+        ContentArea         = page.ContentArea3,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea3, new { CssClass = "contentarea row" }),
+        Width               = page.ContentArea3Width,
+        BackgroundColor     = page.ContentArea3BackgroundColor,
+        UseStaggered        = page.ContentArea3UseStaggered,
+        HasNarrowContainer  = true
+    })
+
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel {
+        ContentArea         = page.ContentArea4,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea4, new { CssClass = "contentarea row" }),
+        Width               = page.ContentArea4Width,
+        BackgroundColor     = page.ContentArea4BackgroundColor,
+        UseStaggered        = page.ContentArea4UseStaggered,
+        HasNarrowContainer  = true
+    })
+
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel {
+        ContentArea         = page.ContentArea5,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea5, new { CssClass = "contentarea row" }),
+        Width               = page.ContentArea5Width,
+        BackgroundColor     = page.ContentArea5BackgroundColor,
+        UseStaggered        = page.ContentArea5UseStaggered,
+        HasNarrowContainer  = true
+    })
+
+</div>
+
+@await Html.PartialAsync("LayoutElements/MWCScript")

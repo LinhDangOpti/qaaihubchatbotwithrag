@@ -1,0 +1,405 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using EPiServer.Framework.Localization
+@using EPiServer.Shell
+@using EPiServer.Shell.Web.Mvc.Html
+@using Ericsson.Core
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/fileindexsettingmanager/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/fileindexsettingmanager/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/fileindexsettingmanager/description");
+
+    var contentTreeApiPath = Paths.ToResource(typeof(EPiServer.Cms.Shell.CmsModule), "ContentTree/GetContentTreeNodes");
+}
+
+<style>
+    [v-cloak] {
+        display: none;
+    }
+
+    .episerver-pagetreeview .collapse {
+        display: initial;
+    }
+
+    .epi-contentContainer {
+        max-width: 100vw !important;
+    }
+
+    .episerver-pagetree-selfcontained {
+        /*max-height: 66vh;
+                                                                                                                                                                                    min-height: 500px;*/
+    }
+
+    #searchedFilesTable thead th {
+        position: -webkit-sticky;
+        position: sticky;
+        top: -1px;
+        background-color: #eee;
+    }
+
+    body {
+        height: 100vh;
+    }
+
+    .flex-item--auto {
+        -webkit-box-flex: 1 !important;
+        -ms-flex: 1 1 !important;
+        flex: 1 1 !important;
+    }
+
+    .overflow--auto {
+        overflow: auto !important;
+    }
+
+    #app .row {
+        max-height: 45px;
+    }
+</style>
+
+<div class="epi-padding">
+    <div class="row">
+        <div class="col-sm-6 overflow--auto">
+            <span class="epi-uif-typography mdc-typography--body1">
+                @Html.Translate("/plugins/fileindexsettingmanager/select_content")
+            </span>
+            <div class="episerver-pagetree-selfcontained">
+                <div id="contentTree" style="margin-top: 1em; min-height: 200px;"></div>
+            </div>
+        </div>
+        <div class="col-sm-6 overflow--auto" id="app">
+            <div class="row">
+                <div class="col col-form-label">
+                    <div class="form-check">
+                        <input id="alsoSearchInSubfoldersInput"
+                               class="form-check-input"
+                               type="checkbox"
+                               v-model="alsoSearchInSubfolders" />
+                        <label class="epi-uif-typography mdc-typography--body1" for="alsoSearchInSubfoldersInput">
+                            @Html.Translate("/plugins/fileindexsettingmanager/search_in_subfolder")
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <button type="button"
+                        class="btn btn-primary me-1 mb-1"
+                        @@click="onLoadAssetClick">
+                    @Html.Translate("/plugins/fileindexsettingmanager/search_button")
+                </button>
+                <button type="button"
+                        class="btn btn-primary me-1 mb-1"
+                        @@click="onExportAllClick">
+                    @Html.Translate("/plugins/fileindexsettingmanager/export_button")
+                </button>
+                <button type="button"
+                        class="btn btn-danger me-1 mb-1"
+                        @@click="onDeleteExportsClick">
+                    @Html.Translate("/plugins/fileindexsettingmanager/delete_exports_button")
+                </button>
+                <button type="button"
+                        class="btn btn-primary me-1 mb-1"
+                        @@click="onBulkUpdateClick">
+                    @Html.Translate("/plugins/fileindexsettingmanager/bulk_update_button")
+                </button>
+            </div>
+
+            <div v-if="message"
+                 v-cloak
+                 class="alert mt-2"
+                 role="alert"
+                 :class="{ 'alert-success': isSuccess, 'alert-danger': !isSuccess }">
+                {{ message }}
+            </div>
+
+            <template v-if="hasSearchResult">
+                <div class="row mt-2">
+                    <div class="col">
+                        <h3>@Html.Translate("/plugins/fileindexsettingmanager/affected_files")</h3>
+                    </div>
+                </div>
+
+                <div class="overflow--auto">
+                    <div>
+                        <table id="searchedFilesTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Id</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Extension</th>
+                                    <th scope="col">Index Setting</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="file in searchedFiles"
+                                    :key="file.contentId"
+                                    :class="{ 'bg-warning': newIndexValue && file.SearchEngineVisibility !== newIndexValue }">
+                                    <td>{{ file.contentId }}</td>
+                                    <td>
+                                        <a :href="file.url" target="_blank">{{ file.name }}</a>
+                                    </td>
+                                    <td>
+                                        {{ file.extension }}
+                                    </td>
+                                    <td>
+                                        {{ file.searchEngineVisibility }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row mb-2 mt-2">
+                    <div class="col form-col-label">
+                        <label class="epi-uif-typography mdc-typography--body1">
+                            @Html.Translate("/plugins/fileindexsettingmanager/select_new_index")
+                        </label>
+                    </div>
+                    <div class="col">
+                        <select class="custom-select form-control"
+                                v-model="newIndexValue">
+                            <option selected value="" disabled>
+                                <asp:Literal runat="server" Text="<%$ Resources: EPiServer, plugins.fileindexsettingmanager.select_new_index %>" />
+                            </option>
+                            <option value="@Global.RobotConfiguration.NoindexNofollow">@Global.RobotConfiguration.NoindexNofollow</option>
+                            <option value="@Global.RobotConfiguration.IndexNofollow">@Global.RobotConfiguration.IndexNofollow</option>
+                            <option value="@Global.RobotConfiguration.NoindexFollow">@Global.RobotConfiguration.NoindexFollow</option>
+                            <option value="@Global.RobotConfiguration.IndexFollow">@Global.RobotConfiguration.IndexFollow</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1em;">
+                    <button type="button"
+                            class="btn btn-primary"
+                            @@click="onSubmitFileIndexClick"
+                            :disabled="!newIndexValue">
+                        @Html.Translate("/plugins/fileindexsettingmanager/submit_button")
+                    </button>
+                </div>
+            </template>
+        </div>
+    </div>
+</div>
+
+<environment exclude="Development">
+    <script src="https://unpkg.com/vue@3.2.41/dist/vue.global.prod.js"></script>
+</environment>
+<environment include="Development">
+    <script src="https://unpkg.com/vue@3.2.41/dist/vue.global.js"></script>
+</environment>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
+
+<script>
+    const { createApp } = Vue
+    $('#contentTree').jstree({
+        "core": {
+            "animation": 0,
+            "check_callback": true,
+            "themes": { "stripes": true },
+            'data': function (node, cb) {
+                loadTreeNode(node, cb);
+            }
+        }
+    });
+
+    function loadTreeNode(node, cb) {
+        $.ajax({
+            url: node == undefined ? "@contentTreeApiPath"
+                : "@contentTreeApiPath/" + node.id,
+            headers: { "requestverificationtoken": $('input[name="__RequestVerificationToken"]').val() },
+            success: function (data) {
+                cb({
+                    id: data.contentLink,
+                    text: data.name,
+                    state: {
+                        opened: true
+                    },
+                    children: data.children.map(x => mapTreeNode(x))
+                });
+            }
+        });
+    }
+
+    function mapTreeNode(apiNode) {
+        return {
+            id: apiNode.contentLink,
+            text: apiNode.name,
+            children: apiNode.hasChildren ? true : []
+        };
+    }
+
+    /**
+     * Mimic string.Format in .Net
+     * */
+    String.prototype.eriFormat = function () {
+        var args = arguments;
+        return this.replace(/{(\d+)}/g, function (match, number) {
+            return typeof args[number] != 'undefined'
+                ? args[number]
+                : match
+                ;
+        });
+    };
+
+    $(document).ready(function () {
+        $(document).ajaxStart(() => {
+            window.app.message = '';
+            showLoading();
+        });
+        $(document).ajaxStop(hideLoading);
+
+        const $body = $("body");
+        const MAX_SEARCH_FILE_COUNT = @Global.FileIndexSetting.MaxSearchFileCount;
+        const messageCode = {
+            TOO_MANY_FILES: "TOO_MANY_FILES",
+            SUCCESS: "SUCCESS",
+            GENERAL_ERROR: "GENERAL_ERROR",
+            UPDATE_SUCCESS: "UPDATE_SUCCESS",
+        };
+
+        function loadAssetAsync(rootId, alsoSearchInSubfolders) {
+            return $.get("@Url.Action("GetAssetInfo", "FileIndexSettingManager")?" +
+                $.param({
+                    rootId,
+                    alsoSearchInSubfolders,
+                }));
+        }
+
+        function submitFileIndexAsync(data) {
+            return $.ajax({
+                method: "POST",
+                contentType: "application/json",
+                url: "@Url.Action("UpdateIndexValue", "FileIndexSettingManager")",
+                dataType: "json",
+                data: JSON.stringify(data)
+            });
+        }
+
+        function showLoading() {
+            $body.LoadingOverlay("show");
+        }
+
+        function hideLoading() {
+            $body.LoadingOverlay("hide");
+        }
+
+        function getUserFriendlyMessage(code) {
+            let message;
+            switch (code) {
+                case "TOO_MANY_FILES":
+                    message = "@Html.Translate("/plugins/fileindexsettingmanager/message_too_many_files")".eriFormat(MAX_SEARCH_FILE_COUNT);
+                    break;
+
+                case "SUCCESS":
+                    message = "@Html.Translate("/plugins/fileindexsettingmanager/message_success_search_completed")";
+                    break;
+
+                case "GENERAL_ERROR":
+                    message = "@Html.Translate("/plugins/fileindexsettingmanager/general_error")";
+                    break;
+
+                case "UPDATE_SUCCESS":
+                    message = "@Html.Translate("/plugins/fileindexsettingmanager/message_update_sucess")";
+                    break;
+
+                default:
+                    message = code;
+                    break;
+            }
+
+            return message;
+        }
+
+        function ajaxErrorHandler(jqXHR, textStatus, errorThrown) {
+            window.app.message = getUserFriendlyMessage(messageCode.GENERAL_ERROR);
+            window.app.isSuccess = false;
+        }
+
+        window.app = createApp({
+            data: () => ({
+                alsoSearchInSubfolders: false,
+                searchedFiles: [],
+                newIndexValue: "",
+                message: "",
+                isSuccess: true,
+            }),
+            computed: {
+                hasSearchResult: function () {
+                    return !!this.searchedFiles.length;
+                },
+            },
+            methods: {
+                onLoadAssetClick: function () {
+                    var selectedRoot = $("#contentTree").jstree("get_selected");
+                    if (selectedRoot.length === 0) {
+                        alert("@Html.Translate("/plugins/fileindexsettingmanager/select_content")");
+                        return false;
+                    }
+
+                    const self = this;
+                    return loadAssetAsync($("#contentTree").jstree("get_selected")[0], self.alsoSearchInSubfolders)
+                        .then(function (response) {
+                            self.isSuccess = response.isSuccess;
+                            self.message = getUserFriendlyMessage(response.message);
+                            self.searchedFiles = response.data;
+                        }, ajaxErrorHandler);
+
+                },
+                onSubmitFileIndexClick: function () {
+                    const self = this;
+                    const data = {
+                        newIndexValue: self.newIndexValue,
+                        affectedFileIds: self.searchedFiles.filter(x => x.searchEngineVisibility !== self.newIndexValue).map(x => x.contentId),
+                    };
+
+                    return submitFileIndexAsync(data)
+                        .then(function () {
+                            self.onLoadAssetClick().then(function () {
+                                self.message = getUserFriendlyMessage(messageCode.UPDATE_SUCCESS);
+                            });
+                        }, ajaxErrorHandler);
+                },
+                onExportAllClick: function () {
+                    const self = this;
+                    if (confirm('Exporting all indexable files takes few minutes. The result will be sent to your email once completed.')) {
+                        $.get({ url: "@Url.Action("ExportAll", "FileIndexSettingManager")" })
+                            .then(() => {
+                                self.isSuccess = true;
+                                self.message = 'Our system has received your request for exporting all indexable files. This process will take a while. The result will be sent to your email once completed.';
+                            });
+                    }
+                },
+                onDeleteExportsClick: function () {
+                    if (confirm('You\'re about to remove all exported reports. Are you sure about that?')) {
+                        const self = this;
+                        $.ajax({ url: "@Url.Action("CleanUpExportResults", "FileIndexSettingManager")", method: 'DELETE' })
+                            .then(
+                                () => {
+                                    self.isSuccess = true;
+                                    self.message = 'All exported results are removed.';
+                                },
+                                (response) => {
+                                    self.isSuccess = false;
+                                    self.message = getUserFriendlyMessage(messageCode.GENERAL_ERROR);
+                                });
+                    }
+                },
+                onBulkUpdateClick: function () {
+                    if (confirm('You\'re about to update all assets with empty index setting. The new index value will be "@Global.RobotConfiguration.NoindexNofollow". Are you sure about that?')) {
+                        const self = this;
+                        $.ajax({ url: "@Url.Action("UpdateAllAssetsWithNoIndexSetting", "FileIndexSettingManager")", method: 'PUT' })
+                            .then(
+                                () => {
+                                    self.isSuccess = true;
+                                    self.message = 'Update all assets with empty index setting takes few minutes. The result will be sent to your email once completed.';
+                                },
+                                (response) => {
+                                    self.isSuccess = false;
+                                    self.message = getUserFriendlyMessage(messageCode.GENERAL_ERROR);
+                                });
+                    }
+                },
+            },
+        }).mount('#app');
+    });
+</script>

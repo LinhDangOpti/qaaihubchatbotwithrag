@@ -1,0 +1,42 @@
+@model Ericsson.Core.Models.ViewModels.Pages.MwcPages.ContentAreaSectionModel
+
+@{
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+    var hasHeading = !string.IsNullOrWhiteSpace(Model.Heading);
+    var customBackgroundCss = string.IsNullOrEmpty(Model.BackgroundColor) || Model.BackgroundColor == "bg-white"
+        ? "" : "my-0 has-bg";
+    var shouldRender = isInEditMode || Model.ContentArea?.FilteredItems?.Any() == true;
+}
+
+@* Heading section — only rendered when Heading and RenderedHeading are provided (EventHubPage) *@
+@if (Model.RenderedHeading != null && (isInEditMode || hasHeading))
+{
+    <div
+        class="@HtmlRenderHelpers.GetContentAreaWithCssClass(Model.Width, true) mb-0 @Model.BackgroundColor content-area-heading @customBackgroundCss">
+        <div class="row @HtmlRenderHelpers.GetNarrowRowCssClass(Model.Width)">
+            <div class="xs-12 @HtmlRenderHelpers.GetNarrowColumnWidths(Model.Width, true)">
+                <div class="contentarea-container">
+                    <h2 class="heading section-menu-target id_@Guid.NewGuid()" id="@Model.Heading?.ToHeadingId()">
+                        @Model.RenderedHeading
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@* Content area section — all views *@
+@if (Model.RenderedHeading != null && (shouldRender || hasHeading)
+     || Model.RenderedHeading == null && shouldRender)
+{
+    <div
+        class="@HtmlRenderHelpers.GetContentAreaWithCssClass(Model.Width) @Model.BackgroundColor @customBackgroundCss @(hasHeading ? "mt-0" : "")"
+        data-layout="@(Model.UseStaggered ? "staggered" : "")">
+        <div class="row @HtmlRenderHelpers.GetNarrowRowCssClass(Model.Width)">
+            <div
+                class="@HtmlRenderHelpers.GetNarrowColumnWidths(Model.Width, hasNarrowContainer: Model.HasNarrowContainer) xs-12 my-0">
+                @Model.RenderedContentArea
+            </div>
+        </div>
+    </div>
+}

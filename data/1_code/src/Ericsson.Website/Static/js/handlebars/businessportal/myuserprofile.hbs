@@ -1,0 +1,16 @@
+{{#each Data}}
+<div class="recommended-new-item row">
+    <div class="recommended-new-item-image xs-4">
+        <a href="{{Url}}"><img src="{{ImageUrl}}" /></a>
+    </div>
+    <div class="community-feed-item-content xs-8">
+        <h6 class="recommended-new-item-title">
+            <a href="{{Url}}">{{Title}}</a>
+        </h6>
+        <div class="description">{{Preamble}}</div>
+        <div class="recommended-new-item-date">
+            <small class="text-muted date">{{Published}}</small>
+        </div>
+    </div>
+</div>
+{{/each}}

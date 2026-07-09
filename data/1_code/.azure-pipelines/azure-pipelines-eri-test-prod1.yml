@@ -1,0 +1,158 @@
+# ASP.NET Core
+trigger: none
+
+parameters:
+- name: AgentName
+  displayName: 'Agent name'
+  type: string
+  default: 'Default Agent'
+  values:
+    - 'Default Agent'
+    - 'DinhPC'
+
+- name: AppServiceName
+  displayName: 'Publish to'
+  type: string
+  default: 'wcm-dev1'
+  values:
+  - 'eri-test-prod1'
+  - 'wcm-dev1'
+  - 'wcm-dev2'
+
+variables:
+- name: buildConfiguration
+  value: 'Release'
+- name: NUGET.PLUGIN.HANDSHAKE.TIMEOUT.IN.SECONDS
+  value: 10
+- name: NUGET.PLUGIN.REQUEST.TIMEOUT.IN.SECONDS
+  value: 10
+
+jobs:
+  - job: build_job
+    displayName: 'Build ${{ parameters.AppServiceName }} job'
+    pool:
+      ${{if eq(parameters.AgentName, 'Default Agent')}}:
+        name: 'Azure Pipelines'
+        vmImage: ubuntu-latest
+      ${{else}}:
+        name: 'Default'
+        demands:
+        - Agent.Name -equals ${{ parameters.AgentName }}
+    steps:
+    - task: UseDotNet@2
+      displayName: 'Add dotnet sdk v8.0.x'
+      inputs:
+        packageType: 'sdk'
+        version: '8.0.x'
+
+    - task: NodeTool@0
+      inputs:
+        versionSource: 'spec'
+        versionSpec: '16.14.2'
+
+    - task: Cache@2
+      inputs:
+        key: 'npm | "$(Agent.OS)" | $(System.DefaultWorkingDirectory)/Ericsson.Website/Static/package-lock.json'
+        path: $(npm_config_cache)
+      displayName: Cache npm
+
+    - script: |
+        cd $(System.DefaultWorkingDirectory)/Ericsson.Website/Static
+        node --version
+        npm ci --cache $(npm_config_cache)
+      displayName: 'Install npm packages'
+
+    - script: |
+        cd $(System.DefaultWorkingDirectory)/Ericsson.Website/Static
+        npm run build
+      displayName: 'Build frontend'
+
+    - task: NuGetToolInstaller@1
+      inputs:
+        versionSpec: ''
+        checkLatest: true
+
+    - task: NuGetCommand@2
+      inputs:
+        command: 'restore'
+        feedsToUse: config
+        nugetConfigPath: ./NuGet.config
+        restoreSolution: '**/*.sln'
+        noCache: true
+      continueOnError: true
+
+    - script: dotnet build --configuration ${{variables.buildConfiguration}}
+      displayName: 'dotnet build ${{variables.buildConfiguration}}'
+      
+    - task: DotNetCoreCLI@2
+      displayName: 'run tests'
+      inputs:
+        command: test
+        projects: '**/*Tests/*.csproj'
+        arguments: '--configuration ${{variables.buildConfiguration}} --collect "Code coverage"'
+      
+    - task: AzureAppServiceManage@0
+      displayName: 'Stop app service: ${{ parameters.AppServiceName }}'
+      inputs:
+        azureSubscription: 'dev1_cicd'
+        Action: 'Stop Azure App Service'
+        WebAppName: '${{ parameters.AppServiceName }}'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'Publish to folder'
+      inputs:
+        command: publish
+        publishWebProjects: True
+        arguments: '--configuration ${{variables.buildConfiguration}} --output "$(Build.ArtifactStagingDirectory)"'
+
+    - task: AzureRmWebAppDeployment@4
+      displayName: 'Deploy to  ${{ parameters.AppServiceName }}'
+      inputs:
+        ConnectionType: 'AzureRM'
+        azureSubscription: 'dev1_cicd'
+        appType: 'webApp'
+        WebAppName: '${{ parameters.AppServiceName }}'
+        packageForLinux: '$(Build.ArtifactStagingDirectory)/**/*.zip'
+        enableCustomDeployment: true
+        DeploymentType: 'zipDeploy'
+
+    - script: |
+        cd $(Build.ArtifactStagingDirectory)
+        echo $MAPPED_LICENSE_FILE_CONTENT > License.config
+        echo ========== $PWD ==============
+        ls
+
+      displayName: 'Add license file to publish output'
+      env:
+        MAPPED_LICENSE_FILE_CONTENT: $(LICENSE_FILE_CONTENT)
+      
+    - task: FtpUpload@2
+      displayName: 'Upload license file to ${{ parameters.AppServiceName }}'
+      inputs:
+        credentialsOption: 'inputs'
+        ${{ if contains(parameters.AppServiceName, 'dev1') }}:
+          serverUrl: '$(DEV1__FTP_URL)'
+          username: '$(DEV1__FTP_USERNAME)'
+          password: '$(DEV1__PUBLISH_PROFILE_PASSWORD)'
+        ${{ elseif contains(parameters.AppServiceName, 'dev2') }}:
+          serverUrl: '$(DEV2__FTP_URL)'
+          username: '$(DEV2__FTP_USERNAME)'
+          password: '$(DEV2__PUBLISH_PROFILE_PASSWORD)'
+        ${{ else }}:
+          serverUrl: '$(PROD1__FTP_URL)'
+          username: '$(PROD1__FTP_USERNAME)'
+          password: '$(PROD1__PUBLISH_PROFILE_PASSWORD)'
+        rootDirectory: '$(Build.ArtifactStagingDirectory)'
+        filePatterns: 'License.config'
+        remoteDirectory: '/site/wwwroot/'
+        clean: false
+        cleanContents: false
+        preservePaths: false
+        trustSSL: false
+        
+    - task: AzureAppServiceManage@0
+      displayName: 'Start app service: ${{ parameters.AppServiceName }}'
+      inputs:
+        azureSubscription: 'dev1_cicd'
+        Action: 'Start Azure App Service'
+        WebAppName: '${{ parameters.AppServiceName }}'

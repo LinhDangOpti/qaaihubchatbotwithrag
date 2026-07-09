@@ -1,0 +1,26 @@
+﻿@using EPiServer.ServiceLocation
+@model Ericsson.Core.Models.Blocks.BusinessPortal.CustomerServiceRequestBlock
+
+@{
+    var siteSettings = ServiceLocator.Current.GetInstance<ISettingRepository>();
+    var seeAllUrl = siteSettings?.SiteSettings?.SeeAllCsrLink?.ToString();
+}
+
+<div class="service-request" data-blockid="@Model.BlockId">
+    <div class="tabs hidden" id="tabs">
+        <span class="selected tab-title" data-tab="first">@Html.Translate("/customerServiceRequestBlock/labels/myCsrs")</span>
+        <span class="tab-title" data-tab="second">@Html.Translate("/customerServiceRequestBlock/labels/companyCsrs")</span>
+    </div>
+    <div class="tabscontent row">
+        <div class="tab-list__body content selected myCsrs-data hidden" id="first">
+        </div>
+        <div class="tab-list__body content companyCsrs-data hidden" id="second">
+        </div>
+    </div>
+    <span class="see-all hidden"><a href="@seeAllUrl" class="btn">@Html.Translate("/customerServiceRequestBlock/labels/seeAll")</a></span>
+    <div class="preloader" style="position: relative"></div>
+
+    <div class="Api__Status hidden">
+        <p>@Html.Raw(string.Format(Html.Translate("/customerServiceRequestBlock/message/apiFailure").ToString(), seeAllUrl))</p>
+    </div>
+</div>

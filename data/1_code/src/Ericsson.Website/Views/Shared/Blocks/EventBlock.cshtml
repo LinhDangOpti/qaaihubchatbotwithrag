@@ -1,0 +1,34 @@
+﻿@using EPiServer.Core
+@model EventBlock
+@if (Model.NumberOfItems <= 0)
+{
+    return;
+}
+<div>
+    @if (!string.IsNullOrEmpty(Model.Heading))
+    {
+        <h4 class="heading" @Html.EditAttributes(t => t.Heading)>@Model.Heading</h4>
+    }
+    @if (!string.IsNullOrEmpty(Model.Preamble))
+    {
+        <p>@Html.PropertyFor(t => t.Preamble)</p>
+    }
+
+    <div class="event-block" data-content-id="@(((IContent) Model).ContentLink.ID)">
+        <div class="product-custom-tabs">
+            <div class="tabs" id="tabs">
+                <span class="tab tab-title" data-tab="upcoming-events" data-loaded="true">@Html.Raw(Html.Translate("/eventblock/upcomingevents"))</span>
+                <span class="tab tab-title" data-tab="past-events" data-loaded="false">@Html.Raw(Html.Translate("/eventblock/pastevents"))</span>
+            </div>
+            <div class="tabscontent row">
+                <div class="tab-body content xs-12 upcoming-events-data upcoming-events" id="upcoming-events"></div>
+                <div class="tab-body content xs-12 past-events-data past-events" class="past-events" id="past-events"></div>
+            </div>
+        </div>
+        <div class="preloader" style="position:relative"></div>
+    </div>
+</div>
+
+@{
+    Html.RequireLocalization("infoText", "/feedBlocks/infoText").AtFooter();
+}

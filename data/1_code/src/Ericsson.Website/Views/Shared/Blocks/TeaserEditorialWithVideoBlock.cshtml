@@ -1,0 +1,170 @@
+@using EPiServer
+@using EPiServer.Core
+@using Ericsson.Core.WebApi.Models.Kaltura
+@model TeaserEditorialWithVideoBlock
+
+@{
+    Html.RequireCss("teaserblock").AtFooter();
+    Html.RequireCss("textwithimageblock").AtFooter();
+
+    var videoEntry = string.IsNullOrWhiteSpace(Model.QBankKalturaId) ? string.IsNullOrWhiteSpace(Model.Video) ? null : Model.Video : Model.QBankKalturaId;
+
+    var hasMedia = !string.IsNullOrWhiteSpace(videoEntry) || !ContentReference.IsNullOrEmpty(Model.ThumbnailImage);
+
+    var videoData = Model != null ? ViewModelHelpers.GetVideoDataModel(videoEntry) : null;
+    var mediaPlacementCss = hasMedia ? "text-with-image-block-media-" + Model.MediaPlacement : string.Empty;
+    var mediaPlacement = (!hasMedia || Model.MainBody == null) ? "top" : Model.MediaPlacement.ToLower();
+
+    // Check if video is Kaltura video before loading Kaltura Marketo tracking script
+    if (videoData != null)
+    {
+        Html.RequireCss("video").AtFooter();
+        if (videoData.IsKalturaProvider)
+        {
+            Html.RequireExternalJs("mktoPlayerIntegration",
+                "https://cdnapisec.kaltura.com/html5/html5lib/kwidget-ps/ps/kaltura/marketo/mktoPlayerIntegration.js", "marketing").AtFooter();
+        }
+    }
+
+    var altText = string.IsNullOrEmpty(Model.AltText) ? "" : Model.AltText;
+
+    // Select responsive template base on unit width
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+
+    var openNewWindow = Model.Link.IsMediaData() ? "target=_blank rel=noopener" : "";
+    // If the media placement is left / right => media width is only 50% of block's width in desktop
+    var desktopModifier = string.Equals(mediaPlacement, "top") ? 0 : 0.5;
+
+    // calculate the title should be clickable
+    var isTitleClickable = Model.Link != null && !Model.ShowTeaserAsButton;
+}
+
+@{
+    <div class="tsr-blk-wrap @Model.BackgroundColor @(isTitleClickable ? "title-clickable" : "")">
+        @if (mediaPlacement == "top")
+        {
+            <div class="tsr-blk-top">
+                @{ RenderMedia(videoData, mediaPlacement, desktopModifier, mediaPlacementCss, Model.ThumbnailImage, responsiveImageType, Model.Link, altText, openNewWindow); }
+                @if ((Model.Link != null && !string.IsNullOrEmpty(Model.LinkTitle) && Model.ShowTeaserAsButton) || !string.IsNullOrEmpty(Model.Heading) || Model.MainBody != null)
+                {
+                    <div class="tsr-blk-cnt">
+                        @{ RenderContentSection(Model.Link, Model.Heading, Model.MainBody, Model.ShowTeaserAsButton, Model.LinkTitle, openNewWindow); }
+                    </div>
+                }
+            </div>
+        }
+        else if (mediaPlacement == "left")
+        {
+            <div class="row tsr-blk-lft">
+                <div class="xs-12 lg-6 mt-0">
+                    @{ RenderMedia(videoData, mediaPlacement, desktopModifier, mediaPlacementCss, Model.ThumbnailImage, responsiveImageType, Model.Link, altText, openNewWindow); }
+                </div>
+                <div class="xs-12 lg-6 mt-0">
+                    @if ((Model.Link != null && !string.IsNullOrEmpty(Model.LinkTitle) && Model.ShowTeaserAsButton) || !string.IsNullOrEmpty(Model.Heading) || Model.MainBody != null)
+                    {
+                        <div class="tsr-blk-cnt">
+                            @{ RenderContentSection(Model.Link, Model.Heading, Model.MainBody, Model.ShowTeaserAsButton, Model.LinkTitle, openNewWindow); }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else if (mediaPlacement == "right")
+        {
+            <div class="row tsr-blk-rgt twib-right">
+                <div class="xs-12 lg-6 twib-copy mt-0 @(videoData != null ? "mb-0" : string.Empty)">
+                    @if ((Model.Link != null && !string.IsNullOrEmpty(Model.LinkTitle) && Model.ShowTeaserAsButton) || !string.IsNullOrEmpty(Model.Heading) || Model.MainBody != null)
+                    {
+                        <div class="tsr-blk-cnt">
+                            @{ RenderContentSection(Model.Link, Model.Heading, Model.MainBody, Model.ShowTeaserAsButton, Model.LinkTitle, openNewWindow); }
+                        </div>
+                    }
+                </div>
+                <div class="xs-12 lg-6 twib-media mt-0">
+                    @{ await RenderMedia(videoData, mediaPlacement, desktopModifier, mediaPlacementCss, Model.ThumbnailImage, responsiveImageType, Model.Link, altText, openNewWindow); }
+                </div>
+            </div>
+        }
+    </div>}
+
+@{
+    void RenderContentSection(Url link, string heading, XhtmlString mainBody, bool showTeaserAsButton, string linkTitle, string openNewWindow)
+    {
+        if (!string.IsNullOrEmpty(heading))
+        {
+            <h4 class="teaser-editorial-title">
+                @if (link != null && !showTeaserAsButton)
+                {
+                    <a href="@Url.ContentUrl(link)" @openNewWindow>@heading</a>
+                }
+                else
+                {
+                    @Html.PropertyFor(m => heading)
+                }
+            </h4>
+        }
+
+        @Html.PropertyFor(m => mainBody)
+
+        if (link != null && !string.IsNullOrEmpty(linkTitle) && showTeaserAsButton)
+        {
+            var buttonAriaLabel = !string.IsNullOrEmpty(heading) ? $"{linkTitle}: {heading}" : linkTitle;
+            <a href="@Url.ContentUrl(link)" class="btn" data-class="btn" aria-label="@buttonAriaLabel" @openNewWindow>@linkTitle</a>
+        }
+    }
+
+    async Task RenderMedia(VideoDataModel videoData, string mediaPlacement, double desktopModifier, string mediaPlacementCss,
+        ContentReference image, string responsiveImageType, Url link, string altText, string openNewWindow)
+    {
+        if (videoData != null)
+        {
+            await RenderVideo(videoData, desktopModifier, mediaPlacementCss, image, responsiveImageType, altText, mediaPlacement == "top");
+        }
+        else if (!ContentReference.IsNullOrEmpty(image))
+        {
+            RenderImage(image, desktopModifier, mediaPlacementCss, link, responsiveImageType, altText, mediaPlacement == "top", openNewWindow);
+        }
+    }
+
+    async Task RenderVideo(VideoDataModel videoData, double desktopModifier, string mediaPlacementCss, ContentReference thumbnail,
+        string responsiveImageType, string altText, bool addMb3)
+    {
+        <div class="videoplayer video-player js-videoplayer full-width @mediaPlacementCss" tabindex="-1"
+             data-videodisplaymode="inarticle" data-videodata='@Json.Serialize(videoData)'
+             data-videoservice="@videoData.VideoProvider" data-additionalscript="@videoData.AdditionalScriptUrl"
+             data-entry-id="@videoData.EntryId"
+             itemscope itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+            <a href="javascript:void(0);" class="videoplayer-launchplayer js-launchvideoplayer" title="Play clip">
+                <i class="icon icon-video-play"></i>
+                <picture
+                    class="vid-thumbnail @(ContentReference.IsNullOrEmpty(thumbnail) ? "vid-thumbnail-notfound" : string.Empty)">
+                    @Html.ResponsiveImage(thumbnail, responsiveImageType, false, string.Empty, "", altText, string.Empty, desktopModifier)
+                </picture>
+            </a>
+            @{
+                var videoSchema = MediaHelpers.CreateVideoSchema(videoData, Model.KalturaMediaInformation, Model, Model.Video);
+                    
+                if (videoSchema != null)
+                {
+                    @await Html.PartialAsync("LayoutElements/_VideoMicrodata", videoSchema);
+                }
+            }
+        </div>
+    }
+
+    void RenderImage(ContentReference image, double desktopModifier, string mediaPlacementCss, Url link, string responsiveImageType, string altText, bool addMb3, string openNewWindow)
+    {
+        <div class="@mediaPlacementCss">
+            @if (link != null && !link.IsEmpty())
+            {
+                <a href="@Url.ContentUrl(link)" @openNewWindow tabindex="-1">
+                    @Html.ResponsiveImage(image, responsiveImageType, true, string.Empty, string.Empty, altText, string.Empty, desktopModifier)
+                </a>
+            }
+            else
+            {
+                @Html.ResponsiveImage(image, responsiveImageType, true, string.Empty, string.Empty, altText, string.Empty, desktopModifier)
+            }
+        </div>
+    }
+}

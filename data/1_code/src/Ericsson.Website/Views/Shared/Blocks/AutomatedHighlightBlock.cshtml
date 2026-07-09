@@ -1,0 +1,19 @@
+﻿@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using EPiServer.Web.Routing
+
+@model AutomatedHighlightBlock
+@{
+    Html.RequireCss("automated-highlight-block").AtFooter();
+    var pageId = ServiceLocator.Current.GetInstance<IPageRouteHelper>()?.PageLink?.ID;
+    
+}
+
+<div class="automated-highlight-block" data-page-id="@pageId" data-content-id="@(((IContent) Model).ContentLink.ID)">
+    <div class="preloader" style="position: relative"></div>
+    <div class="content-list-automated  @Model.DisplayOption"></div>
+</div>
+
+@{
+    Html.RequireLocalization("infoText", "/feedBlocks/infoText").AtFooter();
+}

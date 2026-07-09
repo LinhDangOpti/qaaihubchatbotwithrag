@@ -1,0 +1,283 @@
+﻿@using Ericsson.Core.Models.Pages.Abstractions
+
+@model EtrStartPageModel
+
+@{
+    var isCtaVisible = !string.IsNullOrEmpty(Model.CurrentPage.CtaText) && Model.CurrentPage.CtaLink != null;
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+    var defaultFormatDate = "MMM dd, yyyy";
+    var lightGreyColor = "gray4";
+}
+
+<div class="etrs-page">
+    @*ERT start page hero*@
+    @if (!Model.CurrentPage.IsEtrVolumePage)
+    {
+        <div class="etrs-hero etr-body etrs-pattern scroll-effect etrs-pattern--home">
+            <div class="container theme--dark">
+                <div class="row">
+                    <div class="xs-12 lg-5 col-left">
+                        <div class="eb-htx">
+                            <h1 class="eb-htx__tle">@Model.CurrentPage.Heading</h1>
+                            @Html.CustomPropertyFor(m => m.CurrentPage.Preamble, new { CustomTag = "div", CssClass = "eb-htx__des text-lg" })
+                            @if (isCtaVisible)
+                            {
+                                <div class="eb-htx__atn">
+                                    <a href="@Url.ContentUrl(@Model.CurrentPage.CtaLink)" class="btn primary" title="@Model.CurrentPage.CtaText">@Model.CurrentPage.CtaText</a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="xs-12 lg-1-6">
+                        <div class="eb-hct">
+                            @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.HeroContentHeading))
+                            {
+                                <div class="eh-stle h5">@Model.CurrentPage.HeroContentHeading</div>
+                            }
+
+                            @if (isInEditMode || Model.CurrentPage.HeroContentArea != null)
+                            {
+                                RenderHeroContentForStartPage(Model.StartHeroContentList);
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @*ETR volume page hero*@
+    else
+    {
+        <div class="etrv-hero etr-body etrs-pattern blue-dark" style="background-image: url(@Model.HeroImageUrl)">
+            <div class="container theme--dark">
+                <div class="etrv-hero__top">
+                    @if (Model.CurrentPage.StartPublish.HasValue)
+                    {
+                        <div class="etrv-hero__date"><span class="text-sm">@Model.CurrentPage.StartPublish.Value.ToString(defaultFormatDate)</span></div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.CurrentPage.SubHeading))
+                    {
+                        <div class="etrv-hero__ttl h4">@Model.CurrentPage.SubHeading</div>
+                    }
+                    <h1 class="etrv-hero__tle fw-800 mt-0">@Model.CurrentPage.Heading</h1>
+                    @if (isCtaVisible)
+                    {
+                        <div class="etrv-hero__atn">
+                            <a href="@Url.ContentUrl(@Model.CurrentPage.CtaLink)" class="btn ghost" title="@Model.CurrentPage.CtaText">@Model.CurrentPage.CtaText</a>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.CurrentPage.Preamble))
+                    {
+                        <div class="etrv-hero__des">
+                            <span class="text-lg">@Model.CurrentPage.Preamble</span>
+                        </div>
+                    }
+                </div>
+                <div class="etrv-hero__str">
+                    @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.HeroContentHeading))
+                    {
+                        <h5 class="eb-row-title">@Model.CurrentPage.HeroContentHeading</h5>
+                    }
+
+                    @if (isInEditMode || Model.CurrentPage.HeroContentArea != null)
+                    {
+                        <div class="row">
+                            @{
+                                RenderHeroContentForVolumePage(Model.StartHeroContentList);
+                            }
+                        </div>
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+    {
+        <div class="container etr-body etr-brcr mb-0 mt-0">
+            <div class="row">
+                <div class="xs-12 mt-0 mb-0">
+                    <div class="page-language">
+                        @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @*----- ETR Content START ----*@
+
+    @if (isInEditMode || Model.CurrentPage.MainBody != null)
+    {
+        <div class="container etr-body mb-0">
+            <div class="row">
+                <div class="xs-12">
+                    @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentHeading1))
+    {
+        <div class="container etr-body mb-0">
+            <div class="row">
+                <div class="xs-12 sm-12 lg-10">
+                    <div class="eb-txt">
+                        <h2 class="eb-txt__tle">
+                            @Html.PropertyFor(x => x.CurrentPage.ContentHeading1, new { CustomTag = "h2", CssClass = "contentarea-heading" })
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || Model.CurrentPage.ContentArea1 != null)
+    {
+        <div class="etrs-area">
+            <div class="container">
+                @Html.PropertyFor(x => x.CurrentPage.ContentArea1, new { CssClass = "contentarea row" })
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentHeading2))
+    {
+        <div class="container etr-body mb-0">
+            <div class="row">
+                <div class="xs-12 sm-12 lg-10">
+                    <div class="eb-txt">
+                        <h2 class="eb-txt__tle">@Html.PropertyFor(x => x.CurrentPage.ContentHeading2, new { CustomTag = "h2", CssClass = "contentarea-heading" })</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || Model.CurrentPage.ContentArea2 != null)
+    {
+        <div class="etrs-area">
+            <div class="container">
+                @Html.PropertyFor(x => x.CurrentPage.ContentArea2, new { CssClass = "contentarea row" })
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentHeading3))
+    {
+        <div class="container etr-body mb-0">
+            <div class="row">
+                <div class="xs-12 sm-12 lg-10">
+                    <div class="eb-txt">
+                        <h2 class="eb-txt__tle">@Html.PropertyFor(x => x.CurrentPage.ContentHeading3, new { CustomTag = "h2", CssClass = "contentarea-heading" })</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || Model.CurrentPage.ContentArea3 != null)
+    {
+        <div class="etrs-area">
+            <div class="container">
+                @Html.PropertyFor(x => x.CurrentPage.ContentArea3, new { CssClass = "contentarea row" })
+            </div>
+        </div>
+    }
+
+    @*----- ETR Content END ----*@
+
+</div>
+
+@{
+    // Render maximum 6 items from input
+    void RenderHeroContentForStartPage(IList<PublicContentPage> contentList)
+    {
+        if (contentList == null || !contentList.Any())
+            return;
+
+        var index = 0;
+
+        foreach (var content in contentList)
+        {
+            var defaultTheme = content switch
+            {
+                EtrStartPage etrStartPage => etrStartPage.Theme,
+                EtrReportPage etrReportPage => etrReportPage.ThemeColor,
+                SectionStartPage or ArticlePage => lightGreyColor,
+                _ => string.Empty
+            };
+
+            var themeColor = $"ea-cat-{defaultTheme}";
+
+            if (index > 5) break;
+
+            if (index == 0)
+            {
+                <div class="eb-box eb-box--h @themeColor">
+                    <a class="eb-box__wrp" href="@content.ContentLink.GetFriendlyUrl()">
+                        <div class="eb-box__inr">
+                            @if (content.StartPublish.HasValue)
+                            {
+                                <div class="eb-box__time">@content.StartPublish.Value.ToString(defaultFormatDate)</div>
+                            }
+                            <h4 class="eb-box__tle"><span>@content.Heading</span></h4>
+                            <div class="eb-box__exc">@content.Preamble</div>
+                            <div class="eb-box__atn">
+                                <div class="eb-box__atn-sgl">
+                                    <i class="icon icon-arrow-right" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="eb-aih @themeColor">
+                    <h5 class="eb-aih__wrp"><a href="@content.ContentLink.GetFriendlyUrl()">@content.Heading</a></h5>
+                    @if (content.StartPublish.HasValue)
+                    {
+                        <div class="eb-aih__inf">@content.StartPublish.Value.ToString(defaultFormatDate)</div>
+                    }
+                </div>
+            }
+
+            index++;
+        }
+    }
+
+    void RenderHeroContentForVolumePage(IList<PublicContentPage> contentList)
+    {
+        if (contentList == null || !contentList.Any())
+            return;
+
+        foreach (var content in contentList)
+        {
+            var color = content switch
+            {
+                EtrStartPage etrStartPage => $"ea-cat-{etrStartPage.Theme}",
+                EtrReportPage etrReportPage => $"ea-cat-{etrReportPage.ThemeColor}",
+                _ => string.Empty
+            };
+
+            <div class="xs-12 md-6 lg-3">
+                <div class="eb-box eb-box--w @color">
+                    <a href="@content.ContentLink.GetFriendlyUrl()" class="eb-box__wrp">
+                        <div class="eb-box__inr">
+                            @if (content.StartPublish.HasValue)
+                            {
+                                <div class="eb-box__time">@content.StartPublish.Value.ToString(defaultFormatDate)</div>
+                            }
+                            <h4 class="eb-box__tle"><span>@content.Heading</span></h4>
+                            <i class="icon icon-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        }
+    }
+}

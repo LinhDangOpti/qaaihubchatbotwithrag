@@ -1,0 +1,24 @@
+<table class="eds-table striped">
+    <thead>
+        <tr>
+            <th>CSR Number</th>
+            <th>Company</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Remedy Provided Date</th>
+            <th>Formal Answer Provided Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each Items}}
+        <tr>
+            <td>{{CsrNo}}</td>
+            <td>{{StpName}}</td>
+            <td>{{Slogan}}</td>
+            <td>{{StatusText}}</td>
+            <td>{{RemedyProv}}</td>
+            <td>{{SolProv}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

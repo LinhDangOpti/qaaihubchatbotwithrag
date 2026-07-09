@@ -1,0 +1,33 @@
+@using EPiServer.Forms.Helpers.Internal
+@using EPiServer.Forms.Implementation.Elements
+
+@model FileUploadElementBlock
+
+@{
+    var formElement = Model.FormElement;
+    var labelText = Model.Label;
+    var allowMultiple = Model.AllowMultiple ? "multiple" : string.Empty;
+    var cssClasses = Model.GetValidationCssClasses();
+}
+
+@using (Html.BeginElement(Model, new { @class = "FormFileUpload" + cssClasses, data_f_type = "fileupload" }))
+{
+    <label for="@formElement.Guid" class="Form__Element__Caption">@labelText</label>
+    <input name="@formElement.ElementName" id="@formElement.Guid" type="file" class="FormFileUpload__Input" @allowMultiple
+       @if (!string.IsNullOrEmpty(Model.FileExtensions)) {
+<text> accept="@Model.FileExtensions" </text>
+ }
+           @Model.AttributesString data-f-datainput aria-describedby="@Util.GetAriaDescribedByElementName(formElement.ElementName)"
+           aria-invalid="@Util.GetAriaInvalidByValidationCssClasses(cssClasses)" />
+    <span class="multiple-file-upload__delete-button FormFileUpload__Remove js-delete-file pills" style="display: none;">
+        <span class="pill removable" data-role="remove-file" title="Remove file"></span>
+    </span>
+    <div class="FormFileUpload__PostedFile" data-f-postedFile></div>
+    @Html.ValidationMessageFor(Model)
+}
+
+@{
+    Html.RequireJs("custom-form-file-upload", new List<string>() { "EPiServerForms.js" }).AtFooter();
+}
+
+

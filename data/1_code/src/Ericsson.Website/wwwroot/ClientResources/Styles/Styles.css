@@ -1,0 +1,207 @@
+@import url("LayoutIcons.css");
+
+.epi-bt-border {
+    border-bottom: 1px solid #e9e9e9;
+}
+
+.Sleek .epi-collection-editor {
+    width: 100% !important;
+}
+
+.Sleek .epiTinyMCEEditor.dijitContainer .epiTinyMCEEditor .tox-tinymce:not(.tox-fullscreen) {
+    width: 632px !important;
+}
+
+div.epiMediumTextBox {
+    width: 360px !important;
+}
+
+.Sleek .epiTinyMCEEditor.dijitContainer.epiTinyMCEEditorFullscreen {
+    z-index: 3!important;
+}
+
+.Sleek .epi-form-container__section__row .dijitTextBox.textbox-default-wrapping,
+.Sleek .epi-form-container__section__row .dijitTextBox.textArea-default-wrapping,
+div.epiMediumTextBox {
+    min-width: 360px !important;
+}
+
+.Sleek .epiTinyMCEEditor.dijitContainer .epiTinyMCEEditor,
+.Sleek .epi-form-container__section__row .epi-property-value-list {
+    min-width: 632px !important;
+}
+
+.Sleek .epi-form-container__section__row .epi-property-value-list__string {
+    min-width: 628px !important;
+}
+
+.Sleek .epi-form-container__section__row {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.Sleek .epi-forms-icon.epi-forms-icon--small.epi-forms-orderbyselectionelementblock__icon {
+    background: url(/EPiServer/EPiServer.Forms.UI/5.0.1/ClientResources/epi-forms/themes/sleek/images/formIcons16x16.png) 0 -64px no-repeat;
+}
+
+.Sleek .epi-content-reference-wrapper .epi-content-reference-header-block {
+    display: none;
+}
+.Sleek .epi-content-area-wrapper .epi-content-area-header-block {
+    display: none;
+}
+
+span.dijitReset.dijitInline.dijitIcon.epi-objectIcon.epi-iconWarning.epi-icon--warning{
+    display: none;
+}
+
+.qbank-extra-information {
+    color: #999;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    text-align: left !important;
+    column-gap: 10px !important;
+}
+
+.qbank-extra-information .ai-marker {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+.epiPicker .epi-noValue{
+    min-width: 200px;
+}
+.oui-pop--over__content a {
+    color: hsl(227, 100%, 50%);
+    cursor: pointer;
+}
+/* In EPiServer.CMS.UI 12.28.0, an improvement for restriction information is added. There is no setting to turn it off.
+ * Ref: https://world.optimizely.com/blogs/linh-nguyen/dates/2024/3/improve-user-experience-with-restriction-information/
+ * So we have to hide by CSS.
+ */
+div[data-dojo-attach-point="restrictionInfo"] {
+    display: none;
+}
+
+/* override css style of custom plugin in tiny mce*/
+button.tox-tbtn--select[aria-haspopup="true"] {
+    background: #f7f7f7;
+}
+
+[title="Extra light"] .tox-collection__item-label,
+[title="Hilda Extra Light"] .tox-collection__item-label {
+    font-weight: 200 !important;
+}
+
+[title="Light"] .tox-collection__item-label,
+[title="Hilda Light"] .tox-collection__item-label{
+    font-weight: 300 !important;
+}
+
+[title="Regular"] .tox-collection__item-label,
+[title="Hilda Regular"] .tox-collection__item-label {
+    font-weight: 400 !important;
+}
+
+[title="Medium"] .tox-collection__item-label,
+[title="Hilda Medium"] .tox-collection__item-label{
+    font-weight: 500 !important;
+}
+
+[title="Bold"] .tox-collection__item-label,
+[title="Hilda Bold"] .tox-collection__item-label{
+    font-weight: bold !important;
+}
+
+[title="Extra bold"] .tox-collection__item-label {
+    font-weight: 800 !important;
+}
+
+[title="Hilda Extra Bold"] .tox-collection__item-label {
+    font-weight: 900 !important;
+}
+
+[title="16px"] .tox-collection__item-label {
+    line-height: 24px !important;
+    font-size: 16px !important;
+}
+
+[title="22px"] .tox-collection__item-label {
+    line-height: 28px !important;
+    font-size: 22px !important;
+}
+
+[title="28px"] .tox-collection__item-label {
+    line-height: 28px !important;
+    font-size: 22px !important;
+}
+
+[title="40px"] .tox-collection__item-label {
+    line-height: 34px !important;
+    font-size: 28px !important;
+}
+
+[title="52px"] .tox-collection__item-label {
+    line-height: 48px !important;
+    font-size: 40px !important;
+}
+
+[title="60px"] .tox-collection__item-label {
+    line-height: 48px !important;
+    font-size: 40px !important;
+}
+
+[title="88px"] .tox-collection__item-label {
+    line-height: 60px !important;
+    font-size: 52px !important;
+}
+
+[title="Heading 2"] .tox-collection__item-label {
+    font-size: 24px !important;
+    font-weight: bold !important;  
+}
+
+[title="Heading 3"] .tox-collection__item-label {
+    font-size: 19px !important;
+    font-weight: bold !important;
+}
+
+[title="Heading 4"] .tox-collection__item-label {
+    font-size: 16px !important;
+    font-weight: bold !important;
+}
+
+[title="Heading 5"] .tox-collection__item-label {
+    font-size: 14px !important;
+    font-weight: bold !important;
+}
+
+[title="Heading 6"] .tox-collection__item-label {
+    font-size: 11px !important;
+    font-weight: bold !important;
+}
+
+.custom-admin-tool #sideBarNavigationRoot{
+    display: none !important;
+}
+
+.hidden-property {
+    /*background-color: #c81e1e;*/
+    color: red !important;
+}
+
+.hidden-property span, .hidden-property button {
+    /*background-color: #c81e1e;*/
+    color: red !important;
+}
+.convert-content-types-note {
+    margin-top: 20px;
+    color: red !important;
+}
+.convert-content-types-note ul {
+    list-style: disc;
+    margin: 0;
+}
+
+/* End */

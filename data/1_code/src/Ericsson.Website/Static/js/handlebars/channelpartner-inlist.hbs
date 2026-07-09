@@ -1,0 +1,24 @@
+{{#if ChannelPartnerList.length}}
+    {{#each ChannelPartnerList}}
+        <tr>
+            <td>{{Location}}</td>
+            <td>
+                {{#if Url}}
+                <a href="{{Url}}" target="_blank">{{Name}}</a>
+                {{else}}{{Name}}
+                {{/if}}
+            </td>
+            <td>
+                <span>{{Products}}</span>
+            </td>
+        </tr>
+    {{/each}}
+
+    {{else}}
+
+        <tr>
+            <td colspan="3">{{NoResultMessage}}</td>
+        </tr>
+
+{{/if}}
+

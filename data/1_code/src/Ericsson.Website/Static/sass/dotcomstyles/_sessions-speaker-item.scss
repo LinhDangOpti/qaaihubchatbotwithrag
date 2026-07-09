@@ -1,0 +1,396 @@
+.sessions-speaker-item {
+  margin-bottom: toRem(40);
+
+  @include viewport(lg) {
+    margin-bottom: toRem(56);
+  }
+
+  .pills {
+    .pill {
+      @include pill;
+    }
+  }
+}
+
+.topic-section {
+  position: relative;
+
+  &__title {
+    a {
+      &:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+
+  &__image {
+    margin-bottom: toRem(32);
+
+    img {
+      width: 100%;
+      height: auto;
+      max-width: 88%;
+    }
+  }
+
+  &__description {
+    margin-bottom: toRem(32);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .pills {
+    margin-bottom: toRem(32);
+
+    .pill {
+      @include pill;
+    }
+  }
+}
+
+.speaker-section {
+  --img-mb: #{toRem(32)};
+  --aspect-ratio: 407 / 543;
+  --object-fit: cover;
+
+  &--image-left {
+    @include viewport(md) {
+      --img-mb: 0;
+      --aspect-ratio: auto;
+      --object-fit: fill;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: toRem(32);
+    }
+  }
+
+  &__image {
+    margin-bottom: var(--img-mb);
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: var(--aspect-ratio);
+      object-fit: var(--object-fit);
+    }
+  }
+
+  &__description {
+    margin-bottom: toRem(32);
+  }
+
+  .pills {
+    .pill {
+      @include pill;
+    }
+  }
+}
+
+[data-layout="staggered"] {
+  .speaker-section,
+  .block {
+    &[data-staggered-index="2"] {
+      @include viewport(md) {
+        padding-top: toRem(80);
+      }
+    }
+
+    &[data-staggered-index="3"] {
+      @include viewport(md) {
+        padding-top: toRem(32);
+      }
+    }
+  }
+
+  .containerblock__second-column {
+    @include viewport(md) {
+      padding-top: toRem(80);
+    }
+  }
+}
+
+.containerblock__content {
+  @include viewport(lg) {
+    .block.sessionpage {
+      max-width: calc(75% - 2rem);
+    }
+  }
+}
+
+.mwc-page-container {
+  .main-page {
+    .container {
+      &,
+      &-full,
+      &-wide {
+        margin-top: 3rem;
+        margin-bottom: 3rem;
+
+        @include viewport(lg) {
+          margin-top: 5rem;
+          margin-bottom: 5rem;
+        }
+
+        &.has-bg {
+          &,
+          &.mb-0 {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+
+            @include viewport(lg) {
+              padding-top: 5rem;
+              padding-bottom: 5rem;
+            }
+          }
+
+          &.light-grey + .has-bg.light-grey,
+          &.dark-grey + .has-bg.dark-grey {
+            padding-top: 0;
+          }
+
+          &.content-area-heading.light-grey:has(+ .has-bg.light-grey),
+          &.content-area-heading.dark-grey:has(+ .has-bg.dark-grey) {
+            padding-bottom: 0;
+          }
+        }
+
+        &:not(.has-bg):has(+ .has-bg) {
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.kalturavideoblock:last-child
+          ),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.videoteaserwithtextblock:last-child
+          ),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.imageblock:last-child
+              > .image-in-block:last-child
+          ),
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.curtainblock:last-child
+          ),
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.tileteaserblock:last-child
+          ),
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.imagegalleryblock:last-child
+          ),
+          &:has(> .row > .xs-12 > .contentarea > .block.promoblock:last-child),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.teaserwithbackgroundimageblock:last-child
+          ),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.quotewithhighlightedbackgroundblock:last-child
+          ),
+          &:has(> .row > .xs-12 > .contentarea > .block.quoteblock:last-child) {
+            margin-bottom: 0;
+
+            .block:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+      }
+
+      &-full.no-gap {
+        .block {
+          margin: 0.75rem 0;
+
+          @include viewport(md) {
+            margin: 1rem 0;
+          }
+        }
+      }
+    }
+  }
+
+  .mwc-hero.small {
+    --content-width: 100%;
+    --padding-y: 0;
+
+    h1 {
+      letter-spacing: -0.03em;
+    }
+
+    .mwc-hero__exc {
+      @include viewport(lg) {
+        max-width: 66%;
+      }
+    }
+  }
+}
+
+#page.start-page-container {
+  .main-page {
+    .container {
+      &,
+      &-full,
+      &-wide {
+        margin-top: 3rem;
+        margin-bottom: 3rem;
+
+        @include viewport(lg) {
+          margin-top: 10rem;
+          margin-bottom: 10rem;
+        }
+
+        &.has-bg {
+          &,
+          &.mb-0 {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+
+            @include viewport(lg) {
+              padding-top: 5rem;
+              padding-bottom: 5rem;
+            }
+          }
+
+          &.content-area-heading.light-grey:has(+ .has-bg.light-grey),
+          &.content-area-heading.dark-grey:has(+ .has-bg.dark-grey) {
+            padding-bottom: 0;
+          }
+
+          + :not(.has-bg) {
+            @include viewport(lg) {
+              margin-top: 5rem;
+            }
+          }
+        }
+
+        &:not(.has-bg):has(+ .has-bg) {
+          @include viewport(lg) {
+            margin-bottom: 5rem;
+          }
+
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.kalturavideoblock:last-child
+          ),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.videoteaserwithtextblock:last-child
+          ),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.imageblock:last-child
+              > .image-in-block:last-child
+          ),
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.curtainblock:last-child
+          ),
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.tileteaserblock:last-child
+          ),
+          &:has(
+            > .row > .xs-12 > .contentarea > .block.imagegalleryblock:last-child
+          ),
+          &:has(> .row > .xs-12 > .contentarea > .block.promoblock:last-child),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.teaserwithbackgroundimageblock:last-child
+          ),
+          &:has(
+            > .row
+              > .xs-12
+              > .contentarea
+              > .block.quotewithhighlightedbackgroundblock:last-child
+          ),
+          &:has(> .row > .xs-12 > .contentarea > .block.quoteblock:last-child) {
+            margin-bottom: 0;
+
+            + .has-bg {
+              padding-top: 6rem;
+
+              @include viewport(lg) {
+                padding-top: 10rem;
+              }
+            }
+
+            .block:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+
+        > .row > .xs-12 > .contentarea > .block.headingblock {
+          margin-top: 0;
+        }
+      }
+
+      &-full.no-gap {
+        .block {
+          margin: 0.75rem 0;
+
+          @include viewport(md) {
+            margin: 1rem 0;
+          }
+        }
+      }
+    }
+
+    > .container:not(.has-bg) {
+      &:first-of-type {
+        @include viewport(lg) {
+          margin-top: 5rem;
+        }
+      }
+    }
+  }
+
+  .mwc-hero.small {
+    --content-width: 100%;
+    --padding-y: 0;
+
+    h1 {
+      letter-spacing: -0.03em;
+    }
+
+    .mwc-hero__exc {
+      @include viewport(lg) {
+        max-width: 66%;
+      }
+    }
+  }
+}
+
+.event-topic-page-main-image {
+  img {
+    width: 90%;
+    max-width: toRem(1440);
+  }
+  [data-image-type-name="image-wide-100"] {
+    &::after {
+      right: calc(10% + 3px) !important;
+      max-width: 30px !important;
+    }
+  }
+}
+
+.session-introduction {
+  &__left {
+    @include viewport(md) {
+      padding-inline-end: 1rem;
+    }
+  }
+}

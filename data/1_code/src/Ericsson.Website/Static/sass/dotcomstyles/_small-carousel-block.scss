@@ -1,0 +1,237 @@
+.small-carousel-block {
+  --pointer-item: auto;
+
+  padding-left: 5%;
+
+  @include viewport(lg) {
+    padding-left: 0;
+  }
+
+  &.paused {
+    --slide-speed-transition: none;
+    --next-slide-delay-transition: none;
+
+    .swiper-pagination {
+      --bullet-active-width: 0.75rem;
+      --bullet-active-progress-right: 0%;
+
+      &.animate {
+        --bullet-active-width: 0.75rem;
+        --bullet-active-progress-right: 0%;
+      }
+    }
+  }
+
+  &__img {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    overflow: hidden;
+
+    a {
+      position: absolute;
+      inset: 0;
+      display: block;
+      border: 0;
+
+      &:hover {
+        text-decoration: none;
+        border: 0;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__date {
+    font-size: 0.875em;
+    line-height: 1.375rem;
+    margin-top: 0.5rem;
+  }
+
+  &__title {
+    margin: 0.2rem 0 0.75rem;
+
+    a {
+      &:hover {
+        color: var(--e-link-color);
+        text-decoration: none;
+        border-bottom: 1px var(--e-link-border-style--hover)
+          var(--e-link-border-color--hover);
+      }
+    }
+  }
+
+  &__description {
+    margin: 0;
+  }
+
+  &__slider {
+    margin-bottom: 2rem;
+  }
+
+  &__item {
+    position: relative;
+    opacity: var(--opacity-item, 1);
+    transition: opacity 1s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba($white, 0.5);
+      pointer-events: var(--pointer-item);
+      z-index: 2;
+      opacity: var(--overlay-opacity, 1);
+      transition: opacity 1s ease;
+      cursor: pointer;
+    }
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    --swiper-navigation-size: 3rem;
+    --swiper-navigation-color: #{$black1};
+    --swiper-navigation-bg-color: #{$white};
+    --swiper-navigation-icon-size: 1.25rem;
+    --swiper-navigation-left: 15%;
+    --swiper-navigation-right: 15%;
+
+    z-index: 9;
+    border-radius: 50%;
+    display: none;
+    top: calc(var(--image-height, 28.125vw) * 0.5);
+
+    @include viewport(lg) {
+      --swiper-navigation-left: 12%;
+      --swiper-navigation-right: 12%;
+
+      display: flex;
+    }
+
+    &:hover {
+      --swiper-navigation-bg-color: #{$grey5};
+    }
+
+    .container-wide & {
+      @include viewport(lg) {
+        --swiper-navigation-left: 11.54%;
+        --swiper-navigation-right: 11.54%;
+      }
+    }
+  
+    .container-full & {
+      @include viewport(lg) {
+        --swiper-navigation-left: 12.83%;
+        --swiper-navigation-right: 12.83%;
+      }
+    }
+  }
+
+  .swiper {
+    padding-right: 15%;
+
+    @include viewport(lg) {
+      padding: 0 25%;
+    }
+  }
+
+  .swiper-slide {
+    &.swiper-slide-active {
+      --overlay-opacity: 0;
+      --opacity-item: 1;
+    }
+
+    &.allow-interactive {
+      --pointer-item: none;
+    }
+  }
+
+  .swiper-wrapper {
+    transition-timing-function: ease;
+  }
+
+  .swiper-pagination {
+    --swiper-pagination-bullet-inactive-color: #ADADAD;
+    --swiper-pagination-bullet-inactive-opacity: 1;
+    --swiper-pagination-bullet-horizontal-gap: 0 0 1rem;
+    --swiper-pagination-bullet-size: 0.75rem;
+    --swiper-pagination-color: #ADADAD;
+
+    position: relative;
+    top: 0;
+    bottom: 0;
+    line-height: 0;
+    margin-top: 0;
+
+    .bg-white & {
+      --swiper-pagination-bullet-inactive-color: #ADADAD;
+      --swiper-pagination-color: #ADADAD;
+      --pagination-active-bg-color: #{$grey1};
+    }
+  
+    .light-grey & {
+      --swiper-pagination-bullet-inactive-color: #ADADAD;
+      --swiper-pagination-color: #ADADAD;
+      --pagination-active-bg-color: #{$grey1};
+    }
+  
+    .dark-grey & {
+      --swiper-pagination-bullet-inactive-color: #4E4E4E;
+      --swiper-pagination-color: #4E4E4E;
+      --pagination-active-bg-color: #{$white};
+    }
+
+    &.animate {
+      --bullet-active-width: #{toRem(70)};
+    }
+
+    .swiper-pagination-bullet {
+      border: 0;
+      position: relative;
+      overflow: hidden;
+      border-color: transparent;
+      cursor: pointer;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 100%;
+        width: 100%;
+        height: 100%;
+        border-radius: toRem(12);
+        background-color: var(--pagination-active-bg-color, #{$grey1});
+      }
+
+      &.swiper-pagination-bullet-active {
+        border-radius: toRem(12);
+        width: var(--bullet-active-width, var(--swiper-pagination-bullet-size));
+        transition: var(--slide-speed-transition, width 1s ease);
+
+        &::after {
+          right: var(--bullet-active-progress-right, var(--autoplay-percentage-left, 100%));
+        }
+      }
+    }
+  }
+
+  .bg-white & {
+    --overlay-opacity: 1;
+    --opacity-item: 1;
+  }
+
+  .light-grey & {
+    --overlay-opacity: 0;
+    --opacity-item: 0.5;
+  }
+
+  .dark-grey & {
+    --overlay-opacity: 0;
+    --opacity-item: 0.5;
+  }
+}

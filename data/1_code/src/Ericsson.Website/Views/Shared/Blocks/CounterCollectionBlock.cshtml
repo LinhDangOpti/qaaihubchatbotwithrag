@@ -1,0 +1,50 @@
+﻿@using System.Globalization
+@using System.Web
+@using Ericsson.Core
+
+@model Ericsson.Core.Models.Blocks.CounterCollectionBlock
+
+@{
+    Html.RequireCss("counterTickerblock").AtHeader();
+}
+
+<div class="counter-collection">
+    @if (Model.BackgroundImage.IsNotNullOrEmpty())
+    {
+        var imageData = Model.BackgroundImage.GetResponsiveImageData(Global.ResponsiveImageTypes.BigHero, altText: string.Empty);
+        <div class="counter-collection__bgi">
+            <picture>
+                @foreach (var viewport in imageData.ImageType.Viewports)
+                {
+                    <source media="@viewport.Media" srcset="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int)viewport.Width, (int)viewport.Width, imageData.ImageType.FixedHeight, false)" />
+                }
+                <img src="@imageData.Path"
+                     alt="@HttpUtility.HtmlAttributeEncode(imageData.Alt ?? string.Empty)"
+                     data-alwaysshow="@(imageData.AlwaysShow ? "true" : "false")" />
+
+            </picture>
+        </div>
+    }
+
+    <div class="counter-collection__cnt">
+        @if (Model.Heading.IsNotNullOrWhiteSpace())
+        {
+            <h2 class="counter-collection__tle h2">@Model.Heading</h2>
+        }
+        <div class="counterblock-container collection-container">
+            @foreach (var counter in Model.Counters)
+            {
+                var counterValue = counter.Value.ToString("F2", new CultureInfo("en-US").NumberFormat);
+                <div class="counter-block-item collection-item">
+                    <div class="collection-item__wrap">
+                        <div class="collection-item__heading counter-heading">
+                            <span>@counter.Prefix</span> <span class="counter" count="0" data-value="@counterValue" data-duration="2500">0</span>
+                            <span>@counter.Postfix</span>
+                        </div>
+                        <div class="collection-item__label">@counter.Title</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

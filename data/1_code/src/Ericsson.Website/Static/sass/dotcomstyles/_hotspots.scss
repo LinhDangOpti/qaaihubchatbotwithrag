@@ -1,0 +1,425 @@
+
+// Temporary custom for button X Close on modal to implement for hotpot modal lightbox
+.modal .modal__window.modal__hotspots .modal__closeX {
+    position: absolute;
+    right: 0.25rem;
+    top: 0.25rem;
+    color: $black1;
+    background: $white;
+    z-index: 99;
+}
+
+// Fixed for modal hotposts image
+body.is-loading-modal .modal__window {
+    visibility: hidden;
+}
+
+.modal .modal__window.modal__hotspots {
+    max-height: 80vh;
+    overflow: auto;
+    width: auto;
+
+    @media only screen and (max-width: 30rem) {
+        width: 90%;
+    }
+
+    &:not(.has-content) {
+        @media only screen and (min-width: 30rem) {
+            width: 50%;
+            max-width: inherit;
+        }
+    }
+
+    &.modal__hotspots-content-only {
+        max-width: inherit !important;
+        width: 90% !important;
+
+        @media only screen and (min-width: 62rem) {
+            max-width: 40rem !important;
+        }
+
+        .modal__content-hotspot {
+            .hotspots-content {
+                max-width: 100% !important;
+                padding-left: 2rem;
+                padding-right: 2.5rem;
+            }
+        }
+    }
+
+    &.modal__hotspot-image-gift {
+        @media only screen and (max-width: 71.99em) and (orientation : landscape) {
+            min-width: 20rem;
+        }
+
+        .modal__content-hotspot {
+            .hotspots-img img {
+                width: 100%;
+            }
+        }
+    }
+
+    &.has-video {
+
+        @media only screen and (max-width: 71.99rem) {
+            min-width: 25rem;
+        }
+
+        @media only screen and (max-width: 30rem) {
+            min-width: 0;
+        }
+
+        .modal__content-hotspot {
+            .hotspots-content {
+                max-width: 100% !important;
+
+                @media only screen and (min-width: 1025px) {
+                    max-width: 300px !important;
+                }
+            }
+        }
+    }
+
+    &.has-content,
+    &:not(.has-content) {
+        &.has-video,
+        &.has-image {
+            @media only screen and (min-width: 50rem) {
+                max-width: 60%;
+                width: 60%;
+            }
+
+            @media only screen and (min-width: 64rem) {
+                max-width: 50%;
+                width: 50%;
+            }
+
+            .modal__content-hotspot {
+                @media only screen and (min-width: 1025px) {
+                    align-items: flex-start;
+                }
+
+                .hotspots-content {
+                    @media only screen and (min-width: 1025px) {
+                        max-width: 47% !important;
+                        padding-right: 2.5rem;
+                    }
+                }
+            }
+        }
+
+        &.has-video:not(.has-image) {
+            .modal__content-hotspot {
+                @media only screen and (min-width: 1025px) {
+                    align-items: stretch;
+                }
+
+                .videoplayer-details {
+                    @media only screen and (min-width: 1025px) {
+                        flex: 1 1 auto;
+                        display: block;
+                    }
+
+                    .video-player-wrapper {
+                        @media only screen and (min-width: 1025px) {
+                            position: relative;
+                            height: 0;
+                            padding-bottom: 56.25%;
+                        }
+                    }
+
+                    .videoplayer-inarticle-videocontainer {
+                        @media only screen and (min-width: 1025px) {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &.has-image.no-scroll-image:not(.has-content) {
+        @media only screen and (min-width: 64rem) {
+            width: auto;
+        }
+
+        .hotspots-img{
+            img {
+                @media only screen and (min-width: 64rem) {
+                    height: 80vh;
+                    max-height: var(--natural-height, 80vh);
+                    width: auto;
+                    max-width: inherit;
+                }
+            }
+        }
+    }
+
+    &.hide-image {
+        .hotspots-img {
+            img {
+                @media only screen and (min-width: 64rem) {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    &.video-without-image-content {
+        @media only screen and (max-width: 30rem) {
+            width: 90%;
+        }
+    }
+
+    .modal__content-hotspot {
+        .hotspots-img img {
+            width: 100%;
+        }
+
+        .hotspots-desc,
+        .hotspots-title {
+            position: relative;
+            z-index: 100;
+        }
+    }
+}
+
+.image-with-hotspot-container {
+    position: relative;
+
+    .hotspot-icon-container {
+        position: absolute;
+    }
+}
+
+.hotspot-icon-container {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+.hotspot-icon--round {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    display: inline-block;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    position: relative;
+
+    &::before {
+        content: "\e979";
+        font-family: "Ericsson Icons" !important;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        line-height: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.hotspot-icon {
+    &--default {
+        background: #1174e6;
+
+        &::before {
+            color: $white;
+        }
+    }
+
+    &--blue {
+        background: #1174e6;
+
+        &::before {
+            color: $white;
+        }
+    }
+
+    &--green {
+        background: #0fc373;
+
+        &::before {
+            color: $black1;
+        }
+    }
+
+    &--purple {
+        background: #af78d2;
+
+        &::before {
+            color: $black1;
+        }
+    }
+
+    &--red {
+        background: #ff3232;
+
+        &::before {
+            color: $black1;
+        }
+    }
+
+    &--orange {
+        background: #ff8c0a;
+
+        &::before {
+            color: $black1;
+        }
+    }
+
+    &--yellow {
+        background: #fad22d;
+
+        &::before {
+            color: $black1;
+        }
+    }
+
+    &--black {
+        background: $grey1;
+
+        &::before {
+            color: $white;
+        }
+    }
+
+    &--white {
+        background: $white;
+
+        &::before {
+            color: $black1;
+        }
+    }
+}
+
+.modal__content-hotspot {
+    display: flex !important;
+    flex-direction: column;
+    background: $white;
+    color: $black1;
+    margin: -1.25rem;
+
+    @media only screen and (min-width: 1025px) {
+        flex-direction: row;
+        clear: both;
+    }
+
+    .hotspots-img {
+        width: 100%;
+        position: relative;
+
+        @media only screen and (min-width: 62rem) {
+            flex: 1 1 auto;
+            margin-top: 0;
+        }
+
+        &.videoplayer-launchplayer {
+            cursor: pointer;
+        }
+
+        .icon {
+            display: block;
+            line-height: 2.25rem;
+            width: 2.5rem;
+            padding: 0;
+            position: absolute;
+            z-index: 10;
+            top: 50%;
+            left: 50%;
+            margin: -1.25rem auto auto -1.25rem;
+            font-style: normal;
+            font-size: 1.5rem;
+            text-align: center;
+            color: #fff;
+            background-color: transparent !important;
+            border: .125rem solid rgba(239, 239, 239, 1);
+            border-radius: 999px;
+
+            &:hover {
+                background-color: rgba(239, 239, 239, 0.8) !important;
+                color: #4e4e4e !important;
+                border-color: transparent;
+                z-index: 11;
+
+                &:active {
+                    background-color: rgba(239, 239, 239, 1) !important;
+                    color: #4e4e4e !important;
+                    border-color: transparent;
+                    z-index: 12;
+                }
+            }
+
+            @media (min-width: 30rem) {
+                line-height: 2.5rem;
+                width: 2.75rem;
+                margin: -1.375rem auto auto -1.375rem;
+                font-size: 1.6125rem;
+            }
+
+            @media (min-width: 48rem) {
+                line-height: 2.75rem;
+                width: 3rem;
+                margin: -1.5rem auto auto -1.5rem;
+                font-size: 1.75rem;
+            }
+
+            @media (min-width: 75rem) {
+                line-height: 3rem;
+                width: 3.25rem;
+                margin: -1.625rem auto auto -1.625rem;
+                font-size: 1.875rem;
+            }
+
+            @media (min-width: 90rem) {
+                line-height: 3.25rem;
+                width: 3.5rem;
+                margin: -1.75rem auto auto -1.75rem;
+                font-size: 2rem;
+            }
+        }
+    }
+
+    .videoplayer-details {
+        position: relative;
+        display: none;
+    }
+
+    .hotspots-content {
+        width: 100%;
+        padding: 1.875rem 0.875rem 1rem 1rem;
+
+        @media only screen and (min-width: 62rem) {
+            max-width: 280px;
+        }
+
+        a {
+            color: #0069c2;
+
+            &:hover {
+                color: #0069c2;
+                border-bottom: 1px solid #0069c2;
+            }
+        }
+
+        .hotspots-title {
+            margin-bottom: 0.5rem;
+        }
+
+        .hotspots-desc {
+            p:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,203 @@
+﻿@using System.Globalization
+@using Ericsson.Core;
+
+@model Ericsson.Core.Models.ViewModels.MetaDataModel
+
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+@Html.MetaTag("viewport", string.Empty, "width=device-width, initial-scale=1.0")
+
+@if (Model.AppendBrowserTitleSuffix)
+{
+    <title>@Model.Title - Ericsson</title>
+}
+else
+{
+    <title>@Model.Title</title>
+}
+
+@Html.MetaTag("description", string.Empty, Model.Description)
+@Html.MetaTag("keywords", string.Empty, Model.Keywords)
+@Html.MetaTag("robots", string.Empty, Model.RobotsTag)
+
+<script>
+    try {
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const linksData = [
+            {
+                rel: 'apple-touch-icon',
+                type: '',
+                sizes: '180x180',
+                href: '/favicons/apple-touch-icon.png?v=1.0.0',
+                darkHref: '/favicons/apple-touch-icon-black.png?v=1.0.0',
+            },
+            {
+                rel: 'icon',
+                type: 'image/png',
+                sizes: '48x48',
+                href: '/favicons/favicon-48x48.png?v=1.0.0',
+                darkHref: '/favicons/favicon-black-48x48.png?v=1.0.0',
+            },
+            {
+                rel: 'icon',
+                type: 'image/png',
+                sizes: '32x32',
+                href: '/favicons/favicon-32x32.png?v=1.0.0',
+                darkHref: '/favicons/favicon-black-32x32.png?v=1.0.0',
+            },
+            {
+                rel: 'icon',
+                type: 'image/png',
+                sizes: '16x16',
+                href: '/favicons/favicon-16x16.png?v=1.0.0',
+                darkHref: '/favicons/favicon-black-16x16.png?v=1.0.0',
+            },
+            {
+                rel: 'manifest',
+                href: '/favicons/site.webmanifest?v=1.0.0',
+                darkHref: '/favicons/site.webmanifest?v=1.0.0',
+            },
+            {
+                rel: 'mask-icon',
+                href: '/favicons/safari-pinned-tab.svg?v=1.0.0',
+                color: '#5bbad5',
+            },
+            {
+                rel: 'shortcut icon',
+                href: '/favicon.ico?v=1.0.0',
+                type: 'image/x-icon',
+                darkHref: '/favicon-black.ico?v=1.0.0',
+            },
+        ];
+
+        for (const linkData of linksData) {
+            const link = document.createElement('link');
+            link.rel = linkData.rel;
+            link.href = isDark ? linkData.darkHref : linkData.href;
+
+            if (linkData.type) {
+                link.type = linkData.type;
+            }
+
+            if (linkData.sizes) {
+                link.sizes = linkData.sizes;
+            }
+
+            if (linkData.color) {
+                link.color = linkData.color;
+            }
+
+            document.head.appendChild(link);
+        }
+
+        const metaTags = [
+            {
+                name: 'msapplication-TileColor',
+                content: '#da532c',
+                darkContent: '#da532c',
+            },
+            {
+                name: 'msapplication-config',
+                content: '/favicons/browserconfig.xml?v=1.0.0',
+                darkContent: '/favicons/browserconfig-black.xml?v=1.0.0',
+            },
+            {
+                name: 'theme-color',
+                content: '#ffffff',
+                darkContent: '#000000',
+            },
+        ];
+
+        for (const metaTag of metaTags) {
+            const meta = document.createElement('meta');
+            meta.name = metaTag.name;
+            meta.content = isDark ? metaTag.darkContent : metaTag.content;
+            document.head.appendChild(meta);
+        }
+    } catch (error) {
+        
+    }
+</script>
+
+<link rel="canonical" href="@Model.CanonicalUrl"/>
+@{
+    var prevNextLink = ViewData["PrevNextLink"] as Tuple<string, string>;
+    if (prevNextLink != null)
+    {
+        if (!string.IsNullOrWhiteSpace(prevNextLink.Item1))
+        {
+<link rel="prev" href="@prevNextLink.Item1"/>
+        }
+        if (!string.IsNullOrWhiteSpace(prevNextLink.Item2))
+        {
+<link rel="next" href="@prevNextLink.Item2"/>
+        }
+    }
+}
+@Html.MetaTag("copyright", string.Empty, "Telefonaktiebolaget LM Ericsson")
+
+@*Language versions*@
+@if (Model.HrefLangs?.Count > 0)
+{
+    foreach (var hrefLang in Model.HrefLangs)
+    {
+        <link rel="alternate" href="@hrefLang.Item1" hreflang="@hrefLang.Item2"/>
+    }
+}
+
+@*Tags*@
+@Html.MetaTag("e.contentanalysis", string.Empty, Model.WordCloudKeywords)
+@Html.MetaTag("e.location", string.Empty, Model.Location)
+@Html.MetaTag("e.categorytags", string.Empty, Model.PageCategoryTags)
+@Html.MetaTag("e.hashtags", string.Empty, Model.PageHashTags)
+@Html.MetaTag("e.topictags", string.Empty, Model.PageTopicTags)
+@Html.MetaTag("e.internaltags", string.Empty, Model.InternalTags)
+@Html.MetaTag("e.buildversion", string.Empty, Ericsson.Website.EpiserverApplication.Version)
+@Html.MetaTag("e.contributor", string.Empty, Model.Contributors)
+@Html.MetaTag("e.contenttype", string.Empty, Model.ContentTypeTag)
+@if (Model.IsPrioritizedLandingPage)
+{
+    <meta content="True" name="e.plp" />
+}
+
+@*dcterms meta*@
+<link rel="schema.dcterms" href="http://purl.org/dc/terms/"/>
+@Html.MetaTag("dcterms.created", string.Empty, Model.Created.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US")))
+@Html.MetaTag("dcterms.issued", string.Empty, Model.Issued.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US")))
+@Html.MetaTag("dcterms.modified", string.Empty, Model.Changed.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US")))
+@Html.MetaTag("dcterms.identifier", string.Empty, $"{Model.ContentType}-{Model.PageId}:{Model.PageSegment}")
+
+@*Facebook OpenGraph meta*@
+@Html.MetaTag(string.Empty, "og:url", Model.OpenGraphUrl)
+@Html.MetaTag(string.Empty, "fb:app_id", Model.FacebookAppId)
+@Html.MetaTag(string.Empty, "og:title", Model.OpenGraphTitle)
+@Html.MetaTag(string.Empty, "og:site_name", Model.OpenGraphSiteName)
+@Html.MetaTag(string.Empty, "og:type", Model.OpenGraphType)
+@Html.MetaTag(string.Empty, "og:updated_time", Model.Changed.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US")))
+@Html.MetaTag(string.Empty, "og:description", Model.OpenGraphDescription)
+@{
+    string videoEntry = Context.Request.GetVideoEntryFromQueryParameters();
+    if (!string.IsNullOrEmpty(videoEntry))
+    {
+        VideoDataModel videoModel = ViewModelHelpers.GetVideoDataModel(videoEntry);
+        if (videoModel != null)
+        {
+            @Html.MetaTag(string.Empty, "og:image", Context.Items[Global.VideoDialogConstants.ViewData_ThumbnailUrl]?.ToString() ?? videoModel.ThumbnailImageUrl?.ToString())
+            @Html.MetaTag(string.Empty, "og:video", videoModel.DownloadUrl?.ToString())
+            @Html.MetaTag(string.Empty, "og:video:type", "video/mp4")
+        }
+    }
+    else
+    {
+        @Html.MetaTag(string.Empty, "og:image", Model.OpenGraphImage)
+        @Html.MetaTag(string.Empty, "og:image:alt", Model.OpenGraphImageAlt)
+        @Html.MetaTag(string.Empty, "og:image:width", "200")
+        @Html.MetaTag(string.Empty, "og:image:height", "200")
+    }
+}
+@*Twitter OpenGraph meta*@
+@Html.MetaTag("twitter:card", string.Empty, "summary_large_image")
+@Html.MetaTag("twitter:site", string.Empty, "@ericsson")
+
+@*Domain Verification*@
+@Html.MetaTag("facebook-domain-verification", string.Empty, "pveewlf3gireic9k33xid8yyc74ksb")

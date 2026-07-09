@@ -1,0 +1,27 @@
+﻿@using Ericsson.Website.Extensions
+@using Ericsson.Website.Reports.LinkStatus.Models
+
+@model Ericsson.Website.Reports.LinkStatus.Models.LinksPageable
+@foreach (LinkingPageViewData brokenPage in Model.Items)
+{
+    <tbody class="reportdata" data-content-id="@brokenPage.PageLink.ID" data-content-language="@brokenPage.Language">
+    @await Html.PartialAsync("~/Reports/LinkStatus/Views/BrokenLinkRow.cshtml", brokenPage)
+    </tbody>
+}
+<tbody>
+<tr class="epipager">
+    <td colspan="7">
+        @Html.ShellPaging(Model.Pages, "Index", new
+        {
+            rootPageId = Model.RootPageId,
+            httpStatusCode = Model.HttpStatusCodeFilter,
+            brokenSinceStartDate = Model.BrokenSinceFilterFrom,
+            brokenSinceEndDate = Model.BrokenSinceFilterTo,
+            lastCheckedStartDate = Model.LastCheckedFilterFrom,
+            lastCheckedEndDate = Model.LastCheckedFilterTo,
+            searchreport = Model.SearchText,
+            isRecycleBin = Model.IsRecycleBin
+        })
+    </td>
+</tr>
+</tbody>

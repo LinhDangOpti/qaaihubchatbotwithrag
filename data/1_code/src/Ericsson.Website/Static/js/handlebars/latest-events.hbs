@@ -1,0 +1,27 @@
+{{#each Data}}
+<div class="event-card lg-3 sm-6 xs-12 displaymode-one-quarter ">
+    <div class="card-image">
+        <a href="{{Url}}">{{{ListImageMarkup}}}</a>
+    </div>
+    <div>
+        <h4 class="card-title"><a href="{{Url}}">{{Headline}}</a></h4>
+        <p class="event-preamble">{{Preamble}}</p>
+    </div>
+    <div class="event-entry">
+        <div class="event-icon"><i class="far fa-calendar-alt"></i></div>
+        <div class="event-datetime date">{{StartTimeString}}&nbsp;{{Timezone}}</div>
+    </div>
+
+    {{#if IsWebinar}}
+    <div class="event-webinar">
+        <div class="event-icon"><i class="fas fa-desktop"></i></div>
+        <div class="event-datetime">{{WebinarText}}</div>
+    </div>
+    {{else}}
+    <div class="event-location">
+        <div class="event-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="event-datetime">{{Location}}</div>
+    </div>
+    {{/if}}
+</div>
+{{/each}}

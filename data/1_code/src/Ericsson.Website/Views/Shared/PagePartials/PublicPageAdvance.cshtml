@@ -1,0 +1,67 @@
+﻿@using EPiServer
+@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Business.Extensions
+@using Global = Ericsson.Core.Global
+
+@model Ericsson.Core.Models.Pages.Abstractions.PublicContentPage
+
+@{
+    Html.RequireCss("teaserblock").AtFooter();
+
+    var listingData = Model.GetListingImageWithFallback();
+    var url = Url.ContentUrl(Model.ContentLink);
+    var isTagOrGenericPage = ViewData["IsTagOrGenericPage"] as bool?;
+    var contentRepository = ServiceLocator.Current.GetInstance<IContentLoader>();
+}
+
+<div class="teaserblock" data-itemtype="" itemscope>
+    <div class="row">
+        <div class="lg-12 sm-6 xs-12 mt-0">
+            <div class="teaserblock-image mb-2">
+                <a href="@url" title="@listingData.ListingHeading">
+                    @{
+                        var productPage = Model as ProductPage;
+                        var productImage = productPage?.Image;
+
+                        if (!string.IsNullOrEmpty(productImage))
+                        {
+                            @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkupProductPage(productImage, productPage.ImageAlt))
+                        }
+                        else
+                        {
+                            @Html.ResponsiveImage(listingData.ContentLink, Global.ResponsiveImageTypes.Wide50, false, "", listingData.Title, listingData.AltText)
+                        }
+                    }
+                </a>
+            </div>
+        </div>
+        <div class="lg-12 sm-6 xs-12 mt-0">
+            <div class="mediumscreen">
+            </div>
+            <div class="tag-grey-text">
+                <div class="small">
+                    <span>
+                        @Html.DisplayFor(m => m.StartPublish, "DateTimeNullable")
+                    </span>
+                    @if (Model.TryGetValidTagPage(out var tagPage))
+                    {
+                        if (isTagOrGenericPage.HasValue && isTagOrGenericPage.Value)
+                        {
+                            <span class="tag">|</span>
+                            <span>@Html.DisplayFor(m => tagPage.Name)</span>
+                        }
+                        else
+                        {
+                            <span class="tag">|</span>
+                            @Html.DisplayFor(m => m.ContentTypeTag)
+                        }
+                    }
+                </div>
+            </div>
+            <div itemprop="headline">
+                <h4><a href="@url" title="@listingData.ListingHeading">@listingData.ListingHeading</a></h4>
+            </div>
+        </div>
+    </div>
+</div>

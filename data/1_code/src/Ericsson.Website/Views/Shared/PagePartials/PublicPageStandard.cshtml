@@ -1,0 +1,87 @@
+﻿@using EPiServer
+@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Business.Extensions
+@using System.Globalization
+@using Ericsson.Core
+
+@model Ericsson.Core.Models.Pages.Abstractions.PublicContentPage
+
+@{
+    Html.RequireCss("teaserblock").AtFooter();
+}
+
+@{
+    var listingData = Model.GetListingImageWithFallback();
+    var url = Url.ContentUrl(Model.ContentLink);
+
+    // Select responsive template base on unit width
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+
+    var settingRepository = ServiceLocator.Current.GetInstance<ISettingRepository>();
+    var contentRepository = ServiceLocator.Current.GetInstance<IContentLoader>();
+}
+
+<div class="teaserblock" data-itemtype="" itemscope>
+    <div class="tag-grey-text">
+        <div class="text-with-image-block-media-top mb-3">
+            <a href="@url" title="@listingData.ListingHeading">
+                @{
+                    if (Model is ProductPage productPage && !string.IsNullOrEmpty(productPage.Image))
+                    {
+                        @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkupProductPage(productPage.Image, productPage.ImageAlt))
+                    }
+                    else if (Model is CompanyPage companyPage)
+                    {
+                        if (!string.IsNullOrEmpty(companyPage.Logo))
+                        {
+                            @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkup(companyPage.Logo, companyPage.Name + " logotype", companyPage.Name, responsiveImageType))
+                        }
+                        else if (settingRepository.SiteSettings?.MarketplaceCompanyImageFallback != null)
+                        {
+                            @Html.ResponsiveImage(settingRepository.SiteSettings.MarketplaceCompanyImageFallback, responsiveImageType, false, "", companyPage.Name, companyPage.Name + " logotype")
+                        }
+                    }
+                    else if (Model is MarketplaceProductPage marketplaceProductPage)
+                    {
+                        if(marketplaceProductPage.Thumbnail != null)
+                        {
+                            @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkup(marketplaceProductPage.Thumbnail.ToString(), marketplaceProductPage.ProductId, marketplaceProductPage.ProductName, responsiveImageType))
+                        }
+                        else if(settingRepository.SiteSettings?.MarketplaceProductImageFallback != null)
+                        {
+                            @Html.ResponsiveImage(settingRepository.SiteSettings.MarketplaceProductImageFallback, responsiveImageType, false, "", marketplaceProductPage.ProductName, marketplaceProductPage.ProductId)
+                        }
+                    }
+                    else
+                    {
+                        @Html.ResponsiveImage(listingData.ContentLink, responsiveImageType, false, "", listingData.Title, listingData.AltText)
+                    }
+                }
+            </a>
+        </div>
+        @if (Model is not CompanyPage && Model is not MarketplaceProductPage)
+        {
+            <div class="small">
+                <span>
+                    @if (Model is EventPage eventPage && eventPage.ConvertedEventStartTime != DateTime.MinValue)
+                    {
+                        @eventPage.ConvertedEventStartTime.ToString(Global.DateTimeFormats.DateOnlyFormat, new CultureInfo("en-US"))
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(m => m.StartPublish, "DateTimeNullable")
+                    }
+                </span>
+                @if (Model.TryGetValidTagPage(out var tagPage))
+                {
+                    <span class="tag">|</span>
+                    <span>@Html.DisplayFor(m => tagPage.Name)</span>
+                }
+            </div>
+        }
+    </div>
+    <div itemprop="headline">
+        <h4><a href="@url" title="@listingData.ListingHeading">@listingData.ListingHeading</a></h4>
+    </div>
+</div>

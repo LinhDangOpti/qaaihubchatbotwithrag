@@ -1,0 +1,9 @@
+@using JsonSerializer = System.Text.Json.JsonSerializer
+@model Ericsson.Website.Views.Shared.ViewModels.PageRecommendationViewModel
+
+<div class="recommendation-content"
+     data-showafterdelay="@Model.ShowPopupInSeconds"
+     data-contentid="@Model.ContentId"
+     data-contenttags="@JsonSerializer.Serialize(Model.ContentTagIds)"
+     data-canshowpopup="@Model.CanShowRecommendationPopup">
+</div>

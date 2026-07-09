@@ -1,0 +1,30 @@
+.carousel-block .carousel-item .item,
+.video-teaser-with-text__inner,
+.teaser-with-background-image__container {
+    height: 36.75rem !important;
+    min-height: auto !important;
+}
+.block *{
+    max-height: 3000px !important;
+    overflow: hidden;
+}
+footer{
+    max-height: 500px !important;
+}
+.e-header{
+    max-height: 500px !important;
+}
+#eTopNavigation{
+    max-height: 100px !important;
+    height: auto !important;
+}
+.teaser-with-background-image__container{
+    min-height: 800px !important;
+}
+.video-teaser-with-text__inner{
+    min-height: 800px !important;
+}
+
+.card-qwhb__wrp{
+    min-height: 500px !important;
+}

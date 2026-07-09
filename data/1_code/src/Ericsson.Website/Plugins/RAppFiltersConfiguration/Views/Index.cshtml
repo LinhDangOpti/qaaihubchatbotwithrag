@@ -1,0 +1,230 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell.Web.Mvc.Html
+@model Ericsson.Website.Plugins.RAppFiltersConfiguration.ViewModels.RAppFiltersConfigurationViewModel
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/rapp_fitlers_configuration/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/rapp_fitlers_configuration/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/rapp_fitlers_configuration/description");
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
+<!-- Bootstrap 4 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-fQybjgWLrvvRgtW6bFlB7jaZrFsaBXjsOMm/tB9LTS58ONXgqbR9W8oWht/amnpF" crossorigin="anonymous"></script>
+
+<div class="epi-padding">
+
+    <div class="epi-formArea epi-padding Vertical-small">
+        <div class="row mb-3">
+            <div class="col-md-8">
+                <div class="card">
+                    <h5 class="card-header">Filter list</h5>
+                    <div class="card-body">
+                        <table class="table table-hover" id="featureTable">
+                            <thead>
+                                <tr>
+                                    <th>Index</th>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Order</th>
+                                    <th>Display name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model is { Filters: not null } && Model.Filters.Any())
+                                {
+                                    var index = 1;
+
+                                    foreach (var item in Model.Filters)
+                                    {
+                                        <tr>
+                                            <td>@index</td>
+                                            <td>@item.Id</td>
+                                            <td>@item.Name</td>
+                                            <td>@item.Order</td>
+                                            <td>@item.DisplayName</td>
+                                        </tr>
+
+                                        index++;
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <h5 class="card-header">Edit filter</h5>
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group">
+                                <label for="id">Id</label>
+                                <input type="text" class="form-control disabled" id="id" placeholder="Id" disabled="disabled">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" class="form-control disabled" id="name" placeholder="Name" disabled="disabled">
+                            </div>
+                            <div class="form-group">
+                                <label for="order">Order</label>
+                                <input type="number" class="form-control" id="order" placeholder="Order">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Display name</label>
+                                <input type="text" class="form-control disabled" id="displayName" placeholder="Display name">
+                            </div>
+                            <button type="button" class="btn btn-primary" id="editFilterSubmitBtn">Submit</button>
+                        </form>
+                        <br />
+                        <div id="message" class="hidden mt-5" role="alert" data-success="@Html.Translate("/plugins/marketplaceconfiguration/successmessage")" data-error="@Html.Translate("/plugins/marketplaceconfiguration/errormessage")"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    $(document).ready(function () {
+
+        var _$lastSelectedRow;
+
+        $("#featureTable").find('tr').each(function (index, row) {
+
+            $(row).on('click', function (ev) {
+
+                _$lastSelectedRow = this;
+
+                //reset form
+                $("#message").removeClass();
+                $("#message").addClass("hidden");
+
+                //add selected row's value to form
+                $(row).find('td').each(function (i, column) {
+
+                    if (i === 1) {
+                        $('#id').val(column.innerHTML);
+                    }
+
+                    if (i === 2) {
+                        $('#name').val(column.innerHTML);
+                    }
+
+                    if (i === 3) {
+                        $('#order').val(column.innerHTML);
+                    }
+
+                    if (i === 4) {
+                        $('#displayName').val(column.innerHTML);
+                    }
+                });
+            });
+        });
+
+        $('#editFilterSubmitBtn').click(function (e) {
+            e.preventDefault();
+
+            var self = this;
+
+            let data = {
+                id: $('#id').val(),
+                name: $('#name').val(),
+                order: $('#order').val(),
+                displayName: $('#displayName').val()
+            }
+
+            if (validateFilter(data)) {
+
+                $(self).prop('disabled', true);
+
+                $.ajax({
+                    url: '@Url.Action("UpdateFilter", "RAppFiltersConfiguration")',
+                    type: "POST",
+                    dataType: "JSON",
+                    data: data,
+                    success: function (response) {
+
+                        if (response != null) {
+                            $(_$lastSelectedRow).find("td:eq(3)").html(response.order);
+                            $(_$lastSelectedRow).find("td:eq(4)").html(response.displayName);
+
+                            $("#message").removeClass();
+                            $("#message").addClass("alert alert-success");
+                            $("#message").html($("#message").data('success'));
+                        }
+                    },
+                    error: function (response) {
+                        $("#message").removeClass();
+                        $("#message").addClass("alert alert-danger");
+                        $("#message").html($("#message").data('error'));
+                    },
+                    complete: function () {
+                        $(self).prop('disabled', false);
+                    }
+                });
+            }
+
+        });
+
+        function validateFilter(filter) {
+
+            let result = true;
+
+            //validate order
+            $("#featureTable").find('tr').each(function (index, row) {
+
+                let existingOrder = 0;
+                let existingFilterId = 0;
+
+                let orderColumn = $(row).find("td:eq(3)")[0];
+                let filterIdColumn = $(row).find("td:eq(1)")[0];
+
+                if (orderColumn) {
+                    existingOrder = $(row).find("td:eq(3)")[0].innerHTML;
+                }
+
+                if (filterIdColumn) {
+                    existingFilterId = $(row).find("td:eq(1)")[0].innerHTML;
+                }
+
+                if (existingOrder > 0 && existingFilterId != filter.id && existingOrder == filter.order) {
+                    result = false;
+
+                    setFeatureMessage(false, 'The order is already used by another. Please select other number');
+
+                    return false;
+                }
+            });
+
+            return result;
+
+        }
+
+        function setFeatureMessage(isSuccess, message) {
+
+            $("#message").removeClass();
+
+            if (message == undefined || message == null) {
+                if (isSuccess)
+                    message = $("#message").data('success');
+                else {
+                    message = $("#message").data('error');
+                }
+            }
+
+            let cssClass = "alert alert-danger";
+
+            if (isSuccess) {
+                cssClass = "alert alert-success";
+            }
+
+            $("#message").addClass(cssClass);
+            $("#message").html(message);
+        }
+
+    });
+
+</script>

@@ -1,0 +1,39 @@
+﻿@{
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+
+    if (!isInEditMode)
+    {
+        var userCompany = GetUserCompany();
+        var isInternalUser = IsInternalUser();
+
+        <script>
+            dataLayer = [{
+                'internalUser': '@isInternalUser'
+            }];
+        </script>
+
+        if (!string.IsNullOrWhiteSpace(userCompany))
+        {
+            <script>
+                dataLayer.push({
+                    'userAccount': '@userCompany'
+                });
+            </script>
+        }
+    }
+}
+
+@functions
+{
+    private string GetUserCompany()
+    {
+        return Context.User.Identity.GetCompanyFromIdentity();
+    }
+
+    private string IsInternalUser()
+    {
+        var cookieValue = Context.Request.Cookies["dotcomUserInfo"];
+
+        return string.IsNullOrEmpty(cookieValue) ? "no" : "yes";
+    }
+}

@@ -1,0 +1,103 @@
+﻿@using EPiServer
+@using EPiServer.Core
+@using EPiServer.Web.Routing
+@using Ericsson.Core.Models.Media
+@model StoryBlock
+@inject UrlResolver UrlResolver
+@inject IContentRepository ContentRepository
+
+@{
+    Html.RequireCss("story-block").AtFooter();
+    var slides = Model.Slides ?? new List<StorySlideItemBlock>();
+
+    var hasDesktopBg = !ContentReference.IsNullOrEmpty(Model.SlideBackgroundImage);
+    var hasMobileBg = !ContentReference.IsNullOrEmpty(Model.SlideMobileBackgroundImage);
+    var desktopSrc = hasDesktopBg ? Url.ContentUrl(Model.SlideBackgroundImage) : string.Empty;
+
+    // If there is a dedicated mobile image, use it. Otherwise, use the desktop image via Cloudflare with crop.
+    var mobileSrc = hasMobileBg
+        ? Url.ContentUrl(Model.SlideMobileBackgroundImage)
+        : hasDesktopBg
+            ? $"/cdn-cgi/image/format=auto,fit=crop,width=250,height=1000/{desktopSrc.TrimStart('/')}"
+            : string.Empty;
+}
+
+<div class="story-block @Model.Theme @(hasDesktopBg ? "img-bg" : "no-img-bg")" style="--number-items: @slides.Count;">
+    <div class="story-block__container">
+        <div class="story-block__content">
+            @if (hasDesktopBg)
+            {
+              <div class="story-block__background">
+                      <picture>
+                          <source media="(max-width: 1199px)" srcset="@mobileSrc">
+                          <img loading="lazy" src="@desktopSrc" alt="@Model.AltText">
+                      </picture>
+              </div>
+            }
+
+            @for (var i = 0; i < slides.Count; i++)
+            {
+                var slide = slides[i];
+                var isActive = i == 0 ? " is-active" : "";
+
+                <div class="story-block__slide @isActive"
+                     style="--opacity:@(i == 0 ? "1" : "0");--translateX:@(i == 0 ? "0%" : "100%");">
+                    <div class="story-block__slide-grid row @(slide.ImageOnLeft ? "is-image-left" : "")">
+                        <div class="story-block__column is-content lg-6 xs-12">
+                            <h2 class="story-block__slide-heading">@slide.Heading</h2>
+                            <p class="story-block__slide-text">@slide.Text</p>
+                            @{
+                                if (slide.Buttons != null && slide.Buttons.Any())
+                                {
+                                    var total = slide.Buttons.Count;
+                                    var index = 0;
+
+                                    foreach (var button in slide.Buttons)
+                                    {
+                                        <a class="btn @(@Model.Theme == "theme-light" ? "primary" : "ghost")"
+                                           href="@UrlResolver.GetUrl(button.Href)">@button.Text</a>
+
+                                        // If there is more than one item and this is NOT the last item, then add <br/><br/>
+                                        if (total > 1 && index < total - 1)
+                                        {
+                                            <br/>
+                                            <br/>
+                                        }
+
+                                        index++;
+                                    }
+                                }
+                            }
+
+                        </div>
+                        <div class="story-block__column is-image lg-6 xs-12">
+                            @if (!ContentReference.IsNullOrEmpty(slide.SlideImage))
+                            {
+                                var slideImage = ContentRepository.Get<MyQbankMedia>(slide.SlideImage);
+                                <picture>
+                                    <source media="(max-width: 1000px)" srcset="@Url.ContentUrl(slide.SlideImage)">
+                                    <img loading="lazy" width="@slideImage.Width" height="@slideImage.Height"
+                                         src="@Url.ContentUrl(slide.SlideImage)" alt="@slide.AltText">
+                                </picture>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="story-block__pagination">
+                <button class="story-block__nav-previous story-block__nav-arrow" type="button"
+                        aria-label="Previous"></button>
+                @for (var i = 0; i < slides.Count; i++)
+                {
+                    var isActive = i == 0 ? " is-active" : "";
+
+                    var pagingText = slides[i].PagingText ?? slides[i].Heading;
+                    
+                   <button class="story-block__nav-page @isActive" type="button">@pagingText</button>
+                }
+                <button class="story-block__nav-next story-block__nav-arrow" type="button" aria-label="Next"></button>
+            </div>
+        </div>
+    </div>
+</div>

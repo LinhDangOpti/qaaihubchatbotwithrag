@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Reference Include="EPiServer">
+        <HintPath>..\packages\episerver.cms.core\12.21.3\lib\net6.0\EPiServer.dll</HintPath>
+      </Reference>
+      <Reference Include="EPiServer.Data">
+        <HintPath>..\packages\episerver.framework\12.21.3\lib\net6.0\EPiServer.Data.dll</HintPath>
+      </Reference>
+      <Reference Include="EPiServer.Framework">
+        <HintPath>..\packages\episerver.framework\12.21.3\lib\net6.0\EPiServer.Framework.dll</HintPath>
+      </Reference>
+      <Reference Include="Microsoft.Data.SqlClient">
+        <HintPath>..\packages\microsoft.data.sqlclient\5.1.5\ref\net6.0\Microsoft.Data.SqlClient.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Ericsson.Application.Contracts\Ericsson.Application.Contracts.csproj" />
+      <ProjectReference Include="..\Ericsson.Core\Ericsson.Core.csproj" />
+      <ProjectReference Include="..\Ericsson.Shared\Ericsson.Shared.csproj" />
+    </ItemGroup>
+
+</Project>

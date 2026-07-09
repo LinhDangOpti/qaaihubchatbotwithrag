@@ -1,0 +1,106 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell.Web.Mvc.Html
+
+@model Ericsson.Website.Plugins.CisionFeedConfiguration.ViewModels.CisionFeedConfigurationViewModel
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/cisionfeedconfig/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/cisionfeedconfig/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/cisionfeedconfig/description");
+}
+
+<div class="epi-padding">
+    <div class="epi-formArea epi-paddingVertical-small" id="divMainArea">
+        <table class="epi-default" cellspacing="0" id="tblData" style="border-style:None;border-collapse:collapse;">
+            <tbody>
+                <tr id="thRow">
+                    <th class="epitableheading" scope="col">@Html.Translate("/plugins/cisionfeedconfig/sitesettingpageid")</th>
+                    <th class="epitableheading" scope="col">@Html.Translate("/plugins/cisionfeedconfig/language")</th>
+                    <th class="epitableheading" scope="col">@Html.Translate("/plugins/cisionfeedconfig/feedurl")</th>
+                    <th class="epitableheading action-header-cell" scope="col">@Html.Translate("/plugins/buttons/action")</th>
+                </tr>
+                @foreach (var config in Model.Configs)
+                {
+                    <tr>
+                        <td>
+                            @config.SiteSettingPageId
+                        </td>
+                        <td>
+                            @config.Language
+                        </td>
+                        <td>
+                            @config.FeedUrl
+                        </td>
+                        <td>
+                            @using (Html.BeginForm("Index", "CisionFeedConfiguration", FormMethod.Get, new { style = "display:inline;" }))
+                            {
+                                <input type="hidden" name="selectedItemId" value="@config.Id.ExternalId" />
+                                <span class="epi-cmsButton"><input class="btn btn-primary mb-3 epi-cmsButton-Edit" type="submit" value="@Html.Translate("/plugins/buttons/edit")" title="@Html.Translate("/plugins/buttons/edit")"></span>
+                            }
+
+                            @using (Html.BeginForm("Delete", "CisionFeedConfiguration", FormMethod.Post, new { style = "display:inline;" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="selectedItemId" value="@config.Id.ExternalId" />
+                                <span class="epi-cmsButton">
+                                    <input class="btn btn-primary mb-3 btn-danger epi-cmsButton-Delete" type="submit" value="@Html.Translate("/plugins/buttons/delete")" title="@Html.Translate("/plugins/buttons/delete")"
+                                           onclick="javascript: return confirm('@Html.Translate("/plugins/messages/confirmdeletemessage")');">
+                                </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div id="FullRegion_MainRegion_SearchDiv" class="epi-formArea epi-paddingVertical-small">
+        <div class="epi-size15">
+            @using (Html.BeginForm("Index", "CisionFeedConfiguration", FormMethod.Post, new { }))
+            {
+                @Html.HiddenFor(c => c.SelectedItemId)
+                <div>
+                    @Html.LabelFor(c => c.SiteSettingPageId, Html.Translate("/plugins/cisionfeedconfig/sitesettingpageid").ToString())
+                    @Html.TextBoxFor(c => c.SiteSettingPageId, new { @class = "episize240", required = "", type = "number", min = 1 })
+                </div>
+
+                <div>
+                    @Html.LabelFor(c => c.Language, Html.Translate("/plugins/cisionfeedconfig/language").ToString())
+                    @Html.DropDownListFor(c => c.Language, new List<SelectListItem> { new SelectListItem { Text = "Swedish", Value = "sv" }, new SelectListItem { Text = "English", Value = "en" } }, new { @class = "episize240", maxlength = 255, required = "" })
+                </div>
+
+                <div>
+                    @Html.LabelFor(c => c.FeedUrl, Html.Translate("/plugins/cisionfeedconfig/feedurl").ToString())
+                    @Html.TextBoxFor(c => c.FeedUrl, new { @class = "episize240", required = "" })
+                </div>
+
+                @Html.AntiForgeryToken()
+
+                <div id="FullRegion_MainRegion_ToolButtonDiv" class="epi-indent">
+                    <span class="epi-cmsButton">
+                        @if (Model.SelectedItemId != Guid.Empty)
+                        {
+                            <input class="btn btn-primary mb-3 epi-cmsButton-Save" type="submit" value="@Html.Translate("/plugins/buttons/update")" title="@Html.Translate("/plugins/buttons/update")" >
+                        }
+                        else
+                        {
+                            <input class="btn btn-primary mb-3 epi-cmsButton-Save" type="submit" value="@Html.Translate("/plugins/buttons/Save")" title="@Html.Translate("/plugins/buttons/Save")" >
+                        }
+                    </span>
+
+                    @if (Model.SelectedItemId != Guid.Empty)
+                    {
+                        <a href="@Url.Action("Index", "CisionFeedConfiguration")">
+                            <span class="epi-cmsButton">
+                                <input class="epi-cmsButton-text epi-cmsButton-tools epi-cmsButton-Cancel" type="button"
+                                       value="@Html.Translate("/plugins/buttons/cancel")"
+                                       title="@Html.Translate("/plugins/buttons/cancel")" />
+                            </span>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+</div>

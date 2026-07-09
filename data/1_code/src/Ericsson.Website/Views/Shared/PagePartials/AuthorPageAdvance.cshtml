@@ -1,0 +1,37 @@
+@using EPiServer.Core
+@using EPiServer.Web.Mvc.Html
+@using Ericsson.Core
+@using Ericsson.Core.Helpers;
+@using Ericsson.Core.Business.Extensions
+@model Ericsson.Core.Models.ViewModels.Pages.ContributorPageModel
+
+@if (Model != null)
+{
+    var url = Url.ContentUrl(@Model.CurrentPage.ContentLink);
+    var listHeading = Model.CurrentPage.GetPageListingHeading();
+    <div class="row">
+        <div class="xs-2">
+            <a href="@url" title="@listHeading">
+                @if (!ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage))
+                {
+                    @Html.ResponsiveImage(Model.CurrentPage.MainImage, Global.ResponsiveImageTypes.Contributor, false, "", listHeading, Model.CurrentPage.AltText)
+                }
+                else
+                {
+                    <image src="@Global.AuthorFallbackImagePath" title="@listHeading" alt="@Model.CurrentPage.AltText" />
+                }
+            </a>
+        </div>
+        <div class="xs-10">
+            <div class="media-body">
+                <h4 class="mt-0"><a href="@url" title="@listHeading">@listHeading</a></h4>
+                <div>
+                    @Html.DisplayFor(m => m.CurrentPage.Preamble)
+                </div>
+            </div>
+            <div class="social-links mt-2">
+                @Html.PartialAsync("PagePartials/AuthorSocialLinks", Model.CurrentPage)
+            </div>
+        </div>
+    </div>
+}

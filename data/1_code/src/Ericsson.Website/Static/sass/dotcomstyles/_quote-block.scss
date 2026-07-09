@@ -1,0 +1,146 @@
+﻿@import "./base";
+
+.quoteblock {
+    width: 100% !important;
+}
+
+.quote-block {
+    position: relative;
+    padding: 4rem 0 3rem !important;
+    /*margin: -1rem !important;*/
+    background-color: #1174e6;
+
+    &, * {
+        color: #fff;
+    }
+
+    .container {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .row {
+        align-items: center;
+        justify-content: space-between;
+
+        @include viewport(md) {
+            flex-wrap: nowrap;
+        }
+    }
+
+    &__cnt {
+        flex: 0 0 100%;
+        padding: 1rem;
+
+        @include viewport(lg) {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+    }
+
+    .text-area {
+        margin: 1rem .75rem;
+        flex: 0 0 calc(100% - 1.5rem);
+        min-width: 0;
+        font-size: 22px;
+        line-height: 28px;
+
+        @include viewport(md) {
+            flex: 1 1 auto;
+            margin: 1rem;
+        }
+    }
+
+    .image-in-block {
+        margin: 1rem .75rem;
+        flex: 0 0 calc(100% - 1.5rem);
+        min-width: 0;
+
+        @include viewport(md) {
+            flex: 0 0 calc(50% - 2rem);
+            margin: 1rem 1rem 2rem;
+        }
+    }
+
+    &.bg-green {
+        background-color: #0fc373;
+
+        &, * {
+            color: $black1;
+        }
+    }
+
+    &.bg-purple {
+        background-color: #af78d2;
+        &, * {
+            color: $black1;
+        }
+    }
+
+    &.bg-orange {
+        color: $black1;
+        background-color: #ff8c0a;
+
+        &, * {
+            color: $black1;
+        }
+    }
+
+    &.bg-almost-black {
+        background-color: $grey1;
+    }
+
+    &.bg-dark-blue {
+        background-color: #000082;
+    }
+
+    &.media-left {
+        .row {
+            flex-direction: row-reverse;
+        }
+    }
+    
+    .item-link-ref {
+        border-bottom-width: 0.05em !important;
+    }
+}
+
+.no-gap {
+    .quote-block {
+
+        .text-area {
+            margin: 1rem 0;
+            flex: 0 0 100%;
+
+            @include viewport(md) {
+                flex: 1 1 auto;
+
+                &:first-child {
+                    padding-right: 1rem;
+                }
+
+                &:last-child {
+                    padding-left: 1rem;
+                }
+            }
+        }
+
+        .image-in-block {
+            margin: 1rem 0 !important;
+
+            @include viewport(md) {
+                padding: 1rem;
+            }
+        }
+    }
+}
+
+.storytelling-container {
+    .quoteblock {
+        margin: 0 !important;
+    }
+
+    .quote-block {
+        margin: 0 !important;
+    }
+}

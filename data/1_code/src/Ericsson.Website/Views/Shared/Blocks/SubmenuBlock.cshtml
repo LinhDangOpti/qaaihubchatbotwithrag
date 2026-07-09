@@ -1,0 +1,16 @@
+@model Ericsson.Core.Models.ViewModels.Blocks.Submenu.SubmenuBlockViewModel
+
+
+<nav class="submenu @(Model.CurrentBlock.IsCenterAligned ? "align-center" : string.Empty)" aria-label="Scrollable Submenu">
+    @if (Model.SubmenuItemViewModels.Any())
+    {
+        <ul class="submenu__list">
+            @foreach (var item in Model.SubmenuItemViewModels)
+            {
+                <li class="submenu__item @(item.IsActive ? "active" : "")">
+                    <a href="@item.Url" class="submenu__link">@item.Text</a>
+                </li>
+            }
+        </ul>
+    }
+</nav>

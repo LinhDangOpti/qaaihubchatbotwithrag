@@ -1,0 +1,112 @@
+﻿@using EPiServer.Shell.Web.Mvc.Html
+
+@model Ericsson.Website.Reports.LinkStatus.Models.LinksPageable
+
+<table class="epi-default">
+    <thead>
+
+    <tr>
+        <th colspan="4" rowspan="2">
+            @Html.Translate("/reports/linkstatus/filter")
+        </th>
+        <th rowspan="2">
+            <div class="searchbox">
+                <input name="searchreport" type="text" placeholder="Search broken URL" value="@Model.SearchText" autocomplete="off" id="searchlinkreport" class="episize80">
+            </div>
+            <select id="ddlLinkStatusFilter" class="epi-fixedsize25" name="httpStatusCode" aria-label="Link status filter">
+                @foreach (var statusCode in Model.HttpStatusCodes)
+                {
+                    <option value="@statusCode.Value" @(string.Equals(statusCode.Value, Model.HttpStatusCodeFilter, StringComparison.InvariantCultureIgnoreCase) ? "selected" : string.Empty)>@statusCode.Text</option>
+                }
+            </select>
+
+            <div class="divRecycleBin">
+                <p><input type="checkbox" id="isRecycleBinId" value="true" name="isRecycleBin" checked="@Model.IsRecycleBin"> Recycle bin only</p>
+            </div>
+        </th>
+        <th colspan="2">
+            From error since:
+            <div class="epiinputdate" style="display: inline;">
+                <input name="brokenSinceStartDate" type="text" maxlength="20" size="20" autocomplete="off"
+                       id="txtBrokenSinceFilterFrom" class="episize80 datetimepicker" style="width: auto;" value="@(Model.BrokenSinceFilterFrom.HasValue ? Model.BrokenSinceFilterFrom.Value.ToString("yyyy-MM-dd") : string.Empty)">&nbsp;
+            </div>
+        </th>
+        <th colspan="2">
+            From last checked:
+            <div class="epiinputdate" style="display: inline;">
+                <input name="lastCheckedStartDate" type="text" maxlength="20" size="20" autocomplete="off"
+                       id="txtLastCheckedFilterFrom" class="episize80 datetimepicker" style="width: auto;" value="@(Model.LastCheckedFilterFrom.HasValue ? Model.LastCheckedFilterFrom.Value.ToString("yyyy-MM-dd") : string.Empty)">&nbsp;
+            </div>
+        </th>
+        <th colspan="3"></th>
+    </tr>
+    <tr>
+        <th colspan="2">
+            To:
+            <div class="epiinputdate" style="display: inline;">
+                <input name="brokenSinceEndDate" type="text" maxlength="20" size="20" autocomplete="off"
+                       id="txtBrokenSinceFilterTo" class="episize80 datetimepicker" style="width: auto;" value="@(Model.BrokenSinceFilterTo.HasValue ? Model.BrokenSinceFilterTo.Value.ToString("yyyy-MM-dd") : string.Empty)">&nbsp;
+            </div>
+        </th>
+        <th colspan="2">
+            To:
+            <div class="epiinputdate" style="display: inline;">
+                <input name="lastCheckedEndDate" type="text" maxlength="20" size="20" autocomplete="off"
+                       id="txtLastCheckedFilterTo" class="episize80 datetimepicker" style="width: auto;" value="@(Model.LastCheckedFilterTo.HasValue ? Model.LastCheckedFilterTo.Value.ToString("yyyy-MM-dd") : string.Empty)">&nbsp;
+            </div>
+        </th>
+        <th colspan="3"></th>
+    </tr>
+    <tr>
+        <th colspan="4"></th>
+        <th colspan="1" style="text-align: right">
+            <span class="epitoolbutton" style="margin: 4px 0; display: inline-block">
+                <input type="submit" class="epi-cmsButton-tools" value="Clear filter" id="btnClearFilter"/>
+            </span>
+        </th>
+        <th colspan="2" style="text-align: right">
+            <span class="epitoolbutton" style="margin: 4px 0; display: inline-block">
+                <input type="submit" class="epi-cmsButton-tools" value="@Html.Translate("/reports/linkstatus/applyfilter")"/>
+            </span>
+        </th>
+        <th colspan="5"></th>
+    </tr>
+    <tr>
+        <th>
+            Page name
+        </th>
+
+        <th>
+            Source URL
+        </th>
+        <th>
+        </th>
+        <th>
+            Broken URL
+        </th>
+        <th>
+            Field name
+        </th>
+        <th>
+            Language
+        </th>
+        <th style="width: 1%">
+            Link status
+        </th>
+        <th style="width: 1%">
+            Error type
+        </th>
+        <th style="width: 1%">
+            Error since
+        </th>
+        <th>
+            Last checked
+        </th>
+        <th colspan="2">
+            Replace URL
+        </th>
+    </tr>
+
+    </thead>
+    @(await Html.PartialAsync("~/Reports/LinkStatus/Views/TBody.cshtml", Model))
+</table>

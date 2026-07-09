@@ -1,0 +1,18 @@
+﻿@model Ericsson.Core.Models.Blocks.Forms.CountrySelectionElementBlock
+
+@{
+	var countrySelect = Model.FormElement;
+}
+
+<div class="Form__Element FormSelection" data-epiforms-element-name="@countrySelect.ElementName">
+    <label for="@countrySelect.Guid" class="Form__Element__Caption fakelabel">@Model.Label</label>
+
+    <select name="@countrySelect.ElementName" id="@countrySelect.Guid" @Html.Raw(Model.AttributesString)>
+        <option disabled>Select a country</option>
+        @foreach (var item in @Model.CountryList)
+        {
+            <option value="@item.Value">@item.Text</option>
+        }
+    </select>
+    <span data-epiforms-linked-name="@countrySelect.ElementName" class="Form__Element__ValidationError" style="display: none;">*</span>
+</div>

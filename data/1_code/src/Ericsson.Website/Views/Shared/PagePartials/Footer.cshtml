@@ -1,0 +1,107 @@
+﻿@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using EPiServer.Web.Mvc.Html
+@using Ericsson.Core.Helpers
+@using Ericsson.Core.Models.ViewModels.Layouts
+@using Ericsson.Core.Services.Interfaces.Configuration
+
+@model FooterModel
+
+@{
+    var settingPage = ServiceLocator.Current.GetInstance<ISettingRepository>().SiteSettings;
+}
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-icons open">
+            <div class="footer-icons__brand">
+                <a href="/en" class="icon-homepage" title="Ericsson logo">
+                    @if (ContentReference.IsNullOrEmpty(settingPage.DuoLogo))
+                    {
+                        <i class="icon icon-econ"></i>
+                    }
+                    else
+                    {
+                        <span class="duo-logo"><img src="@Url.ContentUrl(settingPage.DuoLogo)" alt="@settingPage.DuoLogoAltText" /></span>
+                    }
+                </a>
+            </div>
+            <div class="footer-icons__social">
+
+                @if (Model.FacebookLink != null)
+                {
+                    <a href="@Model.FacebookLink.Href" title="@Model.FacebookLink.Text" class="icon-social-facebook" target="_blank" rel="noopener"></a>
+                }
+                @if (Model.TwitterLink != null)
+                {
+                    <a href="@Model.TwitterLink.Href" title="@Model.TwitterLink.Text" class="icon-social-twitter" target="_blank" rel="noopener"></a>
+                }
+                @if (Model.LinkedinLink != null)
+                {
+                    <a href="@Model.LinkedinLink.Href" title="@Model.LinkedinLink.Text" class="icon-social-linkedin" target="_blank" rel="noopener"></a>
+                }
+            </div>
+        </div>
+        <div class="footer-content">
+            @if (Model.FirstColumnLinks != null && Model.FirstColumnLinks.Count > 0)
+            {
+                <div class="footer-links-item footer-links">
+                    <div class="content-title">
+                        @Html.PropertyFor(t => t.FirstColumnTitle)
+                    </div>
+                    <div class="content">
+                        @Html.RenderFooterLinkItemCollection(Model.FirstColumnLinks, nameof(Model.FirstColumnLinks))
+                    </div>
+                </div>
+            }
+            @if (Model.SecondColumnLinks != null && Model.SecondColumnLinks.Count > 0)
+            {
+                <div class="footer-links-item footer-links">
+
+                    <div class="content-title">
+                        @Html.PropertyFor(t => t.SecondColumnTitle)
+                    </div>
+                    <div class="content">
+                        @Html.RenderFooterLinkItemCollection(Model.SecondColumnLinks, nameof(Model.SecondColumnLinks))
+                    </div>
+
+                </div>
+            }
+
+            @if (Model.ThirdColumnLinks != null && Model.ThirdColumnLinks.Count > 0)
+            {
+                <div class="footer-links-item footer-links">
+                    <div class="content-title">
+                        @Html.PropertyFor(t => t.ThirdColumnTitle)
+                    </div>
+                    <div class="content">
+                        @Html.RenderFooterLinkItemCollection(Model.ThirdColumnLinks, nameof(Model.ThirdColumnLinks))
+                    </div>
+
+                </div>
+            }
+            @if (Model.FourthColumnLinks != null && !Model.FourthColumnLinks.IsEmpty)
+            {
+                <div class="footer-links-item footer-links">
+
+                    <div class="content-title">
+                        @Html.PropertyFor(t => t.FourthColumnTitle)
+                    </div>
+                    <div class="content footer-area">
+                        @Html.PropertyFor(t => t.FourthColumnLinks)
+                    </div>
+
+                </div>
+            }
+        </div>
+        <div class="footer-note" style="-webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column;">
+            <div id="chinaIcpFooter"></div>
+            @{
+                var bottomText = Model.BottomText.ToPreferedLanguageLinks(ServiceLocator.Current.GetInstance<ISettingRepository>().SiteSettings?.ContentLink, nameof(Model.BottomText));
+            }
+            @Html.PropertyFor(t => bottomText)
+        </div>
+    </div>
+
+</footer>
+

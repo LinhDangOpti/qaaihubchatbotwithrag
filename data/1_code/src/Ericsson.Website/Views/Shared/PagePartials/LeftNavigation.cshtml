@@ -1,0 +1,75 @@
+﻿@using Ericsson.Core.Models.ViewModels.Layouts;
+@using System.Linq
+@using EPiServer.Framework.Localization
+
+@model LeftMenuModel
+
+@{
+    Html.RequireCss("left-menu").AtFooter();
+
+    var defaultMenuText = LocalizationService.Current.GetString("/leftnavigation/inthissection");
+}
+
+@if (Model != null && Model.AllItems.Any())
+{
+    <div class="left-menu">
+        <div class="left-menu__content">
+            <div class="nav-toggle">
+                <div class="active-title">@defaultMenuText</div>
+                <button class="btn toggle" type="button"
+                        aria-label="Toggle Menu"
+                        aria-controls="leftmenu"
+                        aria-haspopup="true">
+                    <span aria-hidden="true" class="hidden label-close">Close menu</span>
+                    <span aria-hidden="true" class="icon icon-view-list label-open" focusable="false"></span>
+                </button>
+            </div>
+            <!-- use a tree component -->
+            <nav role="navigation" class="tree" aria-labelledby="leftmenu" id="leftmenu">
+                <ul>
+                    @if (Model.StartingPage != null)
+                    {
+                        <li><a href="#content" class="skip-left-navigation">@Html.Translate("/leftnavigation/skipnavigation")</a></li>
+                        <li>
+                            <a href="@MenuHelpers.GetMenuLink(Model.StartingPage)" class="title opened @(Model.CurrentPageIsStartingPage ? "active" : string.Empty)">@Model.StartingPage.Title</a>
+                            <ul>
+                                @foreach (var level1Item in Model.AllItems)
+                                {
+                                    var level2Items = level1Item.SubItems;
+                                    var hasSubItemCss = level1Item.SubItems.Any() ? "title" : "item";
+                                    var hasSubItemActivedCss = level1Item.SubItems.Any(i => i.IsActive) || (level1Item.IsActive && level1Item.SubItems.Any()) ? "opened" : "";
+                                    var level1ActiveCss = level1Item.IsActive ? "active" : "";
+
+                                    <li>
+                                        <a href="@MenuHelpers.GetMenuLink(level1Item)" class="@hasSubItemCss @level1ActiveCss @hasSubItemActivedCss">@level1Item.Title</a>
+                                        @if (level2Items != null && level2Items.Any())
+                                        {
+                                            <ul>
+                                                @foreach (var linkItemLevel2 in level2Items)
+                                                {
+                                                    <li>
+                                                        @if (linkItemLevel2.IsActive)
+                                                        {
+                                                            <a href="@MenuHelpers.GetMenuLink(linkItemLevel2)" class="item active">@linkItemLevel2.Title</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a href="@MenuHelpers.GetMenuLink(linkItemLevel2)" class="item">@linkItemLevel2.Title</a>
+                                                        }
+                                                    </li>
+                                                }
+                                            </ul>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                </ul>
+                
+            </nav>
+            <!-- end of tree component -->
+        </div>
+    </div>
+
+}

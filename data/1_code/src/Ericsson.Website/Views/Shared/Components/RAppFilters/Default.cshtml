@@ -1,0 +1,294 @@
+﻿@using Ericsson.Core.Models.ViewModels.Components;
+@using Ericsson.Website.WebApi.Models
+@using Ericsson.Website.WebApi.Models.Entities
+
+@model RAppFiltersComponentViewModel
+
+@{
+    Html.RequireCss("list-rapp");
+
+    var selectIdList = new List<string>();
+    var selectCssClassList = new List<string>();
+
+    ListWithPagingModel<ProductModel> productListWithPaging = null;
+
+    if (Model.ProductList != null)
+    {
+        productListWithPaging = Model.ProductList as ListWithPagingModel<ProductModel>;
+    }
+}
+
+<div class="container mt-0 filtered-contents-page">
+    <div class="rapp-list">
+
+        @* filters *@
+        <div class="row">
+            <div class="xs-12 lg-10">
+                <div class="filter-rapp-wrap">
+                    <div class="filter-rapp-wrap__form">
+                        <div class="filter-rapp-wrap__default">
+                            <div class="row row-md-nw row-lg-nw">
+                                <div class="xs-12 md-f11a lg-f11a">
+                                    <div class="input-group input-group-combined icon icon-search">
+                                        <input id="hidQuery" type="hidden"/>
+                                        <div class="filter-input-wrap">
+                                            <label for="search-textfield" class="sr-only">Search</label>
+                                            <input id="search-textfield" class="input-field"
+                                                   placeholder="@Html.Translate("/rapp_filter/searchplaceholder").ToString()"/>
+                                        </div>
+                                        <button id="search-submitbutton" type="submit"
+                                                class="btn primary">@Html.Translate("/rapp_filter/search").ToString()</button>
+                                    </div>
+                                </div>
+
+                                <div class="xs-12 md-4 lg-3 col-srch select-match">
+                                    <div class="eds-select-wrapper">
+                                        <div class="select-no-input eds-select" data-type="single" id="selectMatch">
+                                            <button
+                                                role="combobox"
+                                                aria-haspopup="listbox"
+                                                aria-expanded="false"
+                                                aria-controls="options-list-selectMatch"
+                                                class="current-options placeholder"
+                                                type="button"
+                                                aria-label="Select match type">
+                                                @Html.Translate("/rapp_filter/matchAny")
+                                            </button>
+
+                                            <div class="options-list" tabindex="-1" role="listbox"
+                                                 id="options-list-selectMatch" aria-label="Select match type">
+                                                <div class="item active" id="selectMatch-0" role="option"
+                                                     data-value="any">@Html.Translate("/rapp_filter/matchAny")</div>
+                                                <div class="item" id="selectMatch-1" role="option"
+                                                     data-value="all">@Html.Translate("/rapp_filter/matchAll")</div>
+                                                <div class="item" id="selectMatch-2" role="option"
+                                                     data-value="exact">@Html.Translate("/rapp_filter/match_exact")</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-rapp-wrap__form-option-filter">
+                            <div class="filter-rapp-wrap__form-data-pills">
+                                <div class="search-page__form-data-pills filter-row" style="display: block" data-group="@Html.Translate("/rapp_filter/filter_applied")">
+                                    @foreach (var filter in Model.Filters)
+                                    {
+                                        var pillName = $"filter{new string(filter.Name.Where(char.IsLetter).ToArray())}Pills";
+
+                                        var filterDisplayName = string.IsNullOrEmpty(filter.DisplayName)
+                                            ? filter.Name
+                                            : filter.DisplayName;
+                                        
+                                        <span class="filter-pills pills" id="@pillName" name="@pillName"
+                                              data-label="@filterDisplayName"
+                                              data-group="@filterDisplayName"></span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="filter-rapp-wrap__data-toggle">
+                                <a href="#" id="filterToggleOptions">
+                                    @Html.Translate("/rapp_filter/options")
+                                    <i class="icon icon-chevron-down"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        @*filterContent*@
+                        <div class="filter-rapp-wrap__content">
+                            <div class="filter-rapp-wrap__form-options">
+                                <div class="filter-rapp-wrap__form-options-select">
+                                    <div class="row row-md-nw row-lg-nw">
+                                        <div class="xs-12 md-f11a lg-f11a">
+                                            <div class="filter-rapp-wrap__form-options-filter">
+                                                <label>Filters</label>
+                                                <div class="row">
+                                                    @foreach (var filter in Model.Filters)
+                                                    {
+                                                        var filterName = new string(filter.Name.Where(char.IsLetter).ToArray());
+
+                                                        var containerCssClass = $"select-{filterName}";
+                                                        var selectName = $"select{filterName}";
+                                                        var pillName = $"#filter{filterName}Pills";
+                                                        var index = 0;
+
+                                                        selectIdList.Add(selectName);
+                                                        selectCssClassList.Add(containerCssClass);
+
+                                                        var filterDisplayName = string.IsNullOrEmpty(filter.DisplayName)
+                                                            ? filter.Name
+                                                            : filter.DisplayName;
+
+                                                        <div class="xs-12 md-6 lg-3 @containerCssClass mt-0">
+                                                            <div class="eds-select-wrapper">
+                                                                <div
+                                                                    class="select-input eds-select"
+                                                                    data-type="input-multi"
+                                                                    id="@selectName"
+                                                                    data-pill-area-selector="@pillName"
+                                                                    data-featurename="@filter.Name">
+                                                                    <label id="@($"label-{selectName}")"
+                                                                           for="@($"input-{selectName}")"
+                                                                           class="sr-only">@filterDisplayName</label>
+
+                                                                    <div class="clickable current-options">
+                                                                        <input
+                                                                            aria-autocomplete="list"
+                                                                            role="combobox"
+                                                                            aria-haspopup="listbox"
+                                                                            aria-expanded="false"
+                                                                            aria-controls="@($"options-list-{selectName}")"
+                                                                            type="text"
+                                                                            placeholder="@filterDisplayName"
+                                                                            id="@($"input-{selectName}")"
+                                                                            aria-labelledby="@($"label-{selectName}")"/>
+                                                                    </div>
+
+                                                                    <div class="options-list" tabindex="-1"
+                                                                         role="listbox"
+                                                                         id="@($"options-list-{selectName}")"
+                                                                         aria-labelledby="@($"label-{selectName}")">
+                                                                        @foreach (var filterValue in filter.RAppFilterValues)
+                                                                        {
+                                                                            var displayText = $"{filterValue.Value} ({filterValue.TotalProduct})";
+
+                                                                            <div class="item"
+                                                                                 id="@($"{selectName}-{index}")"
+                                                                                 role="option"
+                                                                                 data-value="@filterValue.Value">@displayText</div>
+
+                                                                            index++;
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @*endFilter*@
+                                        <div class="xs-12 md-4 lg-3 col-srch filter-rapp-wrap__sorting">
+                                            <div class="filter-rapp-wrap__form-options-sorting">
+                                                <label>Sorting</label>
+
+                                                <div class="row">
+                                                    <div class="xs-12 md-12 mt-0 select-sort">
+
+                                                        <div class="eds-select-wrapper">
+                                                            <div class="select-no-input eds-select" data-type="single"
+                                                                 id="selectSort">
+                                                                <button
+                                                                    role="combobox"
+                                                                    aria-haspopup="listbox"
+                                                                    aria-expanded="false"
+                                                                    aria-controls="options-list-selectSort"
+                                                                    class="current-options placeholder"
+                                                                    type="button"
+                                                                    aria-label="Sort by">
+                                                                    @Html.Translate("/rapp_filter/byrelevance")
+                                                                </button>
+
+                                                                <div class="options-list" tabindex="-1" role="listbox"
+                                                                     id="options-list-selectSort" aria-label="Sort by">
+                                                                    <div class="item active" id="selectSort-0"
+                                                                         role="option"
+                                                                         data-value="default">@Html.Translate("/rapp_filter/by_default")</div>
+                                                                    <div class="item" id="selectSort-1" role="option"
+                                                                         data-value="alphabet">@Html.Translate("/rapp_filter/by_alphabetical")</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="xs-12 md-12 mt-0">
+                                                        <div
+                                                            class="filter-rapp-wrap__form-action-button align-right-md">
+                                                            <button class="btn secondary"
+                                                                    id="clearFilters">@Html.Translate("/rapp_filter/clear")</button>
+                                                            <button class="btn primary"
+                                                                    id="applyFilters">@Html.Translate("/rapp_filter/apply")</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* product list *@
+        <div class="xs-12 filtered-products mt-0" data-scrollanchor="#search-textfield"
+             data-emptyresultmessage="@Html.Translate("/rapp_filter/noresults")"
+             data-page-name="" tabindex="0">
+            @if (productListWithPaging != null)
+            {
+                <h6 class="mb-0 rapp-list__results-title content-title" id="search-result-total"
+                    data-messagetemplate="@Html.Translate("/rapp_filter/numberofproductfound")">
+                    @($"{productListWithPaging.Total} {Html.Translate("/rapp_filter/numberofproductfound")}")
+                </h6>
+            }
+
+            <div class="rapp-card-wrap">
+                <div class="row contents-list">
+
+                    @if (productListWithPaging != null)
+                    {
+                        if (productListWithPaging.Data.Any())
+                        {
+                            for (var i = 0; i < productListWithPaging.Data.Count(); i++)
+                            {
+                                var item = productListWithPaging.Data.ElementAt(i);
+
+                                <div class="xs-12 md-6 lg-4">
+                                    <div class="card-prd">
+                                        <div class="card-prd__wrap">
+                                            <div class="wrap-top">
+                                                <div class="card-prd__mda">
+                                                    <a href="@item.PageUrl"
+                                                       title="@item.ProductName">@Html.Raw(item.Media)</a>
+                                                </div>
+                                                <div class="card-prd__cnt">
+                                                    <h4 class="card-prd__tle h4">
+                                                        <a href="@item.PageUrl"
+                                                           title="@item.ProductName">@item.ProductName</a>
+                                                    </h4>
+                                                    <div class="card-prd__dcr">
+                                                        @Html.Raw(item.Description)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            @Html.Raw(Html.Translate("/genericlistpage/messages/emptyresult"))
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* paging *@
+        <div class="xs-12">
+            <nav aria-label="News navigation holder" class="paginator">
+                @if (productListWithPaging != null)
+                {
+                    @(await Html.PartialAsync("PagePartials/_ListingPaginator", new Tuple<int, int, string>(productListWithPaging.PageNum,
+                        (int)Math.Ceiling((decimal)productListWithPaging.Total / productListWithPaging.PageSize), "pageNum")))
+                }
+            </nav>
+        </div>
+    </div>
+    <input type="hidden" id="hidDynamicData" data-selectidlist="@string.Join(";", selectIdList)"
+           data-selectcssclasslist="@string.Join(";", selectCssClassList)"/>
+</div>

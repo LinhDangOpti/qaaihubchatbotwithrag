@@ -1,0 +1,100 @@
+﻿@using Ericsson.Core
+@model CompanyPageModel
+
+@{
+    Html.RequireCss("marketplace").AtHeader();
+}
+<div class="container my-0">
+    <div class="mkpl-cpn">
+        <div class="row">
+            <div class="xs-12 sm-9 md-4 lg-4">
+                <div class="mkpl-badges">
+                    @if (!string.IsNullOrEmpty(Model.CurrentPage.Logo))
+                    {
+                        <div class="mkpl-badges__top">@Html.Raw(ResponsiveImageHelpers.GetHtmlMarkup(Model.CurrentPage.Logo, Model.CurrentPage.Name + " logotype", Model.CurrentPage.Name))</div>
+                    }
+                    else
+                    {
+                        <div class="mkpl-badges__top">@Html.ResponsiveImage(Model.SettingRepository.SiteSettings.MarketplaceCompanyImageFallback, Global.ResponsiveImageTypes.Wide50, true, "", "", "")</div>
+                    }
+
+                    @if (Model.Badges != null && Model.Badges.Any())
+                    {
+                        <div class="mkpl-badges__row">
+                            @foreach (var badge in Model.Badges)
+                            {
+                                if (badge.Image != null)
+                                {
+                                    <div class="mkpl-badges__item"><img src="@badge.Image" alt="@badge.AltText" title="@badge.Tooltip" /></div>
+                                }
+                            }
+                        </div>
+
+                        if (!string.IsNullOrEmpty(Model.BadgeInformationUrl))
+                        {
+                            <div class="mkpl-badges__more">
+                                <a href="@Model.BadgeInformationUrl">@Html.Translate("/marketplacecompanypage/viewbadgeinformation").ToString()</a>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+            <div class="xs-12 sm-9 md-8 lg-6">
+                <div class="mkpl-artc">
+                    <h1 class="mkpl-artc__tle">@Model.CurrentPage.Title</h1>
+                    <div class="mkpl-artc__cxt">
+                        @Html.PropertyFor(m => m.CurrentPage.Statement)
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.CurrentPage.Link))
+                    {
+                        var visitOurHomepageText = string.Format(Html.Translate("/marketplacecompanypage/visitourhomepage").ToString(), Model.CurrentPage.Title);
+
+                        <p><a href="@Model.CurrentPage.Link" title="@visitOurHomepageText" target="_blank">@visitOurHomepageText <i class="icon icon-launch"></i></a></p>
+                    }
+                    @if (Model.Catalogues != null && Model.Catalogues.Any(i => i.Item3 > 0))
+                    {
+                        <hr class="mkpl-artc__dvd" />
+                        <h3 class="mkpl-artc__tle">@Html.Translate("/marketplacecompanypage/viewofferingcatalogues")</h3>
+                        <div class="mkpl-artc__ulif">
+                            <ul>
+                                @foreach (var item in Model.Catalogues)
+                                {
+                                    if (item.Item3 > 0)
+                                    {
+                                        <li class="ulif-row">
+                                            <div><a href="@item.Item2">@item.Item1</a></div>
+                                            <div class="c-grey2"><small>(@item.Item3)</small></div>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    @*@if (!string.IsNullOrWhiteSpace(Model.CurrentPage.MainContactEmail) ||
+                        !string.IsNullOrWhiteSpace(Model.CurrentPage.MarketingContactEmail))
+                    {
+                        <hr class="mkpl-artc__dvd" />
+                        <h3 class="mkpl-artc__tle">@Html.Translate("/marketplacecompanypage/viewcontactinformation")</h3>
+
+                        if (!string.IsNullOrWhiteSpace(Model.CurrentPage.MainContactEmail))
+                        {
+                            var emailName = !string.IsNullOrEmpty(Model.CurrentPage.MainContact) ? Model.CurrentPage.MainContact : Model.CurrentPage.MainContactEmail;
+
+                            <h5>@Html.Translate("/marketplacecompanypage/maincontact")</h5>
+                            <p><a href="mailto:@Model.CurrentPage.MainContactEmail">@emailName</a></p>
+                        }
+
+                        if (!string.IsNullOrWhiteSpace(Model.CurrentPage.MarketingContactEmail))
+                        {
+                            var emailName = !string.IsNullOrEmpty(Model.CurrentPage.MarketingContact) ? Model.CurrentPage.MarketingContact : Model.CurrentPage.MarketingContactEmail;
+
+                            <h5>@Html.Translate("/marketplacecompanypage/marketingcontact")</h5>
+                            <p><a href="mailto:@Model.CurrentPage.MarketingContactEmail">@emailName</a></p>
+                        }
+                    }*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

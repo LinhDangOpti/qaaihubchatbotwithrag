@@ -1,0 +1,15 @@
+﻿// Layout for leftmenu
+
+.left-menu {
+    &__content {
+        &.opened {
+            .nav-toggle {
+                .btn {
+                    @include viewport(md-m) {
+                        margin-right: -0.625rem;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,52 @@
+﻿@using EPiServer.Core
+@model Ericsson.Core.Models.ViewModels.Blocks.BubbleChartBlockViewModel
+
+@{
+    Html.RequireCss("eds-chart").AtFooter();
+    var dataColor = String.Join(",", Model.ChartColors).ToLower();
+    var blockName = (Model.CurrentBlock as IContent).Name;
+    var cssClass = Model.CurrentBlock.Height;
+    var showTooltip = Model.CurrentBlock.DisableTooltip ? "true" : "false";
+}
+<div class="chart-graph-inf">
+    @Html.PropertyFor(m => m.CurrentBlock.Description, new { CssClass = "" })
+</div>
+
+@if (!Model.IsScatterPlot)
+{
+    <div class="bubble-chart @cssClass"
+         data-data="@Model.CurrentBlock.InputChartParametersBase64"
+         data-height="300"
+         data-xunit="@Model.CurrentBlock.UnitX"
+         data-xtickformat=""
+         data-xstartfromzero="@Model.CurrentBlock.IsXStartFromZero.ToString().ToLower()"
+         data-yunit="@Model.CurrentBlock.UnitY"
+         data-ytickformat=""
+         data-runit="@Model.CurrentBlock.UnitR"
+         data-ystartfromzero="@Model.CurrentBlock.IsYStartFromZero.ToString().ToLower()"
+         data-rtickformat=""
+         data-minbubblesize="@Model.CurrentBlock.MinBubbleSize"
+         data-maxbubblesize="@Model.CurrentBlock.MaxBubbleSize"
+         data-hidetooltip="@showTooltip"
+         data-colors="@dataColor"
+         data-blockname="@blockName">
+    </div>
+}
+else
+{
+    <div class="scatter-plot @cssClass"
+         data-data="@Model.CurrentBlock.InputChartParametersBase64"
+         data-height="400"
+         data-xunit="@Model.CurrentBlock.UnitX"
+         data-xtickformat=""
+         data-yunit="@Model.CurrentBlock.UnitY"
+         data-ytickformat=""
+         data-hidetooltip="@showTooltip"
+         data-colors="@dataColor">
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(@Model.CurrentBlock.Caption))
+{
+    <div class="chart-caption stacked-area-chart-caption">@Model.CurrentBlock.Caption</div>
+}

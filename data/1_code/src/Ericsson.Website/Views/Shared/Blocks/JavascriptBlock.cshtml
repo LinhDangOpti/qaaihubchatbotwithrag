@@ -1,0 +1,13 @@
+﻿@model Ericsson.Core.Models.Blocks.JavascriptBlock
+@{
+    var scriptCode = string.Empty;
+    if (Model != null)
+    {
+        scriptCode = Model.ScriptCode;
+    }
+}
+
+@if (!string.IsNullOrEmpty(scriptCode))
+{
+    @Html.Raw(scriptCode)
+}

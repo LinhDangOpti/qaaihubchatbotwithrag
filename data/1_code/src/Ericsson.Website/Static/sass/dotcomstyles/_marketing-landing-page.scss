@@ -1,0 +1,122 @@
+﻿.marketing-landing-content {
+    .social-share-links {
+        width: 180px;
+    }
+
+    .row {
+        .textwithkalturavideoblock .xs-12 {
+            margin: 1rem 0;
+        }
+    }
+}
+
+.marketing-landing {
+    .right-side {
+        .card {
+            -webkit-box-shadow: 1px 1px 10px 0px rgba(0, 0, 0, 0.75);
+            -moz-box-shadow: 1px 1px 10px 0px rgba(0, 0, 0, 0.75);
+            box-shadow: 1px 1px 10px 0px rgba(0, 0, 0, 0.75);
+
+            .card-body {
+                padding: 15px;
+            }
+        }
+    }
+
+    .list-inline {
+        .list-inline-item {
+            > a {
+                > i {
+                    font-size: 1.5rem;
+                }
+            }
+        }
+    }
+
+    .content-area {
+        text-align: center;
+        border: solid 1px #ddd;
+        min-height: 25rem;
+        background: transparent;
+        border-radius: 0;
+    }
+}
+
+.social-share-links {
+    margin-bottom: 1.8rem;
+
+    .content-title {
+        margin-bottom: 1rem;
+        border-top-color: $grey1 !important;
+    }
+}
+
+//not have file for move class
+.sharelinks-mobile {
+    .content-title {
+        border-top-color: $grey1 !important;
+    }
+}
+
+.marketing-landing-header {
+    .marketing-landing-logo {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .ericsson-logo {
+        height: 56px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0;
+
+        a {
+            margin-left: 0;
+            display: flex;
+            align-items: center;
+            height: 56px;
+            color: $white;
+            border: 0 !important;
+        }
+
+        .icon {
+            display: block;
+            line-height: 1.25rem;
+            font-size: 1.25rem;
+            padding: 0 .75rem;
+        }
+    }
+
+    &.has-hero-section-content {
+        .marketing-landing-logo {
+            position: relative;
+            display: flex;
+            flex-flow: column;
+            z-index: 902;
+
+            .ericsson-logo {
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+        }
+
+        .hero.small .hero-content {
+            padding-top: 4.125rem;
+
+            @media (min-width: 64rem) {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+    }
+
+    &.without-hero-section-content {
+        background: $black1;
+
+        .marketing-landing-logo {
+            //
+        }
+    }
+}

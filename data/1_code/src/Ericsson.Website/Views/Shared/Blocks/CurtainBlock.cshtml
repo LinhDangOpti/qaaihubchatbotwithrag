@@ -1,0 +1,44 @@
+﻿@using Ericsson.Core
+@model Ericsson.Core.Models.ViewModels.Blocks.CurtainBlockViewModel
+
+
+@if (Model.Items?.Any() != true)
+{
+    return;
+}
+@{
+    Html.RequireCss("curtain-block").AtFooter();
+    
+}
+<div class="curtain-row">
+    @foreach (var item in Model.Items)
+    {
+        <div class="curtain-item @(item.IsActive ? "active" : string.Empty)" tabindex="0" role="button"
+             aria-expanded="true">
+            <div class="curtain-item__wrp">
+                <div class="curtain-item__mda">
+                    @Html.ResponsiveImage(item.ImageReference, Global.ResponsiveImageTypes.Wide100, altText: item.ImageAltText)
+                </div>
+                <div class="curtain-item__cnt">
+                    <div class="curtain-item__prv">
+                        <h3 class="main-heading" role="presentation" aria-hidden="true">@item.Heading</h3>
+                    </div>
+                    <div class="curtain-item__fnl">
+                        <div class="curtain-item__hdg">
+                            <h3 class="main-heading">@item.Heading</h3>
+                            <div class="h3 sub-heading grey-color-text">@item.SubHeading</div>
+                        </div>
+                        <div class="curtain-item__txt">
+                            @if (item.Preamble.IsNotNullOrWhiteSpace())
+                            {
+                                <p>@item.Preamble</p>
+                            }
+                            <div>@Html.PropertyFor(s => item.LinkItem)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>

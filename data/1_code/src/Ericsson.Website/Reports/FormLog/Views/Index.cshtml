@@ -1,0 +1,164 @@
+﻿@using EPiServer.Framework.Localization
+@model IList<Ericsson.Core.Models.Entities.EricssonLog>
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/reports/formlog/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/reports/formlog/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/reports/formlog/description");
+}
+
+<div class="container-fluid epi-padding">
+    <div class="row mb-5">
+        <div class="col-12">
+            <span class="epi-cmsButton remove-log-area">
+                <button type="button" class="btn-delete btn btn-danger"> Delete</button>
+            </span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <table class="table" id="formLogTable">
+                <thead class="table-light">
+                <tr>
+                    <th>
+                        <input type="checkbox" class="select-all log-select-all"/>
+                    </th>
+                    <th>Form ID</th>
+                    <th>Log Data</th>
+                    <th>Log Message</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var log in Model)
+                    {
+                        <tr>
+                            <td>
+                                <input type="checkbox" class="log-select" data-id="@log.Id"/>
+                            </td>
+                            <td>@log.ContentId</td>
+                            <td>@Html.Raw(log.LogData.Replace("&", "<br>"))</td>
+                            <td>@log.Message</td>
+                            <td>@log.CreatedAtUtc</td>
+                        </tr>
+                    }
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script language="javascript" type="text/javascript">
+    
+    $(document).ready(function () {
+        let table = new DataTable("#formLogTable");
+    });
+    
+    const removeLogInit = () => {
+
+        const removeElList = document.querySelectorAll('.log-select');
+        const removeButton = document.querySelector('.btn-delete');
+
+        if (!removeElList.length || !removeButton) {
+            return;
+        }
+
+        const allSelectEl = document.querySelector('.log-select-all');
+        let totalChecked = 0;
+
+        removeElList.forEach(checkbox => {
+            checkbox.addEventListener('change', (event) => {
+                totalChecked += event.currentTarget.checked ? 1 : -1;
+                const isSelectAll = totalChecked == removeElList.length;
+                allSelectEl.checked = isSelectAll;
+            })
+        });
+
+        if (allSelectEl) {
+            allSelectEl.addEventListener('click', e => {
+                removeElList.forEach(removeEl => {
+                    removeEl.checked = allSelectEl.checked;
+                })
+            })
+        }
+
+        const delay = (time = 1000) => {
+            return new Promise(r => {
+                setTimeout(() => {
+                    r(true)
+                }, time)
+            })
+        }
+        
+        const removeLogs = async () => {
+            
+            try {
+                const removeLogIds = [];
+
+                removeElList.forEach(el => {
+                    if (!el.checked) {
+                        return;
+                    }
+                    if (el.dataset?.id) {
+                        removeLogIds.push(el.dataset.id);
+                    }
+                });
+
+                if (removeLogIds.length == 0) {
+                    await delay(1000);
+                    alert('At least 1 record must be selected');
+                    return;
+                }
+
+                const removeLogsResponse = await fetch('/FormLogReport/Remove', {
+                    method: 'POST',
+                    body: JSON.stringify(removeLogIds),
+                    headers: {
+                        'Content-Type': "application/json"
+                    }
+                });
+
+                if (removeLogsResponse.ok) {
+                    const responseData = await removeLogsResponse.json();
+                    if (responseData.isSuccess) {
+                        alert(`Remove ${responseData.data} record(s) successfully`);
+                        window.location.reload();
+                    } else {
+                        alert(responseData.errorMessage);
+                    }
+                } else {
+                    alert(`Remove logs error`);
+                }
+            } catch (error) {
+                console.error(error);
+                alert('remove logs error');
+            }
+        }
+
+        let isRemoving = false;
+        
+        if (removeButton) {
+            removeButton.addEventListener('click', async e => {
+                if (isRemoving || removeButton.disabled === true) {
+                    return;
+                }
+                isRemoving = true;
+                removeButton.setAttribute("disabled", true);
+                removeButton.innerText = ' Deleting...';
+                await removeLogs();
+                removeButton.removeAttribute("disabled");
+                removeButton.innerText = ' Delete';
+                isRemoving = false;
+            })
+        }
+    }
+
+    (function (){
+        removeLogInit();
+    
+    })()
+
+</script>

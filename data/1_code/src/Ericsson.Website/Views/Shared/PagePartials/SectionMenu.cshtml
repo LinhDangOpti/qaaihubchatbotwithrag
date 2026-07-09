@@ -1,0 +1,26 @@
+﻿@using Ericsson.Core.Models
+@using Ericsson.Core.Models.Interfaces
+@model Ericsson.Core.Models.Pages.Abstractions.PublicContentPage
+
+@{
+    Html.RequireCss("startpage").AtFooter();
+}
+
+<div class="section-menu">
+    <div class="section-menu__inner">
+        <div class="container">
+            <div class="section-menu__wrap">
+                <div class="section-menu__toggle" tabindex="0" aria-haspopup="true" aria-expanded="false"
+                     aria-controls="section-menu-dropdown" role="button" id="section-menu-toggle">
+                    <span class="sm-toggle-current"
+                          data-title="@Html.Translate("/sectionstartpage/anchorindex")">@Html.Translate("/sectionstartpage/anchorindex")</span>
+                    <i class="sm-toggle-dicon icon icon-chevron-down" aria-hidden="true"></i>
+                </div>
+                <ul class="section-menu__dropdown" id="section-menu-dropdown" role="menu"
+                    aria-labelledby="section-menu-toggle"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+

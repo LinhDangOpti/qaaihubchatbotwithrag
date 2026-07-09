@@ -1,0 +1,239 @@
+﻿@using Ericsson.Core.Models.ViewModels.Pages.MwcPages
+
+@model PageViewModel<EventHubPage>
+
+@{
+    ViewBag.CustomPageClassName = "event-hub-page-container mwc-page-container";
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@* Hero section *@
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+@*Breadcrumbs*@
+<div class="container my-0">
+    <div class="row">
+        <div class="xs-12">
+            @await Html.PartialAsync("PagePartials/Breadcrumbs", Model.Layout.BreadcrumbLinks)
+        </div>
+    </div>
+</div>
+
+@*Other language*@
+@if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+{
+    <div class="container mt-3 mb-0">
+        <div class="row">
+            <div class="xs-12 lg-6">
+                @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+            </div>
+        </div>
+    </div>
+}
+
+@if (isInEditMode || Model.CurrentPage.SubMenuArea?.FilteredItems?.Any() == true)
+{
+    @*Sub menu*@
+    <div class="container submenu-container my-0">
+        @Html.PropertyFor(p => p.CurrentPage.SubMenuArea, new
+        {
+            CssClass = "contentarea row"
+        })
+    </div>
+}
+
+@* Cotent area 1 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea1,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea1, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea1Width,
+    BackgroundColor = Model.CurrentPage.ContentArea1BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea1UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading1,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading1, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 2 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea2,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea2, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea2Width,
+    BackgroundColor = Model.CurrentPage.ContentArea2BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea2UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading2,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading2, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 3 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea3,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea3, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea3Width,
+    BackgroundColor = Model.CurrentPage.ContentArea3BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea3UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading3,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading3, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 4 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea4,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea4, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea4Width,
+    BackgroundColor = Model.CurrentPage.ContentArea4BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea4UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading4,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading4, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 5 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea5,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea5, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea5Width,
+    BackgroundColor = Model.CurrentPage.ContentArea5BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea5UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading5,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading5, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 6 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea6,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea6, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea6Width,
+    BackgroundColor = Model.CurrentPage.ContentArea6BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea6UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading6,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading6, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 7 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea7,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea7, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea7Width,
+    BackgroundColor = Model.CurrentPage.ContentArea7BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea7UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading7,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading7, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 8 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea8,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea8, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea8Width,
+    BackgroundColor = Model.CurrentPage.ContentArea8BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea8UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading8,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading8, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 9 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea9,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea9, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea9Width,
+    BackgroundColor = Model.CurrentPage.ContentArea9BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea9UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading9,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading9, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@* Cotent area 10 *@
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea10,
+    RenderedContentArea = Html.PropertyFor(x => x.CurrentPage.ContentArea10, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea10Width,
+    BackgroundColor = Model.CurrentPage.ContentArea10BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea10UseStaggered,
+    Heading = Model.CurrentPage.ContentHeading10,
+    RenderedHeading = Html.PropertyFor(x => x.CurrentPage.ContentHeading10, new
+    {
+        CustomTag = "h2",
+        CssClass = "contentarea-heading"
+    })
+})
+
+@await Html.PartialAsync("LayoutElements/MWCScript")

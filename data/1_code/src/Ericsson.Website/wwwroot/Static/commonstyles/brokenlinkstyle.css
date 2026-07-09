@@ -1,0 +1,70 @@
+﻿.datetimepicker {
+    display: block;
+}
+
+.epi-paging a {
+    padding: 0 0.1em;
+    margin: 0 0.1em;
+}
+
+.epi-paging span {
+    padding: 0 0.1em;
+    margin: 0 0.1em;
+}
+
+.epi-contentArea td, table.epi-default td, table.epi-simple td, table.epi-simpleWrapped td {
+    border-bottom: 1px solid #666;
+    padding: 0.3em 0.4em;
+    min-width: 84px;
+}
+
+.epi-ajaxLoader {
+    opacity: .5;
+    display: none;
+    z-index: 1000;
+}
+
+.epi-contentArea td, table.epi-default td, table.epi-simple td, table.epi-simpleWrapped td {
+    min-width: 35px;
+}
+
+.epiinputdate input.datetimepicker {
+    width: 128px !important;
+}
+
+#ddlLinkStatusFilter {
+    width: 132px !important;
+}
+
+table.epi-default {
+    min-width: calc(100vw - 265px);
+    font-size: 0.5rem;
+}
+
+td.td-link {
+    word-break: break-all;
+}
+
+.divRecycleBin {
+    position: relative;
+    top: 22px;
+}
+
+#isRecycleBinId {
+    margin-left: 5px;
+}
+
+@media only screen and (min-width: 1366px) {
+    table.epi-default {
+        font-size: 0.875rem;
+    }
+
+    #searchlinkreport {
+        width: 100%;
+        padding-left: 5px
+    }
+
+    .searchbox {
+        margin-bottom: 20px;
+    }
+}

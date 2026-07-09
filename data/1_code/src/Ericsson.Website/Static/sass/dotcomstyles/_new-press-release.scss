@@ -1,0 +1,37 @@
+﻿.press-release {
+    .cards {
+        .card {
+            @include viewport(sm) {
+                width: calc(33% - 2rem) !important;
+            }
+
+            .related-image {
+                @include viewport(xs-m) {
+                    display: inline;
+
+                    img {
+                        width: calc(50% - 2rem) !important;
+                        display: inline;
+                    }
+                }
+
+                img {
+                    width: 100% !important;
+                }
+            }
+
+            .related-title {
+
+                @include viewport(sm) {
+                    margin-top: 10px;
+                }
+
+                @include viewport(xs-m) {
+                    margin-left: 10px;
+                    display: inline-block;
+                    vertical-align: top;
+                }
+            }
+        }
+    }
+}

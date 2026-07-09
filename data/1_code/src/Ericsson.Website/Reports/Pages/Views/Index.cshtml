@@ -1,0 +1,445 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell
+@using EPiServer.Shell.Web.Mvc.Html
+
+@model Ericsson.Website.Reports.Pages.ViewModels.PagesReportViewModel
+
+@{
+    var reportType = Model.ReportType == 0 ? "publishedpages" : "changedpages";
+    ViewData["Title"] = LocalizationService.Current.GetString($"/reports/{reportType}/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString($"/reports/{reportType}/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString($"/reports/{reportType}/description");
+    var contentTreeApiPath = Paths.ToResource(typeof(EPiServer.Cms.Shell.CmsModule), "ContentTree/GetContentTreeNodes");
+}
+
+@section Header
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" integrity="sha512-uto9mlQzrs59VwILcLiRYeLKPPbS/bT71da/OEBYEwcdNUk8jYIy+D176RYoop1Da+f9mvkYrmj5MCLZWEtQuA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css" integrity="sha512-aOG0c6nPNzGk+5zjwyJaoRUgCdOrfSDhmMID2u4+OIslr0GjpLKo7Xm0Ao3xmpM4T8AmIouRkqwj1nrdVsLKEQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.min.js" integrity="sha512-AIOTidJAcHBH2G/oZv9viEGXRqDNmfdPVPYOYKGy3fti0xIplnlgMHUGfuNRzC6FkzIo0iIxgFnr9RikFxK+sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.css" integrity="sha512-bYPO5jmStZ9WI2602V2zaivdAnbAhtfzmxnEGh9RwtlI00I9s8ulGe4oBa5XxiC6tCITJH/QG70jswBhbLkxPw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css"/>
+}
+    <div class="epi-padding">
+        <div class="epi-formArea epi-paddingVertical-small">
+            <div class="epi-size15">
+            <span class="epilinklist">
+                @if (Model.ReportType == 0)
+                {
+                    <a href="javascript:setAll()" class="btn btn-outline-primary">@Html.Translate("/reports/common/all")&nbsp;</a>    
+                }
+                <a href="javascript:setLast30Days()" class="btn btn-outline-primary">@Html.Translate("/reports/common/last30days")&nbsp;</a>
+                <a href="javascript:setLast7Days()" class="btn btn-outline-primary">@Html.Translate("/reports/common/last7days")&nbsp;</a>
+                <a href="javascript:setYesterday()" class="btn btn-outline-primary">@Html.Translate("/reports/common/yesterday")&nbsp;</a>
+                <a href="javascript:setToday()" class="btn btn-outline-primary">@Html.Translate("/reports/common/today")&nbsp;</a>
+            </span>
+            <div class="epi-contentContainer">
+                <form class="row">
+                    <div class="col-md-3">
+                        <label for="txtStartDate" class="form-label">From</label>
+                        <div class="epiinlineinputcontrol" style="width: auto;">
+                            <input name="StartDate" type="text" maxlength="20" size="20"
+                                   id="txtStartDate" class="datetimepicker form-control" style="width: auto;" value="@Model.StartDate">&nbsp;
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="txtEndDate" class="form-label">To</label>
+                        <div class="epiinlineinputcontrol" style="width: auto;">
+                            <input name="EndDate" type="text" maxlength="20" size="20"
+                                   id="txtEndDate" class="datetimepicker form-control" style="width: auto;" value="@Model.EndDate">&nbsp;
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div>
+                <label for="contentTree">
+                    @Html.Translate("/reports/pages/searchstartpage")
+                </label>
+                <div class="episerver-pagetree-selfcontained">
+                    <div id="contentTree" style="margin-top: 1em; min-height: 200px;"></div>
+                </div>
+            </div>
+            <div>
+                @if (Model.ReportType == 0)
+                {
+                    <label for="chkPublishedByMe">@Html.Translate("/reports/pages/publishedbyme")</label>
+                }
+                else
+                {
+                    <label for="chkPublishedByMe">@Html.Translate("/reports/pages/lastchangedbyme")</label>
+                }
+                <input id="chkPublishedByMe" type="checkbox" name="PublishedByMe">
+            </div>
+            <div>
+                <label for="ddlLanguage">@Html.Translate("/reports/pages/language")</label>
+                <select name="Language" id="ddlLanguage" class="episize240">
+                    <option selected="selected" value="">All</option>
+                    @foreach (var languageBranch in Model.LanguageBranches)
+                    {
+                        <option value="@languageBranch.Culture.Name">@languageBranch.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div id="app">
+            <div class="epitoolbuttonrow">
+                <span class="epi-cmsButton">
+                    <input class="btn btn-primary" type="button"
+                           name="btnShowReport" id="btnShowReport"
+                           value="@Html.Translate("/reports/common/showreport")"
+                           title="@Html.Translate("/reports/common/showreport")"
+                           @@click="onShowReportClick(1)" />
+                </span>
+                <span class="epi-cmsButton">
+                    <input class="btn btn-primary" type="button"
+                           id="btnExport"
+                           value="@Html.Translate("/reports/common/export")"
+                           title="@Html.Translate("/reports/common/export")"
+                           @@click="onExportPagesClick()"
+                           v-show="total > 0" />
+                </span>
+            </div>
+
+            <div class="epi-indent">
+                <br /><br />
+            </div>
+
+            <div v-bind:class="{ 'hidden': total === undefined }">
+                <div class="epi-size15" style="float: left">
+                    <span>@Html.Translate("/reports/pages/numberofhits") {{total}}</span>
+                </div>
+                <br />
+                <table class="epi-default" cellspacing="0" id="tblContentInstances" style="border-style: None; border-collapse: collapse;">
+                    <thead>
+                    <tr id="thRow">
+                        @if (Model.ReportType == 1)
+                        {
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/pagename")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/sourceurl")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/lastchanged")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/changedby")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/language")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/pagetype")</th>
+                        }
+                        @if (Model.ReportType == 0)
+                        {
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/sourceurl")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/contentowneremail")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/publicationdate")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/lastchanged")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/changedby")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/language")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/contenttag")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/categories")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/markets")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/internaltags")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/searchenginevisibility")</th>
+                            <th class="epitableheading" scope="col">@Html.Translate("/reports/pages/table/redirectedurl")</th>
+                        }
+                    </tr>
+                    </thead>
+                    <tbody>
+                    
+                    <tr v-for="(row, index) in rows"
+                        :key="index">
+                        @if (Model.ReportType == 1)
+                        {
+                            <td><a :href="row.pageLink">{{ row.pageName }}</a></td>
+                            <td><a :href="row.sourceUrl">{{ row.sourceUrl }}</a></td>
+                            <td>{{ row.lastChanged }}</td>
+                            <td>{{ row.changedBy }}</td>
+                            <td>{{ row.language }}</td>
+                            <td>{{ row.pageType }}</td>
+                        }
+                        @if (Model.ReportType == 0)
+                        {
+                            <td><a :href="row.sourceUrl">{{ row.sourceUrl }}</a></td>
+                            <td>{{ row.contentOwnerEmail }}</td>
+                            <td>{{ row.publicationDate }}</td>
+                            <td>{{ row.lastChanged }}</td>
+                            <td>{{ row.changedBy }}</td>
+                            <td>{{ row.language }}</td>
+                            <td>{{ row.contentType }}</td>
+                            <td>{{ row.category }}</td>
+                            <td>{{ row.marketTag }}</td>
+                            <td>{{ row.internalTag }}</td>
+                            <td>{{ row.searchEngineVisibility }}</td>
+                            <td>{{ row.redirectedUrl }}</td>
+                        }
+                    </tr>
+                    <tr class="epipager" id="pagerRow">
+                        <td colspan="3">
+                            <template v-for="page in pages">
+                                <a v-if="page.pageNumber != pageNumber" href="#" @@click="onGetPages(page.pageNumber)">{{page.display}}</a>
+                                <span v-else>{{page.display}}</span>
+                                &nbsp;
+                            </template>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.12"></script>
+
+<script>
+
+    $('#contentTree').jstree({
+        "core": {
+            "animation": 0,
+            "check_callback": true,
+            "themes": { "stripes": true },
+            'data': function (node, cb) {
+                loadTreeNode(node, cb);
+            }
+        }
+    });
+
+    function loadTreeNode(node, cb) {
+        $.ajax({
+            url: node == undefined ? "@contentTreeApiPath"
+                : "@contentTreeApiPath/" + node.id,
+            headers: { "requestverificationtoken": $('input[name="__RequestVerificationToken"]').val() },
+            success: function (data) {
+                cb({
+                    id: data.contentLink,
+                    text: data.name,
+                    state: {
+                        opened: true
+                    },
+                    children: data.children.map(x => mapTreeNode(x))
+                });
+            }
+        });
+    }
+
+    function mapTreeNode(apiNode) {
+        return {
+            id: apiNode.contentLink,
+            text: apiNode.name,
+            children: apiNode.hasChildren ? true : []
+        };
+    }
+
+    Date.prototype.addDays = function (days) {
+        const date = new Date(this.valueOf());
+        date.setDate(date.getDate() + days);
+        return date;
+    };
+
+    function setToday() {
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var tomorrow = today.addDays(1);
+
+        setTimeRange(today, tomorrow);
+    }
+
+    function setYesterday() {
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var yesterday = today.addDays(-1);
+
+        setTimeRange(yesterday, today);
+    }
+
+    function setLast7Days() {
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var tomorrow = today.addDays(1);
+        var startDate = tomorrow.addDays(-7);
+
+        setTimeRange(startDate, tomorrow);
+    }
+
+    function setLast30Days() {
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var tomorrow = today.addDays(1);
+        var startDate = tomorrow.addDays(-30);
+
+        setTimeRange(startDate, tomorrow);
+    }
+
+    function setAll(){
+        $('#txtStartDate').val('');
+        $('#txtEndDate').val('');
+    }
+    
+    function setTimeRange(startDate, endDate) {
+        $('#txtStartDate').datetimepicker({ value: startDate });
+        $('#txtEndDate').datetimepicker({ value: endDate });
+    }
+
+    $(document).ready(function () {
+
+        $('.datetimepicker').each(function () { $(this).datetimepicker({ format: 'Y-m-d H:i' }); });
+
+        const $body = $("body");
+
+        function validateParams(startDate, endDate, selectedRoot) {
+            if (selectedRoot.length === 0) {
+                alert("@Html.Translate("/reports/pages/messages/norootselected")");
+                return false;
+            }
+
+            if (startDate != '' && endDate != '' && endDate < startDate) {
+                alert("@Html.Translate("/reports/pages/messages/enddatesmallerthanstartdate")");
+                return false;
+            }
+            return true;
+        }
+
+        function getPages(startDate, endDate, startPage, publishedByMe, language, pageNumber) {
+            return $.get("@Url.Action("GetPages", "Pages")?" +
+                $.param({
+                    reportType: @Model.ReportType,
+                    startDate: convertToISOString(startDate),
+                    endDate: convertToISOString(endDate),
+                    startPage,
+                    publishedByMe,
+                    languageBranch: language,
+                    pageNumber
+                }));
+        }
+
+        function exportPages(startDate, endDate, startPage, publishedByMe, languageBranch, pageNumber) {
+            var url = "@Url.Action("ExportPages", "Pages")?reportType=" + @Model.ReportType + "&startDate=" + convertToISOString(startDate) + "&endDate=" + convertToISOString(endDate)
+                + "&startPage=" + startPage + "&publishedByMe=" + publishedByMe + "&languageBranch=" + languageBranch + "&pageNumber=" + pageNumber;
+            window.open(url);
+        }
+
+        function showLoading() {
+            $body.LoadingOverlay("show");
+        }
+
+        function hideLoading() {
+            $body.LoadingOverlay("hide");
+        }
+
+        function ajaxErrorHandler(jqXHR, textStatus, errorThrown) {
+            window.app.isSuccess = false;
+            hideLoading();
+        }
+
+        function convertToISOString(datetime) {
+            if(!datetime)
+                return '';
+            
+            return datetime.toISOString();
+        }
+        
+        window.app = new Vue({
+            el: '#app',
+            data: {
+                pageNumber: 1,
+                total: 0,
+                rows: [],
+                pages: [],
+                isSuccess: true,
+                selectedStartDate: null,
+                selectedEndDate: null,
+                selectedRootPage: null,
+                selectedLanguage: null,
+                selectedPublishByMe: null
+            },
+            computed: {
+                hasSearchResult: function () {
+                    return !!this.searchedFiles.length;
+                }
+            },
+            methods: {
+                onShowReportClick: function () {
+                    var startDate = $('#txtStartDate').datetimepicker('getValue');
+                    var endDate = $('#txtEndDate').datetimepicker('getValue');
+                    var selectedRoot = $("#contentTree").jstree("get_selected");
+
+                    //for All date filter, startDate & endDate will be empty
+                    if($('#txtStartDate').val() == '' && $('#txtEndDate').val() == ''){
+                        startDate = '';
+                        endDate = '';
+                    }
+                    
+                    if (!validateParams(startDate, endDate, selectedRoot))
+                        return false;
+                    
+                    this.cacheParams();
+                    this.onGetPages(1);
+                    return true;
+                },
+                onGetPages: function (pageNumber) {
+                    showLoading();
+                    this.pageNumber = pageNumber;
+                    var self = this;
+                    return getPages(this.selectedStartDate, this.selectedEndDate, this.selectedStartPage,
+                        this.selectedPublishByMe,
+                        this.selectedLanguage,
+                        this.pageNumber)
+                        .then(function (response) {
+                            self.isSuccess = response.success;
+                            self.rows = response.data;
+                            self.pageNumber = response.pageNumber;
+                            self.total = response.total;
+                            self.pages = constructPager(self.pageNumber, self.total, response.pageSize);
+                        },
+                            ajaxErrorHandler)
+                        .then(function () {
+                            hideLoading();
+                        });
+                },
+                onExportPagesClick: function () {
+                    exportPages(this.selectedStartDate, this.selectedEndDate, this.selectedStartPage,
+                        this.selectedPublishByMe,
+                        this.selectedLanguage,
+                        this.pageNumber, 1);
+                },
+                cacheParams: function () {
+                    this.selectedStartDate = $('#txtStartDate').val() == '' ? '' : $('#txtStartDate').datetimepicker('getValue');
+                    this.selectedEndDate = $('#txtEndDate').val() == '' ? '' : $('#txtEndDate').datetimepicker('getValue');
+                    this.selectedStartPage = $("#contentTree").jstree("get_selected")[0];
+                    this.selectedLanguage = $('#ddlLanguage').val();
+                    this.selectedPublishByMe = $('#chkPublishedByMe').is(":checked");
+                }
+            }
+        });
+    });
+
+    // Construct pager row at the end of the table
+    function constructPager(page, total, pageSize) {
+        var listPages = [];
+        var totalPage = Math.ceil(total / pageSize);
+        var roundUp = Math.ceil(page / 10);
+        var roundDown = (page % 10 != 0) ? Math.floor(page / 10) : (page / 10) - 1;
+
+        // Show last section indicator if current page is greater than 10
+        if (page > 10) {
+            listPages.push({ display: '...', pageNumber: roundDown });
+        }
+
+        var stoppingPoint;
+        if (totalPage <= roundUp * 10)
+            stoppingPoint = totalPage;
+        else
+            stoppingPoint = roundUp * 10;
+
+        // List the current 10 pages segment
+        for (var i = roundDown * 10 + 1; i <= stoppingPoint; i++) {
+            if (i == page) {
+                listPages.push({ display: page, pageNumber: page });
+                continue;
+            }
+
+            listPages.push({ display: i, pageNumber: i });
+        }
+
+        // Show next indicator if total page is greater than round up of current page (round to a number divisible by 10)
+        if (totalPage > roundUp * 10) {
+            listPages.push({ display: '...', pageNumber: roundUp * 10 + 1 });
+        }
+        return listPages;
+    }
+
+</script>

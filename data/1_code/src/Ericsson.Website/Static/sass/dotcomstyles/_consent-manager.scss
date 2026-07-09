@@ -1,0 +1,18 @@
+.cookie-banner-hidden,
+.logged-in {
+  #cmpwrapper {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+footer #update-cookie-consent {
+  display: inline-block;
+  color: $white;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+
+  &:hover {
+    border-bottom: .0625em solid $white;
+  }
+}

@@ -1,0 +1,440 @@
+@using EPiServer.Framework.Localization
+@using EPiServer.Shell
+@using EPiServer.Shell.Web.Mvc.Html
+@model Ericsson.Website.Reports.LinkStatus.Models.LinksPageable
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString($"/reports/linkstatus/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString($"/reports/linkstatus/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString($"/reports/linkstatus/description");
+    var contentTreeApiPath = Paths.ToResource(typeof(EPiServer.Cms.Shell.CmsModule), "ContentTree/GetContentTreeNodes");
+}
+
+@section Header
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" integrity="sha512-uto9mlQzrs59VwILcLiRYeLKPPbS/bT71da/OEBYEwcdNUk8jYIy+D176RYoop1Da+f9mvkYrmj5MCLZWEtQuA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css" integrity="sha512-aOG0c6nPNzGk+5zjwyJaoRUgCdOrfSDhmMID2u4+OIslr0GjpLKo7Xm0Ao3xmpM4T8AmIouRkqwj1nrdVsLKEQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.min.js" integrity="sha512-AIOTidJAcHBH2G/oZv9viEGXRqDNmfdPVPYOYKGy3fti0xIplnlgMHUGfuNRzC6FkzIo0iIxgFnr9RikFxK+sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.css" integrity="sha512-bYPO5jmStZ9WI2602V2zaivdAnbAhtfzmxnEGh9RwtlI00I9s8ulGe4oBa5XxiC6tCITJH/QG70jswBhbLkxPw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css"/>
+    <link rel="stylesheet" href="../Static/commonstyles/brokenlinkstyle.css"/>
+}
+
+@using (Html.BeginForm("Index", "LinkStatusReport", FormMethod.Post, new { id = "form" }))
+{
+    <div class="epi-contentContainer epi-padding">
+        <div class="epi-formArea">
+            <div class="epi-size10">
+                <div>
+                    @Html.Hidden("rootPageId", Model.RootPageId)
+                    <label for="contentTree">
+                        @Html.Translate("/report/common/selectrootpage")
+                    </label>
+                    <div class="episerver-pagetree-selfcontained">
+                        <div id="contentTree" style="margin-top: 1em; min-height: 200px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="epitoolbuttonrow">
+                <span class="epitoolbutton">
+                    <input type="submit" class="btn btn-primary" value="@Html.Translate("/reports/common/showreport")" style="_padding-left:20px;"/>
+                </span>
+                <span class="epitoolbutton">
+                    <input type="submit" class="btn btn-primary" id="btnExport" value="@Html.Translate("/reports/common/export")" class="epi-cmsButton-tools" style="_padding-left:20px;"/>
+                </span>
+            </div>
+
+            <div class="epi-indent">
+                <br/><br/>
+            </div>
+            <div>The replace result can be found under For All Sites/@ViewData["ContentFolder"]</div>
+
+            <div class="epi-floatLeft epi-marginVertical-small">@Html.TranslateFormat("/reports/common/numberofhits", Model.Pages.TotalItemsCount)</div>
+            <div style="width: fit-content">
+                <div class="epi-floatRight epi-marginVertical-small">
+                    @Html.Translate("/report/common/itemsperpage")
+                    @Html.DropDownList("pageSize", Html.SelectList(Model.Pages.PageSize, 10, 25, 50, 100))
+                </div>
+                @await Html.PartialAsync("~/Reports/LinkStatus/Views/LinksTable.cshtml", Model)
+            </div>
+        </div>
+    </div>
+}
+
+
+<!-- Modal -->
+<div class="modal fade" id="replaceUrlModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalLabel">Replace Url</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body"></div>
+            <div class="modal-footer">
+                <button id="replace-one" type="button" class="btn btn-primary" data-text="Replace one" data-is-loading="false">Replace one</button>
+                <button id="replace-all" type="button" class="btn btn-primary" data-text="Replace all" data-is-loading="false">Replace all</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var _jobStatusUrl = '@Url.Action("GetRunningJobs", "LinkStatusReport")';
+    var openModalBtns = document.querySelectorAll('.open-modal-btn');
+    var closeModalBtn = document.querySelector('[data-dismiss="modal"]');
+    var modal = document.getElementById('replaceUrlModal');
+    var replaceOneBtn = document.getElementById('replace-one');
+    var replaceAllBtn = document.getElementById('replace-all');
+
+    function initialize() {
+        $(".epi-recheckLink").click(function (evt) { recheckLinks(evt); });
+        updateJobStatus();
+    };
+
+    function recheckLinks(e) {
+        var self = $(e.currentTarget);
+        self.hide();
+        self.siblings(".epi-ajaxLoader").show();
+
+        e.preventDefault();
+
+        $.get(e.currentTarget.href, null, function (data) {
+            self.show();
+            self.siblings(".epi-ajaxLoader").hide();
+            var newRow = self.closest("tbody").html(data);
+            
+            $(newRow).find(".epi-recheckLink").click(function (evt) { recheckLinks(evt); });
+            $(newRow).find(".open-modal-btn").click(function (evt) { openModal(evt); });
+        });
+    };
+
+
+    function updateJobStatus(){
+        $.getJSON(_jobStatusUrl,
+            function (data) {
+                //Remove all loading
+                var pageLink = $(".epi-recheckLink");
+                pageLink.show();
+                pageLink.siblings(".epi-ajaxLoader").hide();
+
+                //Add those that are loading
+                $.each(data, function (i, item) {
+                    var pageLink = $("#PageLink_" + item);
+                    pageLink.hide();
+                    pageLink.siblings(".epi-ajaxLoader").show();
+                });
+
+                //If we have any running jobs poll for status changes
+                if (data.length > 0) {
+                    setTimeout(updateJobStatus, 5000);
+                }
+            });
+    };
+
+    $('#contentTree').jstree({
+        "core": {
+            "animation": 0,
+            "check_callback": true,
+            "themes": { "stripes": true },
+            'data': function (node, cb) {
+                loadTreeNode(node, cb);
+            }
+        }
+    }).on('loaded.jstree', function() {
+        // Pre-select root node.
+        var rootNodeId = $("#rootPageId").val();
+        
+        // Select the node
+        $('#contentTree').jstree('select_node', rootNodeId);
+        
+        // Load the selected note's hierarchy 
+        const selectedNodeHierarchy = sessionStorage.getItem('selectedNodeHierarchy');
+        if (selectedNodeHierarchy){
+            loadCurrentNodeHierarchy(selectedNodeHierarchy);
+        }
+        
+    }).on('select_node.jstree', function(event, data) {
+        $("#rootPageId").val(data.node.id);
+    });
+
+    function loadTreeNode(node, cb)
+    {
+        $.ajax({
+            url: node == undefined ? "@contentTreeApiPath"
+                : "@contentTreeApiPath/" + node.id,
+            headers: { "requestverificationtoken": $('input[name="__RequestVerificationToken"]').val() },
+            success: function(data) {
+                cb({
+                    id: data.contentLink,
+                    text: data.name,
+                    state: {
+                        opened: true
+                    },
+                    children: data.children.map(x => mapTreeNode(x))
+                });
+            }
+        });
+    }
+
+    function mapTreeNode(apiNode) {
+        return {
+            id: apiNode.contentLink,
+            text: apiNode.name,
+            children: apiNode.hasChildren ? true : []
+        };
+    }
+    
+    // Save the current node hierarchy before show report which re-load the js tree again
+    function saveCurrentNodeHierarchy(nodeId) {
+        const node = $('#contentTree').jstree('get_node', nodeId);
+        let hierarchy = [nodeId, ...new Set(node.parents)];
+        sessionStorage.setItem('selectedNodeHierarchy', JSON.stringify(hierarchy));
+    }
+    
+    function loadCurrentNodeHierarchy(nodeHierarchyJson){
+        let nodeHierarchy = JSON.parse(nodeHierarchyJson);
+        let selectedNode = nodeHierarchy.shift();
+        nodeHierarchy.reverse();
+
+        // Incremental delay because of waiting time of Ajax call to get node's children
+        let delay = 500;
+        
+        nodeHierarchy.forEach((node, index) => {
+            if (node && node !== '#'){
+                setTimeout(function() {
+                    $('#contentTree').jstree('open_node', node);
+                }, delay * (index + 1));
+            }
+        })
+        setTimeout(function() {
+            $('#contentTree').jstree('select_node', selectedNode);
+        }, delay * (nodeHierarchy.length + 1));
+    }
+
+    function isValidHttpUrl(url) {
+        // Regex for external URLs (with protocol)
+        let externalPattern = /^(https?:\/\/)([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/;
+
+        // Regex for internal URLs (starting with ~/)
+        let internalPattern = /^~\/[^\s]+$/;
+
+        // Check if the URL matches either the external or internal pattern
+        return externalPattern.test(url) || internalPattern.test(url);
+    }
+
+    async function openModal(e) {
+        e.preventDefault();
+        let btn = e.currentTarget; // Get the clicked button
+        let contentId = btn.getAttribute('data-content-id');
+        let brokenLink = btn.getAttribute('data-broken-Link');
+        const brokenLinkId = btn.getAttribute('data-broken-link-id');
+        const propertyId = btn.getAttribute('data-property-id');
+        let ownerLanguage = btn.getAttribute('data-owner-language');
+        let rootPageId = document.getElementById("rootPageId").value;
+
+        // Find the closest <tr> ancestor of the button
+        let row = btn.closest('tr');
+
+        // Find the input field within the same <tr>
+        let input = row.querySelector('.replaceLinkInput');
+        let replaceUrl = input.value;
+        
+        if (isValidHttpUrl(replaceUrl))
+        {
+            window.replaceLinkData = {
+                contentId: contentId,
+                brokenLinkId,
+                propertyId,
+                brokenLink: brokenLink,
+                replaceLink: replaceUrl,
+                ownerLanguage: ownerLanguage,
+                rootPageId: rootPageId
+            };
+
+            // Update the modal content
+            modal.querySelector('.modal-body').innerHTML = "Do you want to replace all " + brokenLink + " to " + replaceUrl + "?";
+            modal.classList.add('show');
+            modal.style.display = 'block';
+            modal.setAttribute('aria-modal', 'true');
+            modal.removeAttribute('aria-hidden');
+        }
+        else{
+            window.alert("Please enter a valid URL.")
+        }
+    }
+    
+    function toggleLoadingButton(button){
+        let isLoading = button.dataset.isLoading;
+        if (isLoading === 'false')
+        {
+            // Disable the button
+            button.setAttribute('disabled', true);
+            button.dataset.isLoading = true;
+            closeModalBtn.setAttribute('disabled', true);
+
+            // Create the spinner span element
+            let spinner = document.createElement('span');
+            spinner.classList.add('spinner-border', 'spinner-border-sm');
+            spinner.setAttribute('role', 'status');
+            spinner.setAttribute('aria-hidden', 'true');
+
+            // Clear the button's existing content
+            button.innerHTML = '';
+
+            // Append the spinner to the button
+            button.appendChild(spinner);
+        }
+        else{
+            // Enable the button
+            button.removeAttribute('disabled');
+            button.dataset.isLoading = false;
+            closeModalBtn.removeAttribute('disabled');
+
+            // Add button content
+            button.innerHTML = button.dataset.text;
+        }
+    }
+
+    $(document).ready(function () {
+        $('.datetimepicker').each(function () { $(this).datetimepicker({ format: 'Y-m-d', timepicker: false }); });
+        initialize();
+
+        $("#btnExport").click(function (evt) {
+            evt.preventDefault();
+            var selectedRoot = $("#contentTree").jstree("get_selected");
+            if (selectedRoot.length === 0) {
+                alert("@Html.Translate("/report/common/selectRootPage")");
+                return false;
+            }
+            else {
+                location.href = "@Url.Action("ExportCsv", "LinkStatusReport")?rootPageId=" + selectedRoot[0]
+                    + "&searchreport=" + "@(!string.IsNullOrWhiteSpace(Model.SearchText) ? Model.SearchText.Trim() : string.Empty)"
+                    + "&httpStatusCode=" + "@Model.HttpStatusCodeFilter"
+                    + "&isRecycleBin=" + "@Model.IsRecycleBin"
+                    + "&brokenSinceStartDate=" + "@(Model.BrokenSinceFilterFrom.HasValue ? Model.BrokenSinceFilterFrom.Value.ToString("yyyy-MM-dd") : string.Empty)"
+                    + "&brokenSinceEndDate=" + "@(Model.BrokenSinceFilterTo.HasValue ? Model.BrokenSinceFilterTo.Value.ToString("yyyy-MM-dd") : string.Empty)"
+                    + "&lastCheckedStartDate=" + "@(Model.LastCheckedFilterFrom.HasValue ? Model.LastCheckedFilterFrom.Value.ToString("yyyy-MM-dd") : string.Empty)"
+                    + "&lastCheckedEndDate=" + "@(Model.LastCheckedFilterTo.HasValue ? Model.LastCheckedFilterTo.Value.ToString("yyyy-MM-dd") : string.Empty)";
+            }
+        });
+
+        // Add event for click button
+        openModalBtns.forEach(function (btn) {
+            btn.addEventListener('click', openModal);
+        });
+
+
+        // Add event close modal
+        closeModalBtn.addEventListener('click', function () {
+            modal.classList.remove('show');
+            modal.style.display = 'none';
+            modal.setAttribute('aria-hidden', 'true');
+            modal.removeAttribute('aria-modal');
+        });
+
+        // Add event click for replace button
+        replaceOneBtn.addEventListener('click',async e => {
+            toggleLoadingButton(replaceOneBtn); // enable loading button
+            
+           let response = await fetch('/LinkStatusReport/ReplaceOne', 
+           {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(window.replaceLinkData)
+           })
+                
+            toggleLoadingButton(replaceOneBtn); // disable loading button
+            closeModalBtn.click(); // close modal
+            let data = await response.text();
+            if (!response.ok)
+            {
+                window.alert(data)
+            }
+            else
+            {
+                let tbody = document.querySelector(`tbody[data-content-id='${window.replaceLinkData.contentId}']`);
+                if (tbody)
+                {
+                    tbody.innerHTML = data;
+                    let replaceButtons = tbody.getElementsByClassName("open-modal-btn");
+                    // Each broken link always has a replace button. 
+                    // If returned HTML doesn't contain any button, we can assume the current content don't have any broken links
+                    if (replaceButtons.length <= 0)
+                    {
+                        tbody.parentNode.removeChild(tbody);
+                    }
+                    else
+                    {
+                        //Re-add event click to button
+                        tbody.querySelector(".open-modal-btn").addEventListener("click", openModal);
+                        tbody.querySelector(".epi-recheckLink").addEventListener("click", e => recheckLinks(e));
+                    }
+                }
+            }
+        });
+
+        replaceAllBtn.addEventListener('click',async e => {
+            toggleLoadingButton(replaceAllBtn); // enable loading button
+            
+            let response = await fetch('/LinkStatusReport/ReplaceAll', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(window.replaceLinkData)
+            })
+            if (!response.ok)
+            {
+                let data = await response.text();
+                window.alert(data);
+            }
+            toggleLoadingButton(replaceAllBtn); // disable loading button
+            window.location.href = '/linkstatusreport/index';
+        });
+
+        const submitButtons = document.querySelectorAll('input[type="submit"]');
+        submitButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                const nodeId = document.getElementById("rootPageId").value;
+                saveCurrentNodeHierarchy(nodeId);
+            });
+        });
+    });
+
+    $("#btnClearFilter").click(function (evt) {
+        evt.preventDefault();
+        document.getElementById("searchlinkreport").value = "";
+        document.getElementById("txtBrokenSinceFilterFrom").value = "";
+        document.getElementById("txtBrokenSinceFilterTo").value = "";
+        document.getElementById("txtLastCheckedFilterFrom").value = "";
+        document.getElementById("txtLastCheckedFilterTo").value = "";
+        document.getElementById("ddlLinkStatusFilter").selectedIndex = 0;
+        document.getElementById("isRecycleBinId").checked = false;
+    });
+
+    // prevent scroll on 4 datetime input
+
+    $('#txtBrokenSinceFilterFrom').datetimepicker({
+        scrollInput: false
+    });
+
+    $('#txtBrokenSinceFilterTo').datetimepicker({
+        scrollInput: false
+    });
+
+    $('#txtLastCheckedFilterFrom').datetimepicker({
+        scrollInput: false
+    });
+
+    $('#txtLastCheckedFilterTo').datetimepicker({
+        scrollInput: false
+    });
+    
+</script>

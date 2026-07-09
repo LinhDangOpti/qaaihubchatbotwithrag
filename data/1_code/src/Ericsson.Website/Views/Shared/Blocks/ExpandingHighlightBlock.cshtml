@@ -1,0 +1,34 @@
+﻿@model Ericsson.Core.Models.ViewModels.Blocks.ExpandingHighlightBlockViewModel
+
+
+@if (Model.Items?.Any() != true)
+{
+    return;
+}
+@{
+    Html.RequireCss("expanding-highlight").AtFooter();
+}
+<div class="exp-hl-row has-@Model.Items.Count active-@Model.ActiveIndex" style="--item-s--row-height: 400px">
+    @foreach (var item in Model.Items)
+    {
+        <div class="exp-hl-item" aria-expanded="true">
+            <div class="exp-hl-item__wrp">
+                <div class="exp-hl-item__tgl"></div>
+                <div class="exp-hl-item__img" role="presentation">
+                    <div class="image-wrapper">
+                        <img src="@item.ImageUrl" alt="@item.ImageAltText"
+                             aria-hidden="true">
+                    </div>
+                </div>
+                <div class="exp-hl-item__cnt">
+                    <div class="exp-hl-item__tle h2">@item.Title</div>
+                    <div class="exp-hl-item__sub h2">@item.SubTitle</div>
+                    <div class="exp-hl-item__des">@item.Description</div>
+                    <div class="exp-hl-item__atn">
+                        @Html.PropertyFor(s => item.LinkItem)
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

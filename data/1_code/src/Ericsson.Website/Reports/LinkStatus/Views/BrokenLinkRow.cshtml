@@ -1,0 +1,40 @@
+﻿@using EPiServer.Shell.Web.Mvc.Html
+@using EPiServer.Web.Routing
+@using Ericsson.Core.Helpers
+
+@model Ericsson.Website.Reports.LinkStatus.Models.LinkingPageViewData
+
+@{
+    var pageUrl = UrlResolver.Current.GetUrl(Model.PageLink);
+    var sourceUrl = !string.IsNullOrWhiteSpace(pageUrl) ? pageUrl.ToExternalUrl() : pageUrl;
+}
+
+<tr>
+    <td rowspan="@Model.BrokenLinks.Count">
+        <a href="@Model.EditUrl" target="EPiServerMainUI" title="@Model.ToolTip">@Model.PageName</a>
+    </td>
+    <td rowspan="@Model.BrokenLinks.Count"  class="td-link">
+        @if (!string.IsNullOrWhiteSpace(sourceUrl))
+        {
+            <a href="@sourceUrl" target="EPiServerMainUI" title="@Model.ToolTip">@sourceUrl</a>
+        }
+    </td>
+    <td rowspan="@Model.BrokenLinks.Count">
+        <img class="epi-ajaxLoader" src="/App_Themes/Default/Images/General/AjaxLoader.gif"
+             alt="@Html.Translate("/shell/cms/brokenlinks/index/working")" />
+        <a class="epi-recheckLink" id="@Model.ClientId" href="@Url.Action("Recheck", "LinkStatusReport", new { page = Model.PageLink } )"
+           title="Re-check page">
+            <img src="/App_Themes/Default/Images/Tools/Refresh.gif"
+                 alt="@Html.Translate("/shell/cms/brokenlinks/index/recheck")" />
+        </a>
+    </td>
+    @if (Model.BrokenLinks.Count > 0)
+    {
+        await Html.RenderPartialAsync("~/Reports/LinkStatus/Views/BrokenLinkCells.cshtml", Model.BrokenLinks[0]);
+    }
+        
+</tr>
+@foreach (var brokenLink in Model.BrokenLinks.Skip(1))
+{
+    <tr>@await Html.PartialAsync("~/Reports/LinkStatus/Views/BrokenLinkCells.cshtml", brokenLink)</tr>
+}

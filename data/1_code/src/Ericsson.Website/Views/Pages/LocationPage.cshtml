@@ -1,0 +1,150 @@
+﻿@model PageViewModel<LocationPage>
+
+@{
+    Html.RequireCss("location-page").AtHeader();
+
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+<div class="container mt-3">
+    <div class="row">
+        <div class="xs-12 sm-3 lg-3">
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+            }
+
+        </div>
+        <div class="xs-12 sm-9 lg-9">
+            <p class="preamble">@Html.PropertyFor(m => m.CurrentPage.Preamble)</p>
+        </div>
+    </div>
+
+    @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea1Heading) || (Model.CurrentPage.ContentArea1 != null && !Model.CurrentPage.ContentArea1.IsEmpty))
+    {
+        <div class="row">
+            <div class="xs-12">
+                <!-- Content area 1 -->
+                @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea1Heading))
+                {
+                    @Html.CustomPropertyFor(x => Model.CurrentPage.ContentArea1Heading, new { CustomTag = "h3", CssClass = "contentarea-heading" })
+                }
+
+                @if (isInEditMode || Model.CurrentPage.ContentArea1 != null && !Model.CurrentPage.ContentArea1.IsEmpty)
+                {
+                    <div>
+                        @Html.PropertyFor(x => Model.CurrentPage.ContentArea1, new { CssClass = "contentarea row" })
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea2Heading) || (Model.CurrentPage.ContentArea2 != null && !Model.CurrentPage.ContentArea2.IsEmpty))
+    {
+        <div class="row">
+            <div class="xs-12">
+                <!-- Content area 2 -->
+                @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea2Heading))
+                {
+                    @Html.CustomPropertyFor(x => Model.CurrentPage.ContentArea2Heading, new { CustomTag = "h3", CssClass = "contentarea-heading" })
+                }
+
+                @if (isInEditMode || Model.CurrentPage.ContentArea2 != null && !Model.CurrentPage.ContentArea2.IsEmpty)
+                {
+                    <div>
+                        @Html.PropertyFor(x => Model.CurrentPage.ContentArea2, new { CssClass = "contentarea row" })
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea3Heading) || (Model.CurrentPage.ContentArea3 != null && !Model.CurrentPage.ContentArea3.IsEmpty))
+    {
+        <div class="row">
+            <div class="xs-12">
+                <!-- Content area 3 -->
+                @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea3Heading))
+                {
+                    @Html.CustomPropertyFor(x => Model.CurrentPage.ContentArea3Heading, new { CustomTag = "h3", CssClass = "contentarea-heading" })
+                }
+
+                @if (isInEditMode || Model.CurrentPage.ContentArea3 != null && !Model.CurrentPage.ContentArea3.IsEmpty)
+                {
+                    <div>
+                        @Html.PropertyFor(x => Model.CurrentPage.ContentArea3, new { CssClass = "contentarea row" })
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea4Heading) || (Model.CurrentPage.ContentArea4 != null && !Model.CurrentPage.ContentArea4.IsEmpty))
+    {
+        <div class="row">
+            <div class="xs-12">
+                <!-- Content area 4 -->
+                @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea4Heading))
+                {
+                    @Html.CustomPropertyFor(x => Model.CurrentPage.ContentArea4Heading, new { CustomTag = "h3", CssClass = "contentarea-heading" })
+                }
+
+                @if (isInEditMode || Model.CurrentPage.ContentArea4 != null && !Model.CurrentPage.ContentArea4.IsEmpty)
+                {
+                    <div>
+                        @Html.PropertyFor(x => Model.CurrentPage.ContentArea4, new { CssClass = "contentarea row" })
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea5Heading) || (Model.CurrentPage.ContentArea5 != null && !Model.CurrentPage.ContentArea5.IsEmpty))
+    {
+        <div class="row">
+            <div class="xs-12">
+                <!-- Content area 5 -->
+                @if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.ContentArea5Heading))
+                {
+                    @Html.CustomPropertyFor(x => Model.CurrentPage.ContentArea5Heading, new { CustomTag = "h3", CssClass = "contentarea-heading" })
+                }
+
+                @if (isInEditMode || Model.CurrentPage.ContentArea5 != null && !Model.CurrentPage.ContentArea5.IsEmpty)
+                {
+                    <div>
+                        @Html.PropertyFor(x => Model.CurrentPage.ContentArea5, new { CssClass = "contentarea row" })
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    <div class="row">
+        <div class="xs-12">
+            <div class="h6 content-title">@Html.Translate("/locationPage/ourOffices")</div>
+        </div>
+
+        @if (Model.CurrentPage.Offices != null && Model.CurrentPage.Offices.Any())
+        {
+            foreach (var office in Model.CurrentPage.Offices)
+            {
+                <div class="lg-3 sm-6 xs-12 list-offices">
+                    <h4>@office.City</h4>
+                    <p>@office.AddressLine1</p>
+                    <p>@office.AddressLine2</p>
+                    <p>@office.AddressLine3</p>
+                    <p>@office.PhoneNo</p>
+                    <p>@office.OtherInfoLine1</p>
+                    <p>@office.OtherInfoLine2</p>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+
+
+

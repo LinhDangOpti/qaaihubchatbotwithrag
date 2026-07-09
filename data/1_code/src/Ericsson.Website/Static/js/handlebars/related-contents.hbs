@@ -1,0 +1,13 @@
+{{#each Data}}
+<div class="card">
+    <div class="card-image">
+        <a href="{{Url}}" title="{{Headline}}">{{{ListImageMarkup}}}</a>
+    </div>
+    <p class="card-description date-author">
+        <span class="date">{{PublishedDateString}}</span>
+    </p>
+    <h4 class="card-title">
+        <a href="{{Url}}" title="{{Headline}}">{{Headline}}</a>
+    </h4>
+</div>
+{{/each}}

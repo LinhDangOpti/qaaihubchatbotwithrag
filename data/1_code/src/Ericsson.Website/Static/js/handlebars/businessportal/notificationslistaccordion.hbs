@@ -1,0 +1,10 @@
+<div class="accordion">
+    {{#each Data}}
+    <div class="accordion-item" data-id="{{bulletinid}}" data-isread="{{isRead}}">
+        <div class="accordion-title">{{bulletinheader}} {{#unless isRead}}<i class="icon icon-alarm-level3"></i>{{/unless}}</div>
+        <div class="accordion-details">
+            {{{bulletintext}}}
+        </div>
+    </div>
+    {{/each}}
+</div>

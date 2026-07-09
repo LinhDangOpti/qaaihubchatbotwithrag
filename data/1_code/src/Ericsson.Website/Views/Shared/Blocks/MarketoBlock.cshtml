@@ -1,0 +1,70 @@
+﻿@using EPiServer.Framework.Web.Resources
+@using EPiServer.ServiceLocation
+@model Ericsson.Core.Models.Blocks.MarketoBlock
+
+@{
+    // Retrieve marketo code from site settings.
+    var settingRepo = ServiceLocator.Current.GetInstance<ISettingRepository>();
+    var siteSettings = settingRepo.SiteSettings;
+    MarketoSettingsBlock marketoSetting;
+    var marketoCode = string.Empty;
+    var marketoScriptUrl = string.Empty;
+    var additionalScript = string.Empty;
+    var thankYouMessage = Model.ThankYouMessage;
+    var option = Model.RedirectOptions;
+
+    // Get Marketo setting value based on the assigned name, if block has no assigned setting get the first on in site settings
+    if (!string.IsNullOrEmpty(Model.MarketoSettings))
+    {
+        marketoSetting = siteSettings?.MarketoSettings?.FirstOrDefault(s =>
+            string.Equals(Model.MarketoSettings, s.Name, StringComparison.OrdinalIgnoreCase));
+    }
+    else
+    {
+        marketoSetting = siteSettings?.MarketoSettings?.FirstOrDefault();
+    }
+
+    if (marketoSetting != null)
+    {
+        marketoCode = marketoSetting.MarketoCode;
+        marketoScriptUrl = marketoSetting.MarketoScript;
+        additionalScript = marketoSetting.AdditionalScript;
+    }
+
+    if (marketoSetting?.MarketoCssUrls != null && marketoSetting.MarketoCssUrls.Any())
+    {
+        var marketoCssUrlsFilters = marketoSetting.MarketoCssUrls.Where(m => !string.IsNullOrWhiteSpace(m));
+
+        //Add external css link
+        foreach (var url in marketoCssUrlsFilters)
+        {
+            ClientResources.RequireStyle(url).AtHeader();
+        }
+    }
+}
+
+@if (!string.IsNullOrWhiteSpace(marketoCode) && !string.IsNullOrWhiteSpace(Model.FormId) && !string.IsNullOrEmpty(marketoScriptUrl))
+{
+    <script src=@marketoScriptUrl></script>
+    <form
+        class="mktoFormLead mktoForm"
+        data-code="@marketoCode"
+        data-formid="@Model.FormId"
+        data-redirecturl="@Html.Raw(Url.ContentUrl(Model.RedirectUrl))"
+        data-model="@option"
+        data-message="@thankYouMessage"
+    >
+    </form>
+
+    if (!string.IsNullOrEmpty(additionalScript))
+    {
+        @Html.Raw(additionalScript)
+    }
+}
+
+@if (thankYouMessage is { IsEmpty: false })
+{
+    <div class="thankyou-message" style="display: none;" data-model="@option">
+        @Html.PropertyFor(m => m.ThankYouMessage)
+    </div>
+}

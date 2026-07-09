@@ -1,0 +1,8 @@
+@model IEnumerable<EPiServer.Core.ContentReference>
+@if (Model != null && Model.Any())
+{
+    foreach (var item in Model)
+    {
+        @Html.DisplayFor(m => item)
+    }
+}

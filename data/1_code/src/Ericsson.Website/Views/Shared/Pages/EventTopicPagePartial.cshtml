@@ -1,0 +1,32 @@
+﻿@using EPiServer.Core
+@model Ericsson.Core.Models.ViewModels.PageCards.EventTopicPageCardItemModel
+
+@{
+    var responsiveImageType = Html.GetResponsiveImageType(Model.CurrentEventTopicPage);
+}
+<div class="topic-section">
+
+    @if (Model.ListingImageData != null && !ContentReference.IsNullOrEmpty(Model.ListingImageData.ContentLink))
+    {
+        <div class="topic-section__image">
+            @Html.ResponsiveImage(Model.ListingImageData.ContentLink, responsiveImageType, false,
+                title: Model.Title, altText: Model.ListingImageData.AltText)
+        </div>
+    }
+
+    <h4 class="topic-section__title mb-3">
+        <a href="@Model.LinkItem.LinkUrl">@Model.Title</a>
+    </h4>
+
+    <p class="topic-section__description">@Model.Description</p>
+
+    @if (Model.Tags.Count > 0)
+    {
+        <div class="topic-section__tags pills mb-3">
+            @foreach (var tag in Model.Tags)
+            {
+                <span class="pill" data-tag-id="@tag.ContentId">@tag.Name</span>
+            }
+        </div>
+    }
+</div>

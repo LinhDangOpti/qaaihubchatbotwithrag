@@ -1,0 +1,60 @@
+﻿@using EPiServer.DataAbstraction
+@using EPiServer.Framework.Web.Resources
+@using EPiServer.Shell
+@using EPiServer.Shell.Navigation
+
+@{
+    var adminModuleCss = Paths.ToClientResource("EPiServer.Cms.UI.Admin", "clientResources/dist/admin.bundle.css");
+}
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+
+    <!-- Admin CSS -->
+    <link href="@adminModuleCss" type="text/css" rel="stylesheet"/>
+
+    <!-- Shell -->
+
+    <style>
+        .jumbotron {
+            padding: 4rem 2rem;
+            margin-bottom: 2rem;
+            background-color: #e9ecef;
+            border-radius: .3rem;
+        }
+
+        .jumbotron a, .related-jobs, .jumbotron span {
+            font-family: Roboto, Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .related-jobs {
+            font-weight: bold;
+        }
+
+        .job-in-progress {
+            color: red;
+        }
+
+        .epiinlineinputcontrol {
+            display: inline;
+        }
+
+        .epi-cmsButton-tools {
+            padding: 0 10px;
+        }
+    </style>
+
+    @await RenderSectionAsync("Header", false)
+</head>
+<body>
+@Html.AntiForgeryToken()
+<div @Html.ApplyPlatformNavigation()>
+    @await RenderSectionAsync("Title", false)
+    @RenderBody()
+</div>
+@await RenderSectionAsync("EndOfBody", false)
+</body>
+</html>

@@ -1,0 +1,144 @@
+﻿@using EPiServer.Framework.Localization
+@using Ericsson.Core
+@using Ericsson.Core.Models.ViewModels.Pages.MwcPages
+@model SessionPageModel
+
+@{
+    ViewBag.CustomPageClassName = "session-page-container mwc-page-container";
+    var page = Model.CurrentPage;
+}
+
+<div class="session-page">
+    @await Html.PartialAsync("PagePartials/MwcPages/MwcPageHero", Model.PageHeroModel)
+
+    @if (!string.IsNullOrWhiteSpace(Model.DateString) || !string.IsNullOrWhiteSpace(Model.Introduction))
+    {
+        <div class="container session-introduction mt-5">
+            <div class="row ">
+                <div class=" xs-12 mt-0 mb-0">
+                    <div class="row">
+                        <div class="md-4 lg-4 mt-0 mb-0 session-introduction__left">
+                            <h2>@Model.DateString</h2>
+
+                            @if (Model.CurrentPage.EventLocation.IsNotNullOrWhiteSpace())
+                            {
+                                <p class="mb-0 ft-fz-5 fw-500">@Html.Translate("/SessionPage/LocationHeading"): <span
+                                        class="fw-300">@Model.CurrentPage.EventLocation</span></p>
+                            }
+
+                            @if (Model.CurrentPage.EventHostedBy.IsNotNullOrWhiteSpace())
+                            {
+                                <p class="mb-0 ft-fz-5 fw-500">@Html.Translate("/SessionPage/EventHostedByHeading"):
+                                    <span class="fw-300">@Model.CurrentPage.EventHostedBy</span></p>
+                            }
+                        </div>
+                        <div class="md-8 lg-8 mt-0 mb-0 session-introduction__right ft-fz-6">
+                            @Html.PropertyFor(s => s.CurrentPage.MainBody)
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.Speakers?.Any() == true)
+    {
+        var speakerTranslateKey = "/SessionPage/SpeakerHeading";
+        if (Model.Speakers?.Count > 1)
+        {
+            speakerTranslateKey = "/SessionPage/SpeakersHeading";
+        }
+
+        var speakerHeading = LocalizationService.Current.GetString(speakerTranslateKey);
+
+        <div class="container">
+            <div class="row ">
+                <div class="md-4 mb-0">
+                    <h2>@speakerHeading</h2>
+                </div>
+                <div class="md-8 speaker-section-container">
+                    @if (Model.Speakers?.Any() == true)
+                    {
+                        foreach (var item in Model.Speakers)
+                        {
+                            <div class="row">
+                                <div class="speaker-section speaker-section--image-left xs-12">
+                                    <div class="speaker-section__image">
+                                        @Html.ResponsiveImage(item.ImageReference, Global.ResponsiveImageTypes.ListPage, true)
+                                    </div>
+
+                                    <div class="speaker-section__content">
+                                        <p class="speaker-section__title mb-3 h4">@item.Heading</p>
+
+                                        <p class="speaker-section__role mb-4 h5">
+                                            @item.Title
+                                        </p>
+
+                                        @if (item.About.IsNotNullOrWhiteSpace())
+                                        {
+                                            <p class="speaker-section__description">@item.About</p>
+                                        }
+
+                                        @if (item.Tags.Count > 0)
+                                        {
+                                            <div class="speaker-section__tags pills mb-3">
+                                                @foreach (var tag in item.Tags)
+                                                {
+                                                    <span class="pill" data-tag-id="@tag.ContentId">@tag.Name</span>
+                                                }
+                                            </div>
+                                        }
+
+                                        <a href="@item.LinkItem.LinkUrl"
+                                           class="speaker-section__link">@Html.Translate("/SessionPage/SpeakerLinkText")</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+    {
+        ContentArea = page.ContentArea1,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea1, new
+        {
+            CssClass = "contentarea row"
+        }),
+        Width = page.ContentArea1Width,
+        BackgroundColor = page.ContentArea1BackgroundColor,
+        UseStaggered = page.ContentArea1UseStaggered,
+        HasNarrowContainer = true
+    })
+
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+    {
+        ContentArea = page.ContentArea2,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea2, new
+        {
+            CssClass = "contentarea row"
+        }),
+        Width = page.ContentArea2Width,
+        BackgroundColor = page.ContentArea2BackgroundColor,
+        UseStaggered = page.ContentArea2UseStaggered,
+        HasNarrowContainer = true
+    })
+
+    @await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+    {
+        ContentArea = page.ContentArea3,
+        RenderedContentArea = Html.PropertyFor(p => p.CurrentPage.ContentArea3, new
+        {
+            CssClass = "contentarea row"
+        }),
+        Width = page.ContentArea3Width,
+        BackgroundColor = page.ContentArea3BackgroundColor,
+        UseStaggered = page.ContentArea3UseStaggered,
+        HasNarrowContainer = true
+    })
+</div>
+
+@await Html.PartialAsync("LayoutElements/MWCScript")

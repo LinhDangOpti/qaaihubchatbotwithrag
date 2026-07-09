@@ -1,0 +1,120 @@
+﻿@import "./variables";
+
+.containerblock {
+    display: flex;
+    flex-direction: column;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+.containerblock__content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    //33-66
+    &.containerblock--33-66 {
+        .containerblock__first-column {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            // @include viewport(sm) {
+            //     width: 100%;
+            // }
+
+            @include viewport(md) {
+                --container-piece: 0.5;
+                width: calc(1/2 * 100%);
+            }
+
+            @include viewport(lg) {
+                --container-piece: 0.333;
+                width: calc(1/3 * 100%);
+            }
+        }
+
+        .containerblock__second-column {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            // @include viewport(sm) {
+            //     width: 100%;
+            // }
+
+            @include viewport(md) {
+                width: 100%;
+            }
+
+            @include viewport(lg) {
+                --container-piece: 0.666;
+                width: calc(2/3 * 100%);
+            }
+        }
+    }
+    //50-50
+    &.containerblock--50-50 {
+        .containerblock__first-column {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            @include viewport(md) {
+                --container-piece: 0.5;
+                width: calc(1/2 * 100%);
+            }
+        }
+
+        .containerblock__second-column {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            @include viewport(md) {
+                --container-piece: 0.5;
+                width: calc(1/2 * 100%);
+            }
+        }
+    }
+    //66-33
+    &.containerblock--66-33 {
+        .containerblock__first-column {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            // @include viewport(sm) {
+            //     width: 100%;
+            // }
+
+            @include viewport(md) {
+                width: 100%;
+            }
+
+            @include viewport(lg) {
+                --container-piece: 0.666;
+                width: calc(2/3 * 100%);
+            }
+        }
+
+        .containerblock__second-column {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+
+            // @include viewport(sm) {
+            //     width: 100%;
+            // }
+
+            @include viewport(md) {
+                --container-piece: 0.5;
+                width: calc(1/2 * 100%);
+            }
+
+            @include viewport(lg) {
+                --container-piece: 0.333;
+                width: calc(1/3 * 100%);
+            }
+        }
+    }
+}

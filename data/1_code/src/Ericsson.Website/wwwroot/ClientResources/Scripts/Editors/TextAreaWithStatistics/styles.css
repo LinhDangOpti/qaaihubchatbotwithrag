@@ -1,0 +1,14 @@
+.extended-textArea .textArea-wrapper {
+    display: inline-block;
+}
+
+.extended-textArea textarea {
+    width: 500px;
+}
+
+.extended-textArea .statistics {
+    display: inline-block;
+    vertical-align: top;
+    color: #999;
+    font-style: italic;
+}

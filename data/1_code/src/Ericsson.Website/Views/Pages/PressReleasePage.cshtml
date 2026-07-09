@@ -1,0 +1,154 @@
+﻿@using System.Globalization
+@using EPiServer
+@using EPiServer.Core
+@using Ericsson.Core.Models.Media
+@using EPiServer.Framework.Localization
+@using EPiServer.ServiceLocation
+@using Qbank.Connector.EpiCore.Extend.Models
+
+@model Ericsson.Core.Models.ViewModels.Pages.PressReleasePageModel
+
+@{
+    Html.RequireCss("blogs").AtHeader();
+    Html.RequireCss("new-press-release").AtHeader();
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@{
+    var showTags = !string.IsNullOrEmpty(Model.Layout.ContentTypeTag) || (Model.Layout.HashTags != null && Model.Layout.HashTags.Any());
+}
+
+<div class="container mt-3 mb-0">
+    <div class="row">
+        <div class="xs-12 sm-10 lg-1-8">
+            @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                <h1 itemprop="name headline" class="standard-heading">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+            }
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="xs-12 sm-12 lg-1-8 mt-0">
+            @if (Model.CurrentPage.PreambleHtml is { IsEmpty: false }
+                 && !string.IsNullOrWhiteSpace(StringHelpers.StripHTML(Model.CurrentPage.PreambleHtml.ToString())))
+            {
+                <div class="preamble">
+                    @Html.PropertyFor(m => m.CurrentPage.PreambleHtml)
+                </div>
+            }
+
+            <div class="page-meta mb-0">
+                <div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Layout.ContentTypeTag))
+                    {
+                        <div class="page-meta__ctype">
+                            <span>@Model.Layout.ContentTypeTag</span>
+                        </div>
+                    }
+                    <div class="page-meta__ctype">
+                        <span>
+                            @if (Model.CurrentPage.StartPublish != null)
+                            {
+                                @(Model.CurrentPage.StartPublish.Value.ToString(Ericsson.Core.Global.DateTimeFormats.DateTimeWithGMT, new CultureInfo("en-US")))
+                            }
+
+                        </span>
+                    </div>
+                </div>
+                @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                {
+                    <div>
+                        <div class="page-meta__tag pills">
+                            @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                            {
+                                await Html.RenderPartialAsync("PagePartials/HashTags");
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container press-release mt-0">
+    <div class="row">
+        <div class="xs-12 sm-9 lg-1-6 main-holder">
+            @if (Model.CurrentPage.Images != null && Model.CurrentPage.Images.Any())
+            {
+                var contentRepo = ServiceLocator.Current.GetInstance<IContentRepository>();
+                if (contentRepo.TryGet<IContent>(Model.CurrentPage.Images.FirstOrDefault(), out var mainImage))
+                {
+                    <div class="mainimage">
+                        @if (mainImage is ImageFile imageFile)
+                        {
+                            @Html.ResponsiveImage(mainImage.ContentLink, Ericsson.Core.Global.ResponsiveImageTypes.Wide100, true, "", imageFile.Title, imageFile.Description, imageFile.Copyright, 0.5, showWatermarkIcon: true)
+                        }
+                        @if (mainImage is QBankMedia)
+                        {
+                            @Html.ResponsiveImage(mainImage.ContentLink, Ericsson.Core.Global.ResponsiveImageTypes.Wide100, true, string.Empty, string.Empty, string.Empty, string.Empty, 0.5, showWatermarkIcon: true)
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+    <div class="row">
+        <div class="xs-12 sm-9 lg-1-6 main-holder">
+            <div>
+                @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+            </div>
+
+            @if (Model.RelatedLinks?.Items != null && Model.RelatedLinks.Items.Any())
+            {
+                <div class="mt-5">
+                    @await Html.PartialAsync("PagePartials/RelatedLinks", Model.RelatedLinks, new ViewDataDictionary(ViewData) { { "WrappingTags", true } })
+                </div>
+            }
+
+            @if (Model.RelatedFiles?.Items != null && Model.RelatedFiles.Items.Any())
+            {
+                <div class="mt-5">
+                    @await Html.PartialAsync("PagePartials/RelatedLinks", Model.RelatedFiles, new ViewDataDictionary(ViewData) { { "WrappingTags", true } })
+                </div>
+            }
+
+            @if (Model.CurrentPage.Images != null && Model.CurrentPage.Images.Count() > 1)
+            {
+                <div class="mt-5">
+                    <div class="h6 content-title">@LocalizationService.Current.GetString("/pressreleasepage/relatedImages")</div>
+                    <div class="related-list cards">
+                        @foreach (var link in Model.CurrentPage.Images.Skip(1))
+                        {
+                            var imageData = link.GetResponsiveImageData(Ericsson.Core.Global.ResponsiveImageTypes.Wide33);
+                            <div class="card">
+                                <div class="related-image">
+                                    @Html.ResponsiveImage(imageData, showWatermarkIcon: true)
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(@imageData.Title))
+                                {
+                                    <div class="related-title">
+                                        <span class="img-title">@imageData.Title</span>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+<div class="container">
+    @await Html.PartialAsync("PagePartials/RelatedContents", Model.RelatedSection)
+</div>

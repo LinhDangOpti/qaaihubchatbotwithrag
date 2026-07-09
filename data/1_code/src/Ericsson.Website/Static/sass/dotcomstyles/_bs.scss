@@ -1,0 +1,45 @@
+﻿@import "bs/functions";
+@import "bs/variables";
+@import "bs/mixins";
+@import "bs/reboot";
+@import "bs/utilities";
+
+//@import "bs/images";
+//@import "bs/code";
+//@import "bs/grid";
+//@import "bs/tables";
+//@import "bs/forms";
+//@import "bs/buttons";
+//@import "bs/transitions";
+//@import "bs/dropdown";
+//@import "bs/button-group";
+//@import "bs/input-group";
+//@import "bs/custom-forms";
+//@import "bs/nav";
+//@import "bs/navbar";
+//@import "bs/card";
+//@import "bs/breadcrumb";
+//@import "bs/pagination";
+//@import "bs/badge";
+//@import "bs/jumbotron";
+//@import "bs/alert";
+//@import "bs/progress";
+//@import "bs/media";
+//@import "bs/list-group";
+//@import "bs/close";
+//@import "bs/toasts";
+//@import "bs/modal";
+//@import "bs/tooltip";
+//@import "bs/popover";
+//@import "bs/carousel";
+//@import "bs/spinners";
+//@import "bs/print";
+
+// addtional components
+
+.pagination {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: 0.25rem;
+}

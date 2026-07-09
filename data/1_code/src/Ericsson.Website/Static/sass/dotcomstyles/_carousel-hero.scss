@@ -1,0 +1,248 @@
+﻿
+    * {
+        min-height: 0;
+        min-width: 0;
+    }
+
+    .carousel-hero-block-container {
+        position: relative;
+    }
+
+.carousel-hero-block {
+    .carousel-hero-item {
+        position: relative;
+        width: 100%;
+
+        @media only screen and (min-width: 64.125rem) {
+            width: calc(100% - 7.5rem);
+        }
+
+        .item {
+            color: $white;
+            position: relative;
+            background: $grey1;
+            transition: all 300ms ease;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: 50% 50%;
+
+            &::before {
+                display: block;
+                content: "";
+                /*padding-top: 45.25%;*/
+                max-height: var(--height);
+                min-height: var(--height);
+            }
+
+            &.hero {
+                height: var(--height);
+            }
+
+            .h1 {
+                max-width: 64rem;
+                margin: 0;
+
+                &.pd-bottom {
+                    padding-bottom: 4rem;
+                }
+            }
+
+            .carousel-hero-item__description {
+                max-width: 35.5625rem;
+                font-size: 1.25rem;
+                margin: 1.5rem 0 4rem;
+                font-weight: 500;
+                color: $white;
+                display: -webkit-box;
+                overflow: hidden;
+                -webkit-box-orient: vertical;
+                white-space: pre-line;
+            }
+
+            .carousel-hero_item__heading__nodesc {
+                margin-bottom: 1.5rem;
+            }
+
+            .carousel-hero_item__button__nodesc {
+                margin-top: 4rem;
+            }
+        }
+
+        .item-content {
+            padding: 6.25rem 5rem;
+            z-index: 15;
+            position: relative;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+            flex-flow: column;
+        }
+    }
+
+    .carousel-hero-item__background {
+        height: 100%;
+        width: auto;
+        min-width: 100%;
+        max-width: none;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    &__pagination {
+        --swiper-pagination-color: #{$white};
+        --swiper-pagination-bullet-inactive-color: transparent;
+        --swiper-pagination-bullet-inactive-opacity: 1;
+        --swiper-pagination-bullet-size: 0.75rem;
+        --swiper-pagination-bullet-horizontal-gap: 0 0 1rem;
+        --swiper-pagination-bottom: 0.625rem;
+
+        .swiper-pagination-bullet {
+            border: 0.125rem solid $white;
+            cursor: pointer;
+        }
+    }
+
+    &__navigation {
+        --swiper-navigation-size: 3rem;
+        z-index: 15;
+        border-radius: 50%;
+        --swiper-navigation-color: #{$white};
+        --swiper-navigation-bg-color: #{$blue-3};
+        --swiper-navigation-icon-size: 1.25rem;
+        --swiper-navigation-left: 2.375rem;
+        --swiper-navigation-right: 2.375rem;
+
+        &:hover {
+            --swiper-navigation-bg-color: #{$blue};
+        }
+
+        @media only screen and (max-width: 64.0625rem) {
+            display: none;
+        }
+    }
+
+    &__wrapper {
+        transition-timing-function: ease;
+    }
+}
+
+    .carousel-hero-placeholder {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: $white;
+        z-index: 20;
+
+        &:before {
+            display: block;
+            content: "";
+            max-height: var(--height);
+            min-height: var(--height);
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            right: 50%;
+            bottom: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+    /*mobileDevices*/
+
+    @media only screen and (max-width: 64.0625rem) {
+        /* big landscape tablets, laptops, and desktops */
+        .carousel-hero-block {
+            .carousel-hero-item {
+                .item {
+                    .item-content {
+                        padding: 6.25rem 3.2rem;
+                    }
+
+                    .h1 {
+                        max-width: 43.125rem;
+                    }
+
+                    .carousel-hero-item__description, h4 {
+                        max-width: 33.625rem;
+                        margin: 1.5rem 0 4rem;
+                    }
+
+                    .carousel-hero_item__heading__nodesc {
+                        margin-bottom: 1.5rem;
+                    }
+
+                    .carousel-hero_item__button__nodesc {
+                        margin-top: 4rem;
+                    }
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 56.25em) {
+        .carousel-hero-block {
+            .carousel-hero-item {
+                .item {
+                    .h1 {
+                        font-size: 2.5rem;
+                        line-height: 3rem;
+                        max-width: 32.375rem;
+                    }
+
+                    .item-content {
+                        padding-left: 2.4rem;
+                        padding-right: 2.4rem;
+                    }
+
+                    h4, .h4 {
+                        font-size: 1.25rem;
+                        max-width: 25.1875rem;
+                    }
+                }
+            }
+        }
+    }
+
+
+    @media only screen and (max-width: 40rem) {
+        /* portrait tablets, portrait iPad, landscape e-readers, landscape 800x480 or 854x480 phones */
+        .carousel-hero-block {
+            .carousel-hero-item {
+                .item {
+                    .item-content {
+                        padding-left: 1.3125rem;
+                        padding-right: 1.3125rem;
+                    }
+
+                    h1, .h1 {
+                        font-size: 2.25rem;
+                        line-height: 2.5rem;
+                        max-width: 100%;
+                    }
+
+                    h4, .h4 {
+                        max-width: 100%;
+                    }
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 30rem) {
+        .carousel-hero-block {
+            .carousel-hero-item {
+                .item {
+                    .item-content {
+                        padding-left: 1.125rem;
+                        padding-right: 1.125rem;
+                    }
+                }
+            }
+        }
+    }

@@ -1,0 +1,384 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell.Web.Mvc.Html
+@using Ericsson.Core.Helpers
+@using Ericsson.Website.Reports.LastLoggedInUsers.Helpers
+
+@model Ericsson.Website.Reports.LastLoggedInUsers.ViewModels.LastLoggedInUserViewModel
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/lastloggedinusers/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/lastloggedinusers/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/lastloggedinusers/description");
+}
+
+@section Header
+{
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.min.js" integrity="sha512-AIOTidJAcHBH2G/oZv9viEGXRqDNmfdPVPYOYKGy3fti0xIplnlgMHUGfuNRzC6FkzIo0iIxgFnr9RikFxK+sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.css" integrity="sha512-bYPO5jmStZ9WI2602V2zaivdAnbAhtfzmxnEGh9RwtlI00I9s8ulGe4oBa5XxiC6tCITJH/QG70jswBhbLkxPw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+}
+
+<div id="main-content-area">
+    <div class="epi-contentContainer epi-padding content listing-area">
+        <div id="FullRegion_MainRegion_SearchDiv" class="epi-formArea epi-paddingVertical-small">
+            <div class="epi-size15">
+                @using (Html.BeginForm(null, null, FormMethod.Get, new {}))
+                {
+                    <div>
+                        @Html.LabelFor(c => c.Query, Html.Translate("/plugins/lastloggedinusers/queryLabel").ToString())
+                        @Html.TextBoxFor(c => c.Query, new { @class = "episize240", maxlength = 50 })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(c => c.PageSize, Html.Translate("/plugins/lastloggedinusers/pageSize").ToString())
+                        @Html.TextBoxFor(c => c.PageSize, new { @class = "episize240", maxlength = 50 })
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(c => c.StartDate, Html.Translate("/plugins/lastloggedinusers/startDate").ToString())
+                        <div class="epiinputdate" style="display: inline;">
+                            @Html.TextBoxFor(c => c.StartDate, new { @class = "episize240 datetimepicker", maxlength = 20, size = 20, style = "display: inline;", @readonly = "readonly" }) &nbsp;
+                        </div>
+                    </div>
+
+                    <div>
+                        @Html.LabelFor(c => c.EndDate, Html.Translate("/plugins/lastloggedinusers/endDate").ToString())
+                        <div class="epiinputdate" style="display: inline;">
+                            @Html.TextBoxFor(c => c.EndDate, new { @class = "episize240 datetimepicker", maxlength = 20, size = 20, style = "display: inline;", @readonly = "readonly" }) &nbsp;
+                        </div>
+                    </div>
+                    if (ViewBag.DateCompareError != null)
+                    {
+                        <div class="epi-indent">
+                            <span style="color: red;">@Html.Translate("/plugins/lastloggedinusers/datesCompareError")</span>
+                        </div>
+                    }
+
+                    <div>
+                        <label>Sorting by</label>
+                        <div class="epiinputdate" style="display: inline;">
+                            @Html.DropDownListFor(model => model.SortingBy, Html.GetEnumSelectList<SortingOption>(), new { @id = "SortingBy", @style = "width: 182px" })
+                        </div>
+                    </div>
+
+                    <div id="FullRegion_MainRegion_ToolButtonDiv" class="epi-indent">
+                        <span class="epi-cmsButton">
+                            <button class="btn btn-primary epi-cmsButton-Search">
+                                @Html.Translate("/plugins/lastloggedinusers/search")
+                            </button>
+                        </span>
+                        <span class="epi-cmsButton">
+                            <button type="button" class="btn btn-secondary epi-cmsButton-Search" id="clear-filter">
+                                Clear filter
+                            </button>
+                        </span>
+                        <span class="epi-cmsButton remove-users-area">
+                            <button type="button" class="removing"> <i class="fa fa-refresh fa-spin"></i> Removing</button>
+                            <button type="button" class="remove btn btn-danger"> Remove</button>
+                        </span>
+                        @if (User.IsCmsAdmin())
+                        {
+                            <span class="epi-cmsButton">
+                                <a href="/lastloggedinusers/settings" class="epi-cmsButton-text epi-cmsButton-tools epi-cmsButton-Search setting-content">
+                                    Go to Settings
+                                </a>
+                            </span>
+                        }
+                        <style>
+                        .remove-users-area .removing {
+                            display: none;
+                        }
+
+                        .remove-users-area .remove {
+                            display: inline;
+                        }
+
+                        .remove-users-area.loading .removing {
+                            display: inline;
+                        }
+
+                        .remove-users-area.loading .remove {
+                            display: none;
+                        }
+                    </style>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="epi-formArea epi-paddingVertical-small" id="divMainArea">
+
+            <div id="divContentInstances">
+                <div class="epi-size15" style="float:left">
+                    <span id="spnContentInstancesSuggestion"></span>
+                </div>
+                <br/>
+                <table class="epi-default" cellspacing="0" id="tblData" style="border-style:None;border-collapse:collapse;">
+                    <tbody>
+                    <tr id="thRow">
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/lastloggedinusers/name").ToString()</th>
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/lastloggedinusers/active").ToString()</th>
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/lastloggedinusers/lockedOut").ToString()</th>
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/lastloggedinusers/lastLoggedinDate").ToString()</th>
+                        <th>
+                            <input type="checkbox" class="select-all user-select-all"/>
+                        </th>
+                    </tr>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr class="user-information" data-userId="@user.UserName">
+                            <td>
+                                @user.UserName
+                            </td>
+                            <td>
+                                @if (user.IsApproved)
+                                {
+                                    <img src="/App_Themes/Default/Images/Tools/Check.gif" alt="check"/>
+                                }
+                            </td>
+                            <td>
+                                @if (user.IsLockedOut)
+                                {
+                                    <img src="/App_Themes/Default/Images/Tools/Security.gif" alt="security"/>
+                                }
+                            </td>
+                            <td>@user.LastLoginDate</td>
+                            <td>
+                                <input type="checkbox" class="user-select"/>
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.TotalRecords > Model.PageSize)
+                    {
+                        var totalPage = Math.Ceiling((double)Model.TotalRecords / Model.PageSize);
+                        var roundUp = Math.Ceiling((double)Model.Page / 10);
+                        var roundDown = (Model.Page % 10 != 0) ? Math.Floor((double)Model.Page / 10) : (Model.Page / 10) - 1;
+
+                        double stoppingPoint = 0;
+                        if (totalPage <= roundUp * 10)
+                        {
+                            stoppingPoint = totalPage;
+                        }
+                        else
+                        {
+                            stoppingPoint = roundUp * 10;
+                        }
+
+                        <tr class="epipager" id="pagerRow">
+                            <td colspan="5">
+                                @if (Model.Page > 10)
+                                {
+                                    <a href="@Url.Action("Index", new { query = Model.Query, sortingBy = Model.SortingBy, startDate = Model.StartDate, endDate = Model.EndDate, page = roundDown * 10, pageSize = Model.PageSize })">...</a>
+                                }
+
+                                @for (var i = roundDown * 10 + 1; i <= stoppingPoint; i++)
+                                {
+                                    if (i == Model.Page)
+                                    {
+                                        <span>@i</span>
+                                        continue;
+                                    }
+
+                                    <a href="@Url.Action("Index", new { query = Model.Query, sortingBy = Model.SortingBy, startDate = Model.StartDate, endDate = Model.EndDate, page = i, pageSize = Model.PageSize })">@i</a>
+                                }
+
+                                @if (totalPage > roundUp * 10)
+                                {
+                                    <a href="@Url.Action("Index", new { query = Model.Query, sortingBy = Model.SortingBy, startDate = Model.StartDate, endDate = Model.EndDate, page = roundUp * 10 + 1, pageSize = Model.PageSize })">...</a>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    @if (User.IsCmsAdmin())
+    {
+        <div id="setting-area" class="content">
+            @await Html.PartialAsync("Settings.cshtml")
+        </div>
+    }
+
+</div>
+
+<style>
+    #main-content-area .content{
+        display:none;
+    }
+     #main-content-area .showing-content{
+        display:block;
+    }
+</style>
+
+<script>
+$(document).ready(function () {
+
+    $('.datetimepicker').each(function () { $(this).datetimepicker({ format: 'Y-m-d H:i' }); });
+
+});
+
+const removeUserInit = () => {
+
+    const removeElList = document.querySelectorAll('.user-select');
+    const removeButton = document.querySelector('.remove-users-area');
+
+    if (!removeElList.length || !removeButton) {
+        return;
+    }
+    const allSelectEl = document.querySelector('.user-select-all');
+    let totalChecked = 0;
+    removeElList.forEach(checkbox => {
+        checkbox.addEventListener('change', (event) => {
+            totalChecked += event.currentTarget.checked ? 1 : -1;
+            const isSelectAll = totalChecked == removeElList.length;
+            allSelectEl.checked = isSelectAll;
+        })
+    });
+
+    if (allSelectEl) {
+        allSelectEl.addEventListener('click', e => {
+            removeElList.forEach(removeEl => {
+                removeEl.checked = allSelectEl.checked;
+            })
+        })
+    }
+    const delay = (time = 1000) => {
+        return new Promise(r => {
+            setTimeout(() => {
+                r(true)
+            }, time)
+        })
+    }
+
+    const removeUsers = async () => {
+        try {
+
+            const removeUserNames = [];
+            removeElList.forEach(el => {
+                if (!el.checked) {
+                    return;
+                }
+                const userInfoArea = el.closest('.user-information');
+                if (userInfoArea?.dataset?.userid) {
+                    removeUserNames.push(userInfoArea.dataset.userid);
+                }
+            });
+            if (removeUserNames.length === 0) {
+                await delay(1000);
+                alert('At least 1 user is seleted');
+                return;
+            }
+            const removeUsersResponse = await fetch('/api/last-login-user/remove-users', {
+                method: 'POST',
+                body: JSON.stringify(removeUserNames),
+                headers: {
+                    'Content-Type': "application/json"
+                }
+            });
+            if (removeUsersResponse.ok) {
+                const responseData = await removeUsersResponse.json();
+                if (responseData.isSuccess) {
+                    alert(`Remove ${responseData.data.total} user(s) successfully`);
+                    window.location.reload();
+                } else {
+                    alert(responseData.errorMessage);
+                }
+
+
+            } else {
+                alert(`Remove users error`);
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert('remove users error');
+        }
+
+    }
+    let isRemoving = false;
+    if (removeButton) {
+        removeButton.addEventListener('click', async e => {
+            if (isRemoving) {
+                return;
+            }
+            isRemoving = true;
+            removeButton.classList.add('loading');
+            await removeUsers();
+            removeButton.classList.remove('loading');
+            isRemoving = false;
+        })
+    }
+}
+
+const initViewSwitcher = () => {
+    const contentArea = document.querySelector('#main-content-area');
+    if (!contentArea) {
+        return;
+    }
+    const queryEl = document.querySelector('#Query');
+    const startDateEl = document.querySelector('#StartDate');
+    const endDateEl = document.querySelector('#EndDate');
+    const pageSizeEl = document.querySelector('#PageSize');
+    const hasFilter = () => {
+        const url = new URL(window.location.href.toLowerCase());
+        if (queryEl.value
+            || startDateEl.value
+            || endDateEl.value
+            || pageSizeEl.value != 20) {
+            return true
+        }
+        const page = url.searchParams.get('page');
+        return page && page != 1;
+
+    }
+    document.querySelector('#clear-filter')?.addEventListener('click', () => {
+        if (!hasFilter()) {
+            return;
+        }
+        window.location.href = `/${baseUrl}/index`;
+    })
+    const openSettingEl = document.querySelector('.setting-content');
+    openSettingEl?.addEventListener('click', e => {
+        e.preventDefault();
+        window.lastLink = window.location.href;
+        window.location.hash = "#settings";
+
+    })
+    const listingArea = document.querySelector('.listing-area');
+    const settingArea = document.querySelector('#setting-area');
+    const changeView = () => {
+        switchMode(window.location.hash == "#settings")
+    }
+    window.addEventListener('hashchange', () => {
+        changeView();
+    })
+    setTimeout(() => { changeView() }, 200)
+    const switchMode = (showingSetting = false) => {
+        let hiddenNode = settingArea;
+        let showingNode = listingArea;
+        if (!hiddenNode || !showingNode) {
+            return;
+        }
+        if (showingSetting) {
+            showingNode = settingArea;
+            hiddenNode = listingArea;
+        }
+        hiddenNode?.classList.remove('showing-content');
+        showingNode?.classList.add('showing-content');
+
+    }
+
+    const baseUrl = 'last-login-user';
+    const getUrlFromHash = (hash = '') => {
+        return `${baseUrl}/${hash.slice(1)}`
+    }
+}
+(function () {
+    initViewSwitcher();
+    removeUserInit();
+})()
+    
+</script>

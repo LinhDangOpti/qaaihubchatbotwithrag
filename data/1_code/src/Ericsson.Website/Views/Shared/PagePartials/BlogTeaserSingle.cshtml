@@ -1,0 +1,71 @@
+﻿@using EPiBootstrapArea
+@using EPiBootstrapArea.Helpers
+@using EPiServer
+@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Business.Extensions
+@using Global = Ericsson.Core.Global
+@model Ericsson.Core.Models.Pages.BlogPostPage
+
+@{
+    Html.RequireCss("teaserblock").AtFooter();
+    Html.RequireCss("features-content").AtFooter();
+
+    ExtendedImageReference listingImageData = Model.GetListingImageWithFallback();
+    var url = Url.ContentUrl(Model.ContentLink);
+
+    var provider = ServiceLocator.Current.GetInstance<IDisplayModeFallbackProvider>();
+    var displayModeFallBack = provider.GetAll().FirstOrDefault(f => f.Tag == ContentAreaTags.HalfWidth);
+    var halfWidthCssClass = DisplayOptionsHelper.GetCssClassesForItem(displayModeFallBack);
+    var isTagOrGenericPage = ViewData["IsTagOrGenericPage"] as bool?;
+    var contentRepository = ServiceLocator.Current.GetInstance<IContentLoader>();
+}
+
+<div class="featured-contents" data-itemtype="" itemscope>
+    <div class="row">
+        <div class="@halfWidthCssClass">
+            <div class="teaserblock-image">
+                <a href="@url" title="@Model.ListHeading">@Html.ResponsiveImage(listingImageData.ContentLink, Global.ResponsiveImageTypes.Wide50, false, "", listingImageData.Title, listingImageData.AltText)</a>
+            </div>
+        </div>
+        <div class="@halfWidthCssClass">
+            <div class="teaserblock">
+                <div class="tag-grey-text">
+                    <div class="small">
+                        <span>
+                            @Html.DisplayFor(m => m.StartPublish, "DateTimeNullable")
+                        </span>
+
+                        @if (isTagOrGenericPage.HasValue && isTagOrGenericPage.Value)
+                        {
+                            if (Model.TryGetValidTagPage(out var tagPage))
+                            {
+                                <span class="tag">|</span>
+                                <span>@Html.DisplayFor(m => tagPage.Name)</span>
+                            }
+                        }
+                        else
+                        {
+                            if (Model.ContributorTags != null && Model.ContributorTags.Any())
+                            {
+                                var contributorIds = contentRepository.GetPublishedItems<IContent>(Model.ContributorTags)
+                                    .Select(_=>_.ContentLink).ToList();
+
+                                if (contributorIds.Any())
+                                {
+                                    <span class="tag">|</span>
+                                    <span class="meta-author"> @Html.PropertyFor(m => contributorIds, "ReferenceList")</span>
+                                }
+                            }
+                        }
+                        <span class="tag">|</span>
+                        <span class="meta-time"><i class="icon icon-time" title="Reading time"></i> @Model.AutomaticReadTimeEstimate min.</span>
+                    </div>
+                </div>
+                <div itemprop="headline">
+                    <h4><a href="@url" title="@Model.ListHeading">@Model.ListHeading</a></h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

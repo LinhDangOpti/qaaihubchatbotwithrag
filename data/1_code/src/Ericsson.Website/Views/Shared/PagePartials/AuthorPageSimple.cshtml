@@ -1,0 +1,35 @@
+@using EPiServer.Core
+@using EPiServer.Web.Mvc.Html
+@using Ericsson.Core
+@using Ericsson.Core.Business.Extensions
+@using Ericsson.Core.Helpers
+@model Ericsson.Core.Models.ViewModels.Pages.ContributorPageModel
+
+@if (Model != null)
+{
+    var url = Url.ContentUrl(Model.CurrentPage.ContentLink);
+    var heading = Model.CurrentPage.Heading;
+    <div class="author">
+        <div class="row">
+            <div class="xs-12 author-name-tablet-mobile">
+                <div class="author-name"><a href="@url" title="@heading">@heading</a></div>
+            </div>
+            <div class="xs-4 photo">
+                <a href="@url" title="@heading">
+                    @if (!ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage))
+                    {
+                        @Html.ResponsiveImage(Model.CurrentPage.MainImage, Global.ResponsiveImageTypes.Contributor, false, "", heading, Model.CurrentPage.AltText)
+                    }
+                    else
+                    {
+                        <image src="@Global.AuthorFallbackImagePath" title="@heading" alt="@Model.CurrentPage.AltText" />
+                    }
+                </a>
+            </div>
+            <div class="xs-8 details">
+                <div class="author-name"><a href="@url" title="@heading">@heading</a></div>
+                <p class="grey-color-text">@Model.CurrentPage.Title</p>
+            </div>
+        </div>
+    </div>
+}

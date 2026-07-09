@@ -1,0 +1,379 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <NoWarn>NU5100</NoWarn>
+    <UserSecretsId>5193ef05-9616-45f6-98c3-8a84471df28a</UserSecretsId>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>false</Deterministic>
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Advanced.CMS.AdvancedReviews" Version="1.3.6" />
+    <PackageReference Include="EPiServer.CloudPlatform.Cms" Version="1.7.3" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.HtmlHelpers" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.Mvc" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.Routing" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.AspNetCore.Templating" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.Core" Version="12.22.8" />
+    <PackageReference Include="EPiServer.CMS.TinyMce" Version="5.0.3" />
+    <PackageReference Include="EPiServer.CMS.UI.AspNetIdentity" Version="12.33.3" />
+    <PackageReference Include="EPiServer.CMS.UI.Core" Version="12.33.3" />
+    <PackageReference Include="EPiServer.CMS.UI.VisitorGroups" Version="12.33.3" />
+    <PackageReference Include="EPiServer.Find.Cms" Version="16.6.0" />
+    <PackageReference Include="EPiServer.Forms" Version="5.10.4" />
+    <PackageReference Include="EPiServer.Forms.Core" Version="5.10.4" />
+    <PackageReference Include="EPiServer.Framework" Version="12.22.8" />
+    <PackageReference Include="EPiServer.Framework.AspNetCore" Version="12.22.8" />
+    <PackageReference Include="EPiServer.Labs.LanguageManager" Version="5.5.0" />
+    <PackageReference Include="Eshn.ContentTypeUsage" Version="2.2.0" />
+    <PackageReference Include="HangFire" Version="1.7.33" />
+    <PackageReference Include="Hangfire.Redis.StackExchange" Version="1.8.7" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.7" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="8.0.7" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.2.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Formatters.Json" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Caching.SqlServer" Version="8.0.7" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="1.18.0" />
+    <PackageReference Include="QBankModule6" Version="1.8.1" />
+    <PackageReference Include="serilog.extensions.hosting" Version="4.2.0" />
+    <PackageReference Include="Serilog.Sinks.ApplicationInsights" Version="3.1.0" />
+    <PackageReference Include="Serilog.Sinks.AzureApp" Version="3.1.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.1" />
+    <PackageReference Include="System.Linq.Async" Version="6.0.1" />
+    <PackageReference Include="TimeZoneNames" Version="7.0.0" />
+    <PackageReference Include="Wangkanai.Detection" Version="2.0.1" />
+    <PackageReference Include="Serilog" Version="2.10.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="3.4.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="4.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\LanguageFiles\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="wwwroot\**\*.*" />
+    <None Update="Plugins\CleanupQbankMedia\Views\scripts\cleanup-qbank-media.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Remove="App_Data\**" />
+    <None Update="Plugins\RelatedContentsAddon\frontend\app\dist\**">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EPiServer.CdnSupport\EPiServer.CdnSupport.csproj" />
+    <ProjectReference Include="..\Ericsson.Application\Ericsson.Application.csproj" />
+    <ProjectReference Include="..\Ericsson.Core\Ericsson.Core.csproj" />
+    <ProjectReference Include="..\Ericsson.EmbeddableApplicationSupport\Ericsson.EmbeddableApplicationSupport.csproj" />
+    <ProjectReference Include="..\Ericsson.FindSearch\Ericsson.FindSearch.csproj" />
+    <ProjectReference Include="..\Ericsson.GSTSearch\Ericsson.GSTSearch.csproj" />
+    <ProjectReference Include="..\Ericsson.Infrastructure\Ericsson.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Plugins\RelatedContentsAddon\Backend\Constants\" />
+    <Folder Include="Plugins\ScheduleJobsSettings\backend\Models\" />
+    <Folder Include="Plugins\SelectionElementBlockSorting\ViewModels\" />
+    <Folder Include="Plugins\WebExperimentationMassEditPlugins\Controllers\Models\" />
+    <Folder Include="Reports\ContentMailOwner\Models\NewFolder\" />
+    <Folder Include="Views\Shared\DisplayTemplates\" />
+    <Folder Include="Views\Shared\ElementBlocks\" />
+    <Folder Include="wwwroot\plugins\webexperimentationmassedits\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CdnSwitchers\HostnameMappings\Views\package-lock.json" />
+    <None Include="CdnSwitchers\HostnameMappings\Views\package.json" />
+    <None Include="CmsEditorPlugins\CacheManagements\Views\package-lock.json" />
+    <None Include="CmsEditorPlugins\CacheManagements\Views\package.json" />
+    <None Include="CmsEditorPlugins\CacheManagements\Views\tsconfig.json" />
+    <None Include="Plugins\ServerCacheControl\Views\Index.cshtml" />
+    <None Include="Plugins\RecentlyChangedContents\Views\Index.cshtml" />
+    <None Include="Reports\UserGroups\Views\package-lock.json" />
+    <None Include="Reports\UserGroups\Views\package.json" />
+    <None Include="Views\Shared\Blocks\AutomatedHighlightBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\OneColumnContainerBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\QuoteBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\GenericSearchBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\BarChartBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\CarouselBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\CarouselHeroBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\CommunitiesBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\ConsentElementBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\ContainerBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\CounterBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\CountrySelectionElementBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\CustomerServiceRequestBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\DividerBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\DonutChartBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\EmbeddableApplicationBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\ExpandableBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\GenericFeedsBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\GlobalGoalsBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\HeadingBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\HighlightedTeaserBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\HighlightedTextBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\ImageBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\JavascriptBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\AreaChartBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\LineChartBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\ListEditorialBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\MarketoBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\NoRenderer.cshtml" />
+    <None Include="Views\Shared\Blocks\NotificationBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\OrderBySelectionElementBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\PressReleaseSubscriptionFormBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\RecaptchaElementBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\SiteLogotypeBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\SocialMediaFeedsBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\SocialMediaLinksBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\TeaserEditorialWithVideoBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\TextWithVideoBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\SearchBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\FreeTextBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\TileTeasersBlock.cshtml" />
+    <None Include="Views\Shared\Blocks\MicrodataFaqBlock.cshtml" />
+    <None Include="Views\Shared\DisplayTemplates\DateTime.cshtml" />
+    <None Include="Views\Shared\DisplayTemplates\DateTimeNullable.cshtml" />
+    <None Include="Views\Shared\DisplayTemplates\Image.cshtml" />
+    <None Include="Views\Shared\DisplayTemplates\MultilineString.cshtml" />
+    <None Include="Views\Shared\DisplayTemplates\StringsCollection.cshtml" />
+    <None Include="Views\Shared\DisplayTemplates\DateTimeNullable.cshtml" />
+    <None Include="Views\Shared\ElementBlocks\FileUploadElementBlock.cshtml" />
+    <None Include="Views\Shared\Layouts\_MiniContentJourney.cshtml" />
+    <None Include="Views\Shared\Layouts\_Root.cshtml" />
+    <None Include="Views\Shared\PagePartials\AuthorPageAdvance.cshtml" />
+    <None Include="Views\Shared\PagePartials\AuthorPageSimple.cshtml" />
+    <None Include="Views\Shared\PagePartials\AuthorSocialLinks.cshtml" />
+    <None Include="Views\Shared\PagePartials\BlogTeaserAdvance.cshtml" />
+    <None Include="Views\Shared\PagePartials\BlogTeaserSimple.cshtml" />
+    <None Include="Views\Shared\PagePartials\BlogTeaserSingle.cshtml" />
+    <None Include="Views\Shared\PagePartials\BlogTeaserStandard.cshtml" />
+    <None Include="Views\Shared\PagePartials\Breadcrumbs.cshtml" />
+    <None Include="Views\Shared\LayoutElements\DataLayerScript.cshtml" />
+    <None Include="Views\Shared\PagePartials\EventTeaserFeatured.cshtml" />
+    <None Include="Views\Shared\PagePartials\Footer.cshtml" />
+    <None Include="Views\Shared\PagePartials\HashTags.cshtml" />
+    <None Include="Views\Shared\PagePartials\Header.cshtml" />
+    <None Include="Views\Shared\PagePartials\HeroSection.cshtml" />
+    <None Include="Views\Shared\PagePartials\LeftNavigation.cshtml" />
+    <None Include="Views\Shared\PagePartials\LegacyBrowserWarning.cshtml" />
+    <None Include="Views\Shared\PagePartials\MetaData.cshtml" />
+    <None Include="Views\Shared\PagePartials\MiniFooter.cshtml" />
+    <None Include="Views\Shared\PagePartials\OtherLanguages.cshtml" />
+    <None Include="Views\Shared\PagePartials\PodcastAttendeeSimple.cshtml" />
+    <None Include="Views\Shared\PagePartials\PodcastHeader.cshtml" />
+    <None Include="Views\Shared\Components\ProductCatalog\Default.cshtml" />
+    <None Include="Views\Shared\PagePartials\PublicPageAdvance.cshtml" />
+    <None Include="Views\Shared\PagePartials\PublicPageSimple.cshtml" />
+    <None Include="Views\Shared\PagePartials\PublicPageSingle.cshtml" />
+    <None Include="Views\Shared\PagePartials\PublicPageStandard.cshtml" />
+    <None Include="Views\Shared\PagePartials\RelatedContents.cshtml" />
+    <None Include="Views\Shared\PagePartials\RelatedLinks.cshtml" />
+    <None Include="Views\Shared\PagePartials\SearchResultsPager.cshtml" />
+    <None Include="Views\Shared\PagePartials\SectionMenu.cshtml" />
+    <None Include="Views\Shared\PagePartials\ShareLinks.cshtml" />
+    <None Include="Views\Shared\PagePartials\_CommaSeparatedTagList.cshtml" />
+    <None Include="Views\Shared\PagePartials\_ListingPaginator.cshtml" />
+    <None Include="Views\Shared\PagePartials\_PaginationCounter.cshtml" />
+    <None Include="Views\Shared\PagePartials\_TopNavigation.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="BEIXFSDK">
+      <HintPath>modules\BEIXFSDK.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Plugins\CleanFilesUploadedViaForms\Views\scripts\clean-files-uploaded-via-forms.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="CmsEditorPlugins\CacheManagements\Views\dist\main.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="CmsEditorPlugins\CacheManagements\Views\dist\main.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="CmsEditorPlugins\CacheManagements\Views\dist\runtime.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="CmsEditorPlugins\CacheManagements\Views\dist\runtime.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="CmsEditorPlugins\CacheManagements\Views\dist\vendors.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="CmsEditorPlugins\CacheManagements\Views\dist\vendors.js.LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="CmsEditorPlugins\CacheManagements\Views\dist\vendors.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="modules\advanced-cms-external-reviews\**">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+	  <None Update="modules\advanced-cms-approval-reviews\**">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+    <None Update="modules\_protected\Ericsson.GroupingProperty\Ericsson.GroupingProperty.zip">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <Target Name="CopyZip" AfterTargets="Publish">
+    <Message Text="Executing copy zip file task" Importance="High" />
+    <Message Text="Source file: $(ProjectDir)modules\_protected\Ericsson.GroupingProperty\Ericsson.GroupingProperty.zip" Importance="High" />
+    <Message Text="Destination folder: $(PublishDir)modules\_protected\Ericsson.GroupingProperty" Importance="High" />
+
+    <Copy SourceFiles="$(ProjectDir)modules\_protected\Ericsson.GroupingProperty\Ericsson.GroupingProperty.zip" DestinationFolder="$(PublishDir)modules\_protected\Ericsson.GroupingProperty" />
+
+    <Message Text="Copied zip file" Importance="High" />
+  </Target>
+
+  <ItemGroup>
+    <None Include="$(ProjectDir)modules\_protected\QRCodeGenerator\**" CopyToOutputDirectory="PreserveNewest" LinkBase="QRCodeGenerator\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(ProjectDir)modules\_protected\QBankModule\**" CopyToOutputDirectory="PreserveNewest" LinkBase="QBankModule\" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<None Update="Plugins\ScheduleJobsSettings\frontend\app\dist\**">
+	   <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+	<None Update="Reports\Resources\**">
+	   <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+	<None Update="Plugins\ServerCacheControl\frontend\app\dist\**">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	</None>
+    <None Update="Reports\UserGroups\Views\dist\main.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Reports\UserGroups\Views\dist\main.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Reports\UserGroups\Views\dist\groupDataTable.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Reports\UserGroups\Views\dist\groupDataTable.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Reports\UserGroups\Views\dist\groups.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\groups.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\groupsOfUser.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\groupsOfUser.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\nextPage.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\nextPage.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\usersInGroup.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\usersInGroup.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\runtime.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\runtime.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+	<None Update="Reports\UserGroups\Views\dist\vendors.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Reports\UserGroups\Views\dist\vendors.js.LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Reports\UserGroups\Views\dist\vendors.js.map">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+
+  </ItemGroup>
+
+	<ItemGroup>
+	  <Content Remove="CdnSwitchers\HostnameMappings\Views\package-lock.json" />
+	  <Content Remove="CdnSwitchers\HostnameMappings\Views\package.json" />
+	  <Content Remove="CmsEditorPlugins\CacheManagements\Views\package-lock.json" />
+	  <Content Remove="CmsEditorPlugins\CacheManagements\Views\package.json" />
+	  <Content Remove="CmsEditorPlugins\CacheManagements\Views\tsconfig.json" />
+	  <Content Remove="Reports\UserGroups\Views\package-lock.json" />
+	  <Content Remove="Reports\UserGroups\Views\package.json" />
+	  <Content Include="Plugins\ScheduleJobsSettings\frontend\app\dist\**" />
+	  <Content Remove="App_Data\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="CdnSwitchers\HostnameMappings\Views\scripts\api.js" />
+	  <None Remove="CdnSwitchers\HostnameMappings\Views\scripts\DataTable.js" />
+	  <None Remove="CdnSwitchers\HostnameMappings\Views\scripts\hostname-mapping.js" />
+	  <None Remove="CdnSwitchers\HostnameMappings\Views\scripts\LoadingIcon.js" />
+	  <None Remove="CdnSwitchers\HostnameMappings\Views\scripts\Row.js" />
+	  <None Remove="Plugins\CleanUpNonCompliantMedia\Views\scripts\cleanup-non-compliant-media.js" />
+	  <None Remove="Initialization\RemoveAntiflickerProperty" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <_WebToolingArtifacts Remove="Properties\PublishProfiles\eri-test-prod1.pubxml" />
+	  <_WebToolingArtifacts Remove="Properties\PublishProfiles\wcm-dev1.pubxml" />
+	  <_WebToolingArtifacts Remove="Properties\PublishProfiles\wcm-dev2.pubxml" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="CdnSwitchers\HostnameMappings\Views\scripts\api.js">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="CdnSwitchers\HostnameMappings\Views\scripts\DataTable.js">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="CdnSwitchers\HostnameMappings\Views\scripts\hostname-mapping.js">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="CdnSwitchers\HostnameMappings\Views\scripts\LoadingIcon.js">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="CdnSwitchers\HostnameMappings\Views\scripts\Row.js">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Plugins\CleanUpNonCompliantMedia\Views\scripts\cleanup-non-compliant-media.js">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+	<ItemGroup>
+		<RuntimeHostConfigurationOption Include="System.Drawing.EnableUnixSupport" Value="true" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Update="modules\_protected\EPiServer.Forms\Forms.config">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+	<ItemGroup>
+	  <AdditionalFiles Include="Plugins\ConvertContentType\Views\Index.cshtml" />
+	  <AdditionalFiles Include="Reports\AssetPublish\Views\Index.cshtml" />
+	</ItemGroup>
+	<ItemGroup>
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\widgets\related-contents-addon\assets\BigDataWordMap.jpg" />
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\widgets\related-contents-addon\assets\edit.svg" />
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\widgets\related-contents-addon\assets\remove.svg" />
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\widgets\related-contents-addon\assets\save.svg" />
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\widgets\related-contents-addon\related-contents.js" />
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\widgets\related-contents-addon\styles\settings.css" />
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\Editors\tinyMCE\session-page\session-page-plugin.js" />
+	  <_ContentIncludedByDefault Remove="wwwroot\ClientResources\Scripts\Editors\tinyMCE\session-page\session-page-settings.js" />
+	  <_ContentIncludedByDefault Remove="Views\Shared\Pages\Cards\SessionPageCard.cshtml" />
+	  <_ContentIncludedByDefault Remove="Views\Shared\Components\Pages\PublicContentPagePartialView.cshtml" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,102 @@
+﻿@using System.Globalization
+@using EPiServer
+@using EPiServer.Editor
+@using EPiServer.ServiceLocation
+@using EPiServer.Shell.Web.Mvc.Html
+@using EPiServer.Web
+@using EPiServer.Web.Mvc.Html
+@using Ericsson.Core.Helpers
+@using Ericsson.Core.Models.Pages
+@using Ericsson.Website.Helpers
+@using Global = Ericsson.Core.Global
+@using Microsoft.Extensions.DependencyInjection 
+
+@model Ericsson.Core.Models.ViewModels.Pages.PageViewModel<PodcastPage>
+
+@{
+    var contextModeResolver = Context.RequestServices.GetService<IContextModeResolver>();
+    var isInEditMode = contextModeResolver?.CurrentMode == ContextMode.Edit;
+    var podcastAudioId = string.IsNullOrEmpty(Model.CurrentPage.QBankKalturaId) ? Model.CurrentPage.AudioId : Model.CurrentPage.QBankKalturaId;
+
+    var audioData = ViewModelHelpers.GetPodcastPageModel(podcastAudioId);
+    if (audioData == null)
+    {
+        return; // return empty view to avoid exception when a page is previewed when it has not been created yet.
+    }
+
+    var contentRepository = ServiceLocator.Current.GetInstance<IContentRepository>();
+
+    TagPage seriesTag;
+
+    // series tag can not be null due to validation business
+    contentRepository.TryGetPublishedContent(Model.CurrentPage.SeriesTag, out seriesTag);
+
+    var seriesName = seriesTag == null ? "" : (!string.IsNullOrWhiteSpace(seriesTag.Heading) ? seriesTag.Heading : seriesTag.Name);
+    string audioPlayerId = "";
+
+    if (audioData != null)
+    {
+        Html.RequireExternalJs("audioPlayer",
+            $"https://cdnapisec.kaltura.com/p/{audioData.PartnerId}/sp/{audioData.PartnerId}00/embedIframeJs/uiconf_id/{audioData.UiConfId}/partner_id/{audioData.PartnerId}", "audioPlayer").AtHeader();
+
+        audioPlayerId = $"audio_player_{audioData.EntryId}_{new Random().Next()}";
+    }
+}
+
+<script src="@audioData.AdditionalScriptUrl"></script>
+
+<div class="podcast-header">
+    <div class="container my-0">
+        <div class="row">
+            <div class="podcast-header-content xs-12 lg-8">
+                @Html.ResponsiveImage(seriesTag?.ShareImage, Global.ResponsiveImageTypes.Wide100, true, "", seriesName, seriesTag?.ShareImageAlt)
+                <p class="header-detail">
+                    @if (isInEditMode)
+                    {
+                        seriesName = "";
+                        @Html.PropertyFor(m => m.CurrentPage.SeriesTag)
+                    }
+                    <span>@seriesName </span>|
+                    @if (isInEditMode)
+                    {
+                        @Html.Translate("/Podcast/episode")
+                        @Html.PropertyFor(m => m.CurrentPage.EpisodeNumber)
+                    }
+                    else
+                    {
+                        <span> @Html.Translate("/Podcast/episode") @Model.CurrentPage.EpisodeNumber.ToString("D2")</span>
+                    }
+                    |<span> @(Model.CurrentPage.StartPublish?.ToString("MMM dd, yyyy",new CultureInfo("en-US")).ToUpper())</span>
+                </p>
+                @if(!string.IsNullOrEmpty(Model.CurrentPage.Heading))
+                {
+                    <h1>@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+                }
+                
+                @if(!string.IsNullOrEmpty(Model.CurrentPage.Preamble))
+                {
+                    <h4 class="description-content">@Html.PropertyFor(m => m.CurrentPage.Preamble)</h4>
+                }
+                @if (audioData != null)
+                {
+                    var requiredJsUrl = $"https://cdnapisec.kaltura.com/p/{audioData.PartnerId}/embedPlaykitJs/uiconf_id/{audioData.UiConfId}";
+
+
+                    <div id="@audioPlayerId" data-additional-script="@requiredJsUrl" data-partner-id="@audioData.PartnerId" data-ui-conf-id="@audioData.UiConfId" data-entry-id="@audioData.EntryId" class="js-audio-player-pcp audio-player-pcp"></div>
+                }
+
+                @if (isInEditMode)
+                {
+                    <div>
+                        @Html.PropertyFor(m => m.CurrentPage.AudioId)
+                    </div>
+                    <div>
+                        @Html.PropertyFor(m => m.CurrentPage.QBankMediaFile)
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+    <img data-src="@Global.PodcastHeaderBackgroundImagePath" class="lazyload podcast-header__bgi" alt="" role="presentation"/>
+</div>

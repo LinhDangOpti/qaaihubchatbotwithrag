@@ -1,0 +1,442 @@
+body {
+    .storytelling-container {
+        position: relative;
+        // height: 100vh;
+        overflow: hidden;
+
+        &:has(.videoplayer .playkit-in-browser-fullscreen-mode) {
+            z-index: 20000;
+        }
+
+        &:after {
+            content: "";
+            display: block;
+            position: absolute;
+            inset: 0;
+            background-color: #fff;
+            z-index: 988;
+            height: 100%;
+            transition: 
+                opacity 1s ease-in-out .5s, 
+                visibility 0s ease 1.5s, 
+                pointer-events 0s ease 1.5s,
+                user-select 0s ease 1.5s,
+                z-index 0s ease 1.5s;
+            opacity: 1;
+        }
+
+        &:before {
+            content: "\e930";
+            font-family: ericsson icons !important;
+            animation: rotateAnimation 2s infinite ease-in-out;
+            position: fixed;
+            top: calc(50vh - 32px);
+            left: 50%;
+            margin-left: -32px;
+            z-index: 989;
+            font-size: 64px;
+            height: 64px;
+            width: 64px;
+            line-height: 1;
+            transform-origin: center;
+            transition: 
+                opacity 1s ease-in-out .5s, 
+                visibility 0s ease 1.5s, 
+                pointer-events 0s ease 1.5s,
+                user-select 0s ease 1.5s,
+                z-index 0s ease 1.5s;
+            opacity: 1;
+        }
+
+        &.show-content {
+            // height: auto;
+
+            &:after,
+            &:before {
+                // top: -150vh;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                user-select: none;
+                z-index: -1;
+            }
+        }
+    }
+}
+
+.storytelling-container {
+    // background
+
+    .bg-brand-blue {
+        background-color: #1174e6;
+    }
+
+    .bg-blue-gradient {
+        background-color: #1174e6;
+        background-image: linear-gradient(135deg, #0069c2 0%, #1174e6 100%);
+    }
+
+    .bg-light-grey {
+        background-color: #f2f2f2;
+    }
+
+    .bg-purpureus-soda {
+        background-color: #8c60a8;
+        background-image: linear-gradient(to left, #8c60a8 0%, #e8d6f2 100%)
+    }
+
+    .bg-green-autumn {
+        background-color: #0fc373;
+        background-image: linear-gradient(to left, #0fc373 0%, #3fce8e 100%)
+    }
+
+    .text-light {
+        color: #fff;
+    }
+
+    // container
+    &>main {
+
+        &>.main-page {
+            &>.block {
+                margin: 0;
+                padding: 2rem 0 1rem !important;
+
+                @include viewport(lg) {
+                    padding: 3rem 0 2rem !important;
+                }
+
+                &>.row {
+                    padding: 0 calc(5% - .75rem);
+                    margin: 0 auto;
+
+                    @media only screen and (min-width: 48em) {
+                        padding: 0;
+                        width: calc(90% + 2rem);
+                    }
+
+                    @media only screen and (min-width: 64rem) {
+                        max-width: calc(90rem + 2px);
+                        width: calc(90% + 2px);
+                    }
+
+                    >.block {
+                        position: var(--block-position, relative);
+                        z-index: var(--block-index, 20);
+
+                        &.has-inset {
+                            top: calc(var(--top, 0px) + var(--parent-top, 0px));
+                            // Do not force aspect-ratio: 1 here: bg / hotspot images are rarely square.
+                            // It fought HTML width/height on the lazy img and real decoded dimensions → CLS.
+                            .image-in-block.image-with-hotspot-container {
+                                width: 100%;
+                                margin: 0 !important;
+                                display: var(--display, none);
+                            }
+                        }
+
+                        &:has(.videoplayer .playkit-in-browser-fullscreen-mode) {
+                            --block-index: 999999;
+                        }
+
+                        &.imagegalleryblock {
+                            &:has(.lg-container:not(.lg-inline)) {
+                                --block-index: 999999;
+                            }
+                        }
+                    }
+
+                    &>[class^='sm'],
+                    &>[class^='md'] {
+                        @include viewport(sm-only) {
+                            width: calc(100% - 2rem);
+                        }
+
+                        @include viewport(md-only) {
+                            width: calc(100% - 2rem);
+                        }
+                    }
+                }
+
+                &.full-width {
+                    &>.row {
+                        width: 100%;
+                        max-width: 100%;
+                        padding: 0;
+
+                        @media only screen and (min-width: 90em) {
+                            max-width: none;
+                        }
+
+                        &>.block {
+
+                            &>div {
+                                margin-left: -1rem;
+                                margin-right: -1rem;
+                            }
+
+                            .js-videoplayer {
+                                margin-left: -1rem;
+                                margin-right: -1rem;
+                                width: calc(100% + 2rem) !important;
+                            }
+                        }
+                    }
+
+                    .imageblock {
+                        &+.freetextblock {
+                            @include viewport(lg) {
+                                padding-left: 2rem;
+                            }
+                        }
+                    }
+
+                    .freetextblock {
+                        padding-left: calc(5vw - .75rem);
+                        padding-right: calc(5vw - .75rem);
+
+                        @include viewport(lg) {
+                            padding-left: 5rem;
+                            padding-right: 5rem;
+                        }
+
+                        &+.imageblock {
+                            .image-in-block {
+                                @include viewport(lg) {
+                                    margin-left: -4rem;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &.storytellinghero {
+                    padding: 2rem 0 1rem !important;
+                    color: #fff;
+                    background-color: #1174e6;
+                    position: relative;
+
+                    @include viewport(sm) {
+                        padding: 4rem 0 3rem !important;
+                    }
+
+                    @include viewport(lg) {
+                        padding: 6rem 0 5rem !important;
+                    }
+
+                    .freetextblock {
+                        padding-top: 1rem;
+                        padding-bottom: 1rem;
+
+                        @include viewport(sm) {
+                            padding-top: 2rem;
+                            padding-bottom: 2rem;
+                        }
+
+                        @include viewport(md) {
+                            padding-top: 3rem;
+                            padding-bottom: 3rem;
+                        }
+
+                        @include viewport(lg) {
+                            padding-top: 6rem;
+                            padding-bottom: 6rem;
+                        }
+                    }
+
+                    .strtl-hero-btn-down {
+                        position: absolute;
+                        left: 50%;
+                        bottom: 3rem;
+                        margin: 0 0 0 -1.5rem;
+                        padding: 0;
+                        outline: none;
+                        z-index: 999;
+                        background-color: transparent;
+
+                        .icon {
+                            display: block;
+                            width: 3rem;
+                            height: 3rem;
+                            line-height: 3rem;
+                            font-size: 1.5rem;
+                            color: #fff;
+                            background-color: #1174e6;
+                            cursor: pointer;
+                            animation: bounce 3s infinite;
+                            border-radius: 50%;
+
+                            &.no-animation {
+                                animation: none;
+                                transform: translate(0, 24px);
+                            }
+                        }
+
+                        &:hover {
+                            .icon {
+                                background-color: #0069c2;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        footer {
+            position: relative;
+        }
+    }
+
+    .justify-content-start .row {
+        justify-content: flex-start !important;
+    }
+
+    .justify-content-end .row {
+        justify-content: flex-end !important;
+    }
+
+    .justify-content-center .row {
+        justify-content: center !important;
+    }
+
+    .justify-content-between .row {
+        justify-content: space-between !important;
+    }
+
+    .justify-content-around .row {
+        justify-content: space-around !important;
+    }
+
+    .justify-content-evenly .row {
+        justify-content: space-evenly !important;
+    }
+
+    .align-items-start .row {
+        align-items: flex-start !important;
+    }
+
+    .align-items-end .row {
+        align-items: flex-end !important;
+    }
+
+    .align-items-center .row {
+        align-items: center !important;
+    }
+
+    .kalturavideoblock {
+        --block-position: relative;
+        --block-index: 60;
+    }
+
+    .freetextblock {
+        --block-position: relative;
+        --block-index: 80;
+    }
+
+    .imageblock {
+        --block-position: relative;
+        --block-index: 50;
+
+        .image-in-block {
+            margin: 0 0 1rem;
+        }
+
+        &.has-inset {
+            --block-position: absolute;
+            --block-index: -1;
+            display: block;
+            height: auto !important;
+            /*@include viewport(lg) {
+                display: block;
+            }*/
+
+            .image-in-block {
+                height: 100% !important;
+                margin: 0;
+
+                img {
+                    display: block;
+                    height: auto !important;
+                    width: 100% !important;
+                }
+            }
+        }
+    }
+
+    .strtl-animate {
+        opacity: 0;
+        animation-duration: 2s;
+        animation-fill-mode: both;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+        animation-delay: .025s;
+
+        &.animate-fadeIn {
+            animation-name: fadeIn;
+        }
+
+        &.animate-fadeInUp {
+            animation-name: fadeInUp;
+        }
+
+        &.animate-delay-s {
+            animation-delay: .2s;
+        }
+
+        &.animate-delay-n {
+            animation-delay: .4s;
+        }
+
+        &.animate-delay-l {
+            animation-delay: .6s;
+        }
+    }
+
+    .smooth-transform {
+        transition: transform .1s ease-in-out;
+    }
+}
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        /*transform: translate3d(0, 16px, 0);*/
+    }
+
+    to {
+        opacity: 1;
+        /*transform: translate3d(0, 0, 0);*/
+    }
+}
+
+@keyframes bounce {
+    0% {
+        transform: translate(0px, 0px);
+    }
+
+    30% {
+        transform: translate(0px, 24px);
+    }
+
+    100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+.strtl-lang {
+    .page-language {
+        margin-bottom: 0;
+    }
+}

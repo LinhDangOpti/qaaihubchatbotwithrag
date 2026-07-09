@@ -1,0 +1,135 @@
+﻿@using System.Web
+@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.WebApi.Models.Kaltura
+@using Ericsson.Website
+@model Ericsson.Core.Models.Blocks.HubHeroBlock
+@{
+    Html.RequireCss("hero").AtHeader();
+    var videoEntry = Model.QBankKalturaId.Fallback(Model.VideoEntry);
+    var hasVideo = !string.IsNullOrWhiteSpace(videoEntry);
+}
+<div class="mwc-hero @Model.Style @(Model.EnableBackgroundHoverEffect ? "effect--enable" : string.Empty)">
+    @{
+        await RenderHeroImage();
+    }
+    @if (hasVideo)
+    {
+        <script src="/Static/js/hls.js?v=@EpiserverApplication.Version" async></script>
+        Html.RequireCss("video").AtFooter();
+
+        <div class="mwc-hero__vid mwc-hero__layer">
+            <div class="hero hero-container">
+                @{
+                    await RenderVideoPlayer();
+                }
+            </div>
+        </div>
+
+        @* <button class="hero-video-control hero-pause-button">
+            <i class="icon icon-video-pause"></i>
+        </button>
+        <button class="hero-video-control hero-play-button hidden">
+            <i class="icon icon-video-play"></i>
+        </button> *@
+    }
+    <div class="mwc-hero__anm mwc-hero__layer"></div>
+    <div class="mwc-hero__cnt mwc-hero__layer">
+        <div class="container theme--dark">
+            <div class="mwc-hero__txt">
+                <div class="mwc-hero__stl h4">@Model.EventName</div>
+                @* Hero heading is auto wrapp with h1 - cover by BE *@
+                @Html.PropertyFor(s => s.HeroHeading)
+                @if (Model.Description.IsNotNullOrWhiteSpace())
+                {
+                    <div class="mwc-hero__exc h4">
+                        @Model.Description
+                    </div>
+                }
+                @{
+                    var firstButton = Model.FirstButton;
+                    var rightButton = Model.SecondButton;
+                }
+                <div class="mwc-hero__atn">
+                    @if (firstButton != null)
+                    {
+                        <a href="@firstButton.GetFriendlyUrl()" title="@firstButton.Title" target="@firstButton.Target"
+                           class="btn btn-white">@firstButton.Text</a>
+                    }
+
+                    @if (rightButton != null)
+                    {
+                        <a href="@rightButton.GetFriendlyUrl()" title="@rightButton.Title" target="@rightButton.Target"
+                           class="btn ghost">@rightButton.Text</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{
+    async Task RenderVideoPlayer()
+    {
+        var kalturaMediaData = string.IsNullOrEmpty(Model.KalturaMediaInformation)
+            ? null
+            : JsonConvert.DeserializeObject<KalturaMediaEntry>(Model.KalturaMediaInformation);
+        var videoManifestUrl = ViewModelHelpers.GetKalturaManifestUrl(entryId: videoEntry);
+        <div class="videoplayer videoplayerHtml5">
+            <div class="videoplayer-details"
+                 itemscope itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+                <div class="videoplayer-inarticle-videocontainer video-placeholder"
+                     manifestUrl="@videoManifestUrl">
+                </div>
+                @if (kalturaMediaData != null)
+                {
+                    var thumbnailUrl = !ContentReference.IsNullOrEmpty(Model.BackgroundImage) ? Url.ContentUrl(Model.BackgroundImage) : null;
+                    var videoData = new VideoDataModel(videoEntry, true);
+                    @(await Html.PartialAsync("LayoutElements/_VideoMicrodata", kalturaMediaData.ToVideoSchema(videoData, thumbnailUrl)))
+                }
+            </div>
+        </div>
+    }
+
+    async Task RenderHeroImage()
+    {
+        if (Model.BackgroundImage.IsNullOrEmpty())
+        {
+            return;
+        }
+
+        var imageData = Model.BackgroundImage.GetResponsiveImageData(Global.ResponsiveImageTypes.BigHero, altText: Model.AltText);
+        var title = HttpUtility.HtmlAttributeEncode(imageData.Title ?? string.Empty);
+        var alwaysShowData = imageData.AlwaysShow.ToString().ToLower();
+        var imageAlt = HttpUtility.HtmlAttributeEncode(imageData.Alt ?? string.Empty);
+        var listFormatImageData = imageData.ImageType.Viewports.Select(viewport =>
+        {
+            var intWidth = (int) viewport.Width;
+            var url = ResponsiveImageHelpers.GetResizeImageUrlByWidth(imageData, intWidth);
+            return (Url: url, Viewport: viewport);
+        }).ToList();
+
+        <div class="mwc-hero__bgi mwc-hero__layer">
+
+            @foreach (var formatImageData in listFormatImageData)
+            {
+                <link rel="preload" as="image" media="@formatImageData.Viewport.Media"
+                      href="@formatImageData.Url">
+            }
+
+            <picture>
+                @foreach (var formatImageData in listFormatImageData)
+                {
+                    <source media="@formatImageData.Viewport.Media" srcset="@formatImageData.Url"/>
+                }
+                <img class="hero-image__background" src="@imageData.Path"
+                     alt="@imageAlt"
+                     title="@title"
+                     data-title="@title"
+                     itemprop="@imageData.Itemprop"
+                     data-alwaysshow="@alwaysShowData"/>
+
+            </picture>
+        </div>
+    }
+}

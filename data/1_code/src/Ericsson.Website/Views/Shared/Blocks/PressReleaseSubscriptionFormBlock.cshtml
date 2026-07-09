@@ -1,0 +1,73 @@
+﻿@model Ericsson.Core.Models.Blocks.PressReleaseSubscriptionFormBlock
+@{
+    Html.RequireCss("press-release-subscription").AtFooter();
+    Html.RequireCss("epi-forms").AtFooter();
+}
+<div class="form-press-release-subscription pr-sub">
+    @using (Html.BeginForm("Subscribe", "PressReleaseSubscriptionFormBlockComponent", FormMethod.Post, new { }))
+    {
+        <div class="pr-sub__wrp">
+            <div class="pr-sub__frm">
+                <div class="Form__MainBody pr-frm">
+                    @if(!string.IsNullOrEmpty(Model.Title)){
+                        <h2>@Model.Title</h2>
+                    }
+                    @if(!string.IsNullOrEmpty(Model.Preamble)){
+                        <div class="pr-frm__preamble">@Html.PropertyFor(m => m.Preamble)</div>
+                    }
+                    <div class="Form__Element FormTextbox ValidationRequired ValidationEmail pr-frm__grp" data-validation-required="@Html.Translate("/PressReleaseSubscriptionFormBlock/fields/email/validations/required")" data-validation-email="@Html.Translate("/PressReleaseSubscriptionFormBlock/fields/email/validations/email")">
+                        <label for="InputEmail" class="sr-only">@Html.Translate("/PressReleaseSubscriptionFormBlock/fields/email/label")</label>
+                        <input id="InputEmail" name="Email" type="text" class="FormTextbox__Input input-field" placeholder="Email" />
+                        <div class="error-block-div" style="display: none"></div>
+                    </div>
+                    <div class="pr-frm__cls">
+                        <div class="cls-wrp">
+                            <div class="Form__Element FormTextbox ValidationRequired pr-frm__grp" data-validation-required="@Html.Translate("/PressReleaseSubscriptionFormBlock/fields/name/validations/required")">
+                                <label for="InputFullName" class="sr-only">@Html.Translate("/PressReleaseSubscriptionFormBlock/fields/name/label")</label>
+                                <input id="InputFullName" name="FullName" type="text" class="FormTextbox__Input input-field" placeholder="Name" />
+                                <div class="error-block-div" style="display: none"></div>
+                            </div>
+                            <div class="Form__Element FormTextbox pr-frm__grp">
+                                <label for="InputCompany" class="sr-only">@Html.Translate("/PressReleaseSubscriptionFormBlock/fields/company/label")</label>
+                                <input id="InputCompany" name="Company" type="text" class="FormTextbox__Input input-field" placeholder="Company" />
+                            </div>
+                            <div class="pr-frm__grp chbx-grp">
+                                <div class="Form__Element FormChoice">
+                                    <label for="InputCheckboxRegulatory" class="control control-checkbox Form__Element__Caption">
+                                        <input id="InputCheckboxRegulatory" type="checkbox" name="RegulatoryPRs" value="true" class="FormChoice__Input FormChoice__Input--Checkbox" />
+                                        @Html.Translate("/PressReleaseSubscriptionFormBlock/fields/regulatoryPR/label")
+                                        <div class="control_indicator"></div>
+                                    </label>
+                                </div>
+
+                                <div class="Form__Element FormChoice ValidationRequiredConsent" data-validation-required="@Html.Translate("/PressReleaseSubscriptionFormBlock/fields/consent/validations/required")">
+                                    <label for="InputCheckboxCookieConsent" class="control control-checkbox Form__Element__Caption">
+                                        <input id="InputCheckboxCookieConsent" type="checkbox" name="CookieConsent" value="true" class="FormChoice__Input FormChoice__Input--Checkbox" />
+                                        <div class="FormChoice__Description">@Html.PropertyFor(m => m.CheckboxLabel)</div>
+                                        <div class="control_indicator"></div>
+                                    </label>
+                                    <div class="error-block-div" style="display: none"></div>
+                                </div>
+                            </div>
+                            <div class="pr-frm__grp pr-frm__cpch">@Html.Captcha()</div>
+                        </div>
+                    </div>
+                    <div class="pr-frm__smt">
+                        <label for="InputSubmit" class="sr-only" >Submit</label>
+                        <input id="InputSubmit" type="submit" value=" @Html.Translate("/PressReleaseSubscriptionFormBlock/fields/submit/label")" class="btn ghost" />
+                    </div>
+                </div>
+
+                <div class="Form_Message Form__Success__Message">
+                    @Html.PropertyFor(m => m.SuccessMessage)
+                </div>
+
+                <div class="Form_Message Form__Failure__Message">
+                    @Html.PropertyFor(m => m.FailureMessage)
+                </div>
+            </div>    
+        </div>
+
+    }
+</div>
+

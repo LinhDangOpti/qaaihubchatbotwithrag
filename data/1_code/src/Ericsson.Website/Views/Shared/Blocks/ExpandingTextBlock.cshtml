@@ -1,0 +1,42 @@
+@using EPiServer.Web.Routing
+@model ExpandingTextBlock
+@inject IPageRouteHelper pageRouteHelper
+
+@{
+  var isSmallPreview = Model.IsSmallPreview;
+  var uniqueIdForEachBlock = Model.BlockId;
+  var buttonId = uniqueIdForEachBlock + "-button";
+  var contentId = uniqueIdForEachBlock + "-content";
+  var heightDesktop = isSmallPreview ? 150 : 400;
+  var heightMobile = isSmallPreview ? 100 : 300;
+  var readMoreText = Html.Translate("/ExpandingTextBlock/Readmore");
+  var readLessText = Html.Translate("/ExpandingTextBlock/Readless");
+  
+  var isStorytellingPage = pageRouteHelper.Page is StorytellingPage;
+
+  if (isStorytellingPage)
+  {
+    heightDesktop = isSmallPreview ? 200 : 400;
+  }
+
+  Html.RequireCss("expanding-text-block").AtFooter();
+}
+
+<div class="expanding-text-block @(isSmallPreview ? "small-preview" : "")"
+     style="--max-height-desktop: @(heightDesktop + "px"); --max-height-mobile: @(heightMobile + "px")"
+     data-read-more="@readMoreText"
+     data-read-less="@readLessText" data-button-id="@buttonId">
+  @if (!string.IsNullOrWhiteSpace(Model.Heading))
+  {
+    <h2 class="expanding-text-block__heading mb-3">@Model.Heading</h2>
+  }
+
+  <section class="expanding-text-block__content" aria-labelledby="@buttonId" id="@contentId">
+    @if (Model.Text != null)
+    {
+      <div class="expanding-text-block__text">
+        @Html.Raw(Model.Text)
+      </div>
+    }
+  </section>
+</div>

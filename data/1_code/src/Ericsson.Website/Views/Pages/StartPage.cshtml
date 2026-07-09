@@ -1,0 +1,192 @@
+﻿@using System.Linq.Expressions
+@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.Models.Properties.ContentAreaWidth
+@model PageViewModel<Ericsson.Core.Models.Pages.StartPage>
+
+@{
+    ViewBag.CustomPageClassName = "start-page-container";
+    
+    var backgroundColorCssClass = Model.CurrentPage.ContentArea1BackgroundColor;
+
+    if(Model.CurrentPage.ContentArea1BackgroundColor == Global.Theme.DarkGrey)
+        backgroundColorCssClass += " theme--dark";
+}
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+@if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+{
+    <div class="container languages-container mb-0 mt-0 @backgroundColorCssClass">
+        <div class="row">
+            <div class="xs-12 md-9 lg-9 mt-0 mb-0">
+                @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Content area 1 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea1,
+       Model.CurrentPage.ContentArea1Heading,
+       x => Model.CurrentPage.ContentArea1Heading, 
+       Model.CurrentPage.ContentArea1Width,
+       x => Model.CurrentPage.ContentArea1,
+       Model.CurrentPage.ContentArea1BackgroundColor); }
+
+<!-- Content area 2 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea2,
+       Model.CurrentPage.ContentArea2Heading,
+       x => Model.CurrentPage.ContentArea2Heading, 
+       Model.CurrentPage.ContentArea2Width,
+       x => Model.CurrentPage.ContentArea2,
+       Model.CurrentPage.ContentArea2BackgroundColor); }
+
+<!-- Content area 3 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea3,
+       Model.CurrentPage.ContentArea3Heading,
+       x => Model.CurrentPage.ContentArea3Heading, 
+       Model.CurrentPage.ContentArea3Width,
+       x => Model.CurrentPage.ContentArea3,
+       Model.CurrentPage.ContentArea3BackgroundColor); }
+
+<!-- Content area 4 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea4,
+       Model.CurrentPage.ContentArea4Heading,
+       x => Model.CurrentPage.ContentArea4Heading, 
+       Model.CurrentPage.ContentArea4Width,
+       x => Model.CurrentPage.ContentArea4,
+       Model.CurrentPage.ContentArea4BackgroundColor); }
+
+<!-- Content area 5 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea5,
+       Model.CurrentPage.ContentAreaHeading5,
+       x => Model.CurrentPage.ContentAreaHeading5, 
+       Model.CurrentPage.ContentArea5Width,
+       x => Model.CurrentPage.ContentArea5,
+       Model.CurrentPage.ContentArea5BackgroundColor); }
+
+<!-- Content area 6 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea6,
+       Model.CurrentPage.ContentAreaHeading6,
+       x => Model.CurrentPage.ContentAreaHeading6, 
+       Model.CurrentPage.ContentArea6Width,
+       x => Model.CurrentPage.ContentArea6,
+       Model.CurrentPage.ContentArea6BackgroundColor); }
+
+<!-- Content area 7 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea7,
+       Model.CurrentPage.ContentAreaHeading7,
+       x => Model.CurrentPage.ContentAreaHeading7, 
+       Model.CurrentPage.ContentArea7Width,
+       x => Model.CurrentPage.ContentArea7,
+       Model.CurrentPage.ContentArea7BackgroundColor); }
+
+<!-- Content area 8 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea8,
+       Model.CurrentPage.ContentAreaHeading8,
+       x => Model.CurrentPage.ContentAreaHeading8, 
+       Model.CurrentPage.ContentArea8Width,
+       x => Model.CurrentPage.ContentArea8,
+       Model.CurrentPage.ContentArea8BackgroundColor); }
+
+<!-- Content area 9 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea9,
+       Model.CurrentPage.ContentAreaHeading9,
+       x => Model.CurrentPage.ContentAreaHeading9, 
+       Model.CurrentPage.ContentArea9Width,
+       x => Model.CurrentPage.ContentArea9,
+       Model.CurrentPage.ContentArea9BackgroundColor); }
+
+<!-- Content area 10 -->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentArea10,
+       Model.CurrentPage.ContentAreaHeading10,
+       x => Model.CurrentPage.ContentAreaHeading10, 
+       Model.CurrentPage.ContentArea10Width,
+       x => Model.CurrentPage.ContentArea10,
+       Model.CurrentPage.ContentArea10BackgroundColor); }
+
+@functions
+{
+    string GetContentAreaWidthCssClass(string contentAreWidth,  bool isHeadingContainer = false)
+    {
+        var containerCssClass = "container";
+        
+        if (isHeadingContainer)
+            return containerCssClass;
+
+        if (string.IsNullOrEmpty(contentAreWidth))
+            return containerCssClass;
+
+        if (contentAreWidth.Equals(ContentAreaWidthConstant.WideValue))
+        {
+            containerCssClass = "container-wide";
+        }
+        else if (contentAreWidth.Equals(ContentAreaWidthConstant.FullValue))
+        {
+            containerCssClass = "container-full no-gap";
+        }
+
+        return containerCssClass;
+    }
+
+    void RenderContentArea(ContentArea contentArea, string contentAreaHeading, 
+        Expression<Func<PageViewModel<StartPage>, string>> contentAreaHeadingExpression, string contentAreaWidth, 
+        Expression<Func<PageViewModel<StartPage>, object>> contentAreaExpression, string backgroundColor)
+    {
+        var customClass = string.IsNullOrEmpty(backgroundColor) || backgroundColor == "bg-white" ? "" : "my-0 has-bg";
+
+        // Add dark theme when background color is dark grey
+        if (!string.IsNullOrEmpty(backgroundColor) && backgroundColor.Equals(Global.Theme.DarkGrey, StringComparison.CurrentCultureIgnoreCase))
+        {
+            backgroundColor += " theme--dark";
+        }
+        
+        if (ViewDataHelper.IsInEditMode() || !string.IsNullOrEmpty(contentAreaHeading))
+        {
+            <div class="@GetContentAreaWidthCssClass(contentAreaWidth, true) mb-0 @backgroundColor @customClass content-area-heading" id="@contentAreaHeading.GetScriptSafeIdentifier()">
+                <div class="row @GetNarrowRowCssClass(contentAreaWidth)">
+                    <div class="xs-12 mt-0 @GetNarrowColumnWidths(contentAreaWidth, true)">
+                        @Html.CustomPropertyFor(contentAreaHeadingExpression, new {CustomTag = "h2", CssClass = "contentarea-heading"})
+                    </div>
+                </div>
+            </div>
+        }
+
+        if (ViewDataHelper.IsInEditMode() || contentArea is {IsEmpty: false})
+        {
+            <div class="@GetContentAreaWidthCssClass(contentAreaWidth) @(string.IsNullOrWhiteSpace(contentAreaHeading) ? "" : "mt-0 pt-0") @backgroundColor @customClass">
+                <div class="row @GetNarrowRowCssClass(contentAreaWidth)">
+                    <div class="@GetNarrowColumnWidths(contentAreaWidth) xs-12 mt-0 mb-0">
+                        @Html.PropertyFor(contentAreaExpression, new {CssClass = "contentarea row"})
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    
+    string GetNarrowRowCssClass(string width)
+    {
+        return string.Equals(width, ContentAreaWidthConstant.NarrowValue) ? "justify-content-center" : "";
+    }
+
+    string GetNarrowColumnWidths(string width, bool isHeadingRow = false)
+    {
+        var fallbackClasses = isHeadingRow ? "sm-12 md-12" : "";
+
+        return string.Equals(width, ContentAreaWidthConstant.NarrowValue) ? "sm-8 lg-6" : fallbackClasses;
+    }
+}

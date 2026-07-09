@@ -1,0 +1,114 @@
+﻿@using Ericsson.Core
+@using Ericsson.Core.Models.Properties.PropertyLists.CarouselHeroTiles
+@model CarouselHeroBlock
+@{
+    Html.RequireCss("carousel-hero").AtFooter();
+    var tiles = Model.Tiles ?? new List<CarouselHeroTile>();
+}
+
+<div class="carousel-hero-block-container carousel-container" style="--height: 31.25rem">
+    <style>
+        .carousel-hero-block-container {
+            position: relative;
+        }
+
+        .carousel-hero-block-container .hero {
+            height: var(--height);
+        }
+
+        .carousel-hero-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: #fff;
+        }
+
+        .carousel-hero-placeholder:before {
+            display: block;
+            content: "";
+            max-height: var(--height);
+            min-height: var(--height);
+        }
+
+        .carousel-hero-placeholder .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            right: 50%;
+            bottom: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+    @*prefetch first image*@
+    @if (Model.Tiles.Any())
+    {
+        var firstTile = Model.Tiles.First();
+        var imageData = firstTile.Image.GetResponsiveImageData(Global.ResponsiveImageTypes.BigHero, altText:
+            firstTile.ImageAltText);
+
+        @foreach (var viewport in imageData.ImageType.Viewports)
+        {
+            <link rel="preload" as="image" fetchpriority="high" media="@viewport.Media"
+                  href="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int) viewport.Width, (int) viewport.Width, imageData.ImageType.FixedHeight, false)">
+        }
+    }
+
+    <div class="carousel-hero-placeholder carousel-loading">
+        <div class="loading large"></div>
+    </div>
+
+    <div class="carousel-hero-block swiper" data-block-name="@((Model as EPiServer.Core.IContent)?.Name)">
+
+        <div class="carousel-hero-block__wrapper swiper-wrapper">
+            @for (int i = 0; i < tiles.Count; i++)
+            {
+                bool isFirstTile = i == 0;
+                CarouselHeroTile tile = tiles[i];
+                var imageData = tile.Image.GetResponsiveImageData(Global.ResponsiveImageTypes.BigHero, altText:
+                    tile.ImageAltText);
+                <div class="carousel-hero-item swiper-slide @(isFirstTile ? "first-slide" : "hidden")">
+
+                    <div class="item hero @(isFirstTile ? string.Empty : "lazyload-holder")" @(isFirstTile ? string.Empty :
+                                                                                                 Html.BackgroundImageByViewPorts(imageData))>
+                        @{
+                            if (isFirstTile)
+
+                            {
+                                await Html.RenderPartialAsync("_ResponsiveCarouselHeroImage", new
+                                    ResponsiveCarouselHeroImage(imageData));
+                            }
+                        }
+
+                        <div class="item-content">
+                            <h2 class="carousel-hero-item__heading h1" data-event-title="true">
+                                @tile.Heading
+                            </h2>
+                            @if (!string.IsNullOrEmpty(tile.Text))
+                            {
+                                <div class="carousel-hero-item__description" data-event-description="true">@tile.Text</div>
+                            }
+                            @if (tile.Button != null)
+                            {
+                                <div class="action-hero">
+                                    <a class="btn ghost carousel-hero-item__buttton"
+                                       href="@Url.ContentUrl(tile.Button)"
+                                       tabindex="0">
+                                        @tile.ButtonText
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="swiper-pagination carousel-hero-block__pagination"></div>
+
+        <div class="swiper-button-prev carousel-hero-block__navigation" title="Backward"></div>
+        <div class="swiper-button-next carousel-hero-block__navigation" title="Forward"></div>
+    </div>
+</div>

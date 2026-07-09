@@ -1,0 +1,45 @@
+﻿@using System.Net
+@using Ericsson.Core
+
+@model IEnumerable<Ericsson.Core.Models.ViewModels.Pages.ProductPageModel>
+
+@foreach (var item in Model)
+{
+    var topUrl = Url.ContentUrl(item.CurrentPage.ContentLink);
+    <div class="xs-12 sm-6 md-3">
+        <a href="@topUrl" class="mb-3 product-link-image">
+            @Html.Raw(ResponsiveImageHelpers.GetHtmlMarkupProductPage(item.HighlightImage, item.CurrentPage.ImageAlt, isResponsiveImage: false))
+        </a>
+        <h5>
+            <a href="@topUrl">@item.CurrentPage.Title</a>
+        </h5>
+        @if (!string.IsNullOrWhiteSpace(item.CurrentPage.Preamble))
+        {
+            <p>@item.CurrentPage.Preamble</p>
+        }
+        else if (item.CurrentPage.Description != null && !item.CurrentPage.Description.IsEmpty)
+        {
+            <p>@StringHelpers.StripHTML(WebUtility.HtmlDecode(item.CurrentPage.Description.ToString())).Truncate(110, true)</p>
+        }
+
+        @if (item.SubProducts.Any())
+        {
+            <ul class="product-sub-category">
+
+                @foreach (var sub in item.SubProducts.Take(4))
+                {
+                    <li>
+                        <a href="@Url.ContentUrl(sub.CurrentPage.ContentLink)">@sub.CurrentPage.Title</a>
+                    </li>
+                }
+                @if (item.SubProducts.Count > 4)
+                {
+                    <li>
+                        <a href="@topUrl">@Html.Translate("/productcatalogpage/seeallcategories")</a>
+                    </li>
+                }
+
+            </ul>
+        }
+    </div>
+}

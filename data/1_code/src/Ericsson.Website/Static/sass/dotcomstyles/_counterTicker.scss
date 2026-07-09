@@ -1,0 +1,225 @@
+﻿.counterblock-container {
+  --default-border-color: var(--brand-gray1);
+
+  .theme--dark {
+    --default-border-color: #ffffff;
+  }
+
+  .counter-block-item {
+    border: solid 1px var(--e-button-border-color, var(--default-border-color));
+    padding: 1.2rem;
+    margin-right: 1rem;
+    overflow: hidden;
+    
+    .counter-heading {
+      word-break: break-word; 
+      white-space: normal;
+      overflow-wrap: break-word;
+      
+      &.ft-fz-1 {
+        font-weight: 300;
+      }
+
+      &.ft-fz-3 {
+        font-weight: 300;
+      }
+    }
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    h1, h2 {
+      word-wrap: break-word;
+      letter-spacing: -0.15rem
+    }
+
+    &.bg-white {
+      background: $white;
+      color: $black1;
+    }
+
+    &.bg-black {
+      background: $grey1;
+      color: $white;
+    }
+  }
+}
+
+/* ===== == = === 90em (1440px) === = == ===== */
+@media only screen and (min-width: 68.75em) {
+  .counterblock-container {
+    .counter-block-item {
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+/* ===== == = === 68.75em (1100px) === = == ===== */
+@media only screen and (max-width: 68.75em) {
+  .counterblock-container {
+    .counter-block-item {
+      display: block;
+      width: 100% !important;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.counter-collection{
+  --padding-x: 2rem;
+  --padding-y: 2rem;
+  --width: auto;
+  --item-gap: 1rem;
+  --item-width: 50%;
+  --item-padding: 1rem;
+  @include viewport(md){
+    --item-width: 33.33%;
+    --item-padding: 1.5rem 2rem;
+  }
+  @include viewport(lg){
+    --item-width: 25%;
+    --item-gap: 1.25rem;
+    --padding-y: 3rem;
+  }
+  @include viewport(xl){
+    --item-width: 33.33%;
+  }
+  &:has(.collection-item:nth-child(1):last-child) {
+    @include viewport(xs-m){
+      --item-width: 100%;
+    }
+  }
+  &:has(.collection-item:nth-child(3):last-child) {
+    @include viewport(lg){
+      --item-width: 33.33%;
+    }
+  }
+  &:has(.collection-item:nth-child(4):last-child) {
+    @include viewport(xl){
+      --item-width: 25%;
+    }
+  }
+  &:has(.collection-item:nth-child(n + 5):last-child){
+    @include viewport(xl){
+      --item-width: 20%;
+    }
+  }
+  &:has(.collection-item:nth-child(6):last-child) {
+    @include viewport(xl){
+      --item-width: 33.33%;
+    }
+  }
+  &:has(.collection-item:nth-child(8):last-child) {
+    @include viewport(xl){
+      --item-width: 25%;
+    }
+  }
+  .container-full & {
+    --width: 90%;
+    --padding-x: 0;
+    @media (min-width: 64rem) {
+      --padding-x: 1rem;
+    }
+  }
+  .container-wide &{
+    --width: 90vw;
+    @media (min-width: 64rem) {
+      --padding-x: 1rem;
+    }
+  }
+  position: relative;
+  padding: var(--padding-y) 0 calc(var(--padding-y) - var(--item-gap));
+  color: #fff;
+  background-color: #000;
+  &__bgi{
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    img{
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover;
+    }
+  }
+  &__cnt{
+    position: relative;
+    z-index: 15;
+    max-width: 90rem;
+    width: var(--width);
+    margin: 0 auto;
+    padding: 0 var(--padding-x);
+  }
+  &__tle{
+    margin: 0 0 var(--item-gap);
+    // font-weight: 700;
+  }
+  .counterblock-container{
+    .counter-block-item{
+      display: block !important;
+    }
+    .counter-heading {
+      &.ft-fz-1 {
+        font-weight: 700;
+      }
+
+      &.ft-fz-3 {
+        font-weight: 700;
+      }
+
+      h4{
+        @include viewport(sm-m){
+          font-size: 1rem;
+          line-height: 1.25rem;
+        }
+      }
+    }
+  }
+  .collection-container{
+    display: flex !important;
+    align-items: stretch;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0 calc(var(--item-gap) / -2);
+  }
+  .collection-item{
+    margin: 0 calc(var(--item-gap) / 2) var(--item-gap);
+    padding: var(--item-padding);
+    width: calc(var(--item-width) - var(--item-gap)) !important;
+    flex: 0 0 calc(var(--item-width) - var(--item-gap)) !important;
+    height: auto !important;
+    // from JK 
+    background: rgba(53, 114, 223, 0.2);
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    &:nth-child(n + 11){
+      display: none;
+    }
+    &__wrap{
+      height: 100% !important;
+    }
+    &__heading{
+      line-height: 2.75rem;
+      font-size: 2.5rem;
+      font-weight: 700;
+      @include viewport(lg){
+        line-height: 3.5rem;
+        font-size: 3.125rem;
+      }
+    }
+    &__label{
+      line-height: 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      @include viewport(lg){
+        line-height: 1.75rem;
+        font-size: 1.25rem;
+      }
+
+    }
+  }
+}

@@ -1,0 +1,6 @@
+﻿@model IEnumerable<EPiServer.SpecializedProperties.LinkItem>
+
+@foreach (var item in Model)
+{
+    <a href="@item.Href" title="@item.Title" class="pill" rel="nofollow">@item.Text</a>
+}

@@ -1,0 +1,101 @@
+﻿// Fonts
+$font-family--hilda: "Ericsson Hilda", Helvetica, Arial, sans-serif;
+$font-family--icons: "Ericsson Icons";
+
+// Colors
+
+$black: #181818;
+$black1: #0c0c0c;
+$black2: #000;
+$grey1: #242424;
+$grey2: #6a6a6a;
+$grey3: #A0A0A0;
+$grey4: #E0E0E0;
+$grey5: #F2F2F2;
+$white: #FFF;
+
+$blue: #0069C2;
+$blue-2: #0069C2;
+$blue-3: #1174e6;
+$blue-3-hover: #0069c2;
+$purple: #AF78D2;
+$green: #0FC373;
+$green1: #0c9b5b;
+$yellow: #FAD22D;
+$yellow1: #FCF2BF;
+$orange: #FF8C0A;
+$red: #FF3232;
+$red1: #cc2828;
+$footer-icon-size: 1.5rem;
+$grey6: #eee;
+$grey7: #ccc;
+$grey8: #F5F5F5;
+$BodyTextColor: #454545;
+$greyText: #6A6A6A;
+
+// === Ericsson's color scheme =====
+$colors: (
+    "black":     #0c0c0c,
+    "gray1":     #242424,
+    "gray1b":    #3a3a3a,
+    "gray1c":    #4a4a4a,
+    "gray2":     #6a6a6a,
+    "gray3":     #a0a0a0,
+    "gray4":     #e0e0e0,
+    "gray5":     #f2f2f2,
+    "ericsson-white": #fafafa,
+    "white":     #ffffff,
+    "purple":    #af78d2,
+    "red":       #ff3232,
+    "orange":    #ff8c0a,
+    "yellow":    #fad22d,
+    "green":     #0fc373,
+    "blue":      #1174e6,
+    "purple4":   #8c60a8,
+    "green4":    #09844C,
+    "orange4":   #ad5f04,
+    "blue4":     #000082,
+    "yellow4":   #c6a823,
+    "red4":      #cc2828,
+    "purple2":   #ceade2,
+    "green2":    #70dbaa,
+    "orange2":   #feba7e,
+    "blue2":     #48a8fa,
+    "yellow2":   #fce282,
+    "red2":      #ff8484,
+    "purple1":   #bf93db,
+    "green1":    #3fce8e,
+    "orange1":   #fda353,
+    "blue1":     #0050ca,
+    "yellow1":   #f9db56,
+    "red1":      #ff5b5b,
+    "purple3":   #e8d6f2,
+    "green3":    #b7edd6,
+    "orange3":   #ffdbb5,
+    "blue3":     #85ccff,
+    "yellow3":   #fcf2bf,
+    "red3":      #ffc1c1,
+    "blue-dark": #000082
+);
+
+@each $name, $color in $colors{
+    .color-#{$name}{
+        @if $name == 'gray1' {
+            color: #0c0c0c !important;
+        } @else {
+            color: $color !important;
+        }
+    }
+}
+
+$button-blue: map-get($colors, 'blue');
+$button-blue-hover: $blue;
+
+// === Screen queries =====
+
+$sm: 30em;
+$md: 48em;
+$lg: 75em;
+$xl: 90em;
+$xxl: 100em;
+

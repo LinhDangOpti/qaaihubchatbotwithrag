@@ -1,0 +1,47 @@
+{{#if hasVideo}}
+    {{#if imgMarkup}}
+        <div class="hotspots-img videoplayer-launchplayer" role="button" tabindex="0">
+            <i class="icon icon-video-play"></i>
+            {{{imgMarkup}}}
+        </div>
+    {{/if}}
+    <div class="videoplayer-details video-player" {{#if imgMarkup}} style="display:none" {{/if}}>
+        <div id="{{UNIQUE_OBJ_ID}}-event-emit-console" style="display:none; color:white;  position:absolute; overflow-y:scroll; overflow-x:hidden; top:0px; background:rgba(233,30,99,0.7); padding:10px; left:0px; z-index:999; font-size:10px;">No Events emitted.</div>
+
+        <div class="video-player-wrapper"><div id="{{UNIQUE_OBJ_ID}}" class="videoplayer-inarticle-videocontainer"></div></div>
+    </div>
+{{else}}
+    {{#if imgMarkup}}
+    <div class="hotspots-img">
+        {{#if link}}
+            <a href="{{link}}" target="_blank" rel="noopener">
+                {{{imgMarkup}}}
+            </a>
+        {{else}}
+            {{{imgMarkup}}}
+        {{/if}}
+    </div>
+    {{/if}}
+{{/if}}
+
+{{#if hasContent}}
+    <div class="hotspots-content">
+        {{#if title}}
+
+        {{#if link}}
+        <h4 class="hotspots-title">
+            <a href="{{link}}" target="_blank" rel="noopener">{{title}}</a>
+        </h4>
+        {{else}}
+        <h4 class="hotspots-title">{{title}}</h4>
+        {{/if}}
+
+        {{/if}}
+
+        {{#if description}}
+        <div class="hotspots-desc">
+            {{{description}}}
+        </div>
+        {{/if}}
+    </div>
+{{/if}}

@@ -1,0 +1,148 @@
+﻿body {
+}
+
+.epi-size3 {
+    min-width:3em;
+}
+
+.epi-fixedsize3 {
+    width:3em;
+}
+
+
+.epi-size4 {
+    min-width:4em;
+}
+
+.epi-fixedsize4 {
+    width:4em;
+}
+
+
+.epi-size6 {
+    min-width:6em;
+}
+
+.epi-fixedsize6 {
+    width:6em;
+}
+
+
+.epi-size10 {
+    min-width:10em;
+}
+
+.epi-fixedsize10 {
+    width:10em;
+}
+
+.epi-size25 {
+    min-width:25em;
+}
+
+.epi-fixedsize25 {
+    width:25em;
+}
+
+.epi-size30 {
+    min-width:30em;
+}
+
+.epi-fixedsize30 {
+    width:30em;
+}
+
+.epi-size35 {
+    min-width:35em;
+}
+
+.epi-fixedsize35 {
+    width:35em;
+}
+
+.epi-fixedsize335 {
+    width: 33.5em;
+}
+.epi-size50 {
+    min-width:50em;
+}
+
+.textalignright {
+    text-align:right;
+}
+
+.propertytable, .sitestable {
+    width:100%;
+}
+
+.propertytable input, .sitestable input {
+    margin: 4px 1px;
+}
+
+.propertytable th, .sitestable th {
+    font-weight: bold;
+    background-color: #e0e0e0;
+}
+
+.propertytable th, .propertytable td, .sitestable th, .sitestable td {
+    padding: 5px;
+    border: solid 0.1em #a0a0a0;
+}
+
+.formatbaserow {
+    background-color:#f0f0f0;
+}
+.separatorrow {
+    height:3px;
+    border:none;
+}
+
+.separatorrow td {
+    border:none;
+}
+
+.formatdatarow {
+    background-color:#ffffff;
+}
+
+.imageplaceholder {
+    margin: 0px 8px;
+    color: #a0a0a0;
+}
+
+.settingscell {
+    background-color: #c0c0c0;
+    font-size:0.9em;
+}
+
+.Sleek .epi-dialog-landscape .dijitDialogPaneContentArea {
+    height: auto !important; 
+}
+
+.mce-window-head {
+    padding: 17px 15px !important;
+    border-bottom: 1px solid #c5c5c5;
+    position: relative;
+}
+
+.abnk-active{
+    background-color:aqua !important;
+}
+
+
+#qbankPickerWrapper {
+    max-width:900px
+}
+
+div[aria-labelledby*="dijit_Dialog"] {
+    max-width: 933px;
+}
+
+iframe#qbankPickerIframe_0 {
+    max-width: 900px;
+}
+
+#FullRegion_tbCDNUrl, #FullRegion_ddDefaultImageTemplate, #FullRegion_ddDefaultVideoTemplate {
+    margin: 0.25em 0;
+}
+

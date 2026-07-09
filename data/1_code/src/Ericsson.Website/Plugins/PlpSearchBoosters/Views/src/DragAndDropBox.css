@@ -1,0 +1,26 @@
+.dnd-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px blue;
+    border-style: dashed;
+    height: 15rem;
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.dnd-box:hover,
+.dnd-box.dnd-box--hover {
+    opacity: 0.6;
+}
+
+.dnd-box.dnd-box--active {
+    border-color: rgb(3, 177, 3);
+}
+
+.dnd-box.dnd-box--not-allowed {
+    border-color: rgb(190, 0, 0);
+}

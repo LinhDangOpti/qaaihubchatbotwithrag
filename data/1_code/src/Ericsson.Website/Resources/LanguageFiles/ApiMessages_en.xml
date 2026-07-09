@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+  <language name="English" id="en">
+    <apimessages>
+      <genericfeedsblockfailed>Failed to retrieve contents for generic feeds block with ID: {0}</genericfeedsblockfailed>
+      <listeditorialblockfailed>Failed to retrieve contents for list editorial block with ID: {0}</listeditorialblockfailed>
+      <genericlistpagefailed>Failed to retrieve contents for generic list page with ID: {0}</genericlistpagefailed>
+      <searchpagefailed>Failed to perform search on search page with ID: {0}</searchpagefailed>
+	    <automatedhighlightblock>Failed to retrieve contents for automated highlight block with ID: {0}</automatedhighlightblock>
+      <marketplaceproductpagefailed>Failed to retrieve contents for marketplace page</marketplaceproductpagefailed>
+    </apimessages>
+  </language>
+</languages>

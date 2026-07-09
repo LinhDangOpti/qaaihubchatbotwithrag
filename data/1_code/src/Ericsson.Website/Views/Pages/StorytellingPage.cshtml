@@ -1,0 +1,21 @@
+﻿@using Ericsson.Core.Models.Interfaces
+@model IPageViewModel<StorytellingPage>
+
+@{
+    ViewBag.CustomPageClassName = "storytelling-container";
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+{
+    <div class="container available-languages mt-0 mb-0 strtl-lang">
+        <div class="page-language">
+            @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+        </div>
+    </div>
+}
+
+@if (isInEditMode || Model.CurrentPage.ContentArea1?.FilteredItems.Any() == true)
+{
+    @Html.PropertyFor(m => m.CurrentPage.ContentArea1, new { hascontainer =false })
+}

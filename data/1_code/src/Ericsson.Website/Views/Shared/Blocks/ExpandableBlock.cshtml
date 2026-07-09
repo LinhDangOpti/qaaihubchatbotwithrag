@@ -1,0 +1,52 @@
+@model ExpandableBlock
+@{
+    Html.RequireCss("expandable-block");
+
+    // Select responsive template base on unit width
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+    string blockId = $"eb{Model.Headline.GetScriptSafeIdentifier()}{Model.BlockId}{Guid.NewGuid()}";
+}
+
+@{
+    <div>
+        <div class="expandableblock-section">
+            @if (!string.IsNullOrEmpty(Model.Headline))
+            {
+                <h4 class="mb-0">
+                    <button type="button" class="expandableblock-section-headline js-togglemanager" data-extrabehavior="closesiblings"
+                            aria-controls="@blockId" aria-expanded="false"
+                            data-control-name="expandable-block-headline">
+                        <span class="expandableblock-section-button expandableblock-section-buttonopen"></span>
+                        <span class="expandableblock-section-button expandableblock-section-buttonclose"></span>
+                        <span class="expandableblock-section-headline__text">@Model.Headline</span>
+                    </button>
+                </h4>
+            }
+            else if (Model.MainBody != null || Model.MainImage != null)
+            {
+                <button type="button" class="expandableblock-section-headline js-togglemanager" data-extrabehavior="closesiblings"
+                        aria-controls="@blockId" aria-expanded="false"
+                        data-control-name="expandable-block-headline">
+                    <span class="expandableblock-section-button expandableblock-section-buttonopen"></span>
+                    <span class="expandableblock-section-button expandableblock-section-buttonclose"></span>
+                </button>
+            }
+
+            <div class="expandableblock-section-content" id="@blockId">
+                <div class="expandableblock-section-contentinner">
+                    <div class="expandableblock-section-main-content">
+                        @if (Model.MainImage != null)
+                        {
+                            <div class="expandableblock-section-img">
+                                @Html.ResponsiveImage(Model.MainImage.GetResponsiveImageData(responsiveImageType, string.Empty, string.Empty, Model.AltText), true)
+                            </div>
+                        }
+                        <div class="expandableblock-section-contenttxt">
+                            @Html.PropertyFor(x => Model.MainBody)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

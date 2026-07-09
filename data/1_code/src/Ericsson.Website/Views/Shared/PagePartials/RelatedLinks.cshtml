@@ -1,0 +1,46 @@
+﻿@using EPiServer
+@using EPiServer.Framework.Localization
+@using EPiServer.Web
+@using EPiServer.Web.Routing
+
+
+@model Ericsson.Core.Models.ViewModels.Links.LinkItemsModel
+
+@{ 
+    Html.RequireCss("related-links").AtFooter();
+}
+
+@if (Model.Items != null && Model.Items.Any())
+{
+    <div class="h6 content-title">@(string.IsNullOrWhiteSpace(Model.Heading) ? LocalizationService.Current.GetString("/relatedlinks/defaultheading") : Model.Heading)</div>
+    <ul class="related-links">
+        @foreach (var item in Model.Items)
+        {
+            if (item.Href.StartsWith("mailto:"))
+            {
+                <li class="relatedlinks-listitem">
+                    <a href="@item.Href" title="@item.Title" class="relatedlinks-link" target="@item.Target">@item.Text</a>
+                </li>
+            }
+            else
+            {
+                <li class="relatedlinks-listitem">
+                    <a href="@Url.PageUrl(item.Href)" title="@item.Title" class="relatedlinks-link" target="@item.Target">@item.Text</a>
+                </li>
+            }
+
+            var itemLink = UrlResolver.Current.GetUrl(new UrlBuilder(item.Href), ContextMode.Default);
+            if (!string.IsNullOrWhiteSpace(itemLink))
+            {
+                var fileExtension = StringHelpers.GetFileExtension(itemLink);
+                if (!string.IsNullOrEmpty(fileExtension))
+                {
+                    <li class="relatedlinks-filedownload">
+                        <a href="@Url.PageUrl(item.Href)">@fileExtension</a>
+                    </li>
+
+                }
+            }
+        }
+    </ul>
+}

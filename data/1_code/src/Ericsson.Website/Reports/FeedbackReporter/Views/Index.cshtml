@@ -1,0 +1,157 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell.Web.Mvc.Html
+@using Ericsson.Website.Reports.FeedbackReporter.ViewModels;
+@using Ericsson.Core.Models.Entities
+@model FeedbackViewModel
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/feedbackreport/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/feedbackreport/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/feedbackreport/description");
+}
+<div class="epi-contentContainer epi-padding" style="max-width: none">
+    <div class="epi-formArea epi-paddingVertical-small" id="divMainArea" style="padding: 0">
+        <div id="divContentInstances">
+            <table class="epi-default" cellspacing="0" id="tblData" style="border-style:None;border-collapse:collapse;">
+                <tbody>
+                    <tr id="thRow">
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/feedbackreport/email").ToString()</th>
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/feedbackreport/rate").ToString()</th>
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/feedbackreport/feedback").ToString()</th>
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/feedbackreport/url").ToString()</th>
+                        <th class="epitableheading" scope="col">@Html.Translate("/plugins/feedbackreport/createddate").ToString()</th>
+                        <th class="epitableheading" scope="col">
+                            @if (Model.Feedbacks != null)
+                            {
+                                using (Html.BeginForm("DeleteAll", "FeedbackReport", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <span class="epi-cmsButton">
+                                        <input class="btn btn-danger mb-3 epi-cmsButton-Delete"
+                                       type="submit" value="@Html.Translate("/plugins/buttons/deleteall")"
+                                       title="@Html.Translate("/plugins/buttons/deleteall")"
+                                       onclick="javascript: return confirm('@Html.Translate("/plugins/messages/confirmdeletemessageall")');">
+                                    </span>
+                                }
+                            }
+                        </th>
+                    </tr>
+                    @if (Model.Feedbacks != null)
+                    {
+                        foreach (var feedbackModel in Model.Feedbacks)
+                        {
+                            <tr>
+                                <td>@feedbackModel.UserMail</td>
+                                <td>
+                                    @switch (feedbackModel.Rate)
+                                    {
+                                        case RateLevel.Like:
+                                            <span>Like</span>
+                                            break;
+                                        case RateLevel.Dislike:
+                                            <span>Dislike</span>
+                                            break;
+                                        case RateLevel.None:
+                                            <span>None</span>
+                                            break;
+                                        default:
+                                            <span>None</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@feedbackModel.Feedback</td>
+                                <td><a target="_blank" href="@feedbackModel.Url">@feedbackModel.Url</a></td>
+                                <td>@feedbackModel.CreatedDate</td>
+                                <td>
+                                    @using (Html.BeginForm("Delete", "FeedbackReport", FormMethod.Post))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="selectedItemId" value="@feedbackModel.Id" />
+                                        <span class="epi-cmsButton">
+                                            <input class="btn btn-danger mb-3 epi-cmsButton-Delete"
+                                       type="submit" value="@Html.Translate("/plugins/buttons/delete")"
+                                       title="@Html.Translate("/plugins/buttons/delete")"
+                                       onclick="javascript: return confirm('@Html.Translate("/plugins/messages/confirmdeletemessage")');">
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    @if (Model.TotalRecords > Model.PageSize)
+                    {
+                        var totalPage = Math.Ceiling((double)Model.TotalRecords / Model.PageSize);
+                        var roundUp = Math.Ceiling((double)Model.Page / 10);
+                        var roundDown = (Model.Page % 10 != 0) ? Math.Floor((double)Model.Page / 10) : (Model.Page / 10) - 1;
+                        double stoppingPoint = 0;
+                        if (totalPage <= roundUp * 10)
+                        {
+                            stoppingPoint = totalPage;
+                        }
+                        else
+                        {
+                            stoppingPoint = roundUp * 10;
+                        }
+                        <tr class="epipager" id="pagerRow">
+                            <td colspan="6">
+                                @if (Model.Page > 10)
+                                {
+                                    <a href="@Url.Action("Index", new {page = roundDown * 10, pageSize = Model.PageSize })">...</a>
+                                }
+                                @for (var i = roundDown * 10 + 1; i <= stoppingPoint; i++)
+                                {
+                                    if (i.Equals(Model.Page))
+                                    {
+                                        <span>@i</span>
+                                        continue;
+                                    }
+                                    <a href="@Url.Action("Index", new {page = i, pageSize = Model.PageSize })">@i</a>
+                                }
+                                @if (totalPage > roundUp * 10)
+                                {
+                                    <a href="@Url.Action("Index", new {page = roundUp * 10 + 1, pageSize = Model.PageSize })">...</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.Feedbacks != null)
+                    {
+                        <tr>
+                            <td colspan="6">
+                                @using (Html.BeginForm("Index", "FeedbackReport", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <span class="epi-cmsButton">
+                                        <input class="btn btn-primary mb-3 epi-cmsButton-Delete"
+                                       type="submit" value="@Html.Translate("/plugins/buttons/export")"
+                                       title="@Html.Translate("/plugins/buttons/export")"
+                                       onclick="javascript: return confirm('@Html.Translate("/plugins/messages/confirmexportexcel")');">
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (ViewBag.Message != null)
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <span>
+                                    @ViewBag.Message.ToString()
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                    else if (ViewBag.InvalidContainer != null)
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <span>
+                                    @ViewBag.InvalidContainer.ToString()
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

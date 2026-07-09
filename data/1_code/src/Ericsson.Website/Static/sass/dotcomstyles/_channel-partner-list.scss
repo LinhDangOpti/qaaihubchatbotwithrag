@@ -1,0 +1,79 @@
+﻿.channel-partner-list-container {
+    input.btn {
+        margin: 0;
+        height: inherit;
+        padding: 0.5rem 1rem;
+        margin: 0 .5rem 0 0;
+        display: inline-block;
+
+        &:last-child {
+            margin: 0;
+        }
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .filter-buttons {
+        input:not(.hidden) {
+            display: inline-block;
+        }
+    }
+
+    @media only screen and (min-width : 20em) {
+        .channel-partner-table td, .channel-partner-table th {
+            padding: 0.1rem;
+        }
+    }
+
+    @media only screen and (min-width : 30em) {
+        .channel-partner-table td, .channel-partner-table th {
+            padding: 0.5rem;
+        }
+    }
+
+    @media only screen and (min-width: 62em) {
+        .filter-row {
+            .filter-item {
+                width: calc(33.33333333% - 2rem) !important;
+            }
+        }
+    }
+
+    .filter-submit-col {
+        display: flex;
+        align-items: center;
+        @include viewport(md-m) {
+            justify-content: flex-end;
+        }
+        input.btn{
+            display: block;
+        }
+    }
+}
+
+.channel-partner-container {
+    span {
+        color: $greyText;
+    }
+}
+
+.channel-partner-table {
+    width: 100%;
+    border: solid 1px $grey3;
+
+    th, td {
+        padding: 0.5rem 1rem;
+        text-align: left;
+    }
+
+    tbody > tr:nth-child(odd) {
+        background-color: $grey4;
+    }
+
+    tbody > tr:hover {
+        background-color: $grey5;
+    }
+}
+

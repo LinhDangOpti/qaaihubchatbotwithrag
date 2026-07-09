@@ -1,0 +1,18 @@
+﻿@using Ericsson.Core
+@using IXFSDK
+
+@{
+    IXFSDKClient ixf_sdk_client = null;
+    if (ViewData["ixf_sdk_client"] != null)
+    {
+        ixf_sdk_client = (ViewData[Global.BrightEdgeViewData] as IXFSDKClient);
+    }
+}
+
+@{
+    //BE IXF: place GetHeadOpen at the top of the <head>
+    if (ixf_sdk_client != null)
+    {
+        @Html.Raw(ixf_sdk_client.GetHeadOpen());
+    }
+}

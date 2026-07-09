@@ -1,0 +1,26 @@
+@using EPiServer
+@using EPiServer.Web
+@using EPiServer.Web.Routing
+@using Ericsson.Core
+@model PromoBlock
+
+<div class="promo-block @Model.PromoTextWidth">
+    <div class="promo-block__bgi">
+        @if (Model.BackgroundImage != null)
+        {
+            @Html.ResponsiveImage(Model.BackgroundImage, Global.ResponsiveImageTypes.Wide100, keepOriginalAspect: true, altText: Model.AltText)
+        }
+    </div>
+    <div class="promo-block__wrp">
+        <div class="promo-block__cnt">
+            <div class="promo-block__tle">@Html.PropertyFor(m => m.Heading)</div>
+            <div class="promo-block__stl">@Html.PropertyFor(m => m.Text)</div>
+            @if (Model.ButtonLink != null)
+                {
+                <div class="promo-block__atn">
+                    <a href="@UrlResolver.Current.GetUrl(new UrlBuilder(Model.ButtonLink.ToString()), ContextMode.Default)" class="btn btn-white">@Model.ButtonText</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

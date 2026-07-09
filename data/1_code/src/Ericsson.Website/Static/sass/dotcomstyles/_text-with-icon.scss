@@ -1,0 +1,62 @@
+.text-with-icon {
+  width: var(--width, 100%);
+  max-width: 90rem;
+	padding: 0 var(--padding-x);
+	margin: 0 auto;
+
+	.container-full & {
+		--width: 90%;
+		--padding-x: 0;
+    
+		@media (min-width: 64rem) {
+			--padding-x: 1rem;
+		}
+	}
+	.container-wide & {
+		--width: 90vw;
+
+		@media (min-width: 64rem) {
+			--padding-x: 1rem;
+		}
+	}
+
+  &__item {
+    padding: toRem(32) 0;
+
+    @include viewport(md) {
+      width: 50%;
+      padding: toRem(32);
+    }
+
+    @include viewport(lg) {
+      width: auto;
+      padding: toRem(32) 0;
+    }
+  }
+
+  &__image {
+    line-height: 0;
+
+    img {
+      width: 3rem;
+      height: auto;
+
+      .dark-grey & {
+        filter: brightness(0) invert(100%);
+      }
+    }
+  }
+
+  &__list {
+    @include viewport(md) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    @include viewport(lg) {
+      display: grid;
+      grid-template-columns: repeat(var(--item-per-row), 1fr);
+      gap: 0 toRem(32);
+    }
+  }
+}

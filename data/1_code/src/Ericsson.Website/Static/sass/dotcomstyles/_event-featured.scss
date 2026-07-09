@@ -1,0 +1,139 @@
+﻿.featured-event {
+    .featured-event-info {
+
+        @include viewport(lg) {
+            display: flex;
+            align-items: center;
+
+            .event-webinar {
+                margin-left: 1rem;
+            }
+
+            .event-entry {
+                margin-right: 1rem;
+                flex-shrink: 0;
+                max-width: 50%;
+            }
+
+            .event-location {
+                flex-shrink: 1;
+            }
+        }
+    }
+
+    .register-action {
+        .btn {
+            text-transform: none;
+        }
+    }
+}
+
+.register-atc{
+    a{
+        text-transform: none;
+    }
+}
+
+.event-entry, .event-location, .event-webinar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+
+    .event-icon {
+        position: relative;
+        top: -1px;
+        margin: 0 1rem 0 0;
+
+        svg {
+            display: block;
+        }
+
+        @include viewport(lg) {
+            margin: 0 1rem 0 0;
+        }
+    }
+
+    .event-datetime {
+
+        div {
+            span {
+                text-transform: lowercase;
+            }
+        }
+    }
+}
+
+.event-entry {
+    div.date {
+        text-transform: uppercase;
+    }
+}
+
+.event-page {
+    .event-sidebar {
+        .event-location {
+            .event-datetime {
+                text-transform: none;
+            }
+        }
+
+        .event-webinar {
+            .fa-desktop {
+                margin: 0 .25rem;
+            }
+        }
+    }
+    .page-language{
+        margin-bottom: 0;
+    }
+}
+
+.blog-taxonomy .blog-tags a,
+.blog-authors .author .details {
+    word-wrap: break-word;
+}
+
+.event-sidebar {
+    .content-title {
+        &.hash-tag {
+            margin-bottom: 1.25rem;
+        }
+    }
+}
+
+.teaser-image {
+    position: relative;
+}
+
+.register-action {
+    margin-bottom: 1.5rem;
+
+    a.btn {
+        /*
+        width: 100%;
+        position: relative;
+        > i {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            font-size: 1.5em;
+        }
+        */
+    }
+}
+
+@media only screen and (min-width: 37.5em) {
+
+    .featured-event {
+        .register-action {
+            a.btn {
+                /*width: auto;*/
+                > i {
+                    position: initial;
+                    font-size: 1.3rem;
+                }
+            }
+        }
+    }
+}

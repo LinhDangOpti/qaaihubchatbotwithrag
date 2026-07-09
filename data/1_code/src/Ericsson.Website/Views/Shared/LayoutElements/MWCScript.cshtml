@@ -1,0 +1,40 @@
+<script>
+  (() => {
+    let staggeredIndex = 1;
+    let parent;
+
+    document.querySelectorAll('[data-layout="staggered"] .contentarea > .block').forEach(block => {
+      let resetIndex = false;
+      let skip = false;
+      let currentParent = block.closest('[data-layout="staggered"]');
+
+      parent = parent || currentParent;
+
+      if(staggeredIndex > 3) {
+        resetIndex = true;
+      }
+
+      if(parent !== currentParent) {
+        resetIndex = true;
+        parent = currentParent;
+      }
+      
+      if(block.classList.contains('displaymode-full') || block.classList.contains('headingblock')) {
+        resetIndex = true;
+        skip = true;
+      }
+
+      if(resetIndex) {
+        staggeredIndex = 1;
+      }
+
+      if(skip) {
+        return;
+      }
+
+      block.dataset.staggeredIndex = staggeredIndex;
+
+      staggeredIndex++;
+    });
+  })();
+</script>

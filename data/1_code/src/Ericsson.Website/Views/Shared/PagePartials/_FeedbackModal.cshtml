@@ -1,0 +1,34 @@
+﻿<div class="modal__content modal__content--rq modal__content--hidden" id="feedback-modal">
+    <div id="formfeedbackContent">
+        <div class="feedback-header liked">
+            @Html.Translate("/feedbackmodal/messagelike")
+        </div>
+        <div class="feedback-header disliked">
+            @Html.Translate("/feedbackmodal/messagedislike")
+        </div>
+        <form class="form form-vld-custom" id="feedbackform"
+              errormessage="@Html.Translate("/feedbackmodal/errormessage")"
+              successmessage="@Html.Translate("/feedbackmodal/successmessage")">
+            <div class="container container-modal">
+                <div class="row row-main">
+                    <div class="xs-12 mb-0">
+                        <label for="feedback-content" class="sr-only">Feedback</label>
+                        <textarea class="input-field" name="feedbackarea" error-message="@Html.Translate("/feedbackmodal/required")" id="feedback-content"></textarea>
+                    </div>
+                </div>
+                <div class="form-msg hidden">
+                    <div class="form-msg__txt">
+                    </div>
+                </div>
+                <div class="row-btm">
+                    <fieldset class="form-actions text-left">
+                        <button type="button" class="btn primary" id="sendRequestFeedback">@Html.Translate("/feedbackmodal/submitbutton")</button>
+                        <div class="loader-icon hidden"><i class="icon icon-dial spin"></i></div>
+                    </fieldset>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="feedbackResultContent">
+    </div>
+</div>

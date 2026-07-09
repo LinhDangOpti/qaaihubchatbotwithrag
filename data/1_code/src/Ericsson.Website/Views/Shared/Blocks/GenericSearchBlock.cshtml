@@ -1,0 +1,28 @@
+﻿@using EPiServer.Core
+@using EPiServer.Web.Routing
+@model GenericSearchBlock
+
+@{
+    Html.RequireCss("autocomplete-search-block").AtFooter();
+}
+@inject IPageRouteHelper _pageRouteHelper;
+<div class="autocomplete-search">
+    <div class="input-group icon icon-search autocomplete-search__wrapper">
+        <span class="icon icon-cross autocomplete-search__reset"></span>
+
+        <div class="autocomplete-search__inner">
+            <label for="autocomplete-search__input" class="sr-only">@Model.SearchLabel</label>
+
+            <input id="autocomplete-search__input" data-blockID="@Model.BlockId" data-language="@(_pageRouteHelper?.Page?.Language?.Name)" class="input-field" placeholder="@Model.SearchLabel" data-notFoundText="No item matching your search term, please try another." autocomplete="off" type="text">
+
+            <div class="autocomplete-search__suggestions">
+                <div class="autocomplete-search__overlay"></div>
+
+                <div class="autocomplete-search__results">
+                </div>
+
+                <div class="loading small"></div>
+            </div>
+        </div>
+    </div>
+</div>

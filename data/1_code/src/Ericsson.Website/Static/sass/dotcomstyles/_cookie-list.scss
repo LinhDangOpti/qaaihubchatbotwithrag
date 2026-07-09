@@ -1,0 +1,56 @@
+.ericsson-cookie-info {
+  &__purpose {
+    margin: 12px 0;
+    padding: 8px 8px 0 8px;
+    border: 1px solid #333333;
+    vertical-align: top;
+  }
+
+  &__heading {
+    font-weight: bold;
+  }
+
+  &__description {
+    margin: 2px 0 16px 0;
+  }
+
+  table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0 0 18px 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    vertical-align: baseline;
+
+    th {
+      font-weight: bold;
+      border-bottom: 1px solid #777777;
+      text-align: left;
+      padding: 4px;
+      overflow: hidden;
+
+      @media (max-width: 600px) {
+        &:nth-child(n + 5) {
+          display: none;
+        }
+      }
+    }
+
+    td {
+      text-overflow: ellipsis;
+      word-wrap: break-word;
+      border-bottom: 1px solid #777777;
+      vertical-align: top;
+      padding: 4px 4px 5px 4px;
+
+      @media (max-width: 600px) {
+        &:nth-child(n + 5) {
+          display: none;
+        }
+      }
+    }
+  }
+}

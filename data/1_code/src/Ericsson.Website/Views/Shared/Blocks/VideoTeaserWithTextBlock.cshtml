@@ -1,0 +1,65 @@
+@using Ericsson.Core;
+@using System.Web
+@model Ericsson.Core.Models.Blocks.VideoTeaserWithTextBlock
+
+@{
+    Html.RequireCss("video-teaser-with-text").AtFooter();
+
+    var videoEntry = string.IsNullOrWhiteSpace(Model.QBankKalturaId) ? string.IsNullOrWhiteSpace(Model.VideoEntry) ? null : Model.VideoEntry : Model.QBankKalturaId;
+
+    var videoData = !string.IsNullOrEmpty(videoEntry)
+        ? ViewModelHelpers.GetVideoDataModel(videoEntry, true)
+        : null;
+
+    var hasVideo = videoData != null && !string.IsNullOrEmpty(videoData.EntryId);
+}
+
+<div class="video-teaser-with-text">
+
+    @if (Model.BackgroundImage != null)
+    {
+        var imageType = Global.ResponsiveImageTypes.BigHero;
+        var imageData = Model.BackgroundImage.GetResponsiveImageData(imageType, altText: Model.BackgroundImageAltText);
+        string title = HttpUtility.HtmlAttributeEncode(imageData.Title ?? string.Empty);
+        <picture>
+            @foreach (var viewport in imageData.ImageType.Viewports)
+            {
+                <source media="@viewport.Media"
+                        srcset="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int)viewport.Width, (int)viewport.Width, imageData.ImageType.FixedHeight, false)"/>
+            }
+            <img class="hero-image__background" src="@Url.ContentUrl(Model.BackgroundImage)"
+                 alt="@HttpUtility.HtmlAttributeEncode(imageData.Alt ?? string.Empty)"
+                 title="@title"
+                 data-title="@title"
+                 itemprop="@imageData.Itemprop"
+                 data-alwaysshow="@(imageData.AlwaysShow ? "true" : "false")"/>
+        </picture>
+    }
+
+    @if (hasVideo)
+    {
+        <div class="video-teaser-with-text__video js-video-html5"
+             data-partner-id="@videoData.PartnerId"
+             data-entry-id="@videoData.EntryId">
+            <div class="video-placeholder"></div>
+        </div>
+    }
+
+    <div class="video-teaser-with-text__inner">
+        <div class="video-teaser-with-text__content">
+            @if (!string.IsNullOrWhiteSpace(Model.EyebrowHeading))
+            {
+                <div class="video-teaser-with-text__eyebrow-heading h3 fw-400">
+                    @Model.EyebrowHeading
+                </div>
+            }
+
+            @if (Model.Heading != null)
+            {
+                <div class="video-teaser-with-text__title ft-fz-1">
+                    @Html.PropertyFor(m => m.Heading)
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,412 @@
+﻿
+
+footer {
+
+    @media (min-width: 64rem) {
+        .footer-container {
+            padding-left: 15px;
+            padding-right: 15px
+        }
+    }
+
+    a {
+        color: $white;
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+
+        &:hover {
+            color: $white;
+            text-decoration: none !important;
+            border-bottom: 1px solid $white;
+        }
+    }
+
+    i {
+        font-size: $footer-icon-size;
+    }
+
+    .footer-content {
+        margin-bottom: 1rem;
+
+        .block {
+            .w500, .image-content {
+                display: none;
+            }
+
+            .pagefooter-textcontent {
+                min-height: 1.25rem;
+                padding-bottom: .375rem;
+            }
+
+            .pagefooter-texttitle {
+                min-height: 1.25rem;
+                padding: .375rem 0 0;
+            }
+
+            > div {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+        }
+    }
+
+    .content-title {
+        color: #fff;
+        border-top-color: $grey3 !important;
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+
+    .content {
+        > a {
+            display: block;
+        }
+    }
+
+    .footer-note {
+        p {
+            margin: 0;
+        }
+    }
+
+    .footer-links.footer-links-item {
+
+        .content-title {
+            &:after {
+                transition: transform .2s ease-in-out;
+            }
+
+            @media only screen and (max-width: 39.99em) {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+
+                &:after {
+                    content: "\e920";
+                    display: block;
+                    line-height: 1;
+                    margin: 0 0 0 .25rem;
+                    font-family: "Ericsson Icons";
+                    font-size: 1rem;
+                    display: block;
+                    opacity: .8;
+                    transform: rotate(0deg);
+                }
+            }
+
+            @media only screen and (min-width: 40em) {
+                cursor: default;
+            }
+        }
+
+        .content {
+            overflow: hidden;
+
+            &:after {
+                display: block;
+                content: "";
+            }
+
+            @media only screen and (max-width: 39.99em) {
+                display: block;
+                width: 100%;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height .85s ease-in-out, opacity .8s ease-in-out;
+                opacity: 0;
+
+                a {
+                    border: 0;
+                }
+
+                & > * {
+                    &:last-child {
+                        margin-bottom: 1rem;
+                    }
+                }
+            }
+
+            @media only screen and (min-width: 40em) {
+                display: flex !important;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            @media only screen and (min-width: 40em) and (max-width: 71.99rem) {
+                padding-bottom: 1rem;
+
+                a {
+                    &:first-child {
+                        margin-top: .625rem;
+                    }
+                }
+            }
+        }
+
+        &.open {
+            .content-title {
+                @media only screen and (max-width: 71.99em) {
+                    &:after {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+
+            .content {
+                @media only screen and (max-width: 39.99em) {
+                    width: 100%;
+                    max-height: 360px;
+                    opacity: 1;
+
+                    a {
+                        border: 0;
+                    }
+                }
+            }
+        }
+
+        &.always-show {
+            @media only screen and (min-width: 40em) {
+                padding-top: .75rem;
+            }
+
+            .content-title {
+                display: none;
+            }
+
+            .content {
+                @media only screen and (max-width: 39.99em) {
+                    width: 100%;
+                    max-height: 500px;
+                    opacity: 1;
+                }
+            }
+
+            @media only screen and (min-width: 40em) and (max-width: 71.99rem) {
+                a {
+                    &:first-child {
+                        margin-top: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+footer .footer-icons > a:nth-child(1) {
+    flex: 2;
+}
+
+footer .footer-icons {
+    > a {
+        &:hover {
+            border-bottom: 1px solid transparent;
+        }
+    }
+}
+
+/*footer .container:first-child a:hover {
+    border-bottom: 0;
+}*/
+
+footer a:hover i {
+    &.fa-twitter {
+        color: #1DA1F2;
+    }
+
+    &.fa-linkedin-in {
+        color: #006A99;
+    }
+
+    &.fa-youtube {
+        color: #E42B26;
+    }
+
+    &.fa-facebook-f {
+        color: #3b5998;
+    }
+}
+
+footer {
+
+    .footer-social-links {
+        a {
+            display: inline-block;
+            padding: 0px 3px;
+            color: $white;
+
+            &:hover {
+                border-bottom: 0;
+
+                > i {
+                    font-size: $footer-icon-size;
+
+                    &.fa-twitter {
+                        color: #1DA1F2;
+                    }
+
+                    &.fa-linkedin-in {
+                        color: #006A99;
+                    }
+
+                    &.fa-youtube {
+                        color: #E42B26;
+                    }
+
+                    &.fa-facebook-f {
+                        color: #3b5998;
+                    }
+                }
+            }
+        }
+    }
+
+    .content {
+        padding: 0;
+        margin: 0;
+
+        > li {
+            list-style-type: none;
+        }
+    }
+    /* Small screens - MOBILE */
+    @media only screen and (min-width: 20em) {
+        .content-title {
+            border-top: 0;
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    .footer-area {
+        .xs-12, .sm-12, .md-12, .lg-12 {
+            width: 100% !important;
+            margin: 0 0 !important;
+            /*padding-bottom: 1.5rem;*/
+        }
+    }
+}
+
+.footer .econ-block a:hover {
+    border-bottom: 0;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.mini-footer {
+    padding: 1.25rem 0;
+
+    a {
+        border-bottom: 1px solid transparent;
+
+        &:hover {
+            border-bottom-color: solid #fff;
+        }
+    }
+
+    a + a {
+        /*margin-left: 5px;*/
+        /*&:before {
+            display: inline-block;
+            content: " | ";
+            margin-left: 5px;
+        }*/
+    }
+}
+
+
+// 3225
+// DMD-667 : Adjust Social media icons in footer
+
+.footer-container {
+    .footer-icons {
+        a {
+            border-bottom: 0;
+
+            &:hover, &:active, &:focus {
+                text-decoration: none;
+            }
+        }
+
+        &__brand {
+            flex: 1 1 auto;
+
+            & > a {
+                display: inline-block;
+                vertical-align: top;
+                line-height: 32px;
+                height: 32px;
+
+                &.icon-homepage {
+                    .icon.icon-econ {
+                        font-size: 32px;
+                        margin: 0;
+                    }
+                }
+
+                .duo-logo {
+                    display: block;
+                    position: relative;
+                    top: -5px;
+
+                    img {
+                        height: 45px;
+                    }
+                }
+            }
+        }
+
+        &__social {
+            display: flex;
+            align-items: center;
+
+            & > a {
+                display: block;
+                width: 32px;
+                height: 32px;
+                border-bottom: 0;
+                background-size: 32px 32px;
+
+                &.icon-social-twitter {
+                    width: 32px;
+                    height: 32px;
+                    background-image: url('../img/icon-twitter-x.svg');
+                    background-size: 34px 34px;
+                    background-position: -1px -1px;
+                }
+
+                &.icon-social-linkedin {
+                    width: 32px;
+                    height: 32px;
+                    background-image: url('../img/icon-linkedin-new.svg');
+                    background-size: 48px 48px;
+                    background-position: -8px -8px;
+                }
+
+                &.icon-social-facebook {
+                    background-image: url('../img/icon-facebook-new.svg');
+                    background-size: 48px 48px;
+                    background-position: -8px -8px;
+                }
+
+                &:last-child {
+                    margin-right: 0;
+                }
+            }
+        }
+    }
+}
+
+// end 3225
+
+.align-right-md {
+    @include viewport(md-m) {
+        text-align: right;
+    }
+}

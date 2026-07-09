@@ -1,0 +1,62 @@
+﻿@using System.Globalization
+@using System.Web
+@using Ericsson.Core
+@using Ericsson.Website
+@model Ericsson.Core.Models.ViewModels.MetaDataModel
+
+@{
+    var openGraphTitle = HttpUtility.JavaScriptStringEncode(Model.OpenGraphTitle);
+    var openGraphDescription = HttpUtility.JavaScriptStringEncode(Model.OpenGraphDescription);
+    var openGraphImage = HttpUtility.JavaScriptStringEncode(Model.OpenGraphImage);
+    var openGraphImageAlt = HttpUtility.JavaScriptStringEncode(Model.OpenGraphImageAlt);
+}
+
+<script type="text/javascript">
+    var metaData = {
+        'description': "@HttpUtility.JavaScriptStringEncode(Model.Description)",
+        'keywords': "@HttpUtility.JavaScriptStringEncode(Model.Keywords)",
+        'robots': "@HttpUtility.JavaScriptStringEncode(Model.RobotsTag)",
+        'copyright': "Telefonaktiebolaget LM Ericsson",
+        'e_location': "@HttpUtility.JavaScriptStringEncode(Model.Location)",
+        'e_categorytags': "@HttpUtility.JavaScriptStringEncode(Model.PageCategoryTags)",
+        'e_contentanalysis': "@HttpUtility.JavaScriptStringEncode(Model.WordCloudKeywords)",
+        'e_hashtags': "@HttpUtility.JavaScriptStringEncode(Model.PageHashTags)",
+        'e_topictags': "@HttpUtility.JavaScriptStringEncode(Model.PageTopicTags)",
+        'e_internaltags': "@HttpUtility.JavaScriptStringEncode(Model.InternalTags)",
+        'e_buildversion': "@EpiserverApplication.Version",
+        'e_contributor': "@HttpUtility.JavaScriptStringEncode(Model.Contributors)",
+        'e_contenttype': "@HttpUtility.JavaScriptStringEncode(Model.ContentTypeTag)",
+        'e_plp': "@Json.Serialize(Model.IsPrioritizedLandingPage)",
+        'dcterms_created': "@Model.Created.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US"))",
+        'dcterms_issued': "@Model.Issued.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US"))",
+        'dcterms_modified': "@Model.Changed.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US"))",
+        'dcterms_identifier': "@HttpUtility.JavaScriptStringEncode($"{Model.ContentType}-{Model.PageId}:{Model.PageSegment}")",
+        'fb_app_id': "@HttpUtility.JavaScriptStringEncode(Model.FacebookAppId)",
+        'og_title': "@openGraphTitle",
+        'og_site_name': "@HttpUtility.JavaScriptStringEncode(Model.OpenGraphSiteName)",
+        'og_type': "website",
+        'og_url': "@HttpUtility.JavaScriptStringEncode(Model.OpenGraphUrl)",
+        'og_updated_time': "@Model.Changed.ToString(Global.DateTimeFormats.MetaDataDateTimeFormat, new CultureInfo("en-US"))",
+        'og_description': "@openGraphDescription",
+        'og_image': "@openGraphImage",
+        'og_image_alt': "@openGraphImageAlt",
+        'og_image_width': "200",
+        'og_image_height': "200",
+        'twitter_card': "summary",
+        'twitter_site': "@@ericsson",
+        'twitter_title': "@openGraphTitle",
+        'twitter_description': "@openGraphDescription",
+        'twitter_image': "@openGraphImage",
+        'twitter_image_alt': "@openGraphImageAlt"
+    };
+
+    var propNames = Object.getOwnPropertyNames(metaData);
+    for (var i = 0; i < propNames.length; i++) {
+        var propName = propNames[i];
+        if (metaData[propName] === null || metaData[propName] === undefined || metaData[propName] === "") {
+            delete metaData[propName];
+        }
+    }
+
+    dataLayer.push({ "metadata": metaData });
+</script>

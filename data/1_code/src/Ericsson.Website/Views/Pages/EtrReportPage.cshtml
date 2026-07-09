@@ -1,0 +1,154 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core
+@model EtrReportPageModel
+
+@section HeroSectionContent
+{
+    <div class="etr-hero etrs-pattern blue-dark" style="background-image: url(@Model.ImageUrl)">
+        <div class="etr-hero__pat"></div>
+        <div class="etr-hero__cnt">
+            <div class="container theme--dark">
+                @if (!string.IsNullOrEmpty(Model.CurrentPage.Metadata))
+                {
+                    <div class="etr-hero__vol">
+                        @Html.PropertyFor(m => m.CurrentPage.Metadata)
+                    </div>
+                }
+                <div class="etr-hero__row">
+                    <div class="etr-hero__col-l">
+                        <div class="etr-hero__inf">
+                            <div class="etr-inf-item">
+                                <i class="icon icon-time"></i>
+                                <span>@Model.CurrentPage.AutomaticReadTimeEstimate @Html.TranslateFallback("/etrReportPage/minread", "min read")</span>
+                            </div>
+                            <div class="etr-inf-item">
+                                <i class="icon icon-calendar"></i>
+                                <span>@Html.PropertyFor(m => m.CurrentPage.StartPublish, "DateTimeNullableUppercase")</span>
+                            </div>
+                            @if (!ContentReference.IsNullOrEmpty(Model.CurrentPage.PdfLink))
+                            {
+                                <div class="etr-inf-item">
+                                    <i class="icon icon-download-save"></i>
+                                    <span>
+                                        <a href="@Model.CurrentPage.PdfLink.GetFriendlyUrl()" target="_blank">@Html.TranslateFallback("/etrReportPage/downloadPdf", "Download PDF")</a>
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                        @if (Model.CurrentPage.Authors != null && Model.CurrentPage.Authors.Any())
+                        {
+                            <div class="etr-hero__aut">
+                                <h5 class="etr-aut-title">@Html.TranslateFallback("/etrReportPage/authors", "Authors")</h5>
+                                <div class="etr-aut-names">@Html.PropertyFor(m => m.AuthorNames)</div>
+                            </div>
+                        }
+                    </div>
+                    <div class="etr-hero__col-c">
+                        <h1 class="etr-hero__tle">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+                        <div class="etr-hero__stl">@Html.PropertyFor(m => m.CurrentPage.Preamble)</div>
+                    </div>
+                </div>
+                @if (Model.CurrentPage?.CtoImage != null && !string.IsNullOrEmpty(Model.CurrentPage?.CtoHeading)
+                && !string.IsNullOrEmpty(Model.CurrentPage?.CtoText) && !string.IsNullOrEmpty(Model.CurrentPage?.CtoModalText))
+                {
+                    <div class="etr-h-atc">
+                        <a href="#Modal-CTOview" class="etr-h-atc__wrap" data-toggle="modalalt">
+                            <div class="etr-h-atc__prv">
+                                @if (Model.CurrentPage?.CtoImage != null)
+                                {
+                                    @Html.ResponsiveImage(Model.CurrentPage.CtoImage, Global.ResponsiveImageTypes.Fixed88, altText: Model.CurrentPage.CtoImageAltText)
+                                }
+                            </div>
+                            <div class="etr-h-atc__cnt">
+                                <div class="etr-h-atc__tle">@Html.PropertyFor(m => m.CurrentPage.CtoHeading)</div>
+                                <div class="etr-h-atc__atn">
+                                    @Html.PropertyFor(m => m.CurrentPage.CtoText)
+                                    <i class="icon icon-arrow-right"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="modalalt fade" id="Modal-CTOview" tabindex="-1" aria-hidden="true">
+        <div class="modalalt-dialog modalalt-dialog-centered">
+            <div class="modalalt-content">
+                <button type="button" class="modalalt-close" data-dismiss="modalalt" aria-label="Close"><i class="icon icon-cross" aria-hidden="true"></i></button>
+                <div class="modalalt-wrap">
+                    <h4 class="h4">@Html.PropertyFor(m => m.CurrentPage.CtoHeading)</h4>
+                    <div class="modalalt-wrap__txt">@Html.PropertyFor(m => Model.CurrentPage.CtoModalText)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="etrr-page etr-main etr-body">
+    <div class="etr-content">
+        <div class="container">
+            <div class="etr-content-center">
+                @if (Model.CurrentPage.MainBody is {IsEmpty: false })
+                {
+                    @Html.PropertyFor(m => m.CurrentPage.MainBody)
+                }
+            </div>
+            @if (Model.CurrentPage.WideContentArea != null && Model.CurrentPage.WideContentArea.Items.Any())
+            {
+                <div class="etrs-area">
+                    @Html.PropertyFor(x => x.CurrentPage.WideContentArea, new { CssClass = "contentarea row" })
+                </div>
+            }
+            @if (Model.CurrentPage.References != null && Model.CurrentPage.References.Any())
+            {
+                @Html.PropertyFor(m => m.CurrentPage.References, "References")
+            }
+            @if (Model.CurrentPage.Authors != null && Model.CurrentPage.Authors.Any())
+            {
+                <div class="etr-authors">
+                    <h2>@Html.TranslateFallback("/etrReportPage/authors", "Authors")</h2>
+
+                    <div class="list-se-auts">
+                        <div class="row">
+                            @foreach (var item in Model.CurrentPage.Authors)
+                            {
+                                <div class="xs-12 md-6 lg-3">
+                                    <div class="item-se-aut">
+                                        <div class="item-se-aut__wrp">
+                                            <div class="item-se-aut__mda">
+                                                <img src="@Url.ContentUrl(item.Image)" alt="@item.AltText">
+                                            </div>
+                                            <h5 class="item-se-aut__tle">@item.Heading</h5>
+                                            <div class="item-se-aut__des">@item.Text</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const containerBlocks = document.querySelectorAll('.etr-content-center .containerblock__content:not(.calculated)');
+
+        if(containerBlocks.length) {
+            containerBlocks.forEach((containerBlock) => {
+                containerBlock.classList.add('calculated');
+                const block = document.createElement('div');
+                const containerWrapper = containerBlock.closest('.container');
+
+                block.classList.add('row');
+                block.classList.add('container-block-row');
+                containerBlock.insertAdjacentElement('afterend', block);
+                block.appendChild(containerBlock);
+            });
+        }
+    })();
+</script>

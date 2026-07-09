@@ -1,0 +1,553 @@
+﻿.carouselblock {
+    * {
+        min-height: 0;
+        min-width: 0;
+    }
+
+    .carousel-block-container {
+        position: relative;
+
+        *, *:before, *:after {
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+    }
+
+    .center {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .center::after {
+        clear: both;
+        content: '';
+        display: table;
+    }
+
+    .carousel-item {
+        @include viewport(lg) {
+            width: calc(100% - 14.625rem);
+        }
+
+        .item {
+            transform-origin: right;
+            transform: scale(.75);
+
+            @include viewport(lg) {
+                transform: translateY(-1.25rem) scale(.75);
+            }
+        }
+
+        &.swiper-slide-active,
+        &.swiper-slide-duplicate-active {
+            .item {
+                transform: scale(1);
+            }
+
+            & + .carousel-item {
+                .item {
+                    transform-origin: left;
+                }
+            }
+        }
+    }
+}
+
+.row__content-wrap .carouselblock {
+    .carousel-block {
+        .carousel-item {
+            .item {
+                height: 33.5625rem;
+            }
+        }
+    }
+
+    .carousel-block .carousel-item {
+        overflow: visible;
+    }
+}
+
+.carouselblock {
+
+    .carousel-block {
+        margin-bottom: 1.875rem;
+
+        &__pagination {
+            --swiper-pagination-bottom: #{toRem(-33)};
+            --swiper-pagination-bullet-inactive-color: transparent;
+            --swiper-pagination-bullet-inactive-opacity: 1;
+            --swiper-pagination-bullet-horizontal-gap: 0 0 1rem;
+            --swiper-pagination-bullet-size: 0.75rem;
+            --swiper-pagination-color: #{$grey3};
+
+            .swiper-pagination-bullet {
+                border: 0.125rem solid $grey3;
+                cursor: pointer;
+            }
+
+            @include viewport(lg) {
+                --swiper-pagination-bottom: #{toRem(-25)};
+            }
+        }
+
+        &__navigation {
+            --swiper-navigation-size: 3rem;
+            z-index: 9;
+            border-radius: 50%;
+            --swiper-navigation-color: #{$white};
+            --swiper-navigation-bg-color: #{$blue-3};
+            --swiper-navigation-icon-size: 1.25rem;
+            --swiper-navigation-left: 6rem;
+            --swiper-navigation-right: 6rem;
+
+            &:hover {
+                --swiper-navigation-bg-color: #{$blue};
+            }
+
+            @include viewport(md-m) {
+                display: none;
+            }
+        }
+
+        &__wrapper {
+            transition-timing-function: ease;
+        }
+
+        .carousel-item {
+            .item {
+                color: $white;
+                display: flex;
+                flex-direction: row;
+                position: relative;
+                background: $grey1;
+                transition: all 300ms ease;
+                overflow: hidden;
+                height: 36.75rem;
+
+                a {
+                    color: $white;
+
+                    &:hover {
+                        border-bottom: 1px solid $white;
+                    }
+                }
+
+                .carousel-item__heading {
+                    overflow: visible;
+                    margin-bottom: 1rem;
+                }
+
+                .carousel-item__description {
+                    overflow: hidden;
+                    margin-bottom: 2rem;
+                    font-weight: 300;
+
+                    &:hover {
+                        .tooltip {
+                            border-radius: 0.15rem;
+                            padding: 1rem;
+                            display: block;
+                            z-index: 100;
+                            background: $grey2;
+                            color: $white;
+                            left: 0;
+                            margin: 2.5rem;
+                            position: absolute;
+                            top: 25%;
+                            text-decoration: none;
+                        }
+                    }
+                }
+
+                .carousel-item__button {
+                    flex: 0 0 2.375rem;
+                }
+
+                .carousel-item__button__hover {
+                    color: $black1 !important;
+                }
+
+                .open-readmore {
+                    display: inline-block;
+                    height: 0;
+                    position: relative;
+                    top: -2rem;
+                    border: 0;
+
+                    &:hover {
+                        border: 0 !important;
+                    }
+                }
+
+                &.gray-bg {
+                    a:hover {
+                        color: $black1;
+                    }
+                }
+
+                &.blue-bg {
+                    background: $blue-3;
+
+                    a {
+                        color: $white;
+
+                        &:hover {
+                            border-bottom: .0625em solid $white;
+                            color: $black1;
+                        }
+                    }
+                }
+
+                &.yellow-bg {
+                    background: $yellow;
+                    color: $black1;
+
+                    a {
+                        color: $black1;
+
+                        &:hover {
+                            border-bottom: .0625em solid $grey1;
+                        }
+                    }
+
+                    .btn.ghost {
+                        color: $black1;
+                        border-color: $grey1;
+                    }
+                }
+
+                &.purple-bg {
+                    background: $purple;
+                    color: $black1;
+
+                    a {
+                        color: $black1;
+
+                        &:hover {
+                            border-bottom: .0625em solid $grey1;
+                        }
+                    }
+
+                    .btn.ghost {
+                        color: $black1;
+                        border-color: $grey1;
+                    }
+                }
+
+                &.item-none-img {
+                    /*align-items: center;*/
+                    /* display: flex; */
+                    flex-direction: unset;
+
+                    .item-content {
+                        .wrapp-content {
+                            position: relative;
+                            top: inherit;
+                            left: inherit;
+                        }
+                    }
+
+                    &::before {
+                        display: block;
+                        content: "";
+                        padding-top: 50%;
+                    }
+
+                    .item-content {
+                        max-width: 66%;
+                        width: 100%;
+                        top: 0;
+                        left: 0;
+
+                        &:before {
+                            padding: 0;
+                        }
+
+                        p {
+                            /*-webkit-line-clamp: 10;*/
+                        }
+                    }
+                }
+            }
+
+            .content-slide {
+                /*padding: 5.6875rem 2.5rem 5.8125rem;*/
+                padding: 2.5rem;
+                z-index: 9;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+                height: 100%;
+                width: 100%;
+                align-items: baseline;
+                justify-content: center;
+            }
+
+            .item-content {
+                flex: 50%;
+                position: relative;
+                height: 100%;
+
+                &::before {
+                    display: block;
+                    content: "";
+                    padding-top: 100%;
+                }
+
+                .wrapp-content {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0;
+                    left: 0;
+                    z-index: 9;
+                }
+            }
+
+            .wrapp-img {
+                flex: 50%;
+                position: relative;
+
+                &::before {
+                    display: block;
+                    content: "";
+                    padding-top: 100%;
+                }
+            }
+
+            .item-img {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: 50% 50%;
+            }
+        }
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    @media only screen and (min-device-width: 30.0625em) and (max-device-width: 64em) {
+        /* For portrait layouts only */
+        .carousel-block {
+            .carousel-item {
+                .item {
+                    &.item-none-img {
+                        .wrapp-img {
+                            &:before {
+                                padding-top: 0;
+                            }
+                        }
+
+                        .item-content {
+                            max-width: 86%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 90em) {
+        .carousel-block {
+            .carousel-item {
+                .item {
+                    height: 72vh;
+                }
+            }
+        }
+    }
+
+    @media only screen and (min-device-width: 70em) and (max-device-width: 75em) {
+        .carousel-block {
+            .carousel-item {
+                .item {
+                    height: 72vh;
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 75em) {
+        .carousel-block .carousel-item {
+            overflow: visible;
+        }
+
+        .modal__content {
+            max-height: 20rem;
+            overflow-y: auto;
+            padding: 0 1rem;
+        }
+
+        .carousel-block {
+            .carousel-item {
+                .item {
+                    flex-direction: column;
+                    max-height: 100%;
+                    min-height: 100%;
+                    height: 72vh;
+
+                    h3 {
+                        font-size: 1.65rem;
+                        line-height: 1.75rem;
+                    }
+
+                    .item-content {
+                        order: 2;
+
+                        &:before {
+                            display: none;
+                        }
+                    }
+
+                    .wrapp-img {
+                        &::before {
+                            padding-top: 45.25%;
+                        }
+                    }
+
+                    &.item-none-img {
+                        align-items: center;
+                        flex-direction: row-reverse;
+
+                        &:before {
+                            display: none;
+                        }
+
+                        .wrapp-img {
+                            &:before {
+                                padding-top: 0;
+                            }
+                        }
+
+                        .item-content {
+                            max-width: 100%;
+
+                            .wrapp-content {
+                                position: relative;
+                            }
+                        }
+                    }
+                }
+
+                .content-slide {
+                    padding: 1.5rem;
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 48em) {
+        /* default iPad screens */
+        .carousel-block {
+            .carousel-item {
+                .item {
+                    flex-direction: column;
+                    height: 72vh;
+
+                    h3 {
+                        font-size: 1.65rem;
+                        line-height: 1.75rem;
+                        margin-bottom: .5rem;
+                    }
+
+                    p {
+                        margin-bottom: 1.5rem;
+                    }
+
+                    &.item-none-img {
+                        .wrapp-img {
+                            &:before {
+                                padding-top: 0;
+                            }
+                        }
+
+                        .item-content {
+                            max-width: 100%;
+                        }
+                    }
+
+                    .wrapp-img {
+                        flex: 50%;
+                        position: relative;
+                        order: 1;
+
+                        &::before {
+                            display: block;
+                            content: "";
+                            padding-top: 35.25%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media only screen and (min-device-width: 48em) and (max-device-width: 64em) and (orientation:landscape) {
+        .carousel-block .carousel-item .item {
+            height: 105vh;
+        }
+
+        .modal {
+            top: 2.5rem;
+        }
+    }
+
+    @media only screen and (min-device-width: 30em) and (max-device-width: 48em) and (orientation:landscape) {
+        .carousel-block .carousel-item .item {
+            height: 90vh;
+        }
+    }
+
+    @media only screen and (min-device-width: 20em) and (max-device-width: 46em) and (orientation:landscape) {
+        .carousel-block .carousel-item .item {
+            height: 160vh;
+        }
+
+        .modal {
+            top: 2.5rem;
+
+            .modal__window {
+                width: 80%;
+            }
+        }
+    }
+
+    @media only screen and (max-width: 30em) {
+        .carousel-block {
+            .carousel-item {
+                .item {
+                    height: 83vh;
+
+                    .item-content {
+                        &:before {
+                            padding-top: 0;
+                        }
+                    }
+
+                    .wrapp-img {
+                        &::before {
+                            padding-top: 56.25%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 22.5em) {
+        .carousel-block {
+            .carousel-item {
+                .item {
+                    height: 105vh;
+                }
+            }
+        }
+    }
+}

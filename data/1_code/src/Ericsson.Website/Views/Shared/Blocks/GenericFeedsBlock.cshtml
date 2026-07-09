@@ -1,0 +1,36 @@
+﻿@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using EPiServer.Web.Routing
+
+@model GenericFeedsBlock
+
+@{
+    Html.RequireCss("generic-feeds-block").AtFooter();
+    Html.RequireCss("list-feeds-block").AtFooter();
+    var pageId = ServiceLocator.Current.GetInstance<IPageRouteHelper>()?.PageLink?.ID;
+}
+
+<div>
+    @if (!string.IsNullOrEmpty(Model.Heading))
+    {
+        <h4 class="heading" @Html.EditAttributes(t => t.Heading)>@Model.Heading</h4>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Preamble))
+    {
+        <p>@Html.PropertyFor(t => t.Preamble)</p>
+    }
+    <div class="generic-feeds-block" data-page-id="@pageId" data-content-id="@(((IContent) Model).ContentLink.ID)">
+        <div class="preloader" style="position:relative"></div>
+        <div class="content-list"></div>
+        @if (Model.ButtonLink != null && !string.IsNullOrEmpty(Model.ButtonText))
+        {
+            <div class="mt-3">
+                <a href="@Url.ContentUrl(Model.ButtonLink)" class="btn" title="@Model.ButtonText">@Model.ButtonText</a>
+            </div>
+        }
+    </div>
+</div>
+
+@{
+    Html.RequireLocalization("infoText", "/feedBlocks/infoText").AtFooter();
+}

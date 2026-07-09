@@ -1,0 +1,41 @@
+﻿@model  PageViewModel<DashboardPage>
+
+@{
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+<div class="container">
+    <h1 data-cs-mask>Welcome @MenuHelpers.GetUserFirstName(ViewContext.HttpContext.User.Identity)</h1>
+</div>
+
+<!-- Content area 1 -->
+@if (isInEditMode || Model.CurrentPage.ContentArea1 != null && !Model.CurrentPage.ContentArea1.IsEmpty)
+{
+    <div class="container mt-0">
+        @Html.PropertyFor(x => Model.CurrentPage.ContentArea1, new { CssClass = "contentarea row" })
+    </div>
+}
+
+<!-- Content area 2 -->
+@if (isInEditMode || Model.CurrentPage.ContentArea2 != null && !Model.CurrentPage.ContentArea2.IsEmpty)
+{
+    <div class="container mt-0">
+        @Html.PropertyFor(x => Model.CurrentPage.ContentArea2, new { CssClass = "contentarea row" })
+    </div>
+}
+
+<!-- Content area 3 -->
+@if (isInEditMode || Model.CurrentPage.ContentArea3 != null && !Model.CurrentPage.ContentArea3.IsEmpty)
+{
+    <div class="container mt-0">
+        @Html.PropertyFor(x => Model.CurrentPage.ContentArea3, new { CssClass = "contentarea row" })
+    </div>
+}
+
+<!-- Content area 4 -->
+@if (isInEditMode || Model.CurrentPage.ContentArea4 != null && !Model.CurrentPage.ContentArea4.IsEmpty)
+{
+    <div class="container mt-0">
+        @Html.PropertyFor(x => Model.CurrentPage.ContentArea4, new { CssClass = "contentarea row" })
+    </div>
+}

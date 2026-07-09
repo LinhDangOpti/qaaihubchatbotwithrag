@@ -1,0 +1,75 @@
+﻿@model Ericsson.Core.Models.Blocks.SearchBlock
+
+@{
+    Html.RequireCss("marketplace").AtFooter();
+    var marketplaceListingPageUrl = "";
+    if (ViewData["MarketplaceListingPageUrl"] != null)
+    {
+        marketplaceListingPageUrl = ViewData["MarketplaceListingPageUrl"].ToString();
+    }
+}
+
+<div class="row">
+    <div class="xs-12 lg-12">
+
+        <div class="mkpl-list-search-block mkpl-list-search">
+            @if (!string.IsNullOrWhiteSpace(Model.Heading))
+            {
+                @*header*@
+                <div class="mkpl-list__header">
+                    <h2 class="mkpl-list__title h2">
+                        @Html.Raw(Model.Heading)
+                    </h2>
+                </div>
+            }
+            @*filterList*@
+            <div class="filter-mklp-wrap">
+                <div class="filter-mklp-wrap__form">
+                    <div class="filter-mklp-wrap__default">
+                        <div class="row row-md-nw row-lg-nw">
+
+                            <div class="xs-12 md-f11a lg-11a">
+                                <div class="input-group input-group-combined icon icon-search">
+                                    <div class="filter-input-wrap">
+                                        <label for="search-textfield-block" class="sr-only">@Html.Translate("/marketplacegenericlistgage/search")</label>
+                                        <input id="search-textfield-block" class="input-field" placeholder="@Html.Translate("/marketplacegenericlistgage/search")"/>
+                                    </div>
+                                    <button id="search-submitbutton-block"
+                                            type="button" class="btn primary"
+                                            data-search-url="@marketplaceListingPageUrl">
+                                        @Html.Translate("/marketplacegenericlistgage/search")
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="xs-12 md-3 lg-3 col-srch">
+                                <div class="eds-select-wrapper">
+                                    <div class="select-no-input eds-select" data-type="single" id="selectMatchBlock">
+                                        <button
+                                            role="combobox"
+                                            aria-haspopup="listbox"
+                                            aria-expanded="false"
+                                            aria-controls="options-list-selectMatchBlock"
+                                            class="current-options placeholder"
+                                            type="button"
+                                            aria-label="Select match type"
+                                        >
+                                            @Html.Translate("/marketplacegenericlistgage/matchAny")
+                                        </button>
+
+                                        <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectMatchBlock" aria-label="Select match type">
+                                            <div class="item active" id="selectMatchBlock-0" role="option" data-value="any">@Html.Translate("/marketplacegenericlistgage/matchAny")</div>
+                                            <div class="item" id="selectMatchBlock-1" role="option" data-value="all">@Html.Translate("/marketplacegenericlistgage/matchAll")</div>
+                                            <div class="item" id="selectMatchBlock-2" role="option" data-value="exact">@Html.Translate("/marketplacegenericlistgage/match_exact")</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

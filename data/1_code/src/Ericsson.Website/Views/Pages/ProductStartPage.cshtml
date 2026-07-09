@@ -1,0 +1,48 @@
+﻿@model PageViewModel<Ericsson.Core.Models.Pages.ProductStartPage>
+
+@{
+    Html.RequireCss("products").AtHeader();
+}
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+@*Refresh the page each time ProductFamilies changed*@
+@Html.FullRefreshPropertiesMetaData(new[] { "ProductFamilies" })
+
+<div class="container">
+    <div class="row">
+        <div class="xs-12 mt-3">
+            @Html.PropertyFor(m => m.CurrentPage.Teasers)
+        </div>
+    </div>
+</div>
+
+<div class="container product-families">
+    <div class="row">
+        <div class="xs-12 mt-3">
+            <div class="h6 content-title">@Html.Translate("/productcataloglisting/productfamilies")</div>
+            <div class="row" @Html.EditAttributes(m => m.CurrentPage.ProductFamilies)>
+                @{
+                    var productLinks = Model.CurrentPage.ProductFamilies?.FilteredItems.Select(i => i.ContentLink);
+                    @await Component.InvokeAsync("ProductPage", new { productLinks = productLinks });
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="xs-12 mt-3">
+            <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.ContentAreaHeading)</div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    @Html.PropertyFor(m => m.CurrentPage.ContentArea, new { CssClass = "row" })
+</div>
+

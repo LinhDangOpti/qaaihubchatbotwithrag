@@ -1,0 +1,7 @@
+﻿@using System.Globalization
+@using Ericsson.Core
+@model DateTime?
+@if (Model.HasValue)
+{
+    @Model.Value.ToString(Global.DateTimeFormats.DateOnlyFormat, new CultureInfo("en-US")).ToUpper()
+}

@@ -1,0 +1,98 @@
+﻿@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Models.Interfaces
+
+@model IPageViewModel<Ericsson.Core.Models.Pages.Abstractions.PublicContentPage>
+
+@{
+    //Remove margin top if current page is marketing landing page *@
+    var pageClass = "";
+    if (Model.CurrentPage is MarketingLandingPage)
+    {
+        pageClass = "mt-0";
+    }
+
+    var settingPage = Context.RequestServices.GetInstance<ISettingRepository>
+        ().SiteSettings;
+    var isOnDashboardPage = Model.CurrentPage.ContentLink.Equals(settingPage.DashboardPage);
+    var isOnPodcastPage = Model.CurrentPage is PodcastPage;
+
+    <section id="page" class="@pageClass">
+        <main>
+
+            @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+
+            <!--Render breadcrumb if the current page is not start page or marketing landing page or eBiz dashboard page-->
+            @if (!Model.CurrentPage.ContentLink.CompareToIgnoreWorkID(ContentReference.StartPage) && !(Model.CurrentPage is MarketingLandingPage)
+                 && !isOnDashboardPage && !isOnPodcastPage)
+            {
+                //Enable section menu on Section Start Page
+                if (Model.CurrentPage is SectionStartPage sectionStartPage && sectionStartPage.UseAnchorLink && sectionStartPage.HasSectionMenu)
+                {
+                    await Html.RenderPartialAsync("PagePartials/SectionMenu", Model.CurrentPage);
+                }
+                <div class="container my-0">
+                    <div class="row">
+                        <div class="xs-12">
+                            @await Html.PartialAsync("PagePartials/Breadcrumbs", Model.Layout.BreadcrumbLinks)
+                        </div><!-- .xs-12 -->
+                    </div>
+                </div><!-- .container -->
+            }
+
+            @if (isOnPodcastPage)
+            {
+                await Html.RenderPartialAsync("PagePartials/PodcastHeader", new PageViewModel<PodcastPage>((PodcastPage)Model.CurrentPage));
+                <div class="container my-0">
+                    <div class="row">
+                        <div class="xs-12">
+                            @await Html.PartialAsync("PagePartials/Breadcrumbs", Model.Layout.BreadcrumbLinks)
+                        </div><!-- .xs-12 -->
+                    </div>
+                </div><!-- .container -->
+            }
+
+            <!--Render left menu if it is enabled-->
+            @if (Model.CurrentPage.ShowLeftMenu && Model.Layout.LeftNavigation != null && Model.Layout.LeftNavigation.AllItems.Any())
+            {
+                <div class="container mt-0">
+                    <div class="row">
+                        <div class="xs-12 sm-3 lg-3 my-0 my-sm-3 ">
+                            @await Html.PartialAsync("PagePartials/LeftNavigation", Model.Layout.LeftNavigation)
+                        </div>
+                        <div class="xs-12 sm-9 lg-9">
+                            <div id="primarycontent" class="main-page">
+                                <!--Main BodyContent:Start-->
+                                @await Html.PartialAsync("Components/PageSelector", Model)
+                                <!--Main BodyContent:End-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            else
+            {
+                <div id="primarycontent" class="main-page">
+                    <!--Main BodyContent:Start-->
+                    @await Html.PartialAsync("Components/PageSelector", Model)
+                    <!--Main BodyContent:End-->
+                </div>
+            }
+
+            @if (isOnDashboardPage)
+            {
+                <div class="container my-0">
+                    <div class="row">
+                        <div class="xs-12">
+                            @await Html.PartialAsync("PagePartials/Breadcrumbs", Model.Layout.BreadcrumbLinks)
+                        </div><!-- .xs-12 -->
+                    </div>
+                </div><!-- .container -->
+            }
+        </main>
+
+        @await Html.PartialAsync("PagePartials/MiniFooter", Model.Layout.FooterSection)
+
+    </section>
+}

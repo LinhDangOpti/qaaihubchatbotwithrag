@@ -1,0 +1,38 @@
+﻿@using Ericsson.Core
+@model Ericsson.Core.Models.Blocks.HubHeroSmallBlock
+@{
+    Html.RequireCss("hero").AtHeader();
+}
+<div class="mwc-hero small">
+    @if (Model.BackgroundImage.IsNotNullOrEmpty())
+    {
+        <div class="mwc-hero__bgi mwc-hero__layer">
+            @{
+                var imageData = Model.BackgroundImage.GetResponsiveImageData(Global.ResponsiveImageTypes.BigHero, altText: Model.AltText);
+            }
+            @foreach (var viewport in imageData.ImageType.Viewports)
+            {
+                <link rel="preload" as="image" media="@viewport.Media"
+                      href="@ResponsiveImageHelpers.FormatImageUrl(imageData, (int) viewport.Width, (int) viewport.Width, imageData.ImageType.FixedHeight, false)">
+            }
+            @{
+                await Html.RenderPartialAsync("PagePartials/_ResponsiveHeroImage", imageData);
+            }
+        </div>
+        <div class="mwc-hero__anm mwc-hero__layer"></div>
+    }
+    <div class="mwc-hero__cnt">
+        <div class="container @(Model.BackgroundImage.IsNotNullOrEmpty() ? "theme--dark" : "")">
+            <div class="mwc-hero__txt">
+                <h4 class="mwc-hero__stl">@Model.EventName</h4>
+                @Html.PropertyFor(s => s.HeroHeading)
+                @if (Model.Description.IsNotNullOrWhiteSpace())
+                {
+                    <div class="mwc-hero__exc h4">
+                        @Model.Description
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

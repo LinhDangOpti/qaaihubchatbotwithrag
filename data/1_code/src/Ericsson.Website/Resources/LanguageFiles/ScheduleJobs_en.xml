@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+  <language name="English" id="en">
+    <admin>
+      <databasejob>
+        <cisionimport>
+          <displayName>Cision import - customize</displayName>
+          <name>Cision import - customized</name>
+          <description>Imports 'Press Releases' from Cision. This schedule job imports press release items which had been published during last 7 days.</description>
+        </cisionimport>
+        <imagedimensionupdater>
+          <displayName>Image dimension updater</displayName>
+          <name>Image dimension updater</name>
+          <description>Update existing image dimension if the dimension properties haven't been populated.</description>
+        </imagedimensionupdater>
+      </databasejob>
+    </admin>
+  </language>
+</languages>

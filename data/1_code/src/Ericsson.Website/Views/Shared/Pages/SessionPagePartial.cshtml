@@ -1,0 +1,44 @@
+﻿@model Ericsson.Core.Models.ViewModels.PageCards.SessionPageCardItemModel
+<div class="sessions-speaker-item">
+    @if (!string.IsNullOrWhiteSpace(Model.DateString))
+    {
+        <p class="sessions-speaker-item__date fw-700 @(Model.EventLocation.IsNotNullOrWhiteSpace() ? "mb-0" : "")">@Model.DateString</p>
+    }
+
+   @if (Model.EventLocation.IsNotNullOrWhiteSpace())
+    {
+        <p>
+            <strong>@Model.LocationHeading:</strong> @Model.EventLocation
+        </p>
+    }
+
+    <h3 class="sessions-speaker-item__title mb-3">@Model.Title</h3>
+
+    @if (Model.Tags.Count > 0)
+    {
+        <div class="sessions-speaker-item__tags pills mb-2">
+            @foreach (var tag in Model.Tags)
+            {
+                <span class="pill" data-tag-id="@tag.ContentId">@tag.Name</span>
+            }
+        </div>
+    }
+
+    @if (Model.Speakers?.Any() == true)
+    {
+        <p class="@(Model.EventHostedBy.IsNotNullOrWhiteSpace() ? "mb-0" : "")">
+            <strong>@Model.AuthorLabel: </strong>@string.Join(", ", Model.Speakers.Select(s => s.Name))
+        </p>
+    }
+
+    @if (Model.EventHostedBy.IsNotNullOrWhiteSpace())
+    {
+        <p>
+            <strong>@Model.EventHostedByHeading:</strong> @Model.EventHostedBy
+        </p>
+    }
+    
+    <p>@Model.Description</p>
+
+    <a href="@Model.LinkItem.LinkUrl" class="sessions-speaker-item__link">@Model.LinkItem.LinkText</a>
+</div>

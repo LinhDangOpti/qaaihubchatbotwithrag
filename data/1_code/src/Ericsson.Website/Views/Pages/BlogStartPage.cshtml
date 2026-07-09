@@ -1,0 +1,261 @@
+@using System.Text.Json
+@using Ericsson.Website.WebApi.Models
+@using Ericsson.Website.WebApi.Models.Entities
+@using EPiServer.Framework.Localization
+@using EPiServer.Core
+@using JsonSerializer = System.Text.Json.JsonSerializer
+
+@model BlogStartPageModel
+
+@{
+    Html.RequireCss("blogs").AtHeader();
+    Html.RequireCss("blog-list-page").AtHeader();
+    Html.RequireCss("features-content").AtHeader();
+}
+
+@{
+    ListWithPagingModel<PublicContentModel> listWithPaging = null;
+    if (Model.InitialList != null)
+    {
+        listWithPaging = Model.InitialList as ListWithPagingModel<PublicContentModel>;
+    }
+}
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+<div class="container @(Model.Layout.HeroSection.IsEmpty()?"":"mt-0") blog-list-page filtered-contents-page">
+    @Html.PropertyFor(m => m.CurrentPage.FeaturedBlogs, new { featuredcontent = true, rowcssclass = "featured-contents" })
+
+    <div class="row">
+        <div class="xs-12 mt-3 mb-0" id="scrollAnchor">
+            <div class="h6 content-title">@Html.Translate("/blogstartpage/filtering")</div>
+        </div>
+    </div>
+
+    <div class="row search-row">
+        <div class="xs-12 lg-9 mt-0">
+            <div class="bsp-seach-wrap input-group input-group-combined icon icon-search">
+                <label class="sr-only" for="txtSearch">Search</label>
+                <input id="hidQuery" type="hidden" />
+                <input id="txtSearch" name="Query" type="text" class="input-field" placeholder="@Html.Translate("/blogstartpage/searchplaceholdertext")" />
+                <button name="Search" type="button" class="btn primary" id="btnSearch">
+                    @Html.Translate("/blogstartpage/search")
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row filter-form">
+        <div class="xs-12 md-4 lg-3" id="categoryList" name="categoryList">
+            <div class="eds-select-wrapper">
+                <div class="select-input eds-select" data-type="input-multi" id="selectCategory">
+                    <label id="label-selectCategory" for="input-selectCategory" class="sr-only">Category</label>
+
+                    <div class="clickable current-options">
+                        <input
+                            aria-autocomplete="list"
+                            role="combobox"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="options-list-selectCategory"
+                            type="text"
+                            placeholder="Category"
+                            id="input-selectCategory"
+                            aria-labelledby="label-selectCategory"
+                        />
+                    </div>
+
+                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectCategory" aria-labelledby="label-selectCategory">
+                        @{
+                            var categoryIndex = 0;
+                        }
+                        @foreach (var item in Model.Categories)
+                        {
+                            <div class="item" id="@("selectCategory-" + categoryIndex)" role="option" data-value="@item.Value">@item.Text</div>
+
+                            categoryIndex++;
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="xs-12 md-4 lg-3" id="authorList" name="authorList">
+            <div class="eds-select-wrapper">
+                <div class="select-input eds-select" data-type="input-multi" id="selectAuthor">
+                    <label id="label-selectAuthor" for="input-selectAuthor" class="sr-only">Contributors</label>
+
+                    <div class="clickable current-options">
+                        <input
+                            aria-autocomplete="list"
+                            role="combobox"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="options-list-selectAuthor"
+                            type="text"
+                            placeholder="Contributors"
+                            id="input-selectAuthor"
+                            aria-labelledby="label-selectAuthor"
+                        />
+                    </div>
+
+                    <script>
+                        window.contributors = @Html.Raw(JsonSerializer.Serialize(Model.AllContributors, new JsonSerializerOptions
+                                              {
+                                                  PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                                                  WriteIndented = false
+                                              }))
+                    </script>
+                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectAuthor" aria-labelledby="label-selectAuthor">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="xs-12 md-4 lg-3" id="LocationList">
+            <div class="eds-select-wrapper">
+                <div class="select-input eds-select" data-type="input-multi" id="selectLocation">
+                    <label id="label-selectLocation" for="input-selectLocation" class="sr-only">Location</label>
+
+                    <div class="clickable current-options">
+                        <input
+                            aria-autocomplete="list"
+                            role="combobox"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="options-list-selectLocation"
+                            type="text"
+                            placeholder="Location"
+                            id="input-selectLocation"
+                            aria-labelledby="label-selectLocation"
+                        />
+                    </div>
+
+                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectLocation" aria-labelledby="label-selectLocation">
+                        @{
+                            var locationIndex = 0;
+                        }
+                        @foreach (var item in Model.Locations)
+                        {
+                            <div class="item" id="@("selectLocation-" + locationIndex)" role="option" data-value="@item.Value">@item.Text</div>
+
+                            locationIndex++;
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="show-tablet md-12 lg-3 action-filter align-right-md">
+            <button class="btn secondary" id="clearFilters" name="clearFilters">@Html.Translate("/blogstartpage/clearallfilters")</button>
+            <button class="btn primary" id="applyFilters" name="applyFilters">Apply</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="xs-12 filter-list my-0">
+            <span class="filter-pills pills" id="categoryPills" name="categoryPills" data-label="Category pills holder">
+            </span><span class="filter-pills pills" id="contributorPills" name="contributorPills" data-label="Contributor pills holder">
+            </span><span class="filter-pills pills" id="locationPills" name="locationPills" data-label="Location pills holder">
+            </span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="xs-12 show-mobile align-right-md mt-0">
+            <button class="btn secondary" id="clearFiltersMobile" name="clearFiltersMobile">@Html.Translate("/blogstartpage/clearallfilters")</button><button class="btn primary" id="applyFiltersMobile" name="applyFilters">Apply</button>
+        </div>
+    </div>
+
+    <div class="row filtered-blogs" data-blogstartid="@Model.CurrentPage.ContentLink.ID" data-scrollanchor="#scrollAnchor"
+         data-emptyresultmessage="@LocalizationService.Current.GetString("/blogstartpage/emptyresult")"
+         data-availablelanguagemessage="@Html.Translate("/latestnewspage/messages/availablelanguage")"
+         data-global-market-id="@Model.GlobalMarketId" data-blogposttagid="@Model.BlogPostTagId"
+         data-page-name="@Model.CurrentPage.Name" tabindex="0">
+        <div class="xs-12">
+            <div class="content-title news-title">
+                @if (listWithPaging != null)
+                {
+                    await Html.RenderPartialAsync("PagePartials/_PaginationCounter", new Tuple<int, int, int>(listWithPaging.PageNum, listWithPaging.PageSize, listWithPaging.Total));
+                }
+
+                <div class="subscribe-filtered">
+                    <a href="#" id="blog-posts-feed" title="RSS feed" rel="nofollow">@Html.Translate("/blogstartpage/subscribetofilteredresults")</a>
+                </div>
+            </div>
+        </div>
+        <div class="xs-12">
+            <div class="content-list cards">
+                <!--Render the initial listing data on the page so that search engine can index the site-->
+                @if (listWithPaging != null)
+                {
+                    if (listWithPaging.Data.Any())
+                    {
+                        for (var i = 0; i < listWithPaging.Data.Count(); i++)
+                        {
+                            var item = listWithPaging.Data.ElementAt(i);
+                            <div class="card">
+                                <div class="card-image">
+                                    <a href="@item.Url">@Html.Raw(item.ListImageMarkup)</a>
+                                </div>
+                                <p class="card-description date-author">
+                                    <span class="date">@item.PublishedDateString</span>
+                                    @if (item.ListContributor != null && item.ListContributor.Any())
+                                    {
+                                        <text> | </text>
+                                        <span>
+                                            @await Html.PartialAsync("PagePartials/_CommaSeparatedTagList", item.ListContributor)
+                                        </span>
+                                    }
+                                    <span class="tag">|</span>
+                                    <span class="meta-time"><i class="icon icon-time" title="Reading time"></i> @item.AutomaticReadTimeEstimate min.</span>
+
+                                </p>
+                                <h4 class="card-title">
+                                    <a href="@item.Url">@item.Headline</a>
+                                </h4>
+                                <div class="card-subtitle text-muted card-lists">
+                                    @if (item.AvailableInOtherLanguages)
+                                    {
+                                        <div class="languages-available">
+                                            <div class="other-languages other-languages--inline">
+                                                <ul class="other-languages__list">
+                                                    <li>
+                                                        <span class="other-languages__label">@Html.Translate("/latestnewspage/messages/availablelanguage"):</span>
+                                                    </li>
+
+                                                    @for (int j = 0; j < item.OtherLanguages.Count; j++)
+                                                    {
+                                                        <li>
+                                                            <a href="@item.OtherLanguages[j].Item2">@item.OtherLanguages[j].Item1</a>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        @Html.Raw(Html.Translate("/blogstartpage/emptyresult"))
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row pagination-filter-blogs">
+        <div class="xs-12 mx-0">
+            <nav aria-label="Blog navigation holder" class="paginator">
+                @if (listWithPaging != null)
+                {
+                    await Html.RenderPartialAsync("PagePartials/_ListingPaginator", new Tuple<int, int, string>(listWithPaging.PageNum,
+                        (int)Math.Ceiling((decimal)listWithPaging.Total / listWithPaging.PageSize), "page"));
+                }
+            </nav>
+        </div>
+    </div>
+</div>

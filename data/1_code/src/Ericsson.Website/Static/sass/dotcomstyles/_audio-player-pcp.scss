@@ -1,0 +1,184 @@
+@include ericsson-font-face;
+
+.audio-player-pcp {
+  .playkit-ap-audio-seekbar .playkit-ap-current-time,
+  .playkit-ap-audio-seekbar .playkit-ap-duration {
+    font-size: 14px !important;
+  }
+
+  .playkit-ap-playback-controls-wrapper .playkit-ap-playback-controls {
+    padding-top: 4px !important;
+  }
+
+  .playkit-ap-mini-audio-player-view.playkit-ap-medium
+    .playkit-ap-right-controls
+    .playkit-ap-top-controls {
+    padding: 8px 8px !important;
+  }
+
+  .playkit-ap-mini-audio-player-view.playkit-ap-small .playkit-ap-top-controls {
+    padding: 8px 8px !important;
+  }
+
+  .playkit-player {
+    font-family: "Ericsson Hilda", Helvetica, Arial, sans-serif !important;
+  }
+
+  .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls
+    .playkit-ap-buttonContainer {
+    align-items: normal !important;
+  }
+
+  .kaltura-player-container {
+    border-radius: 0px !important;
+    overflow: visible;
+  }
+
+  .playkit-ap-left-controls {
+    display: none !important;
+  }
+
+  .playkit-ap-audio-player-details {
+    display: none !important;
+  }
+
+  .playkit-ap-right-controls {
+    width: calc(100% - 4px) !important;
+  }
+
+  .playkit-ap-background-image {
+    display: none !important;
+  }
+
+  .playkit-mini-audio-player-overlay .playkit-ap-plugins-menu-overlay {
+    font-size: 16px !important;
+  }
+
+  .playkit-header {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+  }
+
+  .playkit-ap-menu-item {
+    padding: 2px !important;
+  }
+
+  .playkit-share-icons {
+    margin: calc(8px - 3%) 0 !important;
+  }
+
+  .transcript__root___SEZlz * {
+    font-family: "Ericsson Hilda", Helvetica, Arial, sans-serif !important;
+  }
+
+  .playkit-ap-mini-audio-player-view.playkit-ap-medium {
+    padding: 32px 8px !important;
+  }
+
+  .playkit-ap-top-controls {
+    display: none !important;
+  }
+
+  .playkit-link-options-container {
+    display: none !important;
+  }
+
+  div [id^="kaltura_player_"] {
+    max-width: 100% !important;
+  }
+
+  .playkit-player {
+    @include ericsson-font-face;
+    overflow: visible;
+
+    * {
+      @include ericsson-font-face;
+    }
+  }
+
+  .playkit-bottom-bar {
+    color: #e8e8e8 !important;
+    display: block !important;
+  }
+
+  .playkit-player .playkit-time-display {
+    line-height: 32px !important;
+  }
+
+  .playkit-player.playkit-touch.playkit-iOS select option,
+  .playkit-player.playkit-size-sm.playkit-iOS select option,
+  .playkit-player.playkit-size-xs.playkit-iOS select option,
+  .playkit-player.playkit-touch.playkit-Android select option,
+  .playkit-player.playkit-size-sm.playkit-Android select option,
+  .playkit-player.playkit-size-xs.playkit-Android select option {
+    color: #000;
+    background-color: #fff;
+  }
+
+  .playkit-player .playkit-player-gui {
+    --playkit-paper-color: transparent;
+  }
+
+  .playkit-ap-mini-audio-player-view.playkit-ap-small,
+  .playkit-ap-mini-audio-player-view.playkit-ap-large,
+  .playkit-ap-mini-audio-player-view.playkit-ap-medium {
+    @include height-audio-player-pcp;
+    padding-left: 0;
+  }
+
+  .playkit-ap-animated {
+    display: none;
+  }
+
+  .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls
+    .playkit-ap-speed-menu-wrapper
+    .playkit-smart-container-item
+    .playkit-dropdown
+    .playkit-dropdown-button
+    .playkit-dropdown-menu {
+    background-color: $grey1;
+  }
+
+  .playkit-ap-playback-controls-wrapper .playkit-ap-playback-controls .playkit-volume-control-bar {
+    bottom: 8px;
+  }
+
+  .playkit-player .playkit-player-gui {
+    overflow: visible;
+  }
+
+  .playkit-ap-playback-controls-wrapper .playkit-ap-playback-controls .playkit-ap-speed-menu-wrapper .playkit-smart-container-item .playkit-dropdown .playkit-dropdown-button .playkit-dropdown-menu {
+    top: initial;
+    bottom: calc(100% + 16px);
+  }
+
+  .playkit-control-button-container.playkit-volume-control {
+    --pointer-event: none;
+
+    &.playkit-hover {
+      --pointer-event: auto;
+    }
+
+    .playkit-control-button {
+      position: relative;
+      z-index: 10;
+
+      &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 112px;
+        height: 20px;
+        right: 0;
+        bottom: 100%;
+        pointer-events: var(--pointer-event);
+      }
+    }
+  }
+
+  .playkit-overlay .playkit-overlay-contents {
+    background-color: $grey1 !important;
+  }
+}

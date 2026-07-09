@@ -1,0 +1,169 @@
+﻿@using EPiServer.Framework.Localization
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/reports/videowithkalturaid/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/reports/videowithkalturaid/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/reports/videowithkalturaid/description");
+}
+
+<div class="container-fluid epi-padding">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">Find video with Kaltura Id</div>
+                <div class="card-body">
+                    <p>Please enter a valid Kaltura id on each row. The process takes few minutes to complete, please wait.</p>
+                    <p>(Max 1000 items)</p>
+                    <textarea rows="10" style="width: 100%" id="txtKalturaIds"></textarea>
+                    <button id="btnSearch" type="button" class="btn btn-primary mt-2" onclick="searchVideoByKalturaIds()">Search</button>
+                    
+                    <div class="row mt-4">
+                        <div class="col-8">
+                            <div class="card">
+                                <div class="card-header">Found list</div>
+                                <div class="card-body">
+                                    <table class="table" id="foundIdsList">
+                                        <thead class="table-light">
+                                        <tr>
+                                            <th>Content ID</th>
+                                            <th>Content Type</th>
+                                            <th>Kaltura ID</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="card">
+                                <div class="card-header">Not found list</div>
+                                <div class="card-body">
+                                    <textarea rows="10" style="width: 100%" id="txtNotFoundKalturaIds"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>    
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">Kaltura Id List</div>
+                <div class="card-body">
+                    <a id="btnExport" type="button" class="btn btn-primary mb-3" href="@Url.Action("Export", "VideoWithKalturaIdReport")" target="_blank">Export</a>
+                    <table class="table" id="kalturaIdTable" width="100%">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Content ID</th>
+                            <th>Content Type</th>
+                            <th>Kaltura ID</th>
+                        </tr>
+                        </thead>
+                        <tfoot>
+                        <tr>
+                            <th>Content ID</th>
+                            <th>Content Type</th>
+                            <th>Kaltura ID</th>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script language="javascript" type="text/javascript">
+    $(document).ready(function () {
+        let table = new DataTable("#kalturaIdTable", {
+            processing: true,
+            serverSide: true,
+            ordering: false,
+            searching: false,
+            ajax: {
+                url: "/VideoWithKalturaIdReport/LoadData", 
+                type: "POST",
+                dataType: "JSON"
+            },
+            columns: [
+                {
+                    data: "contentId",
+                    render: function (data, type, row, meta){
+                        return `<a href='${row.contentEditLink}' target='_blank'>${data}</a>`;
+                    }
+                },
+                {
+                    data: "contentTypeName"
+                },
+                {
+                    data: "kalturaId"
+                }
+            ]
+        });
+    });
+    
+    function searchVideoByKalturaIds(){
+        var lines = $('#txtKalturaIds').val().split(/\n/);
+
+        if (lines.length > 0) {
+
+            $("#btnSearch").addClass("disabled");
+            $("#txtKalturaIds").prop("disabled", true);
+
+            $.ajax({
+                url: '@Url.Action("Search", "VideoWithKalturaIdReport")',
+                type: "POST",
+                dataType: "JSON",
+                data: { ids: lines },
+                success: function (response) {
+
+                    $("#btnSearch").removeClass("disabled");
+                    $("#txtKalturaIds").prop("disabled", false);
+
+                    if (response !== undefined) {
+                        generateResult(response);
+                    }
+                }
+            });
+        } else {
+            
+        }
+    }
+    
+    function generateResult(data){
+
+        $("#foundIdsList").DataTable().destroy();
+    
+        $("#foundIdsList tbody").empty();
+
+        $('#txtNotFoundKalturaIds').val('');
+
+        if (data && data.existingList && data.existingList.length > 0){
+            $.each(data.existingList,
+                function (index, value) {
+                
+                    let markup = "<tr>";
+                    markup += `<td><a href="${value.contentEditLink}" target="_blank">${value.contentId}</a></td>`;
+                    markup += "<td>" + value.contentTypeName + "</td>";
+                    markup += "<td>" + value.kalturaId + "</td>";
+                    markup += "</tr>";
+
+                    $("#foundIdsList tbody").append(markup);
+                });
+
+            new DataTable('#foundIdsList', {
+                searching: false
+            })
+        }
+        
+        if (data && data.notExistingList && data.notExistingList.length > 0){
+            $('#txtNotFoundKalturaIds').val(data.notExistingList.join("\n"));
+        }
+    }
+</script>

@@ -1,0 +1,16 @@
+﻿@using EPiServer.ServiceLocation
+@using EPiServer.Web.Mvc.Html
+@using Ericsson.Core.Helpers
+@using Ericsson.Core.Models.ViewModels.Layouts
+@using Ericsson.Core.Services.Interfaces.Configuration
+
+@model FooterModel
+
+<footer class="mini-footer">
+    <div class="container theme--dark">
+        @{ 
+            var bottomText = Model.BottomText.ToPreferedLanguageLinks(ServiceLocator.Current.GetInstance<ISettingRepository>().SiteSettings?.ContentLink, nameof(Model.BottomText));
+        }
+        @Html.PropertyFor(t => bottomText)
+    </div>
+</footer>

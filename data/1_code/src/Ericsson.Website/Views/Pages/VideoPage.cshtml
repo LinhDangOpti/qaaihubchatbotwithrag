@@ -1,0 +1,121 @@
+@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.WebApi.Models.Kaltura
+
+@model PageViewModel<VideoPage>
+
+@{
+    var videoEntry = string.IsNullOrWhiteSpace(Model.CurrentPage.QBankKalturaId) ?
+    string.IsNullOrWhiteSpace(Model.CurrentPage.VideoId) ? Model.CurrentPage.YoutubeUrl : Model.CurrentPage.VideoId : Model.CurrentPage.QBankKalturaId;
+    var videoData = ViewModelHelpers.GetVideoDataModel(videoEntry);
+    if (videoData != null)
+    {
+        Html.RequireCss("video").AtHeader();
+    }
+
+    // Check if video is Kaltura video before loading Kaltura Marketo tracking script
+    if (videoData != null && videoData.IsKalturaProvider)
+    {
+        Html.RequireExternalJs("mktoPlayerIntegration",
+            "https://cdnapisec.kaltura.com/html5/html5lib/kwidget-ps/ps/kaltura/marketo/mktoPlayerIntegration.js", "marketing").AtFooter();
+    }
+
+    var showTags = !string.IsNullOrEmpty(Model.Layout.ContentTypeTag) || Model.Layout.HashTags != null && Model.Layout.HashTags.Any();
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+<div class="container mt-3 mb-0">
+    <div class="row">
+        <div class="xs-12 sm-10 lg-1-8">
+            @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                <h1 itemprop="name headline" class="standard-heading">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+            }
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+        </div>
+        <div class="xs-12 sm-10 lg-1-8 my-0">
+            @if (!string.IsNullOrEmpty(Model.CurrentPage.Preamble))
+            {
+                <div class="preamble">
+                    @Html.PropertyFor(m => m.CurrentPage.Preamble)
+                </div>
+            }
+            @if (showTags)
+            {
+                <div class="page-meta">
+                    @if (!string.IsNullOrWhiteSpace(Model.Layout.ContentTypeTag))
+                    {
+                        <div class="page-meta__ctype">
+                            <span>@Model.Layout.ContentTypeTag</span>
+                        </div>
+                    }
+                    @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                    {
+                        <div class="page-meta__tag pills">
+                            @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                            {
+                                await Html.RenderPartialAsync("PagePartials/HashTags");
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div><!-- .xs-9 -->
+    </div><!-- .row -->
+</div><!-- .container -->
+
+<div class="container article mt-0">
+    @if (videoData != null)
+    {
+        <div class="row">
+            <div class="xs-12 sm-12 lg-1-7">
+                <div class="videoplayer video-player js-videoplayer" tabindex="-1" data-videodisplaymode="inarticle" data-videodata='@Json.Serialize(videoData)'
+                     data-videoservice="@videoData.VideoProvider" data-additionalscript="@videoData.AdditionalScriptUrl" data-entry-id="@videoData.EntryId"
+                     itemscope itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+                    <a href="javascript:void(0);" class="videoplayer-launchplayer js-launchvideoplayer" title="Play clip">
+                        <i class="icon icon-video-play"></i>
+                        <picture class="vid-thumbnail @(ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage) ? "vid-thumbnail-notfound" : string.Empty)">
+                            @{
+                                ResponsiveImageData mainImageResponsiveData = Model.CurrentPage.MainImage.GetResponsiveImageData(Global.ResponsiveImageTypes.Wide100, title: Model.CurrentPage.Caption, altText: Model.CurrentPage.AltText);
+                                if (mainImageResponsiveData != null)
+                                {
+                                    mainImageResponsiveData.DesktopViewportModifier = 0.5;
+                                }
+                            }
+                            @Html.Raw(mainImageResponsiveData.GetHtmlMarkup(false, isLazy: false))
+                        </picture>
+                    </a>
+                    @{
+                        string videoEntryFromQuery = Context.Request.GetVideoEntryFromQueryParameters();
+                        if (videoData.EntryId.Equals(videoEntryFromQuery, StringComparison.OrdinalIgnoreCase))
+                        {
+                            Context.Items[Global.VideoDialogConstants.ViewData_ThumbnailUrl] = Model.CurrentPage.MainImage != null ? Url.ContentUrl(Model.CurrentPage.MainImage)?.ToAbsoluteUrl(Context.Request) : null;
+                        }
+
+                        var videoSchema = MediaHelpers.CreateVideoSchema(videoData, Model.CurrentPage.KalturaMediaInformation, Model.CurrentPage, Model.CurrentPage.VideoId);
+                        if (videoSchema != null)
+                        {
+                            @(await Html.PartialAsync("LayoutElements/_VideoMicrodata", videoSchema))
+                        }
+                    }
+                </div>
+                <p class="videoblock-caption">@Html.PropertyFor(m => m.CurrentPage.Caption)</p>
+            </div>
+        </div>
+    }
+
+    <div class="row meta-holder">
+        @if (isInEditMode || (Model.CurrentPage.MainBody != null && !Model.CurrentPage.MainBody.IsEmpty))
+        {
+            <div class="xs-12 lg-1-7">
+                @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+            </div>
+        }
+    </div>
+
+</div>

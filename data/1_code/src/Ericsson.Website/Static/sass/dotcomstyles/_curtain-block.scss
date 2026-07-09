@@ -1,0 +1,180 @@
+.container-full{
+    .curtainblock{
+        padding: 0 1.5rem;
+        @include viewport(md){
+            padding: 0 2rem;
+        }
+    }
+}
+.start-page #page .container-full .block {
+    margin: 0 0 2rem !important;
+}
+.curtain-row{
+    overflow: hidden;
+    display: flex !important;
+    align-items: flex-start;
+    margin: 0 -.75rem;
+    @include viewport(md){
+        margin: 0 -1rem;
+    }
+}
+.curtain-item{
+    --image-width: 100%;
+    --image-height: 100%;
+    --timing: .5s;
+    --timing-function: cubic-bezier(0.7, 0.0, 0.3, 1.0);
+
+    flex: 0 0 16.66%;
+    min-width: 16.66%;
+    transition: flex-basis var(--timing) var(--timing-function);;
+    padding: .5rem;
+    color: var(--e-text-color);
+    @include viewport(md){
+        padding: 1rem;
+    }
+
+    &:focus-visible{
+        outline: none;
+        .curtain-item{
+            //
+            &__mda{
+                outline-offset: 2px;
+                outline: -webkit-focus-ring-color auto 1px;
+            }
+        }
+    }
+
+    @include viewport(lg){
+        &:hover{
+            .curtain-item{
+                //
+                &__mda{
+                    opacity: .75;
+                }
+                &__prv{
+                    opacity: .75;
+                }
+            }
+        }
+    }
+    &.active{
+        flex-basis: 66.66%;
+        .curtain-item{
+            //
+            &__wrp{
+                cursor: default;
+            }
+            &__mda{
+                opacity: 1;
+            }
+            &__prv{
+                opacity: 0;
+                z-index: 10;
+            }
+            &__fnl{
+                opacity: 1;
+                z-index: 20;
+            }
+        }
+        @include viewport(lg){
+            &:hover{
+                .curtain-item{
+                    //
+                    &__mda{
+                        opacity: 1;
+                    }
+                    &__prv{
+                        opacity: 0;
+                    }
+                }
+            }
+        }
+    }
+    &__wrp{
+        cursor: pointer;
+    }
+    &__mda{
+        position: relative;
+        overflow: hidden;
+        margin: 0 0 1rem;
+        opacity: .5;
+        transition: opacity var(--timing) var(--timing-function);
+        img{
+            position: absolute;
+            z-index: 1;
+            display: block;
+            inset: 50% auto auto 50%;
+            transform: translate(-50%, -50%);
+            width: var(--image-width) !important;
+            height: var(--image-height) !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: cover;
+        }
+        // &::after{
+        //     content: "";
+        //     display: block;
+        //     position: absolute;
+        //     inset: 0;
+        //     z-index: 10;
+        //     background-color: rgba(#fff, .5);
+        //     transition: background-color var(--timing) var(--timing-function);
+        // }
+    }
+    &__cnt{
+        position: relative;
+    }
+    &__prv{
+        display: block;
+        position: absolute;
+        inset: 0 0 auto 0;
+        opacity: .5;
+        transition: opacity var(--timing) var(--timing-function);
+        z-index: 20;
+        @include viewport(md-m){
+            opacity: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+    }
+    &__fnl{
+        display: block;
+        opacity: 0;
+        transition: opacity var(--timing) var(--timing-function);
+        z-index: 10;
+        @include viewport(md){
+            font-size: 1.125rem;
+        }
+
+    }
+    &__hdg{
+        margin: 0 0 .5rem;
+        @include viewport(sm){
+            margin: 0 0 1rem;
+        }
+    }
+    &__txt{
+        p{
+            margin-bottom: .5rem;
+            white-space-collapse: preserve-breaks;
+            @include viewport(sm){
+                margin-bottom: 1rem;
+            }
+            &:last-child{
+                margin-bottom: 0;
+            }
+        }
+    }
+    h3,.h3{
+        @include viewport(md-m){
+            line-height: 1.75rem;
+            font-size: 1.375rem;
+        }
+    }
+    .main-heading{
+        margin: 0;
+    }
+    .sub-heading{
+        margin: .25rem 0 0;
+    }
+}

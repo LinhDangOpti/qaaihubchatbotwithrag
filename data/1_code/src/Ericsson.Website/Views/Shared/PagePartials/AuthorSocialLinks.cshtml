@@ -1,0 +1,59 @@
+﻿@model Ericsson.Core.Models.Pages.ContributorPage
+
+<div>
+    @if (!string.IsNullOrEmpty(Model.TwitterUrl))
+    {
+            <a href="@Model.TwitterUrl" class="socialmedialinks-link socialmedialinks-link-twitter" title="Twitter">
+                <img src="~/static/gfx/social-icons/ico-black-twitter.svg" />
+            </a>
+    }
+    @if (!string.IsNullOrEmpty(Model.LinkedInUrl))
+    {
+            <a href="@Model.LinkedInUrl" class="socialmedialinks-link socialmedialinks-link-linkedin" title="LinkedIn">
+                <img src="~/static/gfx/social-icons/ico-black-linkedin.svg" />
+            </a>
+    }
+    @if (!string.IsNullOrEmpty(Model.YoutubeUrl))
+    {
+            <a href="@Model.YoutubeUrl" class="socialmedialinks-link socialmedialinks-link-youtube" title="Youtube">
+                <img src="~/static/gfx/social-icons/ico-black-youtube.svg" />
+            </a>
+    }
+    @if (!string.IsNullOrEmpty(Model.FacebookUrl))
+    {
+            <a href="@Model.FacebookUrl" class="socialmedialinks-link socialmedialinks-link-facebook" title="Facebook">
+                <img src="~/static/gfx/social-icons/ico-black-facebook.svg" />
+            </a>
+    }
+    @if (!string.IsNullOrEmpty(Model.FlickrUrl))
+    {
+            <a href="@Model.FlickrUrl" class="socialmedialinks-link socialmedialinks-link-flickr" title="Flickr">
+                <img src="~/static/gfx/social-icons/ico-color-flickr.svg" />
+            </a>
+    }
+    @if (!string.IsNullOrEmpty(Model.InstagramUrl))
+    {
+            <a href="@Model.InstagramUrl" class="socialmedialinks-link socialmedialinks-link-instagram" title="Instagram">
+                <img src="~/static/gfx/social-icons/ico-black-instagram.svg" />
+            </a>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.WeChat))
+    {
+            <a href="@Model.WeChat" class="socialmedialinks-link socialmedialinks-link-wechat" title="WeChat">
+                <img src="~/static/gfx/social-icons/ico-black-wechat.svg" />
+            </a>
+    }
+    @if (!string.IsNullOrEmpty(Model.Weibo))
+    {
+            <a href="@Model.Weibo" class="socialmedialinks-link socialmedialinks-link-weibo" title="Weibo">
+                <img src="~/static/gfx/social-icons/ico-black-weibo.svg" />
+            </a>
+    }
+    @if (!string.IsNullOrEmpty(Model.ContentOwnerEmail))
+    {
+            <a href="mailto:@Model.ContentOwnerEmail" class="socialmedialinks-link socialmedialinks-link-contact" title="Contact">
+                <img src="~/static/gfx/social-icons/ico-envelope.svg" />
+            </a>
+    }
+</div>

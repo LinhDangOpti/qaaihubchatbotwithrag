@@ -1,0 +1,22 @@
+﻿@using Ericsson.Core
+@model Ericsson.Core.Models.Pages.BadgeTagPage
+@{
+    Html.RequireCss("marketplace");
+}
+<div class="mkpl-bdg-col">
+    <div class="mkpl-bdg-col__wrap">
+        @if (Model.MainImage != null)
+        {
+            <div class="mkpl-bdg-col__img">
+                @Html.ResponsiveImage(Model.MainImage, Global.ResponsiveImageTypes.Badge, true, "", Model.Tooltip, !string.IsNullOrEmpty(Model.AltText) ? Model.AltText : Model.Heading)
+            </div>
+        }
+        @if (!string.IsNullOrEmpty(Model.Heading))
+        {
+            <h4>@Model.Heading</h4>
+        }
+        <div class="mkpl-bdg-col__des">
+            @Html.PropertyFor(m => m.Description, new { CssClass = "mainbody" })
+        </div>
+    </div>
+</div>

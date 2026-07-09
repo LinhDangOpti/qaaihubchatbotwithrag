@@ -1,0 +1,36 @@
+﻿.textwithimageblock, .imageblock {
+    img,
+    picture {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+}
+
+
+// remove border of input when focus
+.textwithimageblock {
+    input, select, textarea {
+        &:focus, &:active {
+            outline: none;
+        }
+    }
+}
+
+@include viewport(md-m){
+    .twib-right .twib-media {
+        order: 1;
+    }
+
+    .twib-right .twib-copy {
+        order: 2;
+    }
+}
+
+div[class^='text-with-image-block-media-'],
+div[class*=' text-with-image-block-media-'] {
+    /*margin-bottom: 8px !important;*/
+    img{
+        width: 100%;
+    }
+}

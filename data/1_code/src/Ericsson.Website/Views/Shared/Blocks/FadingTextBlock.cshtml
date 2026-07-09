@@ -1,0 +1,13 @@
+﻿@model FadingTextBlock
+
+@{
+    if (Model.TextContent?.IsEmpty == true)
+    {
+        return;
+    }
+
+}
+<div class="txt-rev">
+    <div class="txt-rev__cnt"><div class="ft-fz-2">@Html.PropertyFor(s=>s.TextContent)</div></div>
+</div>
+

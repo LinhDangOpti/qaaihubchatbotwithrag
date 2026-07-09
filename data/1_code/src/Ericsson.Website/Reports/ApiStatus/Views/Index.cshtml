@@ -1,0 +1,48 @@
+﻿@model Ericsson.Website.Reports.ApiStatus.ViewModel.ApiStatusIndexViewModel 
+
+@{
+    ViewData["Title"] = "3rd API Status Report";
+    ViewData["Headline"] = "3rd API Status Report";
+    ViewData["Description"] = "This report provides an overview of the status of various APIs used in the Ericsson website. It includes details on API endpoints, their current status, and any relevant notes or issues.";
+}
+
+<div class="epi-padding">
+    <div class="epi-formArea epi-paddingVertical-small">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Service name</th>
+                <th scope="col">Last checked at (UTC)</th>
+                <th scope="col">Error</th>
+                <th scope="col">Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            @if (Model is { Logs: not null } && Model.Logs.Any())
+            {
+                var index = 1;
+                foreach (var item in Model.Logs)
+                {
+                    <tr>
+                        <th scope="row">@index</th>
+                        <td>@item.ServiceName</td>
+                        <td>@item.CheckedAt.ToUniversalTime()</td>
+                        <td>@item.ErrorMessage</td>
+                        <td>
+                            <span class="badge @(item.Status == "Success" ? "text-bg-success" : "text-bg-danger") text-center">@item.Status</span>
+                        </td>
+                    </tr>
+                    index++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">No API status logs available.</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

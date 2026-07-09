@@ -1,0 +1,28 @@
+﻿@model Ericsson.Website.Views.Shared.ViewModels.ChatbotScriptsVm
+
+@{
+    bool hasEbizAccess = User?.Identity?.HasEBizAccess() == true;
+}
+
+@if (hasEbizAccess && Model.EnableChatbot)
+{
+    <div class="facade-chatbot-icon"></div>
+    <div id="chatbot-container"></div>
+    <script>
+        window.chatBotConfigs = {
+            url: "@(Model.ChatBotUrl)?container_id=chatbot-container",
+            type: "authenticated",
+        };
+    </script>
+}
+else if (!hasEbizAccess && Model.EnableChatBotForAnonymousUser)
+{
+    <div class="facade-chatbot-icon hide"></div>
+    <div id="chatbot-container"></div>
+    <script>
+        window.chatBotConfigs = {
+            url: "@(Model.ChatBotForAnonymousUserUrl)?container_id=chatbot-container",
+            type: "anonymous",
+        };
+    </script>
+}

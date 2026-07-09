@@ -1,0 +1,51 @@
+﻿@model ListEditorialBlockViewModel
+
+@{
+    Html.RequireCss("list-feeds-block");
+}
+
+<div>
+    @if(!string.IsNullOrEmpty(Model.CurrentBlock.Heading)) {
+        <h4 class="heading" @Html.EditAttributes(t => t.CurrentBlock.Heading)>@Model.CurrentBlock.Heading</h4>
+    }
+
+    @if(!string.IsNullOrWhiteSpace(Model.CurrentBlock.Preamble)) {
+        <p>@Html.PropertyFor(t => t.CurrentBlock.Preamble)</p>
+    }
+
+    <div class="list-editorial-block">
+        <div class="content-list">
+            @if (Model.Data != null && Model.Data.Any())
+            {
+                foreach (var listItemModel in Model.Data)
+                {
+                    <div class="feed-item row">
+                        @if (listItemModel.IsFile)
+                        {
+                            <div class="h5 feed-item__title">
+                                @listItemModel.LinkText
+                            </div>
+                            <p class="feed-item__icon feed-item-info align-icon">
+                                <span class="filedownload icon--download">
+                                    <a href="@listItemModel.LinkUrl" target="@listItemModel.LinkTarget" title="@listItemModel.LinkTitle" download>
+                                        &nbsp;@listItemModel.LinkFileExtension
+                                    </a>
+                                </span>
+                            </p>
+                        }
+                        else
+                        {
+                            <div class="h5 col-12"><a href="@listItemModel.LinkUrl" target="@listItemModel.LinkTarget" title="@listItemModel.LinkTitle">@listItemModel.LinkText</a></div>
+                        }
+                    </div>
+                }
+            }
+        </div>
+        @if (Model.CurrentBlock.ButtonLink != null && !string.IsNullOrEmpty(Model.CurrentBlock.ButtonText))
+        {
+            <div class="mt-3">
+                <a href="@Url.ContentUrl(Model.CurrentBlock.ButtonLink)" class="btn" title="@Model.CurrentBlock.ButtonText">@Model.CurrentBlock.ButtonText</a>
+            </div>
+        }
+    </div>
+</div>

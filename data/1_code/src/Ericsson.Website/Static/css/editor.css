@@ -1,0 +1,448 @@
+﻿/*
+Typography and EPiServer editor styles
+========
+
+*/
+/*
+Variables
+====
+*/
+/*@BL: .75rem;*/
+/*
+Fonts
+----
+*/
+/*
+Transition time
+----
+*/
+/*
+Background colors
+----
+*/
+/*
+Text colors
+----
+*/
+/*
+Other colors
+---
+*/
+/*
+Grid variables
+---
+
+See the Grid page for more details on the grid
+*/
+/*
+Grid
+========
+
+.visuallyhidden
+.visuallyhidden.focusable
+.resetlist(@padding:0,@margin:0)
+.listreset(@padding:0,@margin:0)
+.linear-gradient-multi( ... )
+
+.gradient(@color: #F5F5F5, @start: #EEE, @stop: #FFF)
+.bw-gradient(@color: #F5F5F5, @start: 0, @stop: 255)
+.bordered(@top-color: #EEE, @right-color: #EEE, @bottom-color: #EEE, @left-color: #EEE)
+.drop-shadow(@x-axis: 0, @y-axis: 1px, @blur: 2px, @alpha: 0.1)
+.rounded(@radius: 2px)
+.border-radius(@topright: 0, @bottomright: 0, @bottomleft: 0, @topleft: 0)
+.transition-duration(@duration: 0.2s)
+.transform(...)
+.rotation(@deg:5deg)
+.scale(@ratio:1.5)
+.transition(@duration:0.2s, @ease:ease-out)
+.inner-shadow(@horizontal:0, @vertical:1px, @blur:2px, @alpha: 0.4)
+.box-shadow(@arguments)
+.box-sizing(@sizing: border-box)
+.user-select(@argument: none)
+.columns(@colwidth: 250px, @colcount: 0, @colgap: 50px, @columnRuleColor: #EEE, @columnRuleStyle: solid, @columnRuleWidth: 1px)
+.translate(@x:0, @y:0)
+.background-clip(@argument: padding-box)
+.background-size(@argumentX, @argumentY)
+*/
+/*---------------------------------------------------
+	KW-Digital custom Mixins
+  ---------------------------------------------------
+*/
+/*---------------------------------------------------
+    LESS Elements 0.9
+  ---------------------------------------------------
+    A set of useful LESS mixins
+    More info at: http://lesselements.com
+  ---------------------------------------------------*/
+/*
+Fonts
+===
+	<div class="site-container">
+		
+	</div>
+*/
+/*
+General typography
+===
+*/
+/*
+### Body typography
+
+	<body>
+		<div class="site-container">
+			Text without paragraph	
+			<p>Paragraph inside of body tag</p>
+		</div>
+	</body>
+*/
+body {
+    font-family: 'EricssonHilda', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    font-smoothing: antialiased;
+}
+/*
+### Table
+	<div class="site-container">
+		<table class="non-responsive">
+		<tr>
+			<th>Heading 1</th>
+			<th>Heading 2</th>
+			<th>Heading 3</th>
+		</tr>
+		<tr>
+			<td>Cell 1.1</td>
+			<td>Cell 1.2</td>
+			<td>Cell 1.3</td>
+		</tr>
+		<tr>
+			<td>Cell 2.1</td>
+			<td>Cell 2.2</td>
+			<td>Cell 2.3</td>
+		</tr>
+		</table>
+	</div>
+*/
+table,
+tr {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+    tr:hover td {
+        background-color: #eee !important;
+    }
+
+th {
+    background: #F5F5F5;
+    text-align: left;
+    margin: 0;
+    padding: 0.34375rem 0.6875rem;
+    border: 1px solid #ccc;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+td {
+    margin: 0;
+    padding: 0.34375rem 0.6875rem;
+    border: 1px solid #ccc;
+}
+/*table
+{
+	
+	padding:0;
+	margin:5px 0 0.7em 0;
+	border-spacing:0;
+	border-top:2px solid #e0e0e0;
+	width:100%;
+}
+
+table caption
+{
+	text-align:left;
+	padding:7px 10px 0px;
+}
+
+tr th:first-child,
+tr td:first-child
+{
+	border-left: 0 none;
+}
+
+tr th:last-child,
+tr td:last-child
+{
+	border-right: 0 none;
+}
+
+th,td
+{
+	font-size:14px;
+}
+
+th
+{
+	background:#f2f2f2;
+	padding:6px 10px 5px;
+	font-family:@BodyFontFamily;
+	font-weight:bold;
+	margin:0;
+	font-weight:normal;
+	vertical-align: bottom;
+	text-align:left;
+	border-bottom:1px solid #e0e0e0;
+}
+
+td
+{
+	margin:0;
+	vertical-align:top;
+	padding:7px 10px 5px;
+	border-bottom:1px solid #e0e0e0;
+}*/
+/*
+### Ordered list
+
+	<div class="site-container">
+		<ol>
+			<li>Ordered list item 1</li>
+			<li>Ordered list item 2</li>
+		</ol>
+	</div>
+*/
+/*
+### Unordered list
+
+	<div class="site-container">
+		<ul>
+			<li>Unordered list item 1</li>
+			<li>Unordered list item 2</li>
+		</ul>
+	</div>
+*/
+/*
+Headings
+===
+
+### H1
+	<div class="site-container">
+		<h1>Heading 1</h1>
+	</div>
+*/
+/*
+### H2
+<div class="site-container">
+	<h2>Heading 2</h2>
+</div>
+*/
+h2 {
+    EditMenuName: Heading 2;
+}
+/*
+### H3
+<div class="site-container">
+	<h3>Heading 3</h3>
+</div>
+*/
+h3 {
+    EditMenuName: Heading 3;
+}
+/*
+### H4
+<div class="site-container">
+	<h4>Heading 4</h4>
+</div>
+*/
+h4 {
+    EditMenuName: Heading 4;
+}
+/*
+### H5
+<div class="site-container">
+	<h5>Heading 5</h5>
+</div>
+*/
+h5 {
+    EditMenuName: Heading 5;
+}
+/*
+Editor selectable styles
+===
+
+### Normal paragraph
+Style name: "Normal"
+
+	<div class="site-container">
+		<p>
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit.
+		</p>
+	</div>
+*/
+p {
+    EditMenuName: Normal;
+    font-style: normal;
+}
+/*
+### Blockquote
+Style name: "Blockquote"
+
+	<div class="site-container">
+		<blockquote>
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit.
+		</blockquote>
+	</div>
+*/
+blockquote {
+    EditMenuName: Blockquote;
+}
+/*
+### Superscripted text 
+Style name: "Footnote"
+
+	<div class="site-container">
+		<p class="sup">
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+		</p>
+	</div>
+*/
+.sup {
+    vertical-align: super;
+    position: relative;
+    EditMenuName: "Footnote";
+}
+/*
+### Introduction text
+Style name: "Introduction"
+
+	<div class="site-container">
+		<div class="intro">
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+		</div>
+	</div>
+
+*/
+.intro {
+    EditMenuName: Introduction;
+}
+/*
+Links
+===
+
+	<div class="site-container">
+		<p>
+			<a href="/">Regular link in body</a><br/>
+			<a href="/" class=":hover">Hovered link in body</a><br/>
+			<a href="/" class=":active">Active link in body</a><br/>
+			<a href="/" class=":focus">Focused link in body</a>
+		</p>
+	</div>
+*/
+.mainbody a[target=_blank],
+.mainbody a[rel=external] {
+    margin-right: 11px;
+}
+
+    .mainbody a[target=_blank]:after,
+    .mainbody a[rel=external]:after {
+        content: url('data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxOS4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iQ2FwYV8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCINCgkgdmlld0JveD0iMTIwIC0xMTkuOSAyODMuOSAyODMuOSIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAxMjAgLTExOS45IDI4My45IDI4My45OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPg0KCS5zdDB7ZmlsbDojNjY2NjY2O30NCjwvc3R5bGU+DQo8Zz4NCgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzg2LjQtMTE5LjloLTk3LjZjLTkuNiwwLTE3LjUsNy45LTE3LjUsMTcuNXM3LjksMTcuNSwxNy41LDE3LjVoNTUuNEwyNTEuOCw3LjVjLTMuMywzLjMtNS4xLDcuNy01LjEsMTIuNA0KCQlzMS44LDkuMSw1LjEsMTIuNGMzLjMsMy4zLDcuNyw1LjEsMTIuNCw1LjFjNC43LDAsOS4xLTEuOCwxMi40LTUuMWw5Mi40LTkyLjR2NTUuNGMwLDkuNiw3LjksMTcuNSwxNy41LDE3LjVzMTcuNS03LjksMTcuNS0xNy41DQoJCXYtOTcuNkM0MDMuOS0xMTIuMSwzOTYuMS0xMTkuOSwzODYuNC0xMTkuOXoiLz4NCgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMzIxLjEsMTM0SDE1MFYtMzcuMWgxMjguN2MwLDAsMTcuMy0xNy4xLDAtMzBjLTMyLDAtMTQzLjcsMC0xNDMuNywwYy04LjMsMC0xNSw2LjctMTUsMTVWMTQ5DQoJCWMwLDguMyw2LjcsMTUsMTUsMTVoMjAxLjFjOC4zLDAsMTUtNi43LDE1LTE1YzAsMCwwLTExOC41LDAtMTQzLjdjLTEyLjgtMjAuMi0zMCwwLTMwLDBWMTM0eiIvPg0KPC9nPg0KPC9zdmc+DQo=') /*../../../images/icons/external-link-icon-grey.svg*/;
+        display: inline-block;
+        position: relative;
+        top: -1px;
+        width: 10px;
+        height: 10px;
+        margin-left: 5px;
+    }
+/*
+Bold text
+===
+
+	<div class="site-container">
+		<p>
+			<strong>This text is bold</strong>
+		</p>
+	</div>
+*/
+strong,
+b {
+    font-weight: bold;
+}
+/*
+Other tags
+===
+
+Images are displayed as blocks
+
+Fieldsets should not have borders or browser default padding
+*/
+img {
+    /*display:block;
+	margin:0;
+	border:0;*/
+}
+
+fieldset {
+    /*padding:0;
+	margin:0;
+	border:none;*/
+}
+/*
+### Emphasis styles
+Style name: "Emphasis OK", "Emphasis Alert", "Emphasis Warning" ,"Emphasis Large"
+
+	<div class="site-container">
+		<span class="ok">
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit.
+		</span>
+		<span class="alert">
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit.
+		</span>
+		<span class="warning">
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit.
+		</span>
+		<span class="large">
+		Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec a diam lectus. Sed sit amet ipsum mauris. Maecenas congue ligula ac quam viverra nec consectetur ante hendrerit.
+		</span>
+	</div>
+*/
+.alertemphasis,
+.warningemphasis,
+.okemphasis,
+.largeemphasis {
+    padding: 0.171875rem 0.34375rem;
+    margin: 0.171875rem;
+    background: #F5F5F5;
+    color: #595959;
+    border-radius: 0.22916667rem;
+    font-style: normal;
+}
+
+.alertemphasis {
+    /*EditMenuName: Emphasis Alert;*/
+    color: #f08a00;
+    background: rgba(240, 138, 0, 0.1);
+}
+
+.warningemphasis {
+    /*EditMenuName: Emphasis warning;*/
+    color: #e32219;
+    background: rgba(227, 34, 25, 0.1);
+}
+
+.okemphasis {
+    /*EditMenuName: Emphasis OK;*/
+    color: #89ba17;
+    background: rgba(137, 186, 23, 0.1);
+}
+
+.largeemphasis {
+    EditMenuName: Emphasis Large;
+    display: block;
+    font-size: 100%;
+    margin: 1.375rem auto;
+    padding: 0.6875rem;
+}

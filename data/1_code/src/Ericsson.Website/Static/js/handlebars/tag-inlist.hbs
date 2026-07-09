@@ -1,0 +1,40 @@
+{{#each Data}}
+    <div class="card">
+        <div class="card-image">
+            <a href="{{Url}}">{{{ListImageMarkup}}}</a>
+        </div>
+        <p class="card-description date-author">
+            <span class="date">{{PublishedDateString}}</span> {{#if ContentTag}} | <span>{{ContentTag}}</span> {{/if}}
+        </p>
+        <h4 class="card-title">
+            <a href="{{Url}}">{{Headline}}</a>
+        </h4>
+        <p class="card-subtitle text-muted card-lists mb-2">
+            {{#each ListHashTag}}
+                <a href="{{Url}}" rel="nofollow">{{Name}}</a>
+                {{#unless  @last}}
+                    <span>,</span>
+                {{/unless}}
+            {{/each}}
+        </p>
+        <div class="card-subtitle text-muted card-lists">
+            {{#if AvailableInOtherLanguages}}
+                <div class="languages-available">
+                    <div class="other-languages other-languages--inline">
+                        <ul class="other-languages__list">
+                            <li>
+                                <span class="other-languages__label">{{../languageAvailable}}:</span>
+                            </li>
+
+                            {{#each OtherLanguages}}
+                                <li>
+                                    <a href="{{Item2}}">{{Item1}}</a>
+                                </li>
+                            {{/each}}
+                        </ul>
+                    </div>
+                </div>
+            {{/if}}
+        </div>
+    </div>
+{{/each}}

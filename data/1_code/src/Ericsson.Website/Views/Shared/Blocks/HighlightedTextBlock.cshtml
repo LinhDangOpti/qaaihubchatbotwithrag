@@ -1,0 +1,55 @@
+﻿@using Ericsson.Core
+@model Ericsson.Core.Models.Blocks.HighlightedTextBlock
+
+@{
+    var isExistBody = Model.MainBody != null && !Model.MainBody.IsEmpty;
+    if (!isExistBody && string.IsNullOrWhiteSpace(Model.Title))
+    {
+        return;
+    }
+    Html.RequireCss("teaserblock").AtFooter();
+    var title = Model.Title;
+    var tag = !string.IsNullOrWhiteSpace(Model.HeadingSize) ? Model.HeadingSize : Global.HeadingSize.H3;
+    var headingPlacement = Model.HeadingPlacement;
+    var theme = !string.IsNullOrEmpty(Model.Theme) ? Model.Theme : Global.Theme.Blue;
+
+}
+
+@if (Model.IsInXhtmlString)
+{
+    <div class="highlighted-block">
+        <div class="textblock-wrap @theme @headingPlacement">
+            @if (!string.IsNullOrWhiteSpace(title))
+            {
+                <div class="textblock-wrap__heading">
+                    <div class="@tag">@title</div>
+                </div>
+            }
+            @if (isExistBody)
+            {
+                <div class="textblock-wrap__content hight-light-text-block">
+                    @Html.PropertyFor(m=>m.MainBody)
+                </div>
+            }
+
+        </div>
+    </div>
+}
+else
+{
+    <div class="textblock-wrap @theme @headingPlacement">
+        @if (!string.IsNullOrWhiteSpace(title))
+        {
+            <div class="textblock-wrap__heading">
+                <div class="@tag">@title</div>
+
+            </div>
+        }
+        @if (isExistBody)
+        {
+            <div class="textblock-wrap__content hight-light-text-block">
+                @Html.PropertyFor(m=>m.MainBody)
+            </div>
+        }
+    </div>
+}

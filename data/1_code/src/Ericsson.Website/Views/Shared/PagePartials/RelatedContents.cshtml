@@ -1,0 +1,46 @@
+﻿@using EPiServer.Framework.Localization
+@using Ericsson.Website.WebApi.Models.Entities
+
+@model Ericsson.Core.Models.ViewModels.Layouts.RelatedContentsModel
+@{
+    var holderCss = ViewData["placeHolderCss"] ?? "related-contents";
+    var contentHeading = ViewData["heading"] ?? LocalizationService.Current.GetString("/relatedContents/defaultHeading");
+}
+
+@{
+    Html.RequireCss("relatedcontents").AtFooter();
+    Html.RequireCss("blogs").AtFooter();
+}
+
+@if (Model.BrightEdgeContent == null)
+{
+    <div class="@holderCss xs-12" data-source="@Model.Source" data-contentId="@Model.CurrentContentId"
+         data-contentTypeId="@Model.CurrentContentTypeId" data-rootPageId="@Model.RootNodeId" data-size="@Model.Size"
+         data-overrideAbstractType="@(Model.OverrideAbstractType != null ? Model.OverrideAbstractType.AssemblyQualifiedName : string.Empty)">
+        <h6 class="content-title hidden">@contentHeading</h6>
+        <div class="preloader" style="position:relative"></div>
+        <div class="related-list cards"></div>
+    </div>
+}
+else
+{
+    <div class="bright-edge-related-contents xs-12">
+        <div class="h6 content-title">@contentHeading</div>
+        <div class="related-list cards">
+            @foreach (var relatedContent in (List<PublicContentModel>)Model.BrightEdgeContent)
+            {
+                <div class="card">
+                    <div class="card-image">
+                        <a href="@relatedContent.Url" title="@relatedContent.Headline">@Html.Raw(relatedContent.ListImageMarkup)</a>
+                    </div>
+                    <p class="card-description date-author">
+                        <span class="date">@relatedContent.PublishedDateString</span>
+                    </p>
+                    <h4 class="card-title">
+                        <a href="@relatedContent.Url" title="@relatedContent.Headline">@relatedContent.Headline</a>
+                    </h4>
+                </div>
+            }
+        </div>
+    </div>
+}

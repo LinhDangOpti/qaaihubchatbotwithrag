@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+	<language name="Finnish" id="fi">
+
+		<mainnavigation>
+			<signin>Sign in</signin>
+			<home>Home</home>
+			<search>Hae</search>
+			<navigation>Valikko</navigation>
+		</mainnavigation>
+
+		<sectionstartpage>
+			<anchorindex>Sisällys</anchorindex>
+		</sectionstartpage>
+
+		<blogstartpage>
+			<filtering>Filtering</filtering>
+			<search>Search</search>
+			<clearallfilters>Clear</clearallfilters>
+			<searchplaceholdertext>Search</searchplaceholdertext>
+			<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+			<subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+		</blogstartpage>
+
+		<blogpostpage>
+			<relatedcontent>LUE SEURAAVAKSI</relatedcontent>
+			<labels>
+				<blogpost>Blogikirjoitukset</blogpost>
+			</labels>
+			<subscriptiontext>Like what you're reading? Please sign up for email updates on your favorite topics.</subscriptiontext>
+			<subscribebuttontext>Subscribe now</subscribebuttontext>
+			<contributor>Kirjoittaja</contributor>
+		</blogpostpage>
+
+		<contributorpage>
+			<relatedcontent>LUE SEURAAVAKSI</relatedcontent>
+			<seeallbuttontitle>Näytä kaikki</seeallbuttontitle>
+			<follow>Seuraa</follow>
+		</contributorpage>
+
+		<tagged>
+			<relatedcontent>LUE SEURAAVAKSI</relatedcontent>
+			<categories>Kategoria</categories>
+			<hashtags>Aihetunnisteet</hashtags>
+			<categoryhashtags>Kategoria, Aihetunnisteet</categoryhashtags>
+			<categoryandhashtags>Kategoria &amp; Aihetunnisteet</categoryandhashtags>
+		</tagged>
+
+		<searchpage>
+			<search>Search</search>
+			<gotoglobal>Go to Global search</gotoglobal>
+			<matchAny>Match ANY search term</matchAny>
+			<matchAll>Match ALL search term</matchAll>
+			<options>Options</options>
+			<filters>Filters</filters>
+			<source>Source</source>
+			<contentType>Content Type</contentType>
+			<category>Category</category>
+			<sorting>Sorting</sorting>
+			<byrelevance>By relevance</byrelevance>
+			<bydate>By date</bydate>
+			<clear>Clear</clear>
+			<apply>Apply</apply>
+			<noresults>No results</noresults>
+			<resultsfor>results for</resultsfor>
+			<resultsforgst>About {0} results for</resultsforgst>
+			<emptyquery>Please enter a search phrase</emptyquery>
+			<more>Show more</more>
+			<match_exact>Match EXACT search term</match_exact>
+		</searchpage>
+
+		<pager>
+			<next>Next</next>
+			<previous>Previous</previous>
+		</pager>
+
+		<channelpartner>
+			<title>Channel Partner</title>
+			<industry>Industry</industry>
+			<country>Country</country>
+			<location>Location</location>
+			<geographicalfocus>Geographical focus</geographicalfocus>
+			<founded>Founded</founded>
+			<headquarters>Headquarters</headquarters>
+			<ceo>CEO</ceo>
+			<contactemail>Contact e-mail</contactemail>
+			<website>Website</website>
+			<partner>Partner</partner>
+			<productarea>Product area</productarea>
+			<productareas>Product areas</productareas>
+			<noresulttext>Could not find any channel partners</noresulttext>
+			<description>Description</description>
+			<filterbuttontext>Filter</filterbuttontext>
+			<clearfilterbuttontext>Clear</clearfilterbuttontext>
+			<chooseitem>--- Select ---</chooseitem>
+		</channelpartner>
+
+		<productcatalogpage>
+			<expand>Expand</expand>
+			<collapse>Collapse</collapse>
+			<benefits>OUR KEY BENEFITS</benefits>
+			<productfamilies>Included portfolio</productfamilies>
+			<seeallcategories>Näytä kaikki</seeallcategories>
+			<links>Links</links>
+			<documents>
+				<tabtitle>Downloads</tabtitle>
+				<title>Title</title>
+				<type>Type</type>
+				<date>Date</date>
+				<revision>Revision</revision>
+				<size>Size</size>
+				<documentnumber>Document Number</documentnumber>
+			</documents>
+		</productcatalogpage>
+
+		<productcataloglisting>
+			<productfamilies>Our range of products</productfamilies>
+		</productcataloglisting>
+
+		<relatedLinks>
+			<defaultHeading>LISÄÄ AIHEESTA</defaultHeading>
+		</relatedLinks>
+
+		<sharelinks>
+			<defaultHeading>Share this page</defaultHeading>
+		</sharelinks>
+
+		<relatedContents>
+			<defaultHeading>LUE SEURAAVAKSI</defaultHeading>
+		</relatedContents>
+
+		<pressReleasePage>
+			<relatedFiles>MATERIAALIA AIHEESTA</relatedFiles>
+			<relatedImages>KUVIA AIHEESTA</relatedImages>
+		</pressReleasePage>
+
+		<eventpage>
+			<webinar>Verkkotapahtuma</webinar>
+			<timeto> - </timeto>
+			<tags>KATEGORI</tags>
+			<localtime>paikallista aikaa</localtime>
+		</eventpage>
+
+		<socialmediashare>
+			<isawthis>Huomasin tämän Ericssonin nettisivuilla ja ajattelin, että se voisi kiinnostaa sinua.</isawthis>
+			<lg_isawthis>Huomasin tämän Ericssonin LG nettisivuilla ja ajattelin, että se voisi kiinnostaa sinua.</lg_isawthis>
+		</socialmediashare>
+
+		<pressreleasesubscriptionformblock>
+			<fields>
+				<name>
+					<label>Name</label>
+					<validations>
+						<required>Name is a mandatory field.</required>
+					</validations>
+				</name>
+				<email>
+					<label>E-mail</label>
+					<validations>
+						<required>E-mail is a mandatory field.</required>
+						<email>Enter a valid email address.</email>
+					</validations>
+				</email>
+				<company>
+					<label>Company</label>
+				</company>
+				<regulatoryPR>
+					<label>Subscribe to regulatory press releases only</label>
+				</regulatoryPR>
+				<consent>
+					<validations>
+						<required>Please check this mandatory field.</required>
+					</validations>
+				</consent>
+				<submit>
+					<label>Submit</label>
+				</submit>
+			</fields>
+		</pressreleasesubscriptionformblock>
+
+		<latestnewspage>
+			<searchplaceholdertext>Search</searchplaceholdertext>
+			<search>Search</search>
+			<labels>
+				<viewall>View all</viewall>
+				<generalpressreleases>General press releases</generalpressreleases>
+				<regulatoryreleases>Regulatory releases</regulatoryreleases>
+				<news>News</news>
+				<clearfilter>Clear</clearfilter>
+				<subcribetopressreleases>Subscribe to press releases</subcribetopressreleases>
+				<subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+				<filtering>Filtering</filtering>
+			</labels>
+			<messages>
+				<availablelanguage>Also available in</availablelanguage>
+				<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+				<emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt;Please select at least one type of news.&lt;/div&gt;</emptytypefilter>
+				<invalidDateFormat>Please enter a valid date (yyyy-mm-dd).</invalidDateFormat>
+			</messages>
+		</latestnewspage>
+
+		<genericlistpage>
+			<labels>
+				<filtering>Filtering</filtering>
+				<clearfilter>Clear</clearfilter>
+			</labels>
+			<search>Search</search>
+			<searchplaceholdertext>Search</searchplaceholdertext>
+			<messages>
+				<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+			</messages>
+			<subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+		</genericlistpage>
+
+		<locationPage>
+			<ourOffices>Toimistomme</ourOffices>
+		</locationPage>
+
+		<leftnavigation>
+			<otherlanguage>Other language</otherlanguage>
+			<availablelanguage>Available in</availablelanguage>
+			<inthissection>Tässä osiossa</inthissection>
+		</leftnavigation>
+
+		<consentelementblock>
+			<consent>
+				Suostun siihen, että henkilötietojani tallennetaan ja käsitellään tietojen ja sisällön vastaanottamiseksi Ericssonilta.*&lt;br /&gt;
+				Hyväksyn, että tietojani käsitellään Ericssonin tietosuojakäytännössä kuvatulla tavalla, ja ymmärrän, että voin peruuttaa tilaukseni ja tietoni milloin tahansa.
+			</consent>
+		</consentelementblock>
+
+		<recaptchaelementblock>
+			<requirejs>JavaScriptiä tarvitaan reCAPTCHAn näyttämiseksi.</requirejs>
+		</recaptchaelementblock>
+
+		<tagpage>
+			<filtering>FILTERING</filtering>
+			<clearallfilters>Clear</clearallfilters>
+			<emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+		</tagpage>
+
+		<topnavigation>
+			<globalizationdialog>
+				<locationstring>Sijainniksesi on ilmoitettu</locationstring>
+				<changelocationtext>Vaihda sijaintia</changelocationtext>
+				<selectlocationtext>Valitse sijainti</selectlocationtext>
+				<selectbuttontext>Valitse</selectbuttontext>
+				<cancelbuttontext>Peruuta</cancelbuttontext>
+				<visitstartpage>Lisätietoa toimipisteestä</visitstartpage>
+			</globalizationdialog>
+			<labels>
+				<signin>Sign in</signin>
+				<signout>Sign out</signout>
+				<manageapplication>Manage app launcher</manageapplication>
+				<ericssoncom>ericsson.com</ericssoncom>
+				<myericsson>My Ericsson</myericsson>
+				<search>Search...</search>
+				<cancel>Cancel</cancel>
+			</labels>
+		</topnavigation>
+
+		<ebusiness>
+			<profilemenu>
+				<notifications>Notifications</notifications>
+				<userpreferences>User reports</userpreferences>
+				<contactus>Contact us</contactus>
+				<support>Support</support>
+				<accountreportlink>Account reports</accountreportlink>
+			</profilemenu>
+			<switchaccountmodal>
+				<heading>Sign in to My Ericsson</heading>
+				<description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+				<promptlabel>Portal account</promptlabel>
+			</switchaccountmodal>
+		</ebusiness>
+
+		<visitorgroup>
+			<criteria>
+				<market>
+					<marketId>Market name</marketId>
+				</market>
+			</criteria>
+		</visitorgroup>
+
+		<socialmedialinkblock>
+			<twitterheading>X</twitterheading>
+			<linkedinheading>LinkedIn</linkedinheading>
+			<youtubeheading>Youtube</youtubeheading>
+			<facebookheading>Facebook</facebookheading>
+			<flickrheading>Flickr</flickrheading>
+			<instagramheading>Instagram</instagramheading>
+			<wechatheading>WeChat</wechatheading>
+			<weiboheading>Weibo</weiboheading>
+			<blogheading>Blog</blogheading>
+			<contactusheading>Contact us</contactusheading>
+		</socialmedialinkblock>
+
+		<episerver>
+			<forms>
+				<submissionactors>
+					<Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+						<displayname>Lähetä sähköpostia lomakkeen tallentamisen jälkeen (lisätyt tiedostot liitteinä ja poista tiedostot jälkikäteen). Huom: Korkeintaan yksi tiedosto per ladattu elementti.</displayname>
+					</Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+				</submissionactors>
+			</forms>
+		</episerver>
+
+		<!-- Ebiz -->
+		<customerServiceRequestBlock>
+			<labels>
+				<myCsrs>My CSRs</myCsrs>
+				<companyCsrs>Company CSRs</companyCsrs>
+				<seeAll>Seuraa</seeAll>
+			</labels>
+			<message>
+				<apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+			</message>
+		</customerServiceRequestBlock>
+
+		<minicontentjourneypage>
+			<labels>
+				<contactus>Contact us</contactus>
+			</labels>
+		</minicontentjourneypage>
+
+		<advancedreviews>
+			<emailedittemplate>Hi,&#10;&#10;Please review the following content:&#10;[#link#]&#10;&#10;This message contains confidential information and is intended only for the individual named. If you are not the named addressee, you should not disseminate, distribute or copy this email. Please notify the sender immediately by email if you have received this email by mistake and delete this email from your system.&#10;&#10;Best regards&#10;Ericsson web team</emailedittemplate>
+			<emailviewtemplate>Hi,&#10;&#10;Please review the following content:&#10;[#link#]&#10;&#10;This message contains confidential information and is intended only for the individual named. If you are not the named addressee, you should not disseminate, distribute or copy this email. Please notify the sender immediately by email if you have received this email by mistake and delete this email from your system.&#10;&#10;Best regards&#10;Ericsson web team</emailviewtemplate>
+		</advancedreviews>
+
+		<podcast>
+			<relatedcontent>EDELLISET JAKSOT</relatedcontent>
+			<episode>Episode</episode>
+			<category>Kategoria</category>
+			<categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+			<listenhere>Listen Here</listenhere>
+			<host>Host</host>
+			<guests>Vieraat</guests>
+			<hostguests>Järjestäjä, Vieraat</hostguests>
+			<hostandguests>Järjestäjä &amp; Vieraat</hostandguests>
+			<previousepisodes>EDELLISET JAKSOT</previousepisodes>
+		</podcast>
+	</language>
+
+</languages>

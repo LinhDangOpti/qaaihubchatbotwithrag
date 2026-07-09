@@ -1,0 +1,96 @@
+﻿@using EPiServer
+@using EPiServer.Web
+@using EPiServer.Web.Routing
+@model Ericsson.Core.Models.Blocks.SocialMediaLinksBlock
+
+@{
+    Html.RequireCss("social-media-feeds").AtFooter();
+    Html.RequireClientResource("fa-regular", $"<link rel=\"preload\" href=\"/static/fonts/webfonts/fa-regular-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"/>");
+    Html.RequireClientResource("fa-brands", $"<link rel=\"preload\" href=\"/static/fonts/webfonts/fa-brands-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"/>");
+
+    var hideLogoTextCssClass = Model.HideLogoText ? "xs-3 sm-2 md-2 lg-1" : "xs-6 sm-4 md-3 lg-2";
+}
+
+@{
+    void RenderLink(Url link, string classNames, string icon, string tooltip, string translateKey)
+    {
+        if (link == null)
+        {
+            return;
+        }
+
+        var isExternal = link.IsExternal();
+        var pageUrl = UrlResolver.Current.GetUrl(new UrlBuilder(link.Uri), ContextMode.Default);
+        var isEmail = link.Scheme == "mailto";
+        var isOpenNewTab = !isEmail && isExternal;
+        <div class="@hideLogoTextCssClass">
+            <div class="socialmedialinks-item">
+                <a href="@pageUrl"
+                   class="socialmedialinks-image @classNames"
+                   title="@tooltip"
+                   @(isOpenNewTab ? "target='_blank' rel='noopener'" : string.Empty)>
+                    <i class="@icon"></i>
+                </a>
+                @if (!Model.HideLogoText)
+                {
+                    var translateTitle = Html.Translate(translateKey);
+                    <div class="socialmedialinks-title">
+                        <a href="@pageUrl"
+                           class="socialmedialinks-link @classNames title"
+                           title="@tooltip"
+                           @(isOpenNewTab ? "target='_blank' rel='noopener'" : string.Empty)><span>@translateTitle</span></a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+
+<div class="row">
+    <div class="xs-12 lg-12">
+        @if (!string.IsNullOrEmpty(Model.SectionHeading))
+        {
+            <div class="h6 content-title">@Model.SectionHeading</div>
+        }
+        <div class="row">
+            @{
+                RenderLink(Model.TwitterUrl, "socialmedialinks-link-twitter", "fab fa-x-twitter", "Twitter", "/socialmedialinkblock/twitterheading");
+                RenderLink(Model.LinkedInUrl, "socialmedialinks-link-linkedin", "fab fa-linkedin-in", "LinkedIn", "/socialmedialinkblock/linkedinheading");
+                RenderLink(Model.YoutubeUrl, "socialmedialinks-link-youtube", "fab fa-youtube", "Youtube", "/socialmedialinkblock/youtubeheading");
+                RenderLink(Model.FacebookUrl, "socialmedialinks-link-facebook", "fab fa-facebook-f", "Facebook", "/socialmedialinkblock/facebookheading");
+                RenderLink(Model.FlickrUrl, "socialmedialinks-link-flickr", "fab fa-flickr", "Flickr", "/socialmedialinkblock/flickrheading");
+                RenderLink(Model.InstagramUrl, "socialmedialinks-link-instagram", "fab fa-instagram", "Instagram", "/socialmedialinkblock/instagramheading");
+                RenderLink(Model.WeChat, "socialmedialinks-link-wechat", "fab fa-weixin", "WeChat", "/socialmedialinkblock/wechatheading");
+                RenderLink(Model.Weibo, "socialmedialinks-link-weibo", "fab fa-weibo", "Weibo", "/socialmedialinkblock/weiboheading");
+                if (Model.Blog != null)
+                {
+                    var isInternalUrl = !Model.Blog.IsExternal();
+                    var pageUrl = UrlResolver.Current.GetUrl(new UrlBuilder(Model.Blog.Uri), ContextMode.Default);
+                    <div class="@hideLogoTextCssClass">
+                        <div class="socialmedialinks-item">
+                            <a href="@pageUrl"
+                               class="socialmedialinks-image socialmedialinks-link-blog"
+                               title="Blog"
+                               @(isInternalUrl ? string.Empty : "target='_blank' rel='noopener'")>
+                                <img class="lazyload" data-src="/static/gfx/social-icons/blog40x40.svg" alt="Blog"
+                                     width="40" height="40"/>
+                            </a>
+                            @if (!Model.HideLogoText)
+                            {
+                                var blogTitle = Html.Translate("/socialmedialinkblock/blogheading");
+                                <div class="socialmedialinks-title">
+                                    <a href="@pageUrl"
+                                       class="socialmedialinks-link socialmedialinks-link-blog title"
+                                       title="Blog"
+                                       @(isInternalUrl ? string.Empty : "target='_blank' rel='noopener'")><span>@blogTitle</span></a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                RenderLink(Model.ContactUs, "socialmedialinks-link-contactus", "far fa-envelope", "Contact us", "/socialmedialinkblock/contactusheading");
+            }
+        </div>
+    </div>
+</div>

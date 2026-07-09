@@ -1,0 +1,28 @@
+﻿@using EPiServer.ServiceLocation
+@model Ericsson.Core.Models.Blocks.BusinessPortal.NotificationBlock
+
+@{
+    Html.RequireCss("ebusinessportal").AtFooter();
+    var siteSettings = ServiceLocator.Current.GetInstance<ISettingRepository>();
+    var notificationUrl = siteSettings?.SiteSettings.NotificationUrl;
+    var noResultMessage = Html.Raw(string.Format(Html.Translate("/myericsson/notification/no_result_message").ToString(), notificationUrl));
+    var apiErrorMessage = Html.Raw(string.Format(Html.Translate("/myericsson/notification/api_error_message").ToString(), notificationUrl));
+}
+
+<div class="portal-dashboard">
+    <h4 class="heading" @Html.EditAttributes(t => t.Heading)>@Model.Heading</h4>
+    <div class="notification-feed-block" data-blockid="@Model.BlockId">
+        <div class="feed-data">
+            <div class="no-result hidden">
+                <p>@noResultMessage</p>
+            </div>
+        </div>
+        <div class="see-all mt-5 hidden"><a class="btn">@Model.SeeAllButtonText</a></div>
+        <div class="preloader" style="position: relative"></div>
+        <div class="Api__Status hidden">
+            <div class="Api__Status__Message Api__Warning__Message" data-f-form-statusmessage="">
+                <p>@apiErrorMessage</p>
+            </div>
+        </div>
+    </div>
+</div>

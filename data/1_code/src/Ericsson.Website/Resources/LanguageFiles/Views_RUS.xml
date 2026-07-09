@@ -1,0 +1,308 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="Russian" id="ru">
+
+    <mainnavigation>
+      <signin>Sign in</signin>
+      <home>Home</home>
+      <search>Поиск</search>
+	  <navigation>Навигация</navigation>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>Содержание</anchorindex>
+    </sectionstartpage>
+
+    <blogstartpage>
+      <filtering>Фильтр</filtering>
+      <search>Поиск</search>
+      <clearallfilters>Сброс</clearallfilters>
+      <searchplaceholdertext>Поиск</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Нет элементов, соответствующих выбранным фильтрам. Попытаться удалить фильтры или перейти к &lt;a href=&quot;/en/search&quot;&gt;поиску по сайту&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>Подписаться на отфильтрованные результаты</subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>СОПУТСТВУЮЩАЯ ИНФОРМАЦИЯ</relatedcontent>
+      <labels>
+        <blogpost>Записи в блоге</blogpost>
+      </labels>
+	  <contributor>Автор</contributor>
+    </blogpostpage>
+
+    <contributorpage>
+      <relatedcontent>СОПУТСТВУЮЩАЯ ИНФОРМАЦИЯ</relatedcontent>
+	  <follow>Подписаться</follow>
+	  <seeallbuttontitle>Посмотреть все</seeallbuttontitle>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>СОПУТСТВУЮЩАЯ ИНФОРМАЦИЯ</relatedcontent>
+      <categories>Категория</categories>
+      <hashtags>Хэштеги</hashtags>
+	  <categoryhashtags>Категория, хештеги</categoryhashtags>
+	  <categoryandhashtags>Категория и хештеги</categoryandhashtags>
+    </tagged>
+
+    <searchpage>
+      <search>Поиск</search>
+      <noresults>Результаты отсутствуют</noresults>
+      <resultsfor>Результаты для</resultsfor>
+      <emptyquery>Пожалуйста, введите поисковую фразу</emptyquery>
+	  <category>Категория</category>
+    </searchpage>
+
+    <pager>
+      <next>Дальше</next>
+      <previous>Назад</previous>
+    </pager>
+
+    <channelpartner>
+      <title>Торговый партнер</title>
+      <industry>Отрасль</industry>
+      <country>Страна</country>
+      <location>Местонахождение</location>
+      <geographicalfocus>Географическая направленность</geographicalfocus>
+      <founded>Основано</founded>
+      <headquarters>Головной офис</headquarters>
+      <ceo>Руководитель</ceo>
+      <contactemail>Адрес электронной почты контактного лица</contactemail>
+      <website>Веб-сайт</website>
+      <partner>Партнер</partner>
+      <productarea>Область применения</productarea>
+      <productareas>Области применения</productareas>
+      <noresulttext>Торговые партнеры не обнаружены</noresulttext>
+      <description>Название</description>
+      <filterbuttontext>Фильтр</filterbuttontext>
+      <clearfilterbuttontext>Сброс</clearfilterbuttontext>
+      <chooseitem>--- Выбрать ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>Развернуть</expand>
+      <collapse>Свернуть</collapse>
+      <benefits>НАШИ ОСНОВНЫЕ ПРЕИМУЩЕСТВА</benefits>
+      <productfamilies>Ассортимент нашей продукции</productfamilies>
+      <seeallcategories>Смотреть все</seeallcategories>
+      <links>Ссылки</links>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>Ассортимент нашей продукции</productfamilies>
+    </productcataloglisting>
+    
+    <relatedLinks>
+      <defaultHeading>Связанные ссылки</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>Отправить ссылку на страницу</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>СОПУТСТВУЮЩАЯ ИНФОРМАЦИЯ</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>СВЯЗАННЫЕ ФАЙЛЫ</relatedFiles>
+      <relatedImages>СВЯЗАННЫЕ ИЗОБРАЖЕНИЯ</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>Цифровое событие</webinar>
+      <timeto> до </timeto>
+      <tags>КАТЕГОРИЯ</tags>
+      <localtime>Местное время</localtime>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>Я увидел эту информацию на сайте Ericsson и подумал, что вам, возможно, захочется с ней ознакомиться.</isawthis>
+	  <lg_isawthis>Я увидел эту информацию на сайте Ericsson LG и подумал, что вам, возможно, захочется с ней ознакомиться.</lg_isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>Имя</label>
+          <validations>
+            <required>Поле «Имя» обязательно для заполнения.</required>
+          </validations>
+        </name>
+        <email>
+          <label>Адрес электронной почты：</label>
+          <validations>
+            <required>Поле «Адрес электронной почты» обязательно для заполнения.</required>
+            <email>Введите действительный адрес электронной почты.</email>
+          </validations>
+        </email>
+        <company>
+          <label>Компания</label>
+        </company>
+        <regulatoryPR>
+          <label>Подписаться только на нормативные пресс-релизы</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>Убедитесь, что это обязательное поле заполнено.</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>Предоставить</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>Поиск</searchplaceholdertext>
+      <search>Поиск</search>
+      <labels>
+        <viewall>Посмотреть все</viewall>
+        <generalpressreleases>Общие пресс-релизы</generalpressreleases>
+        <regulatoryreleases>Нормативные пресс-релизы</regulatoryreleases>
+        <news>Новости</news>
+        <clearfilter>Сброс</clearfilter>
+        <subcribetopressreleases>Подписаться на пресс-релизы</subcribetopressreleases>
+        <subscribetofilteredresults>Подписаться на отфильтрованные результаты</subscribetofilteredresults>
+        <filtering>Фильтр</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>Также доступен в</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Нет элементов, соответствующих выбранным фильтрам. Попытаться удалить фильтры или перейти к &lt;a href=&quot;/en/search&quot;&gt;поиску по сайту&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt;Выбрать новости хотя бы одного типа.&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>Введите действительную дату (гггг-мм-дд).</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>Фильтр</filtering>
+        <clearfilter>Сброс</clearfilter>
+      </labels>
+      <search>Поиск</search>
+      <searchplaceholdertext>Поиск</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Нет элементов, соответствующих выбранным фильтрам. Попытаться удалить фильтры или перейти к &lt;a href=&quot;/en/search&quot;&gt;поиску по сайту&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices> Наши офисы </ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <otherlanguage>Другой язык</otherlanguage>
+      <availablelanguage>Доступен в</availablelanguage>
+      <inthissection>В этом разделе</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        Я даю согласие на хранение и обработку моих персональных данных в целях получения информации и контента от Ericsson.*&lt;br /&gt;
+        Я согласен с тем, что мои данные обрабатываются способом, описанным в политике конфиденциальности компании Ericssons, и понимаю,&#8217;что могу в любое время отказаться от подписки и отозвать свои данные.
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs>Для отображения reCAPTCHA требуется использовать язык JavaScript.</requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>ФИЛЬТР</filtering>
+      <clearallfilters>Сброс</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Нет элементов, соответствующих выбранным фильтрам. Попытаться удалить фильтры или перейти к &lt;a href=&quot;/en/search&quot;&gt;поиску по сайту&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>Ваше местоположение указано как</locationstring>
+        <changelocationtext>Изменить местоположение</changelocationtext>
+        <selectlocationtext>Выбрать местоположение</selectlocationtext>
+        <selectbuttontext>Выбрать</selectbuttontext>
+        <cancelbuttontext>Отменить</cancelbuttontext>
+        <visitstartpage>Посетить страницу местоположения</visitstartpage>
+      </globalizationdialog>
+      <labels>
+        <signin>Sign in</signin>
+        <signout>Sign out</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>Отменить</cancel>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>Блог</blogheading>
+      <contactusheading>Обратная связь</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>Отослать письмо по электронной почте после отправки формы (с файлами, загруженными в качестве вложений, после чего удалить файлы). Примечание: не более одного файла на каждый загруженный элемент.</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>Посмотреть все</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+
+    <podcast>
+	    <relatedcontent>Предыдущие эпизоды</relatedcontent>
+	    <episode>Episode</episode>
+	    <category>Категория</category>
+	    <categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+	    <listenhere>Listen Here</listenhere>
+	    <host>Host</host>
+	    <guests>Посетители</guests>
+	    <hostguests>Организатор, посетители</hostguests>
+	    <hostandguests>Организатор и посетители</hostandguests>
+	    <previousepisodes>Предыдущие эпизоды</previousepisodes>
+    </podcast>
+
+  </language>
+
+</languages>

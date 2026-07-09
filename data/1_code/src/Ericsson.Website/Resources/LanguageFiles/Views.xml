@@ -1,0 +1,528 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="English" id="en">
+    <general>
+      <defaultselectitemtext>--- Select ---</defaultselectitemtext>
+    </general>
+    <mainnavigation>
+      <signin>Sign in</signin>
+      <home>Home</home>
+      <search>Search</search>
+	  <navigation>Navigation</navigation>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>Table of contents</anchorindex>
+    </sectionstartpage>
+    
+    <sessionPage>
+      <LocationHeading>Location</LocationHeading>
+      <EventHostedByHeading>Host</EventHostedByHeading>
+      <SpeakerHeading>Speaker</SpeakerHeading>
+      <SpeakersHeading>Speakers</SpeakersHeading>
+      <SpeakerLinkText>View profile</SpeakerLinkText>
+      <ViewSessionLinkText>View session</ViewSessionLinkText>
+      <OverviewHeading>Overview</OverviewHeading>
+    </sessionPage>
+    
+    <blogstartpage>
+      <filtering>Filtering</filtering>
+      <search>Search</search>
+      <clearallfilters>Clear</clearallfilters>
+      <searchplaceholdertext>Search</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>RELATED CONTENT</relatedcontent>
+      <labels>
+        <blogpost>Blog posts</blogpost>
+      </labels>
+      <subscriptiontext>Like what you're reading? Please sign up for email updates on your favorite topics.</subscriptiontext>
+      <subscribebuttontext>Subscribe now</subscribebuttontext>
+	  <contributor>Contributor</contributor>
+    </blogpostpage>
+	  
+	<contributorpage>
+      <relatedcontent>RELATED CONTENT</relatedcontent>
+	  <seeallbuttontitle>See all</seeallbuttontitle>
+	  <follow>Follow</follow>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>RELATED CONTENT</relatedcontent>
+      <categories>Category</categories>
+      <hashtags>Hashtags</hashtags>
+	  <categoryhashtags>Category, hashtags</categoryhashtags>
+	  <categoryandhashtags>Category &amp; Hashtags</categoryandhashtags>
+    </tagged>
+
+    <searchpage>
+      <search>Search</search>
+      <gotoglobal>Go to Global search</gotoglobal>
+      <matchAny>Match ANY search term</matchAny>
+      <matchAll>Match ALL search term</matchAll>
+      <options>Options</options>
+      <filters>Filters</filters>
+      <source>Source</source>
+      <contentType>Content type</contentType>
+      <category>Category</category>
+      <sorting>Sorting</sorting>
+      <byrelevance>By relevance</byrelevance>
+      <bydate>By date</bydate>
+      <clear>Clear</clear>
+      <apply>Apply</apply>
+      <noresults>No item matching your search term, please try another.</noresults>
+      <resultsfor>results for</resultsfor>
+      <resultsforgst>About {0} results for</resultsforgst>
+      <emptyquery>Please enter a search phrase</emptyquery>
+      <more>Show more</more>
+      <match_exact>Match EXACT search term</match_exact>
+    </searchpage>
+
+    <pager>
+      <next>Next</next>
+      <previous>Previous</previous>
+    </pager>
+
+    <channelpartner>
+      <title>Channel Partner</title>
+      <industry>Industry</industry>
+      <country>Country</country>
+      <location>Location</location>
+      <geographicalfocus>Geographical focus</geographicalfocus>
+      <founded>Founded</founded>
+      <headquarters>Headquarters</headquarters>
+      <ceo>CEO</ceo>
+      <contactemail>Contact e-mail</contactemail>
+      <website>Website</website>
+      <partner>Partner</partner>
+      <productarea>Product area</productarea>
+      <productareas>Product areas</productareas>
+      <noresulttext>Could not find any channel partners</noresulttext>
+      <description>Description</description>
+      <filterbuttontext>Apply</filterbuttontext>
+      <clearfilterbuttontext>Clear</clearfilterbuttontext>
+      <chooseitem>--- Select ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>Expand</expand>
+      <collapse>Collapse</collapse>
+      <benefits>OUR KEY BENEFITS</benefits>
+      <productfamilies>Included portfolio</productfamilies>
+      <seeallcategories>See all</seeallcategories>
+      <links>Links</links>
+      <documents>
+        <tabtitle>Downloads</tabtitle>
+        <title>Title</title>
+        <type>Type</type>
+        <date>Date</date>
+        <revision>Revision</revision>
+        <size>Size</size>
+        <documentnumber>Document Number</documentnumber>
+      </documents>
+      <rapp>
+        <tabtitle>rApp features</tabtitle>
+        <productinformationtitle>Product information</productinformationtitle>
+      </rapp>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>Our range of products</productfamilies>
+    </productcataloglisting>
+
+    <relatedLinks>
+      <defaultHeading>RELATED LINKS</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>Share this page</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>RELATED CONTENT</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>RELATED FILES</relatedFiles>
+      <relatedImages>RELATED IMAGES</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>Digital event</webinar>
+      <timeto> to </timeto>
+      <tags>CATEGORY</tags>
+      <localtime>local time</localtime>
+      <addtocalendar>Add to calendar</addtocalendar>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>I saw this on the Ericsson website and thought you might like to read it.</isawthis>
+	  <lg_isawthis>I saw this on the Ericsson LG website and thought you might like to read it.</lg_isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>Name</label>
+          <validations>
+            <required>Name is a mandatory field.</required>
+          </validations>
+        </name>
+        <email>
+          <label>E-mail</label>
+          <validations>
+            <required>E-mail is a mandatory field.</required>
+            <email>Enter a valid email address.</email>
+          </validations>
+        </email>
+        <company>
+          <label>Company</label>
+        </company>
+        <regulatoryPR>
+          <label>Subscribe to regulatory press releases only</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>Please check this mandatory field.</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>Submit</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>Search</searchplaceholdertext>
+      <search>Search</search>
+      <labels>
+        <viewall>View all</viewall>
+        <generalpressreleases>General press releases</generalpressreleases>
+        <regulatoryreleases>Regulatory releases</regulatoryreleases>
+        <news>News</news>
+        <clearfilter>Clear</clearfilter>
+        <subcribetopressreleases>Subscribe to press releases</subcribetopressreleases>
+        <subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+        <filtering>Filtering</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>Also available in</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt;Please select at least one type of news.&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>Please enter a valid date (yyyy-mm-dd).</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>Filtering</filtering>
+        <clearfilter>Clear</clearfilter>
+      </labels>
+      <search>Search</search>
+      <searchplaceholdertext>Search</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+      <subscribetofilteredresults>RSS feed of filtered results</subscribetofilteredresults>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices>Our offices</ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <skipnavigation>Skip left navigation</skipnavigation>
+      <otherlanguage>Other language</otherlanguage>
+      <availablelanguage>Available in</availablelanguage>
+      <inthissection>In this section</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        I consent to my personal data being stored and processed for the purposes of receiving information and content from Ericsson.*&lt;br /&gt;
+        I agree that my data is processed in the manner described in Ericsson&#8217;s privacy policy and I understand that I can unsubscribe, and revoke my data, at any time.
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs>JavaScript is required to display reCAPTCHA.</requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>FILTERING</filtering>
+      <clearallfilters>Clear</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;No item matching your selected filters. Please try removing the filters or go to the &lt;a href=&quot;/en/search&quot;&gt;website search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>Your location is listed as</locationstring>
+        <changelocationtext>Change location</changelocationtext>
+        <selectlocationtext>Select location</selectlocationtext>
+        <selectbuttontext>Select</selectbuttontext>
+        <cancelbuttontext>Cancel</cancelbuttontext>
+        <visitstartpage>Visit the location's page</visitstartpage>
+	    <ericssonin>Ericsson in</ericssonin>
+      </globalizationdialog>
+      <labels>
+        <signin>Sign in</signin>
+        <signout>Sign out</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>Cancel</cancel>
+        <switchaccount>Switch account</switchaccount>
+        <featureditems>Featured items</featureditems>
+        <close>Close</close>
+        <cancel>Cancel</cancel>
+        <search>Search</search>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+        <accountreportlink>Account reports</accountreportlink>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+        <limited_time>
+          <QueryParamName>Query parameter name</QueryParamName>
+          <NumberOfDays>Number of days</NumberOfDays>
+        </limited_time>
+        <extranetApplication>
+          <systemId>Application</systemId>
+        </extranetApplication>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>Blog</blogheading>
+      <contactusheading>Contact us</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>Send email after form submission (with uploaded files as attachments and delete the files afterwards). Note: max. one file per uploaded element.</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>See all</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+
+    <minicontentjourneypage>
+      <labels>
+        <contactus>Contact us</contactus>
+      </labels>
+    </minicontentjourneypage>
+
+    <advancedreviews>
+      <emailedittemplate>Hi,&#10;&#10;Please review the following content:&#10;[#link#]&#10;&#10;This message contains confidential information and is intended only for the individual named. If you are not the named addressee, you should not disseminate, distribute or copy this email. Please notify the sender immediately by email if you have received this email by mistake and delete this email from your system.&#10;&#10;Best regards&#10;Ericsson web team</emailedittemplate>
+      <emailviewtemplate>Hi,&#10;&#10;Please review the following content:&#10;[#link#]&#10;&#10;This message contains confidential information and is intended only for the individual named. If you are not the named addressee, you should not disseminate, distribute or copy this email. Please notify the sender immediately by email if you have received this email by mistake and delete this email from your system.&#10;&#10;Best regards&#10;Ericsson web team</emailviewtemplate>
+    </advancedreviews>
+
+    <podcast>
+      <relatedcontent>PREVIOUS EPISODES</relatedcontent>
+      <episode>Episode</episode>
+      <category>Category</category>
+      <categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+      <listenhere>Listen Here</listenhere>
+	  <host>Host</host>
+	  <guests>Guests</guests>
+	  <hostguests>Host, guests</hostguests>
+	  <hostandguests>Host &amp; Guests</hostandguests>
+	  <previousepisodes>PREVIOUS EPISODES</previousepisodes>
+    </podcast>
+
+    <marketplacecompanypage>
+      <visitourhomepage>Visit our homepage</visitourhomepage>
+      <viewofferingcatalogues>View Offering Catalogues</viewofferingcatalogues>
+      <viewbadgeinformation>View badge information</viewbadgeinformation>
+      <viewcontactinformation>Contact Information</viewcontactinformation>
+      <visitourhomepage>Visit {0} homepage</visitourhomepage>
+      <maincontact>Main Contact</maincontact>
+      <marketingcontact>Marketing Contact</marketingcontact>
+      <supportcontact>Support Contact</supportcontact>
+    </marketplacecompanypage>
+
+    <marketplaceproductpage>
+      <expand>Expand</expand>
+      <collapse>Collapse</collapse>
+      <requestquote>Request quote</requestquote>
+      <productfeatures>Product features</productfeatures>
+      <companyinformation>Company information</companyinformation>
+      <additionalinformation>Additional information</additionalinformation>
+      <contactdetails>Contact Details</contactdetails>
+      <similarproducts>Similar products</similarproducts>
+      <productinformation>Product information</productinformation>
+      <additionalproductinformation>Additional product information</additionalproductinformation>
+      <loginrequiredmessage>In order to see additional information you need to be logged in.</loginrequiredmessage>
+      <login>Log in</login>
+      <requestquotemodalheader>Request a quote or ask a question</requestquotemodalheader>
+      <requestquotemodaldescription>Enter your quote request or question in the form, and our partner will get back to you as soon as they can.</requestquotemodaldescription>
+      <purchasebuttontext>Buy now</purchasebuttontext>
+      <visitpartnerpage>Visit partner summary</visitpartnerpage>
+      <refertodatasheet>For more information, please refer to:</refertodatasheet>
+      <productdatasheet>Product Data Sheet</productdatasheet>
+      <requestquotemodal>
+        <name>Name</name>
+        <email>Email</email>
+        <confirmemail>Confirm email</confirmemail>
+        <description>Describe your quotation or ask a question</description>
+        <agreement>I understand my personal data will be processed as described in the &lt;a href=&quot;/en/legal/privacy&quot;&gt;privacy note&lt;/a&gt; and, where the Marketplace partner is based in a third country, I consent to the information I have provided in the form being sent to such third country.</agreement>
+        <errormessage>An error has occurred. Please try again later.</errormessage>
+        <successmessage>The request quote was successfully sent to {0}.</successmessage>
+        <captchaisnotvalid>Captcha is not valid or expired</captchaisnotvalid>
+        <entercaptcha>Enter captcha</entercaptcha>
+        <cancelbutton>Cancel</cancelbutton>
+        <submitbutton>Send</submitbutton>
+      </requestquotemodal>
+    </marketplaceproductpage>
+
+    <marketplacegenericlistgage>
+      <heading>Search marketplace products</heading>
+      <searchfor>You searched for </searchfor>
+      <search>Search</search>
+      <searchplaceholder>Search</searchplaceholder>
+      <matchAny>Match ANY search term</matchAny>
+      <matchAll>Match ALL search term</matchAll>
+      <offeringscatalogue>offerings catalogue</offeringscatalogue>
+      <options>Options</options>
+      <filters>Filters</filters>
+      <source>Source</source>
+      <contentType>Content type</contentType>
+      <category>Category</category>
+      <sorting>Sorting</sorting>
+      <byrelevance>Relevance</byrelevance>
+      <byamountofbadges>Amount of badges</byamountofbadges>
+      <byalphabetical>Alphabetical (A-Z)</byalphabetical>
+      <clear>Clear</clear>
+      <apply>Apply</apply>
+      <match_exact>Match EXACT search term</match_exact>
+      <numberofproductfound>Products found</numberofproductfound>
+      <noresults>&lt;div class='xs-12'&gt;No item matching your search term, please try another.&lt;/div&gt;</noresults>
+    </marketplacegenericlistgage>
+
+	<myericsson>
+		<community>
+		    <communitynoresult>Please go to {0} to access your Sharepoint sites.</communitynoresult>
+            <api_error_message>We are currently unable to fetch your data. For more information, please visit &lt;a href=&quot;{0}&quot;&gt;Manage my communities&lt;/a&gt;.</api_error_message>
+		</community>
+        <notification>
+          <no_result_message>Please go to &lt;a href=&quot;{0}&quot;&gt;Notification&lt;/a&gt; to access your notifications.</no_result_message>
+          <api_error_message>We are currently unable to fetch your data. For more information, please visit &lt;a href=&quot;{0}&quot;&gt;Notification&lt;/a&gt;.</api_error_message>
+        </notification>
+	</myericsson>
+
+    <feedbackmodal>
+	    <errormessage>An error has been occurred. Please try again later.</errormessage>
+	    <successmessage>The feedback was sent successfully.</successmessage>
+	    <submitbutton>Submit</submitbutton>
+	    <messagelike>
+			&lt;h4&gt;We'd love your feedback!&lt;/h4&gt;
+			&lt;p&gt;We're happy that you liked the content on this page.&lt;/p&gt;
+			&lt;p&gt;Please, tell us what you liked?&lt;/p&gt;
+	    </messagelike>
+	    <messagedislike>
+		    &lt;h4&gt;We'd love your feedback!&lt;/h4&gt;
+		    &lt;p&gt;We're sorry that you didn't like the content on this page.&lt;/p&gt;
+		    &lt;p&gt;Please, tell us what you didn't like?&lt;/p&gt;
+	    </messagedislike>
+	    <required>This field is required</required>
+    </feedbackmodal>
+    <feedBlocks>
+      <infoText>Check back for updates.</infoText>
+    </feedBlocks>
+    <eventblock>
+      <upcomingevents>Upcoming events</upcomingevents>
+      <pastevents>Past events</pastevents>
+    </eventblock>
+    <etrReportPage>
+      <references>References</references>
+      <authors>Authors</authors>
+      <downloadPdf>Download PDF</downloadPdf>
+      <minread>min read</minread>
+    </etrReportPage>
+    <EtrStartPage>
+      <readthearticle>Read the article</readthearticle>
+    </EtrStartPage>
+    <SpeakerPage>
+      <ViewProfile>View profile</ViewProfile>
+      <About>About</About>
+      <Speakers>Speakers</Speakers>
+      <Speaker>Speaker</Speaker>
+      <ViewAllSpeakers>View all speakers</ViewAllSpeakers>
+      <Sessions>
+		  <Speakers>Speakers: </Speakers>
+		  <ViewAll>View all sessions</ViewAll>
+		  <Sessions>Sessions</Sessions>
+	  </Sessions>
+    </SpeakerPage>
+    <EventTopicPage>
+      <ViewTopicLinkText>View topic</ViewTopicLinkText>
+    </EventTopicPage>
+    <rapp_filter>
+      <searchfor>You searched for </searchfor>
+      <search>Search</search>
+      <searchplaceholder>Search</searchplaceholder>
+      <matchAny>Match ANY search term</matchAny>
+      <matchAll>Match ALL search term</matchAll>
+      <options>Options</options>
+      <filters>Filters</filters>
+      <source>Source</source>
+      <sorting>Sorting</sorting>
+      <by_default>Default</by_default>
+      <by_alphabetical>Alphabetical (A-Z)</by_alphabetical>
+      <clear>Clear</clear>
+      <apply>Apply</apply>
+      <match_exact>Match EXACT search term</match_exact>
+      <numberofproductfound>Products found</numberofproductfound>
+      <noresults>&lt;div class='xs-12'&gt;No item matching your search term, please try another.&lt;/div&gt;</noresults>
+      <filter_applied>Filter applied</filter_applied>
+    </rapp_filter>
+    <ExpandingTextBlock>
+        <Readmore>View more</Readmore>
+        <Readless>View less</Readless>
+    </ExpandingTextBlock>
+  </language>
+
+</languages>

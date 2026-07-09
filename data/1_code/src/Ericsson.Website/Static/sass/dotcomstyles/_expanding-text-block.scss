@@ -1,0 +1,114 @@
+.expanding-text-block {
+  --bg-gradient: #{linear-gradient(180deg, rgba($white, 0) 0%, rgba($white, 0) 20%, rgba($white, 0.7) 55%, $white 100%)};
+  --font-size-icon: 1rem;
+  --font-size-text: 1rem;
+  --line-height-text: 1.5rem;
+
+  .storytelling-container & {
+    --font-size-icon: 1.4rem;
+    --font-size-text: 1.375rem;
+    --line-height-text: 2rem;
+  }
+
+  .light-grey & {
+    --bg-gradient: #{linear-gradient(180deg, rgba($grey5, 0) 0%, rgba($grey5, 0) 20%, rgba($grey5, 0.7) 55%, $grey5 100%)};
+  }
+
+  &__heading {
+    font-weight: 400;
+    font-size: toRem(30);
+    line-height: toRem(36);
+
+    @include viewport(lg) {
+      font-size: toRem(37);
+      line-height: toRem(44);
+
+      .storytelling-container & {
+        font-size: toRem(60);
+        line-height: toRem(68);
+        font-weight: 300;
+      }
+    }
+  }
+
+  &__text {
+    font-weight: 400;
+
+    @include viewport(lg) {
+      font-size: var(--font-size-text);
+      line-height: var(--line-height-text);
+    }
+  }
+
+  &__content {
+    max-height: var(--max-height);
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+
+    &:has(+[aria-expanded="false"]) {
+      height: var(--height);
+
+      &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 40px;
+        background: var(--bg-gradient);
+      }
+
+      p {
+        &:last-of-type {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    &:has(+[aria-expanded="true"]) {
+      height: var(--max-height);
+    }
+  }
+
+  &__expand-button {
+    background: none;
+    color: var(--text-link);
+    padding: 0;
+    cursor: pointer;
+    font-size: toRem(16);
+    line-height: toRem(16);
+    padding-top: toRem(16);
+    padding-bottom: toRem(16);
+
+    @include viewport(lg) {
+      line-height: toRem(28);
+
+      .storytelling-container & {
+        font-size: toRem(22);
+        line-height: toRem(28);
+      }
+    }
+
+    span {
+      &:not(.icon) {
+        border-bottom: 1px solid transparent;
+      }
+
+      &.icon {
+        vertical-align: middle;
+        font-size: var(--font-size-icon);
+      }
+    }
+
+    &:hover {
+      span {
+        &:not(.icon) {
+          text-decoration: none;
+          border-bottom: 1px solid var(--text-link);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+﻿@using EPiServer.Core
+@using EPiServer.Framework.Web
+@using EPiServer.Framework.Web.Mvc.Html
+@using EPiServer.ServiceLocation
+@using EPiServer.Web
+@using Ericsson.Core.Models.Interfaces
+@using Ericsson.Website
+
+@model IPageViewModel<Ericsson.Core.Models.Pages.Abstractions.PublicContentPage>
+
+@{
+    var settingPage = Context.RequestServices.GetInstance<ISettingRepository>().SiteSettings;
+    var enableMiniFooter = Model.Layout.FooterSection.FirstColumnLinks == null
+                           && Model.Layout.FooterSection.SecondColumnLinks == null
+                           && Model.Layout.FooterSection.ThirdColumnLinks == null
+                           && Model.Layout.FooterSection.FourthColumnLinks == null
+                           && Model.Layout.FooterSection.FacebookLink == null
+                           && Model.Layout.FooterSection.TwitterLink == null
+                           && Model.Layout.FooterSection.LinkedinLink == null;
+    var enableAuthenticatedChatbot = settingPage?.EnableChatbot == true;
+    var enableAnonymousChatbot = settingPage?.EnableChatBotForAnonymousUser == true;
+    var hasEbizAccess = User?.Identity?.HasEBizAccess() == true;
+    var bodyClass = Model.Layout.BodyClass;
+
+    if (!(hasEbizAccess && enableAuthenticatedChatbot) && !(!hasEbizAccess && enableAnonymousChatbot))
+    {
+        bodyClass += " no-chatbot-icon";
+    }
+    
+    var hasLeftMenu = Model.CurrentPage.ShowLeftMenu && 
+                      Model.Layout.LeftNavigation != null && 
+                      Model.Layout.LeftNavigation.AllItems.Any();
+    
+    var isOnDashboardPage = Model.CurrentPage.ContentLink.Equals(settingPage?.DashboardPage);
+    var isDisabledWatermarkIcon = settingPage!.DisableViewerQBankWatermarkIcon;
+    var disableWatermarkIconClass = isDisabledWatermarkIcon ? "disabled-watermark-icon" : string.Empty;
+}
+
+<!DOCTYPE html>
+<html lang="@Model.MetaData.LanguageCode" class="no-js" @(Model.CurrentPage.Language.TextInfo.IsRightToLeft ? " dir=rtl" : string.Empty)>
+<head>
+    @await Html.PartialAsync("LayoutElements/AuthenticationTrigger", settingPage.AutoSignInForReferrers)
+    @await Html.PartialAsync("PagePartials/MetaData", Model.MetaData)
+    @await Html.PartialAsync("LayoutElements/BrightEdgeHeadOpen")
+    @await Html.PartialAsync("LayoutElements/InitDataLayer")
+    @await Html.PartialAsync("LayoutElements/FontsAndStyles")
+
+    @if (Model.CurrentPage is IHasSectionMenu { UseAnchorLink: true })
+    {
+        Html.RequireCss("section-menu").AtHeader();
+    }
+
+    @if (Model.CurrentPage is BlogStartPage or BlogPostPage)
+    {
+        var blogStartPageFeedUrl = $"{settingPage.BlogPostPageContainer.GetFriendlyUrl().BuildAbsoluteUrl()}/feed?disableLocationDetect=true" ;
+        <link rel="alternate" type="application/atom+xml" href="@blogStartPageFeedUrl" /> 
+    } 
+    else if (Model.CurrentPage is LatestNewsPage or PressReleasePage or NewsItemPage)
+    {
+        var pressReleasePageUrl = $"{settingPage.PressReleaseContainer.GetFriendlyUrl().BuildAbsoluteUrl()}/feed?typeFilters=1,2,3,4&disableLocationDetect=true";
+        <link rel="alternate" type="application/atom+xml" href="@pressReleasePageUrl" />
+    }
+    
+    @Html.RequiredClientResources(RenderingTags.Header)
+
+    @if (Model.CurrentPage.Language.TextInfo.IsRightToLeft)
+    {
+        <link rel="preload stylesheet" href="@Html.VersionResource("/static/styles/rtl.css")" as="style">
+    }
+
+    @await Html.PartialAsync("LayoutElements/DataLayerScript", Model.MetaData)
+    @await Html.PartialAsync("LayoutElements/ConsentManagerScript", Model)
+    @await Html.PartialAsync("LayoutElements/GtmHeader", Model)
+    @await Html.PartialAsync("LayoutElements/_WebExperimentation", Model)
+    @await Html.PartialAsync("PagePartials/ForceLoadImageForPrint", Model)
+    
+    @*Insert structured data*@
+    @if (!string.IsNullOrEmpty(Model.Layout.StructuredData))
+    {
+        <script type="application/ld+json">
+            @Html.Raw(Model.Layout.StructuredData)
+        </script>
+    }
+
+    @if (!string.IsNullOrEmpty(settingPage.LightGalleryLicenseKey))
+    {
+        <script>
+            window.lgLicense = '@settingPage.LightGalleryLicenseKey';
+        </script>
+    }
+
+    <style>
+        /* Fix broken images flicker because of lazyloading */
+        img.lazyload:not([src]) {
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="@bodyClass @disableWatermarkIconClass @(Model.CurrentPage.Language.TextInfo.IsRightToLeft ? " rtl" : string.Empty) @(Model.CurrentPage is StartPage ? "start-page" : string.Empty)">
+
+    <a href="#page" id="SkipNavigation" class="skip-navigation">Skip navigation</a>
+    
+    @await Html.PartialAsync("PauseElement")
+    @await Html.PartialAsync("PagePartials/ShareLinks", Model)
+    @await Component.InvokeAsync("Chatbot")
+    @await Html.PartialAsync("PagePartials/Feedback", Model)
+    @await Html.PartialAsync("LayoutElements/GtmBody", Model)
+
+    <!-- Render quick navigator if current host is edit host -->
+    @{
+        var host = SiteDefinition.Current.GetHost(Context.Request.Host.Host, false);
+        if (host?.Type == HostDefinitionType.Edit)
+        {
+            @await Html.RenderEPiServerQuickNavigatorAsync()
+        }
+    }
+    <!-- /Quick navigator -->
+    @Html.FullRefreshPropertiesMetaData()
+
+    @if (Model.CurrentPage is not MarketingLandingPage)
+    {
+        @await Html.PartialAsync("PagePartials/Header")
+    }
+
+    @* Remove margin top if current page is marketing landing page *@
+    @{
+        var pageClass = "";
+        if (Model.CurrentPage is MarketingLandingPage)
+        {
+            pageClass = "mt-0 pt-0";
+        }
+    }
+
+    <section id="page" class="@pageClass @(ViewBag.CustomPageClassName ?? string.Empty)" 
+             data-enable-ctr-tracking="@Model.Layout.EnableCTRTracking.ToString().ToLower()"
+             data-enable-tracking-click="@Model.Layout.EnableClickTracking.ToString().ToLower()">
+        <main>
+            @if (Model.CurrentPage is MarketingLandingPage)
+            {
+                var isHeroSectionContent = Model.Layout.HeroSection.IsEmpty() ? "without-hero-section-content" : "has-hero-section-content";
+
+                <div class="marketing-landing-header @isHeroSectionContent">
+                    <div class="marketing-landing-logo">
+                        <div class="ericsson-logo">
+                            <a href="/" class="ericsson-logo__lnk" title="Ericsson logo">
+                                <i class="icon icon-econ"></i>
+                            </a>
+                        </div>
+                    </div>
+                    @await RenderSectionAsync("HeroSectionContent", required: false)
+                </div>
+            }
+            else
+            {
+                @await RenderSectionAsync("HeroSectionContent", required: false)
+            }
+
+            <!--Render breadcrumb if the current page is not start page or marketing landing page or eBiz dashboard page-->
+            @await Html.PartialAsync("PagePartials/SectionBreadcrumbs", Model)
+
+            <!--Render left menu if it is enabled-->
+            @if (hasLeftMenu)
+            {
+                <div class="container mt-0">
+                    <div class="row">
+                        <div class="row__leftmenu-wrap">
+                            @await Html.PartialAsync("PagePartials/LeftNavigation", Model.Layout.LeftNavigation)
+                        </div>
+                        <div id="content" class="row__content-wrap" tabindex="0">
+                            <div id="primarycontent" class="main-page">
+                                @RenderBody()
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div id="primarycontent" class="main-page">
+                    @RenderBody()
+                </div>
+            }
+
+            @if (isOnDashboardPage)
+            {
+                <div class="container my-0">
+                    <div class="row">
+                        <div class="xs-12">
+                            @await Html.PartialAsync("PagePartials/Breadcrumbs", Model.Layout.BreadcrumbLinks)
+                        </div>
+                    </div>
+                </div>
+            }
+        </main>
+
+        @Html.RequiredClientResources(RenderingTags.Footer)
+
+        @if (Model.CurrentPage is MarketingLandingPage  || enableMiniFooter)
+        {
+            @await Html.PartialAsync("PagePartials/MiniFooter", Model.Layout.FooterSection)
+        }
+        else
+        {
+            @await Html.PartialAsync("PagePartials/Footer", Model.Layout.FooterSection)
+        }
+    </section>
+    
+    <!--Render pop-up block if required-->
+    @await Html.PartialAsync("PagePartials/Popup", Model)
+
+    @await RenderSectionAsync("Scripts", false)
+
+    <!--RequireJS configuration-->
+    <script type="text/javascript">
+        require = {
+            // Append application build version to RequireJS call to support cache burst
+            urlArgs: "v=" + '@EpiserverApplication.Version',
+            waitSeconds: 0
+        };
+        window.startLoadBundle = new Date();
+    </script>
+
+    <!--Load RequireJS & enter main entry-->
+    <script defer data-main="/static/js/global.bundle" src="@Html.VersionResource("/static/js/require-entry.js")"></script>
+
+    @await Component.InvokeAsync("MarketoHiddenForm")
+    @await Html.PartialAsync("PagePartials/LegacyBrowserWarning", settingPage)
+    @await Component.InvokeAsync(
+        "ContentRecommendation",
+        new {  
+                contentTypeId = Model.CurrentPage.ContentTypeID,
+                contentTagIds = Model.CurrentPage.ContentTags?.Select(t => t.ID) ?? [],
+                contentId = Model.CurrentPage.ContentLink.ID
+            })
+
+    @if (!isDisabledWatermarkIcon)
+    {
+        <style>
+            @* the rest config in global.scss and in specific pages*@
+            [data-ai-watermark-wrapper]::after {
+                background-image: url("@Model.Layout.AiWatermarkUrl") !important;
+            }
+        </style>
+        if (!string.IsNullOrWhiteSpace(settingPage.QBankWatermarkIconStyle))
+        {
+            @Html.Raw(settingPage.QBankWatermarkIconStyle)    
+        }
+    }
+ 
+    </body>
+</html>

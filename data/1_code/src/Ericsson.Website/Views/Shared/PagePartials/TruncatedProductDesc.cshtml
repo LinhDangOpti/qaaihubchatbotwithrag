@@ -1,0 +1,104 @@
+﻿@model Ericsson.Core.Models.Pages.Abstractions.PublicContentPage
+
+<div class="productdesc-cnt">
+    @if (Model is MarketplaceProductPage marketplaceProductPage)
+    {
+        <div class="shortdsc hidden">@Html.PropertyFor(t => marketplaceProductPage.DescriptionHtml)</div>
+        <div class="fulldsc">@Html.PropertyFor(t => marketplaceProductPage.DescriptionHtml)</div>
+    }
+    @if (Model is ProductPage productPage)
+    {
+        <div class="shortdsc hidden">@Html.PropertyFor(t => productPage.Description)</div>
+        <div class="fulldsc">@Html.PropertyFor(t => productPage.Description)</div>
+    }
+    <a href="javascript:void(0)" class="fulldsc-toggler hidden">@Html.Translate("/marketplaceproductpage/expand")</a>
+    <a href="javascript:void(0)" class="shortdsc-toggler hidden">@Html.Translate("/marketplaceproductpage/collapse")</a>
+</div>
+
+<script>
+    (function() {
+        // Truncate text if it is too long
+        const selfClosingTags = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'];
+        const maxLength = 900;
+        const fullDesc = document.querySelector('.productdesc-cnt > .fulldsc');
+        const shortDesc = document.querySelector('.productdesc-cnt > .shortdsc')
+        const fullDescToggler = document.querySelector('.productdesc-cnt > .fulldsc-toggler');
+        const shortDescToggler = document.querySelector('.productdesc-cnt > .shortdsc-toggler');
+        if (fullDesc && shortDesc && fullDescToggler && shortDescToggler
+            && fullDesc.textContent && fullDesc.textContent.length > maxLength) {
+            shortDesc.innerHTML = truncateHtml(fullDesc.innerHTML, maxLength);
+            shortDesc.classList.remove("hidden");
+            fullDesc.classList.add("hidden");
+            fullDescToggler.classList.remove("hidden");
+            fullDescToggler.addEventListener("click", function (e) {
+                e.preventDefault();
+                shortDescToggler.classList.remove("hidden");
+                fullDescToggler.classList.add("hidden");
+                shortDesc.classList.add("hidden");
+                fullDesc.classList.remove("hidden");
+            });
+            shortDescToggler.addEventListener("click", function (e) {
+                e.preventDefault();
+                fullDescToggler.classList.remove("hidden");
+                shortDescToggler.classList.add("hidden");
+                shortDesc.classList.remove("hidden");
+                fullDesc.classList.add("hidden");
+            });
+        }
+
+        function truncateHtml(html, maxLength) {
+            let doc = new DOMParser().parseFromString(html, 'text/html');
+            let truncatedHtml = '';
+            let currentLength = 0;
+
+            function traverseNodes(node) {
+                // If we reached the maximum length, stop processing
+                if (currentLength >= maxLength) {
+                    return;
+                }
+
+                if (node.nodeType === Node.TEXT_NODE) {
+                    let textContent = node.textContent;
+                    let remainingLength = maxLength - currentLength;
+
+                    // If adding this text exceeds the limit, truncate it
+                    if (textContent.length > remainingLength) {
+                        truncatedHtml += textContent.slice(0, remainingLength) + '&hellip;';
+                        currentLength += remainingLength;
+                    } else {
+                        truncatedHtml += textContent;
+                        currentLength += textContent.length;
+                    }
+                }
+                else if (node.nodeType === Node.ELEMENT_NODE) {
+                    let nodeName = node.nodeName.toLowerCase();
+                    let openTag = `<${nodeName}`;
+
+                    // Append attributes to the opening tag
+                    for (let attr of node.attributes) {
+                        let attrValue = attr.value.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                        openTag += ` ${attr.name}='${attrValue}'`;
+                    }
+                    openTag += '>';
+                    truncatedHtml += openTag;
+
+                    // Recursively traverse child nodes
+                    for (let child of node.childNodes) {
+                        traverseNodes(child);
+                        if (currentLength >= maxLength) break;
+                    }
+
+                    // Add the closing tag (exclude all self-closing tag)
+                    if (!selfClosingTags.includes(nodeName)) {
+                        truncatedHtml += `</${nodeName}>`;
+                    }
+                }
+            }
+
+            // Start traversing from the body element of the parsed document
+            traverseNodes(doc.body);
+
+            return truncatedHtml;
+        }
+    })()
+</script>

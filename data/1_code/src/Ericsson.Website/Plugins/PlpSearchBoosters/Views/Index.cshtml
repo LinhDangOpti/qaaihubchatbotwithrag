@@ -1,0 +1,34 @@
+﻿@{
+    Layout = "~/Plugins/_AdminLayout.cshtml";
+    ViewData["Title"] = ViewData["Headline"] = "Preferred landing page boosting";
+    ViewData["Description"] = string.Empty;
+}
+
+@section Header {
+    <script src="/plugins/plpsearchboosters/runtime.js?v=1.0.0" defer=""></script>
+    <script src="/plugins/plpsearchboosters/vendors.js?v=1.0.0" defer=""></script>
+    <script src="/plugins/plpsearchboosters/main.js?v=1.0.0" defer></script>
+
+    <style>
+        .secondary-label {
+            font-size: 0.8rem;
+        }
+
+        .eri-spinner {
+            position: absolute;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .eri-spinner__spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+    </style>
+}
+
+<div class="container-fluid d-flex flex-column flex-item--auto overflow--auto">
+    <app id="app"></app>
+</div>
+
+<div id="toastRoot"></div>

@@ -1,0 +1,16 @@
+{{#each Data}}
+<div>
+    <div class="feed-item">
+        <p class="feed-item-info">
+            <span class="date">{{formatDate StartTimeString}}</span>{{#unless IsHideContentTypeTag}}<span class="divider">|</span><span>{{ContentTypeTagName}}</span>{{/unless}}
+            {{#if DownloadCalendarUrl}}
+            <a href="{{DownloadCalendarUrl}}" class="js-add-event-to-calendar" data-title="{{Name}}" data-event-type="{{ContentTypeTagName}}">{{DownloadCalendarButtonText}}</a>
+            {{/if}}
+        </p>
+        <h5><a href="{{Url}}">{{{Name}}}</a></h5>
+        {{#if Preamble}}
+        <div class="feed-item-preamble">{{{Preamble}}}</div>
+        {{/if}}
+    </div>
+</div>
+{{/each}}

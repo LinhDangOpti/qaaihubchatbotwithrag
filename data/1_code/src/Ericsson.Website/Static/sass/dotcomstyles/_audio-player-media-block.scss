@@ -1,0 +1,272 @@
+@include ericsson-font-face;
+
+.audio-player-media-block {
+  .playkit-player {
+    @include ericsson-font;
+
+    * {
+      @include ericsson-font;
+    }
+  }
+
+  .playkit-ap-mini-audio-player-view.playkit-ap-medium {
+    box-sizing: border-box;
+  }
+
+  .playkit-player .playkit-video-player,
+  .playkit-player .playkit-player-gui {
+    --playkit-tone-1-color: #e8e8e8 !important;
+  }
+
+  .playkit-ap-audio-seekbar .playkit-ap-current-time,
+  .playkit-ap-audio-seekbar .playkit-ap-duration {
+    font-size: 12px !important;
+  }
+
+  .playkit-ap-playback-controls-wrapper .playkit-ap-playback-controls {
+    padding-top: 4px !important;
+  }
+
+  .playkit-ap-mini-audio-player-view.playkit-ap-medium
+    .playkit-ap-right-controls
+    .playkit-ap-top-controls {
+    padding: 8px 8px !important;
+  }
+
+  .playkit-ap-mini-audio-player-view.playkit-ap-small .playkit-ap-top-controls {
+    padding: 8px 8px !important;
+  }
+
+  .playkit-player {
+    font-family: "Ericsson Hilda", Helvetica, Arial, sans-serif !important;
+  }
+
+  .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls
+    .playkit-ap-buttonContainer {
+    align-items: normal !important;
+  }
+
+  .kaltura-player-container {
+    border-radius: 0px !important;
+  }
+
+  .playkit-player.playkit-size-ty .playkit-control-button i,
+  .playkit-player.playkit-size-sm .playkit-control-button i {
+    width: 20px;
+    height: 20px;
+  }
+
+  .playkit-player.playkit-size-ty .playkit-control-button,
+  .playkit-player.playkit-size-sm .playkit-control-button {
+    width: 20px;
+    height: 20px;
+  }
+
+  .playkit-player.playkit-size-ty
+    .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls
+    .playkit-ap-speed-menu-wrapper,
+  .playkit-player.playkit-size-sm
+    .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls
+    .playkit-ap-speed-menu-wrapper {
+    width: 20px;
+    height: 20px;
+    margin-right: 0;
+  }
+
+  .playkit-player.playkit-size-ty .playkit-upper-bar-icon,
+  .playkit-player.playkit-size-sm .playkit-upper-bar-icon {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+  }
+
+  .playkit-player.playkit-size-ty
+    .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls
+    .playkit-ap-buttonContainer,
+  .playkit-player.playkit-size-sm
+    .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls
+    .playkit-ap-buttonContainer {
+    flex: 0 0 auto;
+  }
+
+  .playkit-player.playkit-size-sm .playkit-dropdown,
+  .playkit-player.playkit-size-ty .playkit-dropdown {
+    font-size: 13px;
+  }
+
+  .playkit-player.playkit-size-sm
+    .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls,
+  .playkit-player.playkit-size-ty
+    .playkit-ap-playback-controls-wrapper
+    .playkit-ap-playback-controls {
+    width: auto;
+  }
+
+  .playkit-player.playkit-size-sm .playkit-ap-playback-controls-wrapper,
+  .playkit-player.playkit-size-ty .playkit-ap-playback-controls-wrapper {
+    height: auto;
+    margin-top: 8px;
+  }
+
+  .playkit-player.playkit-size-sm
+    .playkit-mini-audio-player-overlay
+    .playkit-ap-plugins-menu-overlay,
+  .playkit-player.playkit-size-ty
+    .playkit-mini-audio-player-overlay
+    .playkit-ap-plugins-menu-overlay {
+    font-size: 14px;
+  }
+
+  .playkit-player.playkit-size-sm .playkit-ap-menu-item,
+  .playkit-player.playkit-size-ty .playkit-ap-menu-item {
+    padding: 4px 0;
+  }
+
+  .playkit-player.playkit-size-sm
+    .playkit-overlay.playkit-active
+    .playkit-close-overlay,
+  .playkit-player.playkit-size-ty
+    .playkit-overlay.playkit-active
+    .playkit-close-overlay {
+    top: 1px;
+    right: 7px;
+  }
+
+  .playkit-player .playkit-ap-scrollingTextContainer .playkit-ap-scrollingText {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .playkit-player.playkit-size-sm .playkit-ap-mini-audio-player-view,
+  .playkit-player.playkit-size-ty .playkit-ap-mini-audio-player-view {
+    min-width: auto;
+  }
+
+  // background color for custom thumbnail
+  .playkit-ap-left-controls {
+    position: relative;
+
+    &::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: 0;
+      background-image: var(--bg-image);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      background-color: transparent;
+      z-index: 3;
+    }
+
+    &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: 0;
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_1" x="0px" y="0px" width="115" height="115" viewBox="0 0 24 24" style="enable-background:new 0 0 24 24;" xml:space="preserve"><g><path d="M12,14.98c1.66,0,3-1.34,3-3V7c0-1.66-1.34-3-3-3S9,5.34,9,7v4.98C9,13.64,10.34,14.98,12,14.98z M10,7c0-1.1,0.9-2,2-2 s2,0.9,2,2v4.98c0,1.1-0.9,2-2,2s-2-0.9-2-2V7z"/><path d="M16,11.01V12c0,2.21-1.79,4-4,4c-2.21,0-4-1.79-4-4v-0.99H7V12c0,2.59,1.97,4.69,4.5,4.95V19H9v1h6v-1h-2.5v-2.05 C15.03,16.69,17,14.59,17,12v-0.99H16z"/></g></svg>');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      background-color: transparent;
+      z-index: 1;
+    }
+
+    img {
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  .playkit-ap-audio-seekbar .playkit-ap-duration {
+    margin-left: 12px;
+  }
+
+  .playkit-ap-audio-seekbar .playkit-ap-current-time {
+    margin-right: 12px;
+  }
+
+  .playkit-player .playkit-seek-bar .playkit-progress-bar .playkit-scrubber {
+    left: -8px;
+  }
+
+  .playkit-player.playkit-size-ty
+    .playkit-control-button-container.playkit-control-volume.playkit-hover
+    .playkit-volume-control-bar,
+  .playkit-player.playkit-size-ty
+    .playkit-control-button-container.playkit-volume-control.playkit-hover
+    .playkit-volume-control-bar {
+    height: 80px;
+  }
+
+  .playkit-ap-playback-controls-wrapper .playkit-ap-playback-controls .playkit-volume-control-bar {
+    bottom: 8px;
+  }
+
+  .playkit-ap-playback-controls-wrapper .playkit-ap-playback-controls .playkit-ap-speed-menu-wrapper .playkit-smart-container-item .playkit-dropdown .playkit-dropdown-button .playkit-dropdown-menu {
+    top: initial;
+    bottom: calc(100% + 16px);
+  }
+
+  .playkit-control-button-container.playkit-volume-control {
+    --pointer-event: none;
+
+    &.playkit-hover {
+      --pointer-event: auto;
+    }
+
+    .playkit-control-button {
+      position: relative;
+      z-index: 10;
+
+      &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 112px;
+        height: 20px;
+        right: 0;
+        bottom: 100%;
+        pointer-events: var(--pointer-event);
+      }
+    }
+  }
+
+  .playkit-overlay .playkit-overlay-contents {
+    background-color: $grey1 !important;
+  }
+
+  @include rtl {
+    .playkit-ap-mini-audio-player-view .playkit-ap-left-controls {
+      margin: 0 0 0 8px;
+    }
+
+    .playkit-ap-audio-seekbar .playkit-ap-current-time {
+      margin: 0 0 0 12px;
+    }
+
+    .playkit-ap-audio-seekbar .playkit-ap-duration {
+      margin: 0 12px 0 0;
+    }
+
+    .playkit-ap-audio-player-details.playkit-ap-medium
+      .playkit-ap-header
+      .playkit-ap-audio-icon-container {
+      margin-right: 0;
+    }
+
+    .playkit-ap-audio-player-details.playkit-ap-small
+      .playkit-ap-header
+      .playkit-ap-audio-icon-container {
+      margin-right: 0;
+    }
+  }
+}

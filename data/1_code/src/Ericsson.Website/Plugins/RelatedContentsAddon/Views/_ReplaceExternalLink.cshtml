@@ -1,0 +1,48 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using EnumsNET
+@using EPiServer
+@using EPiServer.Core
+@using EPiServer.Editor
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Helpers
+@model Ericsson.Core.Models.UpdateContentReferences.ReplaceExternalLinkModel
+@{
+    Layout = null;
+    var contentRepository = ServiceLocator.Current.GetInstance<IContentRepository>();
+}
+
+@functions
+{
+    void RenderContent(IContent content)
+    {
+        <p><a target="_blank" href="@PageEditing.GetEditUrl(content.ContentLink)">Cms Link</a>
+            -
+            <a target="_blank" href="@content.GetFriendlyUrl()">Preview Link</a> -
+            Name: @content.Name (@content.ContentLink - @((content as ILocalizable).Language.Name))</p>
+    }
+}
+
+<p>Requested Update Contents: </p>
+<ul style="max-height: 200px; overflow-y: auto;">
+
+    @foreach (var contentLink in Model.ContentIds)
+    {
+        <li>
+            @if (contentRepository.TryGet<IContent>(contentLink, out var content))
+            {
+                RenderContent(content);
+            }
+            else
+            {
+                <span>Content has been deleted: @contentLink</span>
+            }
+        </li>
+    }
+</ul>
+
+<p>Replace Information: </p>
+<ul>
+    <li>From Url: @Model.From </li>
+    <li>To Url: @Model.To</li>
+    <li>Mode: @(Model.ReplacementMode.AsString())</li>
+</ul>

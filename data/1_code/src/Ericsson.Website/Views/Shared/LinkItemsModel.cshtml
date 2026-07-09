@@ -1,0 +1,13 @@
+﻿@model Ericsson.Core.Models.ViewModels.Links.LinkItemsModel
+
+@if (Model.Items.Any())
+{
+    var hideHeading = (bool?)ViewData["HideHeading"];
+    if (!(string.IsNullOrWhiteSpace(@Model.Heading) || (hideHeading.HasValue && hideHeading.Value)))
+    {
+        <div class="h6 content-title">@Model.Heading</div>
+    }
+    <div class="pills">
+        @await Html.PartialAsync("LinkItemList", Model.Items)
+    </div>
+}

@@ -1,0 +1,770 @@
+@using EPiServer
+@using EPiServer.Core
+@using EPiServer.Find.Helpers.Text
+@using EPiServer.Framework.Localization
+@using EPiServer.ServiceLocation
+@using EPiServer.Web.Routing
+@using Ericsson.Core
+@using Ericsson.Core.Models.Pages.Abstractions
+@using Ericsson.Core.Models.ViewModels.Layouts
+@using Ericsson.Core.Models.ViewModels.Links
+@using Ericsson.Website.WebApi.Helpers
+
+@model TopNavigationModel
+
+@{
+    var hasEBizAccess = ViewContext.HttpContext.User.Identity.HasEBizAccess();
+    var signInUrl = ContentReference.IsNullOrEmpty(Model.DashboardPageReference) ? "/"
+        : UrlResolver.Current.GetUrl(Model.DashboardPageReference);
+    var isOnDashboardPage = Model.CurrentPageReference.Equals(Model.DashboardPageReference);
+    
+    var settingPage = ServiceLocator.Current.GetInstance<ISettingRepository>().SiteSettings;
+    var contentLoader = ServiceLocator.Current.GetInstance<IContentLoader>();
+    
+    // Set market name to Global when cannot get user's current market name
+    var globalMarketName = contentLoader.Get<MarketTagPage>(settingPage.GlobalMarketTagPage)?.MarketName;
+    var currentMarketName = !string.IsNullOrEmpty(Model.CurrentMarketName) ? Model.CurrentMarketName : globalMarketName;
+}
+
+@************ BEGIN Duo logo ************@
+
+<a href="/en" class="e-header__logo e-header-top-item" title="Ericsson logo" role="menuitem">
+    @if (settingPage.ShowSiteName)
+    {
+        <i class="icon icon-econ always-show"></i>
+        <span>@settingPage.SiteName</span>
+    }
+    else if (ContentReference.IsNullOrEmpty(settingPage.DuoLogo))
+    {
+        <i class="icon icon-econ"></i>
+        <svg version="1.1" x="0px" y="0px" viewBox="0 0 1500 304" style="enable-background:new 0 0 1500 304;" xml:space="preserve">
+            <g>
+                <polygon points="3,94.7 124,94.7 124,127.6 45.8,127.6 45.8,156.2 120.8,156.2 120.8,190.4 45.8,190.4 45.8,219.9  125.3,219.9 125.3,253.1 3,253.1"/>
+                <polygon points="312.3,94.7 355.4,94.7 355.4,253.2 312.3,253.2"/>
+                <path d="M512.7,99.8l-2.9,33.9c-34.8-20.2-88.2-13.7-89.1,39.1c-1,52.8,55,60.5,90.4,42.6l2.2,34.6 c-62.6,19.5-137.4-0.3-137.1-77.2C376.5,97.5,451.9,76.7,512.7,99.8L512.7,99.8z"/>
+                <path d="M639.6,97.3l-2.9,33c-21.7-12-63-12.3-63,6.5c0,27.8,73.5,7.7,73.5,67.3c0,58.6-70,59.2-115.4,45.7l3.2-34.9 c28.4,13.3,68.7,16.2,68.7-6.8c0-25.2-73.8-11-73.8-67.7C529.9,93.9,587.5,81.5,639.6,97.3L639.6,97.3z"/>
+                <path d="M769.6,97.3l-2.9,33c-21.7-12-63-12.3-63,6.5c0,27.8,73.5,7.7,73.5,67.3c0,58.6-70,59.2-115.4,45.7l3.2-34.9 c28.4,13.3,68.7,16.2,68.7-6.8c0-25.2-73.8-11-73.8-67.7C660,93.9,717.5,81.5,769.6,97.3L769.6,97.3z"/>
+                <polygon points="968.1,94.7 1022.7,94.7 1074.7,196.9 1074.7,94.7 1114.4,94.7 1114.4,253.2 1062.9,253.2 1008.1,149  1008.1,253.2 968.1,253.2"/>
+                <path d="M868.7,90.9c44.8,0,78.9,26.2,78.9,83.4c0,54.7-34.3,82.8-78.9,82.8c-44.5,0-78.7-27.5-78.7-82.8 C790.1,117.1,824,90.9,868.7,90.9L868.7,90.9z M834.2,174.3c0,24.2,10.4,51.5,34.5,51.5c24.2,0,34.3-27.3,34.5-51.5 c0.2-21.8-10.3-51.4-34.5-51.5C844.6,122.8,834.2,150.1,834.2,174.3L834.2,174.3z"/>
+                <path d="M196.6,161.5h23.6c10.6,0.2,20.2-6.2,20.1-17.9c-0.1-10.4-8.6-17.7-19.5-17.6h-24.3L196.6,161.5L196.6,161.5z M155.3,94.7H233c21.1,0,50.5,9.3,50.5,42.2c0,21.1-9.6,32.9-27.7,38.3c0.8-0.1,10.4,4.1,14.3,16c0.2,0.4,22.2,61.9,22.5,62h-45.8 l-16.3-47.6c-2.5-7.3-7.9-12.2-15.7-12.2c-6.7,0-17.3-0.4-17.3,0v59.8h-42.2V94.7L155.3,94.7z"/>
+            </g>
+            <g>
+                <path d="M1495.5,21.9c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5 c-13.3,4.4-19.3,9.9-22.7,16.7s-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5 c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,37.7,1498.1,29.7,1495.5,21.9z"/>
+                <path d="M1495.5,115.5c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5 c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1c6.8,3.4,14.8,4.2,28.2-0.3l151.6-50.5 c13.3-4.4,19.3-9.9,22.7-16.7C1497.3,131.3,1498.1,123.3,1495.5,115.5z"/>
+                <path d="M1495.5,209.1c-2.5-7.7-8-13.7-14.8-17.1c-6.8-3.4-14.8-4.2-28.2,0.3l-151.6,50.5 c-13.3,4.4-19.3,9.9-22.7,16.7c-3.4,6.8-4.2,14.8-1.6,22.6c2.5,7.7,8,13.7,14.8,17.1s14.8,4.2,28.2-0.3l151.6-50.5 c13.3-4.5,19.3-9.9,22.7-16.7C1497.3,224.9,1498.1,216.9,1495.5,209.1z"/>
+            </g>
+        </svg>
+    }
+    else
+    {
+        <img src="@Url.ContentUrl(settingPage.DuoLogo)" alt="@settingPage.DuoLogoAltText"/>
+    }
+</a>
+
+@************ END Duo logo ************@
+
+@************ BEGIN Menu links ************@
+
+<div class="e-header__center" role="menuitem">
+    <div class="e-header__center-wrap">
+        <div class="e-header__menu">
+            @if (Model.AllItems != null && Model.AllItems.Any())
+            {
+                <ul class="e-main-menu" role="menu">
+                    @foreach (var firstLevel in Model.AllItems)
+                    {
+                        var hasSubItems = firstLevel.SubItems != null && firstLevel.SubItems.Any();
+                        var hasSubItemCssClass = hasSubItems ? "has--sub-menu" : string.Empty;
+                        var disRegarded = firstLevel.IsDisregarded ? "disregarded" : "";
+
+                        //******BEGIN Tabular design******
+                        if (firstLevel.IsTabularDesign)
+                        {
+                            <li class="e-main-menu__item @hasSubItemCssClass @disRegarded e-header-top-item" data-tabular="true" role="menuitem" aria-expanded="false" aria-haspopup="menu">
+                                <div class="e-main-menu__title">
+                                    <button type="button" class="e-main-menu__link gtm-category-menu" data-menu-click="@firstLevel.Title">@firstLevel.Title</button>
+                                    @{ RenderNextButton(true); }
+                                </div>
+                                <div class="e-main-menu__inner">
+                                    <div class="e-main-menu__wrap">
+                                        <div class="e-main-menu__title">
+                                            @{ RenderPreviousButton(true); }
+                                            <button type="button" class="e-main-menu__link link--sub gtm-category-menu">@firstLevel.Title</button>
+                                        </div>
+                                        <div class="e-main-menu__sub">
+                                            <ul class="e-sub-menu e-tab-menu sub-col" role="menu">
+                                                @{
+                                                    var secondLevelIndex = 0;
+                                                }
+                                                @foreach (var secondLevel in firstLevel.SubItems)
+                                                {
+                                                    hasSubItems = secondLevel.SubItems != null && secondLevel.SubItems.Any();
+                                                    var hasNestedMenuCssClass = hasSubItems ? "has--nested-menu" : string.Empty;
+                                                    var openNestedMenuCssClass = hasSubItems && secondLevelIndex == 0 ? "open--nested-menu" : "";
+                                                    var nestedItemGtmCssClass = hasSubItems ? "gtm-category-menu" : "";
+
+                                                    <li class="e-sub-menu__item @hasNestedMenuCssClass @openNestedMenuCssClass" data-tab="@secondLevel.Title.Replace(" ", "-")" role="menuitem" aria-expanded="false">
+                                                        <div class="e-sub-menu__title">
+                                                            @Html.Raw(RenderMenuLinkItem(secondLevel, "span", $"e-sub-menu__link {nestedItemGtmCssClass}"))
+                                                            @if (hasSubItems)
+                                                            {
+                                                                RenderNextButton(false);
+                                                            }
+                                                        </div>
+                                                        @if (hasSubItems)
+                                                        {
+                                                            var hasFourthLevel = hasSubItems && secondLevel.SubItems.Any(i => i.SubItems != null && i.SubItems.Any());
+
+                                                            if (hasFourthLevel)
+                                                            {
+                                                                <div class="e-sub-menu__inner">
+                                                                    <div class="e-sub-menu__title">
+                                                                        @{ RenderPreviousButton(false); }
+                                                                        @Html.Raw(RenderMenuLinkItem(secondLevel, "span", $"e-sub-menu__link {nestedItemGtmCssClass}"))
+                                                                    </div>
+                                                                    <div class="e-sub-menu__nested tabular-body">
+                                                                        @{
+                                                                            var columns = secondLevel.SubItems
+                                                                                .Select((item) => new { item, item.ColumnNumber })
+                                                                                .GroupBy(x => x.ColumnNumber)
+                                                                                .Select(group => group.Select(x => x.item).ToList())
+                                                                                .ToList();
+                                                                        }
+
+                                                                        @if (columns.Count == 1)
+                                                                        {
+                                                                            foreach (var third in secondLevel.SubItems)
+                                                                            {
+                                                                                <ul class="e-nested-menu sub-col" role="menu">
+                                                                                    <li class="has--inner-lists" role="menuitem">
+                                                                                        @Html.Raw(RenderMenuLinkItem(third))
+                                                                                        <ul role="menu">
+                                                                                            @foreach (var fourth in third.SubItems)
+                                                                                            {
+                                                                                                <li role="menuitem">
+                                                                                                    @Html.Raw(RenderMenuLinkItem(fourth))
+                                                                                                </li>
+                                                                                            }
+                                                                                        </ul>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            }
+
+                                                                            RenderFeaturedItems(secondLevel.FeaturedItems, true);
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            foreach (var column in columns)
+                                                                            {
+                                                                                <ul class="e-nested-menu sub-col" role="menu">
+                                                                                    @foreach (var subItem in column)
+                                                                                    {
+                                                                                        <li class="has--inner-lists" role="menuitem">
+                                                                                            @Html.Raw(RenderMenuLinkItem(subItem))
+                                                                                            <ul role="menu">
+                                                                                                @foreach (var fourth in subItem.SubItems)
+                                                                                                {
+                                                                                                    <li role="menuitem">
+                                                                                                        @Html.Raw(RenderMenuLinkItem(fourth))
+                                                                                                    </li>
+                                                                                                }
+                                                                                            </ul>
+                                                                                        </li>
+                                                                                    }
+                                                                                </ul>
+                                                                            }
+
+                                                                            RenderFeaturedItems(secondLevel.FeaturedItems, true);
+                                                                        }
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+                                                                var numberOfColumn = (firstLevel.FeaturedItems != null && firstLevel.FeaturedItems.Any()) ||
+                                                                                     (secondLevel.FeaturedItems != null && secondLevel.FeaturedItems.Any())
+                                                                    ? 2
+                                                                    : 3;
+                                                                
+                                                                var groupedMenu = MenuHelpers.GenerateMenuColumn(secondLevel.SubItems, numberOfColumn);
+
+                                                                <div class="e-sub-menu__inner">
+                                                                    <div class="e-sub-menu__title">
+                                                                        @{ RenderPreviousButton(false); }
+                                                                        @Html.Raw(RenderMenuLinkItem(secondLevel, css: "e-sub-menu__link link--sub"))
+                                                                    </div>
+                                                                    <div class="e-sub-menu__nested tabular-body">
+                                                                        @foreach (var column in groupedMenu)
+                                                                        {
+                                                                            <ul class="e-nested-menu sub-col" role="menu">
+                                                                                @foreach (var item in column)
+                                                                                {
+                                                                                    <li role="menuitem">
+                                                                                        @Html.Raw(RenderMenuLinkItem(item))
+                                                                                    </li>
+                                                                                }
+                                                                            </ul>
+                                                                        }
+
+                                                                        @{ RenderFeaturedItems(secondLevel.FeaturedItems, true); }
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                        }
+                                                    </li>
+
+                                                    secondLevelIndex++;
+                                                }
+                                            </ul>
+                                            <div class="e-tab-content"></div>
+                                            @{ RenderFeaturedItems(firstLevel.FeaturedItems); }
+                                        </div>
+                                    </div>
+                                    <div class="sub-col">
+                                        @{ RenderCloseButton(); }
+                                    </div>
+                                </div>
+                            </li>
+                        }
+                        //******END Tabular design******
+                        //******BEGIN column design******
+                        else
+                        {
+                            <li class="e-main-menu__item @hasSubItemCssClass @disRegarded e-header-top-item" role="menuitem" aria-expanded="false" aria-haspopup="menu">
+                                <div class="e-main-menu__title">
+                                    @{
+                                        var subItemAttributes = hasSubItems ? "aria-haspopup=\"menu\" aria-expanded=\"false\"" : "";
+                                    }
+
+                                    @Html.Raw(RenderMenuLinkItem(firstLevel, "button", "e-main-menu__link gtm-category-menu", subItemAttributes))
+
+                                    @if (hasSubItems)
+                                    {
+                                        RenderNextButton(true);
+                                    }
+                                </div>
+                                @if (hasSubItems)
+                                {
+                                    <div class="e-main-menu__inner">
+                                        <div class="e-main-menu__wrap">
+                                            <div class="e-main-menu__title">
+                                                @{ RenderPreviousButton(true); }
+                                                @Html.Raw(RenderMenuLinkItem(firstLevel, "span", "e-main-menu__link link--sub gtm-category-menu", subItemAttributes))
+                                            </div>
+                                            <div class="e-main-menu__sub">
+                                                @{
+                                                    var columns = firstLevel.SubItems
+                                                        .Select((item) => new { item, item.ColumnNumber })
+                                                        .GroupBy(x => x.ColumnNumber)
+                                                        .Select(group => group.Select(x => x.item).ToList())
+                                                        .ToList();
+
+                                                    if (columns.Count == 1)
+                                                    {
+                                                        foreach (var secondLevel in firstLevel.SubItems)
+                                                        {
+                                                            var hasNestedItems = secondLevel.SubItems != null && secondLevel.SubItems.Any();
+                                                            var nestedItemCssClass = hasNestedItems ? "has--nested-menu" : "";
+                                                            var nestedItemGtmCssClass = hasNestedItems ? "gtm-category-menu" : "";
+
+                                                            <ul class="e-sub-menu sub-col sub-menu__area" role="menu">
+                                                                <li class="e-sub-menu__item @nestedItemCssClass" role="menuitem">
+                                                                    <div class="e-sub-menu__title">
+                                                                        @Html.Raw(RenderMenuLinkItem(secondLevel, "span", $"e-sub-menu__link {nestedItemGtmCssClass}"))
+                                                                        @if (hasNestedItems)
+                                                                        {
+                                                                            RenderNextButton(false);
+                                                                        }
+                                                                    </div>
+                                                                    @if (hasNestedItems)
+                                                                    {
+                                                                        <div class="e-sub-menu__inner">
+                                                                            <div class="e-sub-menu__title">
+                                                                                @{ RenderPreviousButton(false); }
+
+                                                                                @Html.Raw(RenderMenuLinkItem(secondLevel, css: "e-sub-menu__link"))
+                                                                            </div>
+                                                                            <div class="e-sub-menu__nested">
+                                                                                <ul class="e-nested-menu" role="menu">
+                                                                                    @foreach (var thirdLevelItem in secondLevel.SubItems)
+                                                                                    {
+                                                                                        <li role="menuitem">
+                                                                                            @Html.Raw(RenderMenuLinkItem(thirdLevelItem))
+                                                                                        </li>
+                                                                                    }
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    }
+                                                                </li>
+                                                            </ul>
+                                                        }
+
+                                                        //Insert blank column with maximum is 3
+                                                        while (firstLevel.SubItems.Count < 3)
+                                                        {
+                                                            <ul class="e-sub-menu sub-col" role="menu"></ul>
+                                                            firstLevel.SubItems.Add(new MenuItemModel());
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        foreach (var column in columns)
+                                                        {
+                                                            <ul class="e-sub-menu sub-col" role="menu">
+                                                                @foreach (var subMenu in column)
+                                                                {
+                                                                    var hasNestedItems = subMenu.SubItems != null && subMenu.SubItems.Any();
+                                                                    var nestedItemCssClass = hasNestedItems ? "has--nested-menu" : "";
+                                                                    var nestedItemGtmCssClass = hasNestedItems ? "gtm-category-menu" : "";
+
+                                                                    <li class="e-sub-menu__item @nestedItemCssClass" role="menuitem">
+                                                                        <div class="e-sub-menu__title">
+                                                                            @Html.Raw(RenderMenuLinkItem(subMenu, "span", $"e-sub-menu__link {nestedItemGtmCssClass}"))
+                                                                            @if (hasNestedItems)
+                                                                            {
+                                                                                RenderNextButton(false);
+                                                                            }
+                                                                        </div>
+                                                                        @if (hasNestedItems)
+                                                                        {
+                                                                            <div class="e-sub-menu__inner">
+                                                                                <div class="e-sub-menu__title">
+                                                                                    @{ RenderPreviousButton(false); }
+                                                                                    @Html.Raw(RenderMenuLinkItem(subMenu, css: "e-sub-menu__link link--sub"))
+                                                                                </div>
+                                                                                <div class="e-sub-menu__nested">
+                                                                                    <ul class="e-nested-menu" role="menu">
+                                                                                        @foreach (var thirdLevelItem in subMenu.SubItems)
+                                                                                        {
+                                                                                            <li role="menuitem">
+                                                                                                @Html.Raw(RenderMenuLinkItem(thirdLevelItem))
+                                                                                            </li>
+                                                                                        }
+                                                                                    </ul>
+                                                                                </div>
+                                                                            </div>
+                                                                        }
+                                                                    </li>
+                                                                }
+                                                            </ul>
+                                                        }
+
+                                                        //Insert blank column with maximum is 3
+                                                        while (columns.Count < 3)
+                                                        {
+                                                            <ul class="e-sub-menu sub-col" role="menu"></ul>
+                                                            columns.Add([]);
+                                                        }
+                                                    }
+
+                                                    RenderFeaturedItems(firstLevel.FeaturedItems);
+                                                }
+                                            </div>
+                                        </div>
+                                        <div class="sub-col">
+                                            @{ RenderCloseButton(); }
+                                        </div>
+                                    </div>
+                                }
+                            </li>
+                        }
+                        //******END column design******
+                    }
+                </ul>
+            }
+        </div>
+        
+        @* ******BEGIN 150th anniversary promotion link****** *@
+        @{
+            RenderPromotionLinkInMenu(settingPage, false);
+        }
+        @* ******END 150th anniversary promotion link****** *@
+
+        @* ******BEGIN search box****** *@
+        @if (!settingPage.HideSearchIcon)
+        {
+            <div class="e-header__search">
+                <div class="search e-header-top-item" id="search-holder">
+                    <button class="search__toggle-btn" title="Search" tabindex="0">
+                        <i class="icon icon-search"></i>
+                    </button>
+                    <div class="input-group input-group-combined bg-dark" id="search-input"
+                         data-search-url="@(Model.SearchPageReference != null ? Url.ContentUrl(Model.SearchPageReference) : string.Empty)">
+                        <div class="search__input-wrap" @(Model.SearchIsGst ? string.Empty : "data-disable-gst='true'")>
+                            <label for="SearchPageInputField" class="sr-only">@Html.Translate("/topnavigation/labels/search")</label>
+                            <input id="SearchPageInputField" type="search" class="search__input input-field" value="" name="search" 
+                                   placeholder="@Html.Translate("/topnavigation/labels/search")" @(Model.SearchIsGst ? "autocomplete=off" : string.Empty) tabindex="0">
+                            <i class="search__icon icon icon-search"></i>
+                            @if (Model.SearchIsGst)
+                            {
+                                <ul class="sac-results" role="listbox" aria-label="Search suggestions"></ul>
+                            }
+                        </div>
+                        <button class="close" tabindex="0">@Html.Translate("/topnavigation/labels/Cancel")</button>
+                    </div>
+                </div>
+            </div>
+        }
+        @* ******END search box****** *@
+    </div>
+</div>
+
+@************ END menu links ************@
+
+@* ******BEGIN 150th anniversary promotion link****** *@
+@{
+    RenderPromotionLinkInMenu(settingPage, true);
+}
+@* ******END 150th anniversary promotion link****** *@
+
+@************ BEGIN App launcher ************@
+
+<div class="e-header__item">
+    <div class="eds-app-launcher">
+        @if (hasEBizAccess)
+        {
+            var myEricssonLink = Model.ApplicationToggleItems.Count > 1 ? Model.ApplicationToggleItems.LastOrDefault() : null;
+            
+            <ul class="app-launcher" role="menu">
+                <li class="offset-item e-header-top-item" role="menuitem">
+                    <button type="button" class="e-header__item-top offset-toggle gtm-category-menu" title="App launcher" data-menu-click="App launcher" aria-haspopup="menu" aria-expanded="false" aria-label="App launcher">
+                        <i class="icon icon-app-launcher" aria-hidden="true"></i>
+                    </button>
+                    <div class="offset-menu">
+                        <div class="offset-menu__backdrop"></div>
+                        <div class="offset-menu__wrap app-launcher__wrap application-list-menu">
+                            <div class="app-launcher__list" role="menu">
+                                <div class="app-launcher__item" role="separator">
+                                    @if (myEricssonLink != null)
+                                    {
+                                        if (isOnDashboardPage)
+                                        {
+                                            <div class="al-item-link link-medium active">@myEricssonLink.Title</div>
+                                        }
+                                        else
+                                        {
+                                            <a class="al-item-link link-medium menu-item-link" href="@MenuHelpers.GetMenuLink(myEricssonLink)" data-menu-click="@myEricssonLink.Title" id="siteToggleLink">@myEricssonLink.Title</a>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <div class="app-launcher__divider" role="separator"></div>
+                            <div class="app-launcher__list application-list-area" role="menu"></div>
+                            @{ RenderCloseButton(); }
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        }
+    </div>
+</div>
+
+@************ END App launcher ************@
+
+@************ BEGIN Account menu ************@
+
+<div class="e-header__item">
+    <div class="eds-account-menu">
+        @if (hasEBizAccess)
+        {
+            <ul class="account-menu eds-account-menu-in" data-username="@ViewContext.HttpContext.User.Identity.Name" 
+                data-updated-nopid-cookie-name="@Global.WebApiConstants.UpdateNopIdCookieName" role="menu" aria-expanded="false">
+                <li class="offset-item e-header-top-item" role="menuitem">
+                    <button type="button" class="e-header__item-top offset-toggle account-menu-selector gtm-category-menu" title="Profile" data-menu-click="Profilemenu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile">
+                        <i class="icon icon-profile" aria-hidden="true"></i>
+                        <i class="icon icon-alarm-level3 icon--notify" id="icon--notify" style="display: none"></i>
+                    </button>
+                    <div class="offset-menu">
+                        <div class="offset-menu__wrap account-menu__wrap">
+                            <div class="account-menu__top">
+                                <section class="account-menu__section">
+                                    <div class="account-menu__text account-menu__username-text" id="account-displayname" data-cs-mask>@MenuHelpers.GetUserDisplayName(ViewContext.HttpContext.User.Identity)</div>
+                                    <div class="account-menu__text account-menu__secondary-text" id="account-company" data-cs-mask></div>
+                                </section>
+                                <div class="line-divider"></div>
+                                <ul class="account-menu__list" role="menu">
+                                    <li class="account-menu__item" role="menuitem">
+                                        <div class="ac-item-wrap">
+                                            <i class="icon icon-notification icon--left"></i>
+                                            <a href="#" class="ac-item-label menu-item-link" id="account-notificationslink" 
+                                               data-menu-click="@Html.Translate("/ebusiness/profilemenu/notifications")">@Html.Translate("/ebusiness/profilemenu/notifications")</a>
+                                            <span class="account-menu__annotation account-menu__counter" id="account-notificationcount" style="display: none"></span>
+                                        </div>
+                                    </li>
+                                    @if (settingPage.ShowMarketSelector)
+                                    {
+                                        <li class="account-menu__item" role="menuitem">
+                                            <div class="ac-item-wrap">
+                                                <i class="icon icon-globe icon--left"></i> @(string.IsNullOrEmpty(Model.CurrentMarketShortCode) ? globalMarketName : Model.CurrentMarketShortCode) <a href="#" class="account-menu__annotation link-dashed modal__open" data-modal="modalMarketData" href="/#" id="openModalMarketData"> @Model.MarketSelectorText </a>
+                                            </div>
+                                        </li>
+                                    }
+                                    <li class="line-divider" role="separator"></li>
+                                    @if (!string.IsNullOrWhiteSpace(Model.EBusinessAccountReportUrl))
+                                    {
+                                        <li class="account-menu__item hidden" id="account-reportlink-container" role="menuitem">
+                                            <a id="account-reportlink" href="@Model.EBusinessAccountReportUrl" target="@Model.EBusinessAccountReportUrlTarget" class="ac-item-wrap menu-item-link" 
+                                               data-menu-click="@LocalizationService.Current.GetString("/ebusiness/profilemenu/accountreportlink")">@Html.Translate("/ebusiness/profilemenu/accountreportlink")</a>
+                                        </li>
+                                    }
+                                    @if (Model.ProfileMenuLinks != null && Model.ProfileMenuLinks.Any())
+                                    {
+                                        foreach (var link in Model.ProfileMenuLinks)
+                                        {
+                                            <li class="account-menu__item" role="menuitem">
+                                                @Html.Raw(RenderMenuLinkItem(link, css: "ac-item-wrap"))
+                                            </li>
+                                        }
+                                    }
+                                </ul>
+                            </div>
+                            <div class="account-menu__bottom">
+                                <div class="account-menu__bottom-row">
+                                    <div class="account-menu__bottom-col">
+                                        <button type="button" class="btn" id="btnSignout">
+                                            <i class="icon icon-logout"></i>
+                                            <span>@Html.Translate("/topnavigation/labels/signout")</span>
+                                        </button>
+                                    </div>
+                                    <div class="account-menu__bottom-col">
+                                        <a class="link--switch-account link-dashed modal__open btn--close hidden" aria-haspopup="dialog" data-modal="modalSwitchAccount" href="/#" id="switch-account-btn">@Html.Translate("/topnavigation/labels/switchaccount")</a>
+                                    </div>
+                                </div>
+                            </div>
+                            @{ RenderCloseButton(); }
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        }
+        else
+        {
+            <ul class="account-menu" role="menu">
+                @if (settingPage.ShowMarketSelector)
+                {
+                    <li class="offset-item e-header-top-item" role="menuitem">
+                        <button type="button" class="e-header__item-top offset-toggle account-menu-selector">
+                            <i class="icon icon-globe icon--left"></i>
+                            <span>@Model.CurrentMarketShortCode</span>
+                        </button>
+                        <div class="offset-menu">
+                            <div class="offset-menu__wrap account-menu__wrap">
+                                <div class="account-menu__top">
+                                    <section class="account-menu__section">
+                                        <span class="account-menu__text account-menu__secondary-text">@Html.Translate("/topnavigation/globalizationdialog/locationstring")</span>
+                                        <span class="account-menu__text account-menu__location-text">@currentMarketName</span>
+                                    </section>
+                                    <input type="hidden" id="hidCurrentMarketId" value="@Model.CurrentMarketId"/>
+                                    <div class="line-divider" role="separator"></div>
+                                    <section class="account-menu__section">
+                                        <label class="dropdown">
+                                            <div class="sr-only">Select country</div>
+                                            <select id="global-dropdown"></select>
+                                        </label>
+                                        <div class="lang-select-link">
+                                            <a id="location-link" href="#" class="link-dashed hidden" tabindex="0">@Html.Translate("/topnavigation/globalizationdialog/ericssonin") <span></span></a>
+                                        </div>
+                                        <fieldset class="form-actions">
+                                            <button type="button" class="btn btn--close offset-close">@Html.Translate("/topnavigation/globalizationdialog/cancelbuttontext")</button>
+                                            <button type="button" class="btn primary" id="select-market">@Html.Translate("/topnavigation/globalizationdialog/selectbuttontext")</button>
+                                        </fieldset>
+                                    </section>
+                                </div>
+                                @{RenderCloseButton();}
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+            if (settingPage.ShowSignIn)
+            {
+                <a class="log-in e-header__item-top e-header-top-item" href="@signInUrl" rel="nofollow">@Html.Translate("/topnavigation/labels/signin")</a>
+            }
+        }
+    </div>
+</div>
+
+@************ END Account menu ************@
+
+@************ BEGIN Market selector & switch account modal ************@
+
+@if (hasEBizAccess)
+{
+    <input type="hidden" id="hidCurrentMarketId" value="@Model.CurrentMarketId" />
+    <div id="modalMarketData" class="modal__content modal__content--hidden">
+        <h4>@Model.MarketSelectorText</h4>
+        <label>@Html.Translate("/topnavigation/globalizationdialog/locationstring") </label>
+        <section class="lang-select">
+            <label for="global-dropdown" class="sr-only">Select market</label>
+            <div class="dropdown dropdown-market-selectors">
+                <select id="global-dropdown">
+                </select>
+            </div>
+            <div class="lang-select__visit">
+                <a class="hidden" id="location-link" href="#">@Html.Translate("/topnavigation/globalizationdialog/ericssonin") <span></span></a>
+            </div>
+            <div class="lang-select__btn">
+                <button type="button" class="btn btn--close modal__cancel offset-close">@Html.Translate("/topnavigation/globalizationdialog/cancelbuttontext")</button>
+                <button type="button" class="btn primary btn--close" id="select-market">@Html.Translate("/topnavigation/globalizationdialog/selectbuttontext")</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="modalSwitchAccount" class="modal__content modal__content--hidden" data-closex="false" data-clicktoclose="false" data-ineditmode="@ViewDataHelper.IsInEditMode()">
+        <h4>@Html.Translate("/ebusiness/switchaccountmodal/heading")</h4>
+        <div>@Html.Translate("/ebusiness/switchaccountmodal/description")</div>
+        <br /><br />
+        <label>@Html.Translate("/ebusiness/switchaccountmodal/promptlabel")</label>
+        <section class="lang-select">
+            <label class="dropdown">
+                <select id="account-dropdown" aria-label="account">
+                    <option disabled selected value="0">Select account</option>
+                </select>
+            </label>
+            <button type="button" class="btn primary" id="select-account">Submit</button>
+        </section>
+    </div>
+}
+
+@************ END Market selector & switch account modal ************@
+
+@functions
+{
+    private void RenderCloseButton()
+    {
+        <button type="button" class="menu-close">
+            <span>@Html.Translate("/topnavigation/labels/close")</span>
+            <i class="icon icon-cross-small" aria-hidden="true"></i>
+        </button>
+    }
+
+    private void RenderFeaturedItems(List<ContentReference> contentReferences, bool isTabularDesign = false)
+    {
+        if (contentReferences == null || !contentReferences.Any())
+            return;
+        
+        var menuFeaturedItems = ModelConversionHelper.ConvertToMenuFeaturedItemModel(contentReferences);
+
+        var eFeatureCssClass = isTabularDesign ? "e-nested-features" : "e-features sub-col";
+        
+        <div class="@eFeatureCssClass">
+            <div class="e-features__title content-title h6">@Html.Translate("/topnavigation/labels/featureditems")</div>
+            <div class="e-features__list">
+                @foreach (var item in menuFeaturedItems)
+                {
+                    var url = new Url(item.Url);
+                    var isExtenalUrl = url.IsExternal();
+                
+                    <div class="e-feature-item" role="menuitem">
+                        <a href="@item.Url" class="e-feature-item__wrap menu-item-link" data-menu-click="@item.Headline">
+                            <div class="e-feature-item__image">
+                                 @Html.Raw(item.ListImageMarkup)
+                            </div>
+                            <div class="e-feature-item__content">
+                                <div class="e-feature-item__title">@item.Headline @if(isExtenalUrl){ <i class="icon icon-launch"></i> }</div>
+                                <div class="e-feature-item__excerpt">@item.Preamble.StripHtml()</div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    //Replace <a> tag by <span> or <button> in case navigation url does not exist
+    private string RenderMenuLinkItem(MenuItemModel currentMenuItem, string replacementHtmlTag = "span", string css = "", string attributes = "")
+    {
+        var currentUrl = MenuHelpers.GetMenuLink(currentMenuItem);
+        
+        var htmlTag = !string.IsNullOrWhiteSpace(currentUrl) ? "a" : replacementHtmlTag;
+
+        var hrefAttr = !string.IsNullOrWhiteSpace(currentUrl) ? $"href=\"{currentUrl}\"" : "";
+
+        var cssClassAttr = string.Empty;
+
+        var isHyperlink = htmlTag == "a";
+        
+        //add GTM css class
+        if (isHyperlink)
+        {
+            css += " menu-item-link";
+        }
+
+        if (!string.IsNullOrEmpty(css))
+        {
+            cssClassAttr = $"class=\"{css.Trim()}\"";
+        }
+
+        if (!string.IsNullOrEmpty(currentMenuItem.TargetAttribute) && !attributes.Contains("target="))
+        {
+            attributes += $"target=\"{currentMenuItem.TargetAttribute}\"";
+        }
+        
+        var tag = $"<{htmlTag} {hrefAttr} {cssClassAttr} {attributes} data-menu-click=\"{currentMenuItem.Title}\">{currentMenuItem.Title}{(isHyperlink && currentMenuItem.IsExternalLink ? " <i class='icon icon-launch'></i>" : "")}</{htmlTag}>";
+
+        return tag;
+    }
+
+    private void RenderPreviousButton(bool isMainMenu)
+    {
+        var menuPrevCssClas = isMainMenu ? "e-main-menu__prev" : "e-sub-menu__prev";
+        
+        <button type="button" class="@menuPrevCssClas menu-navigate-icon menu-navigate-icon--prev" aria-label="Back">
+            <i class="icon icon-arrow-left"></i>
+        </button>
+    }
+
+    private void RenderNextButton(bool isMainMenu)
+    {
+        var menuNextCssClas = isMainMenu ? "e-main-menu__next" : "e-sub-menu__next";
+        
+        <button type="button" class="@menuNextCssClas menu-navigate-icon menu-navigate-icon--next" aria-label="Open">
+            <i class="icon icon-arrow-right"></i>
+        </button>
+    }
+
+    private void RenderPromotionLinkInMenu(SiteSettingsPage settingPage, bool isInMobile)
+    {
+        if(!settingPage.ShowPromotionLinkInMenu)
+            return;
+        
+        var anniversaryLogotype = ContentReference.IsNullOrEmpty(settingPage.AnniversaryLogotype)
+            ? Global.AnniversaryFallbackLogotypePath
+            : settingPage.AnniversaryLogotype.GetResponsiveImageData(Global.ResponsiveImageTypes.Wide100).Path;
+
+        var anniversaryLink = ContentReference.IsNullOrEmpty(settingPage.AnniversaryLink)
+            ? "#"
+            : settingPage.AnniversaryLink.GetFriendlyUrl();
+
+        var logotypeAltText = string.IsNullOrWhiteSpace(settingPage.AnniversaryLogotypeAltText)
+            ? string.Empty
+            : settingPage.AnniversaryLogotypeAltText;
+        
+        var logotypeTitle = string.IsNullOrWhiteSpace(settingPage.AnniversaryLogotypeTitle)
+            ? string.Empty
+            : settingPage.AnniversaryLogotypeTitle;
+        
+        var anniversaryLinkLabel = !string.IsNullOrWhiteSpace(logotypeAltText)
+            ? logotypeAltText
+            : !string.IsNullOrWhiteSpace(logotypeTitle)
+                ? logotypeTitle
+                : "Ericsson 150th anniversary promotion";
+        
+        var responsiveClass = isInMobile ? "a150-item--xs" : "a150-item--md";
+
+        <div class="a150-item @responsiveClass">
+            <a href="@anniversaryLink" class="a150-item__link" aria-label="@anniversaryLinkLabel">
+                <div class="a150-background">
+                    @if (!ContentReference.IsNullOrEmpty(settingPage.PromotionBackground))
+                    {
+                        <img src="@settingPage.PromotionBackground.GetResponsiveImageData(Global.ResponsiveImageTypes.Wide100).Path" alt=""/>
+                    }
+                </div>
+                <div class="a150-logotype">
+                    <img data-gif="@anniversaryLogotype" data-png="@Global.AnniversaryFallbackBackgroundPath" alt="@logotypeAltText" title="@logotypeTitle"/>
+                </div>
+            </a>
+        </div>
+    }
+}

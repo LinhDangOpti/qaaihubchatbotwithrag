@@ -1,0 +1,47 @@
+﻿@inject IContentLoader ContentLoader
+@using EPiServer
+@using Ericsson.Core
+@model TeaserWithBackgroundImageBlock
+
+@{
+    Html.RequireCss("teaser-with-background-image").AtFooter();
+    
+    var mediaPositionCssClass = $"teaser-with-background-image--image-{Model.MediaPosition}";
+}
+
+<div class="teaser-with-background-image @mediaPositionCssClass">
+    <div class="teaser-with-background-image__container">
+        <div class="teaser-with-background-image__content">
+            <h2 class="teaser-with-background-image__title h1">@Model.Heading</h2>
+
+            <div class="teaser-with-background-image__description">
+                <p>@Model.Text</p>
+            </div>
+
+            @if(Model.Tags != null && Model.Tags.Any())
+            {
+                <div class="teaser-with-background-image__tags pills">
+                    @foreach(var tag in Model.Tags)
+                    {
+                        var tagPage = ContentLoader.Get<TagPage>(tag);
+                        var pillTitle = !string.IsNullOrEmpty(tagPage.Heading) ? tagPage.Heading : tagPage.Name;
+                        <span class="pill">@pillTitle</span>
+                    }
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.ButtonLabel) && Model.ButtonLink != null)
+            {
+                <a href="@Url.ContentUrl(Model.ButtonLink)" class="btn btn-white">@Model.ButtonLabel</a>
+            }
+        </div>
+
+        <div class="teaser-with-background-image__shape">
+            @Html.ResponsiveImage(Model.Image, Global.ResponsiveImageTypes.Wide100, true, string.Empty, string.Empty, Model.ImageAltText, string.Empty)
+        </div>
+    </div>
+
+    <div class="teaser-with-background-image__bg">
+        @Html.ResponsiveImage(Model.BackgroundImage, Global.ResponsiveImageTypes.Wide100, true, string.Empty, string.Empty, string.Empty, string.Empty)
+    </div>
+</div>

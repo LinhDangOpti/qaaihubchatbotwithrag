@@ -1,0 +1,67 @@
+﻿<div class="modal__content modal__content--rq modal__content--hidden" id="Modal-RequestQuote">
+    <div id="formContent">
+        <h4>@Html.Translate("/marketplaceproductpage/requestquotemodalheader")</h4>
+        <div class="mt-3">
+            <h5 id="productName">Product name</h5>
+            <p id="productId"></p>
+            <p>@Html.Translate("/marketplaceproductpage/requestquotemodaldescription")</p>
+        </div>
+        <form class="form form-vld-custom" id="quoteForm"
+              data-errormessage="@Html.Translate("/marketplaceproductpage/requestquotemodal/errormessage")"
+              data-successmessage="@Html.Translate("/marketplaceproductpage/requestquotemodal/successmessage")">
+            <input type="hidden" name="productName" id="hidProductName" />
+            <input type="hidden" name="productId" id="hidProductId" />
+            <div class="container container-modal">
+                <div class="row row-main">
+                    <div class="xs-12 lg-10 mb-0">
+                        <label for="customerName" class="sr-only">Customer Name</label>
+                        <input type="text" class="input-field"
+                               data-val-required="This field is required"
+                               data-val="true"
+                               data-val-minlength-min="3"
+                               data-val-maxlength-max="20"
+                               placeholder="@Html.Translate("/marketplaceproductpage/requestquotemodal/name")" id="customerName" name="customerName">
+                    </div>
+                    <div class="xs-12 lg-10 mb-0">
+                        <label for="customerEmail" class="sr-only">Customer Email</label>
+                        <input type="text" class="input-field"
+                               data-val-required="This field is required"
+                               data-val-email="Email is not valid"
+                               data-val="true" placeholder="@Html.Translate("/marketplaceproductpage/requestquotemodal/email")" id="customerEmail" name="customerEmail">
+                    </div>
+                    <div class="xs-12 lg-10 mb-0">
+                        <label for="customerConfirmEmail" class="sr-only">Confirm Email</label>
+                        <input type="text" class="input-field"
+                               data-val-required="This field is required"
+                               data-val-email="Email is not valid"
+                               data-val="true" placeholder="@Html.Translate("/marketplaceproductpage/requestquotemodal/confirmemail")" id="customerConfirmEmail" name="customerConfirmEmail">
+                    </div>
+                    <div class="xs-12 lg-10 mb-0">
+                        <label for="quotation" class="sr-only">Quotation</label>
+                        <textarea class="input-field" name="quotation" data-val-required="This field is required" data-val="true" placeholder="@Html.Translate("/marketplaceproductpage/requestquotemodal/description")" id="quotation"></textarea>
+                    </div>
+                    <div class="xs-12 lg-10 mb-0">
+                        <label class="label-checkbox-agree">
+                            <input type="checkbox" data-val-required="This field is required" data-val="true" id="agreement" name="agreement">
+                            <span>@Html.Raw(Html.Translate("/marketplaceproductpage/requestquotemodal/agreement"))</span>
+                        </label>
+                    </div>
+                    <div class="xs-12 lg-10 mb-0">
+                        @Html.Captcha()
+                    </div>
+                </div>
+                <div class="form-msg hidden">
+                    <div class="form-msg__txt"></div>
+                </div>
+                <div class="row-btm">
+                    <fieldset class="form-actions text-left">
+                        <button type="button" class="btn modal__cancel" id="cancelRequest">@Html.Translate("/marketplaceproductpage/requestquotemodal/cancelbutton")</button>
+                        <button type="button" class="btn primary" id="sendRequest">@Html.Translate("/marketplaceproductpage/requestquotemodal/submitbutton")</button>
+                        <div class="loader-icon hidden"><i class="icon icon-dial spin"></i></div>
+                    </fieldset>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="resultContent"></div>
+</div>

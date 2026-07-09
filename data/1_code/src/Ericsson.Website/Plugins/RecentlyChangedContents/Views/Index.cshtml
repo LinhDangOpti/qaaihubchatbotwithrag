@@ -1,0 +1,148 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.ServiceLocation;
+@using EPiServer.Shell.Web.Mvc.Html
+@using Ericsson.Core.Business.RecentlyChangedContent
+@using Ericsson.Core.Schedulers.CleanRecentlyPublishedItems
+@using Ericsson.Website.Plugins.MetadataGeneratorAddOn.Initialization.Jobs.ContentAnalysisWordCloud
+@using Ericsson.Website.Plugins.RecentlyChangedContents.ViewModels
+
+@model Ericsson.Website.Plugins.RecentlyChangedContents.ViewModels.RecentlyChangedContentViewModel
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/recentlyChangedContents/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/recentlyChangedContents/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/recentlyChangedContents/description");
+    var jobRepo = ServiceLocator.Current.GetInstance<EPiServer.DataAbstraction.IScheduledJobRepository>();
+}
+   
+<div class="epi-padding">
+
+    <div id="FullRegion_MainRegion_SearchDiv" class="epi-formArea epi-paddingVertical-small">
+        <div class="epi-size15">
+            <form method="post" action="/recently-changed-contents">
+                @Html.ValidationSummary("")
+                <div>
+                    @Html.LabelFor(c => c.RecentlyChangeSettingsModel.IsDisabled,
+                        Html.Translate("/plugins/recentlyChangedContents/isDisabled").ToString())
+                    @Html.CheckBoxFor(c => c.RecentlyChangeSettingsModel.IsDisabled, new {@class = "episize240",})
+                </div>
+                <div>
+                    @Html.LabelFor(c => c.RecentlyChangeSettingsModel.TotalHoursToKeepItem,
+                        Html.Translate("/plugins/recentlyChangedContents/totalTimeToKeepItem").ToString())
+                    @Html.TextBoxFor(c => c.RecentlyChangeSettingsModel.TotalHoursToKeepItem, new {@class = "episize240", type="number", required = ""})
+                </div>
+
+                <div>
+                    @Html.LabelFor(c => c.RecentlyChangeSettingsModel.MaxRetriesCountForJob,
+                    "Max retries count")
+                    @Html.TextBoxFor(c => c.RecentlyChangeSettingsModel.MaxRetriesCountForJob, new {@class = "episize240", type="number", required = ""})
+                </div>
+
+                <div>
+                    @Html.LabelFor(c => c.RecentlyChangeSettingsModel.EnableEventTypes,
+                        Html.Translate("/plugins/recentlyChangedContents/enableEventType").ToString())
+
+                    @foreach (ContentEventType eventType in Enum.GetValues(typeof(ContentEventType)))
+                    {
+                        var eventName = Enum.GetName(eventType);
+                        var eventUniqueId = Guid.NewGuid().ToString("N");
+
+                        var isChecked = Model.RecentlyChangeSettingsModel.EnableEventTypes?.Contains(eventType) == true;
+                        <span class="enable-type">
+                            <label for="@eventUniqueId">@eventName</label>
+                            <input id="@eventUniqueId" value="@eventType" type="checkbox"
+                                   name="RecentlyChangeSettingsModel.EnableEventTypes" @(isChecked ? "checked" : "")>
+                        </span>
+                    }
+                </div>
+
+                <div>
+                    @Html.LabelFor(c => c.RecentlyChangeSettingsModel.EnableDeviceTypes,
+                        Html.Translate("/plugins/recentlyChangedContents/enableDeviceType").ToString())
+
+                    @foreach (ContentDeviceType deviceType in Enum.GetValues(typeof(ContentDeviceType)))
+                    {
+                        var eventName = Enum.GetName(deviceType);
+                        var eventUniqueId = Guid.NewGuid().ToString("N");
+
+                        var isChecked = Model.RecentlyChangeSettingsModel.EnableDeviceTypes?.Contains(deviceType) == true;
+                        <span class="enable-type">
+                            <label for="@eventUniqueId">@eventName</label>
+                            <input id="@eventUniqueId" type="checkbox" value="@deviceType"
+                                   name="RecentlyChangeSettingsModel.EnableDeviceTypes" @(isChecked ? "checked" : "")>
+                        </span>
+                    }
+                </div>
+
+
+                @Html.AntiForgeryToken()
+
+                <div id="FullRegion_MainRegion_ToolButtonDiv" class="epi-indent">
+                    <span class="epi-cmsButton">
+                        <input class="btn btn-primary mb-3 epi-cmsButton-Save" type="submit"
+                               value="@Html.Translate("/plugins/buttons/Save")"
+                               title="@Html.Translate("/plugins/buttons/Save")">
+                    </span>
+
+                </div>
+            </form>
+
+            @if (Context.Request.Query.ContainsKey("jobStatusSettings"))
+            {
+                <br>
+                <h3>Job Status Configuration</h3>
+                <form method="post" action="/recently-changed-contents/update-job-status">
+                    <div>
+                        @Html.LabelFor(c => c.JobRetryOnErrorStores, "Job settings")
+
+                        @for (var i = 0; i < Model.JobRetryOnErrorStores.Count; i++)
+                        {
+                            var jobInfo = Model.JobRetryOnErrorStores[i];
+                            var job = jobRepo.List().FirstOrDefault(_ => _.ID == jobInfo.JobId);
+                            if (job == null)
+                            {
+                                continue;
+                            }
+
+                            <label>@job.Name</label>
+                            <span class="enable-type">
+                                <label>Last Run: </label>
+                                @Html.TextBoxFor(_ => _.JobRetryOnErrorStores[i].LastExecTime, new {type = "text"})
+                            </span>
+                            <span class="enable-type">
+                                <label> Run: </label>
+                                @Html.TextBoxFor(_ => _.JobRetryOnErrorStores[i].LastExecTime, new {type = "text"})
+                            </span>
+                        }
+                    </div>
+
+                    @Html.AntiForgeryToken()
+
+                    <div id="FullRegion_MainRegion_ToolButtonDiv" class="epi-indent">
+                        <span class="epi-cmsButton">
+                            <input class="btn btn-primary mb-3 epi-cmsButton-Save" type="submit"
+                                   value="@Html.Translate("/plugins/buttons/Save")"
+                                   title="@Html.Translate("/plugins/buttons/Save")">
+                        </span>
+
+                    </div>
+                </form>
+                <h5>Or Click here to reset all jobs status <a href="/recently-changed-contents/reset-jobs-status">Reset</a></h5>
+            }
+
+
+        </div>
+    </div>
+
+</div>
+<style>
+    .enable-type {
+        margin-right: 70px;
+        border-width: thick;
+    }
+
+        .enable-type label {
+            width: 75px !important;
+            /*border-style: inset;*/
+        }
+</style>

@@ -1,0 +1,119 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core
+@using EPiServer
+@using Ericsson.Core.Models.Blocks
+@using Microsoft.Extensions.DependencyInjection
+
+@model Ericsson.Core.Models.ViewModels.Pages.NewsItemPageModel
+@{
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+    var contentLoader = Context.RequestServices.GetService<IContentLoader>();
+}
+
+<div class="container mt-3 mb-0">
+    <div class="row">
+
+        <div class="xs-12 sm-12 lg-1-8">
+            @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                <h1 itemprop="name headline" class="standard-heading">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+            }
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+        </div><!-- .xs-6 -->
+        <div class="xs-12 sm-12 lg-1-8 my-0">
+            @if (Model.CurrentPage.PreambleHtml != null && !Model.CurrentPage.PreambleHtml.IsEmpty)
+            {
+            <div class="preamble">
+                @Html.PropertyFor(m => m.CurrentPage.PreambleHtml)
+            </div>
+            }
+            <div class="page-meta mb-0">
+                <div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Layout.ContentTypeTag))
+                    {
+                        <div class="page-meta__ctype">
+                            <span>@Model.Layout.ContentTypeTag</span>
+                        </div>
+                    }
+                    <div class="page-meta__ctype">
+                        <span>@Html.PropertyFor(m => m.CurrentPage.StartPublish, "DateTimeNullable")</span>
+                    </div>
+                </div>
+                @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                {
+                    <div>
+                        <div class="page-meta__tag pills">
+                            @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                            {
+                                await Html.RenderPartialAsync("PagePartials/HashTags");
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div><!-- .xs-9 -->
+    </div><!-- .row -->
+</div><!-- .container -->
+
+<div class="container article mt-3">
+    <div class="row">
+        <div class="xs-12 sm-9 lg-1-6 main-holder">
+            @if (contentLoader.TryGetPublishedContent<IContent>(Model.CurrentPage.Video, out var video))
+            {
+                if (video is VideoPage)
+                {
+                    @await Component.InvokeAsync("VideoPage", video);
+                }
+                else if (video is VideoBlock)
+                {
+                    @await Component.InvokeAsync("VideoBlock", video);
+                }
+            }
+            else if (isInEditMode || !ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage))
+            {
+                <div class="mainimage" @Html.EditAttributes(m => m.CurrentPage.MainImage)>
+                    @Html.ResponsiveImage(Model.CurrentPage.MainImage, Global.ResponsiveImageTypes.Wide100, true, "", Model.CurrentPage.ImageCaption, Model.CurrentPage.AltText, string.Empty, 0.5, showWatermarkIcon: true)
+                </div>
+                <span class="article-imagecaption smalltxt">
+                    @Html.PropertyFor(x => x.CurrentPage.ImageCaption, new { CustomTag = "p", CssClass = "article-imagecaption smalltxt" })
+                </span>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <div class="xs-12 sm-9 lg-1-6 main-holder">
+            <div>
+                @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+            </div>
+            @if (Model.RelatedLinks?.Items != null && Model.RelatedLinks.Items.Any())
+            {
+                <div class="mt-5">
+                    @await Html.PartialAsync("PagePartials/RelatedLinks", Model.RelatedLinks, new ViewDataDictionary(ViewData) { { "WrappingTags", true } })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (isInEditMode || (Model.CurrentPage.ContentArea != null && Model.CurrentPage.ContentArea.FilteredItems.Any()))
+{
+    <div class="container">
+        <div class="row">
+            <div class="xs-12">
+                <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.ContentAreaHeading)</div>
+                @Html.PropertyFor(m => m.CurrentPage.ContentArea, new { CssClass = "cards" })
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container">
+    <div class="row">
+        @await Html.PartialAsync("PagePartials/RelatedContents", Model.RelatedSection)
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="videoplayer-details">
+    <div id="{{UNIQUE_OBJ_ID}}-event-emit-console" style="display:none; color:white;  position:absolute; overflow-y:scroll; overflow-x:hidden; top:0px; background:rgba(233,30,99,0.7); padding:10px; left:0px; z-index:999; font-size:10px;">No Events emitted.</div>
+
+    <div id="{{UNIQUE_OBJ_ID}}" class="videoplayer-inarticle-videocontainer video-kaltura-player"></div>
+
+    <script data-id="KalturaEmbedScript" type="text/javascript">
+        requirejs(["video-player-ui-manager"], (VideoPlayerUIManager) => {   
+            const videoPlayerUIManager = new VideoPlayerUIManager.default(
+                {
+                    targetId: '{{UNIQUE_OBJ_ID}}',
+                    provider: {
+                        partnerId: '{{partnerId}}',
+                        uiConfId: '{{uiConfId}}',
+                    },
+                    plugins: {
+                        share: {
+                            shareUrl: decodeURIComponent('{{SHARE_URL}}'),
+                        }
+                    },
+                    ui: {
+                        css: '{{playerCss}}',
+                    }
+                },
+                '{{entryId}}',
+            );
+        });
+    </script>
+</div>

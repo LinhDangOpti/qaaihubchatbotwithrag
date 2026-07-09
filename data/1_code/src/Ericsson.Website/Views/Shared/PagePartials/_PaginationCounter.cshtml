@@ -1,0 +1,39 @@
+﻿@model Tuple<int, int, int>
+
+@{
+    var pageNum = Model.Item1;
+    var pageSize = Model.Item2;
+    var total = Model.Item3;
+
+    var label = "";
+
+    if (Model != null && total > 0)
+    {
+        if (pageNum == 1)
+        {
+            if (total < pageSize)
+            {
+                label = $"{pageNum} - {total} of {total}";
+            }
+            else
+            {
+                label = $"{pageNum} - {pageSize} of {total}";
+            }
+        }
+        else
+        {
+            var minVal = ((pageNum-1) * pageSize) + 1;
+            var maxVal = pageNum * pageSize;
+
+            if (maxVal > total)
+            {
+                maxVal = total;
+            }
+
+            label = $"{minVal} - {maxVal} of {total}";
+        }
+    }
+
+}
+
+<div id="paginationCounter" size="@pageSize" total="@total" class="h6">@label</div>

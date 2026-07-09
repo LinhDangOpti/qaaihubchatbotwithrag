@@ -1,0 +1,46 @@
+﻿@using Ericsson.Core.Models.ViewModels.Links
+
+@model IEnumerable<CrumbLinkModel>
+
+@if (Model?.Any() != true)
+{
+    return;
+}
+@{
+    Html.RequireCss("breadcrumbs").AtFooter();
+    var breadCrumbs = Model.ToList();
+}
+
+@functions
+{
+
+    void RenderLink(CrumbLinkModel linkModel)
+    {
+        <a href="@Url.ContentUrl(linkModel.TargetContent)" class="eds-breadcrumb__item">
+            <span>@linkModel.Text</span>
+        </a>
+    }
+}
+
+<nav class="eds-breadcrumb">
+    @{ RenderLink(breadCrumbs[0]); }
+    <div class="eds-collapsed-breadcrumb">
+        <a href="#" class="eds-breadcrumb__item eds-breadcrumb__item--collapsed">
+            <span>...</span>
+        </a>
+        <div class="eds-collapsed-breadcrumb__items"></div>
+    </div>
+    @for (var i = 1; i < breadCrumbs.Count; i++)
+    {
+        // last breadcrumbs is current page and has no link
+        if (i == breadCrumbs.Count - 1)
+        {
+            <span class="eds-breadcrumb__item">@breadCrumbs[i].Text</span>
+        }
+        else
+        {
+            RenderLink(breadCrumbs[i]);
+        }
+    }
+
+</nav>

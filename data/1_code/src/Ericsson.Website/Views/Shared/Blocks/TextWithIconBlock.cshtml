@@ -1,0 +1,41 @@
+@model TextWithIconBlock
+
+@{
+  var responsiveImageType = Html.GetResponsiveImageType(Model);
+  var itemPerRow = 3;
+  if (Model.Items.Count is 2 or 4)
+  {
+    itemPerRow = 2;
+  }
+}
+
+<section class="text-with-icon" style="--item-per-row: @itemPerRow;">
+  <div class="text-with-icon__list">
+    @foreach (var item in Model.Items)
+    {
+      <div class="text-with-icon__item">
+        @if (item.MainImage != null)
+        {
+          <div class="text-with-icon__image mb-3">
+            @Html.ResponsiveImage(item.MainImage.GetResponsiveImageData(responsiveImageType, string.Empty, string.Empty, item.AltText), true)
+          </div>
+        }
+
+        @if (!string.IsNullOrEmpty(item.Heading))
+        {
+          <div class="text-with-icon__heading h4 mb-2">@item.Heading</div>
+        }
+
+        @if (!string.IsNullOrEmpty(item.Text))
+        {
+          <div class="text-with-icon__text">@item.Text</div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+@{
+  Html.RequireCss("text-with-icon").AtFooter();
+}
+  

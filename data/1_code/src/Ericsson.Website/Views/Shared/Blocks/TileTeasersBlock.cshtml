@@ -1,0 +1,84 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core
+@model Ericsson.Core.Models.Blocks.TileTeasersBlock
+@{
+    Html.RequireCss("teaserblock").AtFooter();
+}
+@{
+    void TileRender(string bgrColor, EPiServer.Url link, string headline, string altText, string linkText, ContentReference bgrImage, bool checkImage = true, string text = "", bool firstTile = false)
+    {
+        if (!checkImage || !ContentReference.IsNullOrEmpty(bgrImage))
+        {
+            var url = Url.ContentUrl(link);
+            var onpress = "";
+
+            if (link.IsMediaData())
+            {
+                onpress = string.IsNullOrEmpty(linkText) & !string.IsNullOrEmpty(url) ? $"onkeypress=if(event.keyCode==13)window.open('{url}')" : "";
+            }
+            else
+            {
+                onpress = string.IsNullOrEmpty(linkText) & !string.IsNullOrEmpty(url) ? $"onkeypress=if(event.keyCode==13)location.href='{url}'" : "";
+            }
+
+            var clickable = string.IsNullOrEmpty(linkText) & !string.IsNullOrEmpty(url) ? " clickable fake-click" : "";
+            var tabindex = string.IsNullOrEmpty(linkText) & !string.IsNullOrEmpty(url) ? " tabindex=0" : "";
+
+            var hasButtonLink = "has-btn-link";
+            var fistTileClass = "";
+            if (firstTile)
+            {
+                fistTileClass = "fist-tile";
+                hasButtonLink = (!string.IsNullOrEmpty(url) && !string.IsNullOrEmpty(linkText) || string.IsNullOrEmpty(url)) ? "has-btn-link" : "has-no-btn-link";
+            }
+            var backgroundImage = !ContentReference.IsNullOrEmpty(bgrImage) ? Html.BackgroundImage(bgrImage.GetResponsiveImageData(Global.ResponsiveImageTypes.TileTeaser, "", headline, headline)) : HtmlString.Empty;
+
+            <div class="@bgrColor @clickable @hasButtonLink @fistTileClass lazyload" data-href="@url" @backgroundImage @onpress @tabindex>
+                <div class="teaser-block-content">
+                    @if (!string.IsNullOrWhiteSpace(headline))
+                    {
+                        <div><h3><a>@headline</a></h3></div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(text))
+                    {
+                        var textArr = text.Split('\n');
+                        <div>
+                            <p>
+                                @for (int i = 0; i < textArr.Length; i++)
+                                {
+                                    @textArr[i]
+                                    if (i + 1 < textArr.Length)
+                                    {
+                                        @Html.Raw("<br/>")
+                                    }
+                                }
+                            </p>
+                        </div>
+                    }
+                    @if (!(string.IsNullOrEmpty(url) | string.IsNullOrEmpty(linkText)))
+                    {
+                        <a class="btn" href="@url" @(link.IsMediaData() ? "target=_blank rel=noopener" : "")>@linkText</a>
+                    }
+
+                    <!--Generate hidden link for search engine crawler (in case link text is empty)-->
+                    @if (string.IsNullOrWhiteSpace(linkText) && !string.IsNullOrWhiteSpace(url))
+                    {
+                        <a class="hidden" href="@url" @(link.IsMediaData() ? "target=_blank rel=noopener" : "")>@headline</a>
+                    }
+                </div>
+            </div>
+        }
+    }
+}
+<div class="teaser-block-container">
+    @***********Tile 1***********@
+    @{TileRender(Model.BackgroundColor, Model.Link, Model.Headline, Model.Headline, Model.LinkText, null, false, Model.Text, true);}
+
+    @if (Model.ImageTiles != null && Model.ImageTiles.Count > 0)
+    {
+        foreach (var tile in Model.ImageTiles)
+        {
+            TileRender(Model.BackgroundColor, tile.Link, tile.Heading, tile.ImageAltText, "", tile.Image);
+        }
+    }
+</div>

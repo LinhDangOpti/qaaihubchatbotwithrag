@@ -1,0 +1,93 @@
+# ASP.NET Core
+trigger:
+  branches:
+    include:
+      - 'main'
+    exclude:
+      - '*'
+
+parameters:
+  - name: AgentName
+    displayName: 'Agent name'
+    type: string
+    default: 'DinhVm'
+    values:
+      - 'Default Agent'
+      - 'DinhVm'
+
+variables:
+  buildConfiguration: 'Release'
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+
+jobs:
+  - job: build_integration_job
+    displayName: 'Build integration job'
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    pool:
+      ${{if eq(parameters.AgentName, 'Default Agent')}}:
+        name: 'Azure Pipelines'
+        vmImage: ubuntu-latest
+      ${{else}}:
+        name: 'Default'
+        demands:
+          - Agent.Name -equals ${{ parameters.AgentName }}
+    steps:
+      - task: UseDotNet@2
+        displayName: 'Add dotnet sdk v8.0.x'
+        inputs:
+          packageType: 'sdk'
+          version: '8.0.x'
+
+      - task: NodeTool@0
+        inputs:
+          versionSource: 'spec'
+          versionSpec: '22.x'
+
+      - task: Cache@2
+        inputs:
+          key: 'npm | "$(Agent.OS)" | $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static/package-lock.json'
+          path: $(npm_config_cache)
+        displayName: Cache npm
+
+      - script: |
+          cd $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static
+          node --version
+          npm ci --cache $(npm_config_cache)
+        displayName: 'Install npm packages'
+
+      - script: |
+          cd $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static
+          npm run test
+        displayName: 'Run FE unit test'
+
+      - script: |
+          cd $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static
+          npm run build
+        displayName: 'Build frontend'
+
+      - task: DotNetCoreCLI@2
+        displayName: 'restore solution'
+        inputs:
+          command: restore
+          projects: '**/*.sln'
+          feedsToUse: config
+          nugetConfigPath: './NuGet.config'
+
+      - task: SonarQubePrepare@7
+        displayName: "Prepare SonaQube"
+        inputs:
+          SonarQube: 'sonaqube-opti-vm'
+          scannerMode: 'dotnet'
+          projectKey: 'ericssondotcom-vnext_dotcom-net5_68674145-4637-46c1-9e98-a030a16b5ccb'
+          projectName: 'EricssonDotCom'
+
+      - script: dotnet build --configuration $(buildConfiguration)
+        displayName: 'dotnet build $(buildConfiguration)'
+
+      - task: SonarQubeAnalyze@7
+        inputs:
+          jdkversion: 'JAVA_HOME_21_X64'
+
+      - task: SonarQubePublish@7
+        inputs:
+          pollingTimeoutSec: '300'

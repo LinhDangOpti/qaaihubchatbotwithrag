@@ -1,0 +1,60 @@
+﻿{{#each Data}}
+<div class="xs-12 md-6 lg-4">
+    <div class="card-prd">
+        <div class="card-prd__wrap">
+            <div class="wrap-top">
+                <div class="card-prd__mda">
+                    <a href="{{ProductUrl}}" title="{{ProductId}}">{{{Media}}}</a>
+                </div>
+                <div class="card-prd__cnt">
+                    <h4 class="card-prd__tle h4">
+                        <a href="{{ProductUrl}}" title="{{ProductId}}">{{ProductName}}</a>
+                    </h4>
+                    <div class="card-prd__stl">{{ProductId}}</div>
+                    {{#if Badges.length}}
+                    <div class="card-prd__inf">
+                        <div class="pills">
+                            {{#each Badges}}
+                            {{#if Icon}}
+                            <span class="pill" title="{{Tooltip}}"><img src="{{Icon}}" alt="{{AltText}}" />{{Name}}</span>
+                            {{else}}
+                            <span class="pill" title="{{Tooltip}}"><i class="icon icon-bookmark-solid"></i>{{Name}}</span>
+                            {{/if}}
+                            {{/each}}
+                        </div>
+                    </div>
+                    {{/if}}
+                    <div class="card-prd__dcr">
+                        {{{Description}}}
+                    </div>
+                    {{#if AdditionalInformation}}
+                    <div class="card-prd__htx grey-color-text">{{{AdditionalInformation}}}</div>
+                    {{/if}}
+                </div>
+            </div>
+            {{#if CompanyName}}
+            <div class="wrap-btm">
+                <div class="card-prd__btm">
+                    <div class="cp-btm-img">
+                        {{{CompanyImage}}}
+                    </div>
+                    <div class="cp-btm-btn">
+                        {{#if PurchaseUrl}}
+                            {{#if QuoteEmail}}
+                                <a class="btn mkpl-request-quote-btn modal__open" href="#" data-productname="{{ProductName}}" data-productid="{{ProductId}}" data-location="Listing page" data-url="{{ProductUrl}}" data-modal="Modal-RequestQuote">Request quote</a>
+                            {{/if}}
+                        <a class="btn primary" href="{{PurchaseUrl}}" data-productid="{{ProductId}}" data-location="Listing page" data-url="{{ProductUrl}}" target="_blank">{{PurchaseButtonText}}</a>
+                        {{else}}
+                            {{#if QuoteEmail}}
+                                <a class="btn mkpl-request-quote-btn modal__open" href="#" data-productname="{{ProductName}}" data-productid="{{ProductId}}" data-location="Listing page" data-url="{{ProductUrl}}" data-modal="Modal-RequestQuote">Request quote</a>
+                            {{/if}}
+                        {{/if}}
+
+                    </div>
+                </div>
+            </div>
+            {{/if}}
+        </div>
+    </div>
+</div>
+{{/each}}

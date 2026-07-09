@@ -1,0 +1,15 @@
+wwwroot/js/script.min.js
+wwwroot/css/css.min.css
+App_Data/*.txt
+App_Data/blobs/**
+App_Data/*.episerverdata
+appsettings.Development.json
+Properties/launchSettings.json
+**/modules/_protected/*
+**/wwwroot/Static/js/**
+**/wwwroot/Static/styles
+Ericsson.Website.sln
+
+# local file
+.env.*
+.cursor

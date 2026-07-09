@@ -1,0 +1,29 @@
+﻿@model List<Tuple<string, string, bool>>
+
+@if (Model.Count > 1)
+{
+    <div class="languages-available">
+        <div class="other-languages">
+            <span class="other-languages__label">@Html.Translate("/leftnavigation/availablelanguage"):</span>
+
+            <ul class="other-languages__list">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <li class="other-languages__item">
+                        @{
+                            var item = Model[i];
+                            if (!item.Item3)
+                            {
+                                <a class="other-languages__link" href="@item.Item2">@item.Item1</a>
+                            }
+                            else
+                            {
+                                <span class="other-languages__current">@item.Item1</span>
+                            }
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+}

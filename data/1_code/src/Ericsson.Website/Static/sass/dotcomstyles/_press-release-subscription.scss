@@ -1,0 +1,231 @@
+﻿.form-press-release-subscription {
+    color: #fff;
+    padding: 1.5rem 0;
+    background-color: $blue-3;
+
+    .Form__MainBody {
+        /*.FormTextbox {
+            margin-bottom: 1rem;
+
+            > label, input {
+                display: block;
+                width: 100%;
+            }
+
+            > label {
+                margin-bottom: 0;
+            }
+
+            > input {
+                padding: 0.3rem;
+            }
+        }
+
+        .FormChoice {
+            margin-left: 1.8rem;
+
+            .FormChoice__Description {
+                display: inline-flex;
+            }
+
+            .Form__Element__Caption {
+                width: 100%;
+            }
+        }*/
+        /*.FormSubmitButton {
+            padding: 0.75rem 1.5rem;
+            color: #fff;
+            background: $blue;
+            border: 0;
+        }*/
+        .input-field {
+            &, &:hover, &:focus {
+                border-color: #fff !important;
+            }
+        }
+    }
+
+    .Form_Message {
+        &.Form__Success__Message, &.Form__Failure__Message {
+            display: none;
+            color: #fff;
+
+            a {
+                color: #fff;
+                border-color: #fff;
+
+                &:hover {
+                    color: #fff;
+                    border-color: #fff;
+                }
+            }
+        }
+    }
+
+    .error-block-div {
+        display: inline-block;
+        position: relative;
+        padding: 2px 8px;
+        color: #fff;
+        background-color: #cc2828;
+        font-size: .875rem;
+        margin-top: 6px;
+
+        &:after {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: .5rem;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 4px 6px 4px;
+            border-color: transparent transparent #cc2828 transparent;
+        }
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px white inset;
+    }
+}
+
+.pr-sub {
+    &__wrp {
+        padding: 0 1.5rem;
+
+        @media (min-width: $sm) {
+            width: 75%;
+            padding: 0 1rem 0 1.5rem;
+        }
+
+        @media (min-width: $lg) {
+            width: 50%;
+        }
+    }
+
+    &.active {
+        .pr-frm__cls {
+            max-height: 600px;
+        }
+    }
+}
+
+.pr-frm {
+    & > h2 {
+        font-weight: 300;
+        margin: 0 0 1.25rem;
+    }
+
+    &__preamble {
+        margin: 0 0 1rem;
+    }
+
+    &__grp {
+        margin: 0 0 1rem;
+    }
+
+    &__cpch {
+        transform-origin: left;
+        transform: scale(0.8);
+
+        @media (min-width: 360px) {
+            transform: scale(0.92);
+        }
+
+        @media (min-width: 375px) {
+            transform: scale(0.96);
+        }
+
+        @media (min-width: 390px) {
+            transform: scale(1);
+        }
+    }
+
+    &__smt {
+        padding: .5rem 0 .5rem;
+    }
+
+    &__cls {
+        max-height: 0;
+        margin: 0 -.5rem;
+        padding: 0 .5rem;
+        overflow: hidden;
+        transition: max-height .5s ease-in-out .1s;
+    }
+
+    .sr-only {
+        width: 1px !important;
+    }
+
+    .input-field {
+
+        &::placeholder {
+            color: $greyText;
+        }
+
+        &:focus {
+            &::placeholder {
+                color: $grey3;
+            }
+        }
+
+        &:active,
+        &:focus-visible {
+            outline-offset: 2px;
+            outline: -webkit-focus-ring-color solid 1px;
+        }
+
+        &, &:hover, &:focus {
+            outline: none;
+            color: $black1;
+            background-color: #fff;
+            border-color: #fff !important;
+        }
+    }
+
+    .chbx-grp {
+        label {
+            display: block;
+            cursor: pointer;
+            position: relative;
+        }
+
+        input {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            &::before {
+                border-color: #fff;
+            }
+
+            &:checked {
+                &::before {
+                    border-color: transparent;
+                }
+            }
+        }
+
+        p {
+            margin: 0;
+        }
+
+        a {
+            color: #fff;
+            border-color: #fff;
+
+            &:hover {
+                border-color: #fff;
+            }
+        }
+
+        .FormChoice {
+            .error-block-div {
+                margin-top: -.5rem;
+            }
+        }
+    }
+}

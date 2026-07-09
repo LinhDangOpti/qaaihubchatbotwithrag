@@ -1,0 +1,42 @@
+﻿<script>
+    // force loading for lazyload images when user try
+    // to print with context menu (right click)
+    window.addEventListener('contextmenu', async () => {
+        await forceLoadImages();
+    })
+
+    // force loading for lazyload images when user try
+    // to print with More options menu of browser
+    window.addEventListener('beforeprint', async () => {
+        await forceLoadImages();
+        if (window.dataLayer) {
+            window.dataLayer.push({
+                event: "browserPrint"
+            })
+        }
+    })
+
+    // force loading for lazyload images when user try
+    // to print with keyboard event (Ctr + P)
+    document.addEventListener('keydown', async (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "p") {
+            event.preventDefault();
+            await forceLoadImages();
+            console.log("✅ All images loaded! Printing now...");
+            window.print();
+        }
+    })
+    
+    const forceLoadImages = async () => {
+        if (window.lazySizes && window.lazySizes.loader) {
+            const lazyLoadImages = Array.from(window.lazySizes.elements); // Get all lazy images
+
+            // Force loading of all lazy images and wait for them to load
+            await Promise.all(lazyLoadImages.map(img => new Promise((resolve) => {
+                window.lazySizes.loader.unveil(img);
+                img.addEventListener("lazyloaded", () => resolve(true), { once: true });
+                img.addEventListener("error", () => resolve(false), { once: true });
+            })));
+        }
+    }
+</script>

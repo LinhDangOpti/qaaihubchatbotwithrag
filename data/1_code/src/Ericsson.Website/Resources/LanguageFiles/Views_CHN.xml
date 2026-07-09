@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="Chinese" id="zh-cn">
+
+    <mainnavigation>
+      <signin>Sign in</signin>
+      <home>Home</home>
+      <search>搜索</search>
+	  <navigation>导航</navigation>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>目录</anchorindex>
+    </sectionstartpage>
+
+    <blogstartpage>
+      <filtering>正在过滤</filtering>
+      <search>搜索</search>
+      <clearallfilters>重置</clearallfilters>
+      <searchplaceholdertext>搜索</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;没有与选定过滤器匹配的项目。请尝试移除过滤器或转至 &lt;a href=&quot;/en/search&quot;&gt;网站搜索&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>订阅过滤结果</subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>相关内容</relatedcontent>
+      <labels>
+        <blogpost>博客文章</blogpost>
+      </labels>
+	  <contributor>投稿人</contributor>
+    </blogpostpage>
+
+    <contributorpage>
+      <relatedcontent>相关内容</relatedcontent>
+	  <follow>关注</follow>
+	  <seeallbuttontitle>查看全部</seeallbuttontitle>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>相关内容</relatedcontent>
+      <categories>类别</categories>
+      <hashtags>标签</hashtags>
+	  <categoryhashtags>分类和标签</categoryhashtags>
+	  <categoryandhashtags>分类和标签</categoryandhashtags>
+    </tagged>
+
+    <searchpage>
+      <search>搜索</search>
+      <noresults>无结果</noresults>
+      <resultsfor>结果</resultsfor>
+      <emptyquery>请输入搜索短语</emptyquery>
+	  <category>分类</category>
+    </searchpage>
+
+    <pager>
+      <next>下一步</next>
+      <previous>上一步</previous>
+    </pager>
+
+    <channelpartner>
+      <title>渠道合作伙伴</title>
+      <industry>行业</industry>
+      <country>国家/地区</country>
+      <location>位置</location>
+      <geographicalfocus>地域集中性</geographicalfocus>
+      <founded>成立时间</founded>
+      <headquarters>总部</headquarters>
+      <ceo>首席执行官</ceo>
+      <contactemail>联系人电子邮件</contactemail>
+      <website>网站</website>
+      <partner>合作伙伴</partner>
+      <productarea>产品领域</productarea>
+      <productareas>产品领域</productareas>
+      <noresulttext>找不到任何渠道合作伙伴</noresulttext>
+      <description>描述</description>
+      <filterbuttontext>过滤</filterbuttontext>
+      <clearfilterbuttontext>重置</clearfilterbuttontext>
+      <chooseitem>--- 选择 ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>展开</expand>
+      <collapse>折叠</collapse>
+      <benefits>我们的主要好处</benefits>
+      <productfamilies>我们的产品系列</productfamilies>
+      <seeallcategories>查看全部</seeallcategories>
+      <links>链接</links>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>我们的产品系列</productfamilies>
+    </productcataloglisting>
+
+    <relatedLinks>
+      <defaultHeading>相关链接</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>共享此页面</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>相关内容</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>相关文件</relatedFiles>
+      <relatedImages>相关图像</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>数字事件</webinar>
+      <timeto> 至 </timeto>
+      <tags>类别</tags>
+      <localtime>本地时间</localtime>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>我在爱立信网站上看到此内容，认为您可能会想要阅读。</isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>姓名</label>
+          <validations>
+            <required>姓名是必填字段。</required>
+          </validations>
+        </name>
+        <email>
+          <label>电子邮件</label>
+          <validations>
+            <required>电子邮件是必填字段。</required>
+            <email>输入有效的电子邮件地址。</email>
+          </validations>
+        </email>
+        <company>
+          <label>公司</label>
+        </company>
+        <regulatoryPR>
+          <label>仅订阅监管新闻稿。</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>请检查此必填字段。</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>提交</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>搜索</searchplaceholdertext>
+      <search>搜索</search>
+      <labels>
+        <viewall>查看全部</viewall>
+        <generalpressreleases>一般新闻稿</generalpressreleases>
+        <regulatoryreleases>监管新闻稿</regulatoryreleases>
+        <news>新闻</news>
+        <clearfilter>重置</clearfilter>
+        <subcribetopressreleases>订阅新闻稿</subcribetopressreleases>
+        <subscribetofilteredresults>订阅过滤结果</subscribetofilteredresults>
+        <filtering>正在过滤</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>其他提供方式</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 没有与选定过滤器匹配的项目。请尝试移除过滤器或转至 &lt;a href=&quot;/en/search&quot;&gt; 网站搜索 search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt; 请至少选择一种新闻。&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>请输入有效的日期（年年年年-月月-日日）。</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>正在过滤</filtering>
+        <clearfilter>重置</clearfilter>
+      </labels>
+      <search>搜索</search>
+      <searchplaceholdertext>搜索</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 没有与选定过滤器匹配的项目。请尝试移除过滤器或转至 &lt;a href=&quot;/en/search&quot;&gt; 网站搜索 search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices>我们的办事处</ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <otherlanguage>其他语言</otherlanguage>
+      <availablelanguage>提供方式</availablelanguage>
+      <inthissection>在本部分中</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        我同意为了接收爱立信的信息和内容而存储和处理我的个人数据。*&lt;br /&gt;
+        我同意按照爱立信隐私政策中所述的方式处理我的数据，&#8217; 并且我了解我可以随时取消订阅和撤消我的数据。
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs>需要 JavaScript 才能显示 reCAPTCHA</requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>正在过滤</filtering>
+      <clearallfilters>重置</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 没有与选定过滤器匹配的项目。请尝试移除过滤器或转至 &lt;a href=&quot;/en/search&quot;&gt; 网站搜索 search&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>您的位置列为</locationstring>
+        <changelocationtext>更改位置</changelocationtext>
+        <selectlocationtext>选择位置</selectlocationtext>
+        <selectbuttontext>选择</selectbuttontext>
+        <cancelbuttontext>取消</cancelbuttontext>
+        <visitstartpage>访问位置页面</visitstartpage>
+      </globalizationdialog>
+      <labels>
+        <signin>Sign in</signin>
+        <signout>Sign out</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>取消</cancel>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>博客</blogheading>
+      <contactusheading>联系我们</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>提交表单后发送电子邮件（上传的文件作为附件，之后删除文件）。注意：每个上传的要素最多一个文件。</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>查看全部</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+    <podcast>
+	    <relatedcontent>上期内容</relatedcontent>
+	    <episode>Episode</episode>
+	    <category>分类</category>
+	    <categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+	    <listenhere>Listen Here</listenhere>
+	    <host>Host</host>
+	    <guests>访客</guests>
+	    <hostguests>主人和访客</hostguests>
+	    <hostandguests>主人和访客</hostandguests>
+	    <previousepisodes>上期内容</previousepisodes>
+    </podcast>
+  </language>
+
+</languages>

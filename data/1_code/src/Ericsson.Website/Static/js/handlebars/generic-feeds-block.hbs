@@ -1,0 +1,13 @@
+{{#each Data}}
+    <div class="feed-item">
+        <p class="feed-item-info">
+            <span class="date">{{PublishedDateString}}</span>
+            {{#if ContentTag}} | {{ContentTag}} {{/if}}
+        </p>
+        <div class="h5"><a href="{{Url}}">{{{Headline}}}</a></div>
+        {{#if Preamble}}
+            <div class="feed-item-preamble">{{{Preamble}}}</div>
+        {{/if}}
+        
+    </div>
+{{/each}}

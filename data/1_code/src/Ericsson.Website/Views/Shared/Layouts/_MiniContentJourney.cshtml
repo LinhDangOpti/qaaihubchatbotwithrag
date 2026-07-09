@@ -1,0 +1,92 @@
+﻿@using EPiServer.Framework.Web.Mvc.Html
+@using EPiServer.Web.Routing
+@using Ericsson.Website
+@using EPiServer.Framework.Web
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Services.Interfaces.Configuration
+@using System.Web
+@using Ericsson.Core.Models.Interfaces
+
+@model MiniContentJourneyPageModel
+
+@{
+    Layout = null;
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+    var settingPage = Context.RequestServices.GetInstance<ISettingRepository>().SiteSettings;
+}
+
+<!DOCTYPE html>
+<html lang="en" @(Model.CurrentPage.Language.TextInfo.IsRightToLeft ? " dir=rtl" : string.Empty)>
+<head>
+    @await Html.PartialAsync("LayoutElements/AuthenticationTrigger", settingPage.AutoSignInForReferrers)
+    @await Html.PartialAsync("LayoutElements/FontsAndStyles")
+
+    @if (Model.CurrentPage.Language.TextInfo.IsRightToLeft)
+    {
+        <link rel="preload stylesheet" href="@Html.VersionResource("/static/styles/rtl.css")" as="style">
+        <noscript><link rel="stylesheet" href="@Html.VersionResource("/static/styles/rtl.css")"></noscript>
+    }
+
+    @if (Model.CurrentContentViewModel is { CurrentPage: IHasSectionMenu { UseAnchorLink: true } })
+    {
+        Html.RequireCss("section-menu").AtHeader();
+    }
+
+    @Html.RequiredClientResources(RenderingTags.Header)
+
+    @{
+        Html.RequireClientResource("fa-regular", $"<link rel=\"preload\" href=\"/static/fonts/webfonts/fa-regular-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"/>");
+        Html.RequireClientResource("fa-brands", $"<link rel=\"preload\" href=\"/static/fonts/webfonts/fa-brands-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"/>");
+    }
+
+    @await RenderSectionAsync("StyleSheetMiniContentJourney", required: false)
+
+    <script src="@Html.VersionResource("/static/js/jquery.min.js")"></script>
+
+    @await Html.PartialAsync("PagePartials/MetaData", Model.MetaData)
+    @await Html.PartialAsync("LayoutElements/InitDataLayer")
+    @await Html.PartialAsync("LayoutElements/DataLayerScript", Model.MetaData)
+    @await Html.PartialAsync("LayoutElements/ConsentManagerScript", Model)
+    @await Html.PartialAsync("LayoutElements/GtmHeader", Model)
+    @await Html.PartialAsync("LayoutElements/_WebExperimentation", Model)
+
+</head>
+<body class="@Model.Layout.BodyClass @(Model.CurrentPage.Language.TextInfo.IsRightToLeft ? "rtl" : string.Empty)">
+    @RenderBody()
+    <!--RequireJS configuration-->
+    <script type="text/javascript">
+        require = {
+            // Append application build version to RequireJS call to support cache burst
+            urlArgs: "v=" + '@EpiserverApplication.Version'
+        };
+        window.journey = {
+            hash: `@(Model.CurrentCard?.AnchorLink)`,
+            sectionLoaded: false
+        }
+        document.addEventListener('SECTIONMENU_LOADED', () => {
+            window.journey.sectionLoaded = true;
+        })
+    </script>
+    <!--Load RequireJS & enter main entry-->
+    <script defer data-main="/static/js/global.bundle" src="@Html.VersionResource("/static/js/require-entry.js")"></script>
+
+    @await RenderSectionAsync("Scripts", false)
+
+    @if (Model.CurrentCard != null && Model.Layout.UseGoogleTagManagerScripts && !isInEditMode)
+    {
+        <script type="text/javascript">
+            // GTM integration for mini content journey page
+            var targetUrl = `@Html.Raw(HttpUtility.JavaScriptStringEncode(UrlResolver.Current.GetUrl(Model.CurrentCard.TargetContent)))${window.journey.hash || ''}`;
+            var contentTopic = '@Html.Raw(HttpUtility.JavaScriptStringEncode(Model.CurrentPage.Name))';
+            var currentSection = '@Html.Raw("/" + HttpUtility.JavaScriptStringEncode(Model.CurrentCard.Heading?.Trim().ToLowerInvariant())?.Replace(' ', '-'))';
+
+        </script>
+    }
+
+    @Html.RequiredClientResources(RenderingTags.Footer)
+
+    @await Html.PartialAsync("PagePartials/_LazyLoadImage")
+    @await Html.PartialAsync("PagePartials/ForceLoadImageForPrint")
+    @await Html.PartialAsync("PagePartials/LegacyBrowserWarning", settingPage)
+</body>
+</html>

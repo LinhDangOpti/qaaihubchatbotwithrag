@@ -1,0 +1,65 @@
+{{#each Hits}}
+    <div class="search-page__results-item">
+        <div class="search-item">
+            <div class="search-item__wrap">
+                <div class="search-item__heading">
+                    <h4 class="search-item__title">
+                        <a href="{{TrackUrl}}" {{#if IsCpi}} target="_blank" {{/if}}>{{{Title}}}</a>
+                    </h4>
+                    {{#if IsPromoted}}
+                    <div class="search-item__badge">
+                        <span class="">Featured</span>
+                    </div>
+                    {{/if}}
+                </div>
+                <div class="search-item__excerpt">{{{Snippet}}}</div>
+                {{#if HasOtherLanguages}}
+                <div class="search-item__languages">
+                    <div class="languages-available">
+                        <div class="other-languages other-languages--inline">
+                            <ul class="other-languages__list">
+                                <li>
+                                    <span class="other-languages__label">{{../languageAvailable}}:</span>
+                                </li>
+                                
+                                {{#each OtherLanguages}}
+                                <li>
+                                    <a href="{{Item2}}">{{Item1}}</a>
+                                </li>
+                                {{/each}}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {{/if}}
+                {{#if IsCpi}}
+                <div class="search-item__metadata">
+                    <div class="search-item__metadata__wrap">
+                        {{#if Date}}
+                        <span>Date: {{Date}}</span>
+                        {{/if}}
+                        {{#if Library}}
+                        <span>Library: {{Library}}</span>
+                        {{/if}}
+                        {{#if DocumentNumber}}
+                        <span>Doc no: {{DocumentNumber}}</span>
+                        {{/if}}
+                        {{#if DocumentType}}
+                        <span>Doc type: {{DocumentType}}</span>
+                        {{/if}}
+                    </div>
+                </div>
+                {{/if}}
+                <div class="search-item__url">
+                    <a href="{{TrackUrl}}" class="search-hit-url" {{#if IsCpi}} target="_blank" {{/if}}>
+                        {{#if IsCpi}}
+                        {{CpiDisplayUrl}}
+                        {{else}}
+                        {{Url}}
+                        {{/if}}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{{/each}}

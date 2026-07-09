@@ -1,0 +1,198 @@
+﻿@using EPiServer.Core
+@using Ericsson.Core.Models.StructuredData
+@using Ericsson.Core.WebApi.Models.Kaltura
+
+@model BasePlacementVideoBlock
+
+@{
+    Html.RequireCss("textwithimageblock").AtFooter();
+    Html.RequireCss("video").AtFooter();
+
+    var videoEntry = string.IsNullOrWhiteSpace(Model.QBankKalturaId) ?
+                   string.IsNullOrWhiteSpace(Model.VideoEntry) ? null : Model.VideoEntry : Model.QBankKalturaId;
+
+    var videoData = Model != null ? ViewModelHelpers.GetVideoDataModel(videoEntry) : null;
+
+    var hasMedia = !string.IsNullOrWhiteSpace(videoEntry) || !ContentReference.IsNullOrEmpty(Model.ThumbnailImage);
+    var mediaPlacementCss = hasMedia ? "text-with-image-block-media-" + Model.VideoPlacement : string.Empty;
+    var mediaPos = (!hasMedia || Model.MainBody == null) ? "top" : Model.VideoPlacement?.ToLower();
+
+    // Check if video is Kaltura video before loading Kaltura Marketo tracking script
+    if (videoData != null && videoData.IsKalturaProvider)
+    {
+        Html.RequireExternalJs("mktoPlayerIntegration",
+    "https://cdnapisec.kaltura.com/html5/html5lib/kwidget-ps/ps/kaltura/marketo/mktoPlayerIntegration.js", "marketing").AtFooter();
+    }
+
+    var altText = string.IsNullOrEmpty(Model.AltText) ? "" : Model.AltText;
+
+    // Select responsive template base on unit width
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+    // If the media placement is left / right => media width is only 50% of block's width in desktop
+    var desktopModifier = string.Equals(Model.VideoPlacement, "top") ? 0 : 0.5;
+}
+
+
+@{
+    if (videoData != null)
+    { 
+        await RenderVideo(videoData, desktopModifier, mediaPlacementCss, responsiveImageType, altText, mediaPos);
+    }
+    else
+    {
+        RenderImage(Model.ThumbnailImage, desktopModifier, mediaPlacementCss, responsiveImageType, altText, mediaPos);
+    }
+}
+
+@{
+    async Task MediaArea(VideoDataModel videoModel, double desktopModifier, string positionCss, string altText, string responsiveImageType)
+    {
+        if (videoModel != null)
+        {
+            <div class="videoplayer video-player js-videoplayer @positionCss" tabindex="-1" aria-label="Video Player" data-videodisplaymode="inarticle" data-videodata='@Json.Serialize(videoModel)'
+                 data-videoservice="@videoModel.VideoProvider" data-additionalscript="@videoModel.AdditionalScriptUrl"
+                 data-entry-id="@videoModel.EntryId"
+                 itemscope itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+                <a href="javascript:void(0);" class="videoplayer-launchplayer js-launchvideoplayer" title="Play clip">
+                    <i class="icon icon-video-play"></i>
+                    <picture class="vid-thumbnail @(ContentReference.IsNullOrEmpty(Model.ThumbnailImage) ? "vid-thumbnail-notfound" : string.Empty)">
+                        @Html.ResponsiveImage(Model.ThumbnailImage, responsiveImageType, false, string.Empty, "", altText, string.Empty, desktopModifier)
+                    </picture>
+                </a>
+                @{
+                    var videoSchema = MediaHelpers.CreateVideoSchema(videoModel, Model.KalturaMediaInformation, Model, Model.VideoEntry);
+                    
+                    if (videoSchema != null)
+                    {
+                        @await Html.PartialAsync("LayoutElements/_VideoMicrodata", videoSchema);
+                    }
+                }
+            </div>
+        }
+    }
+
+    void TextArea()
+    {
+        if (!string.IsNullOrEmpty(Model.Heading))
+        {
+            <h4 class="w500">@Model.Heading</h4>
+        }
+        @Html.DisplayFor(m => m.MainBody)
+    }
+
+    void RenderImage(ContentReference image, double desktopModifier, string mediaPlacementCss, string responsiveImageType, string altText, string mediaPos)
+    {
+        if (mediaPos == "left")
+        {
+            <div class="row">
+                <div class="xs-12 lg-6 mt-0 image-content">
+                    @if (image != null)
+                    {
+                        <div class="@mediaPlacementCss image-in-block">
+                            @Html.ResponsiveImage(image, responsiveImageType, true, string.Empty, string.Empty, Model.AltText, string.Empty, desktopModifier)
+                        </div>
+                    }
+                </div>
+                <div class="xs-12 lg-6 mt-0">
+                    @if (!string.IsNullOrEmpty(Model.Heading))
+                    {
+                        <h4 class="w500">@Model.Heading</h4>
+                    }
+                    @Html.PropertyFor(m => m.MainBody)
+                </div>
+            </div>
+        }
+        else if (mediaPos == "right")
+        {
+            <div class="row twib-right">
+                <div class="xs-12 lg-6 mt-0 twib-copy">
+                    @if (!string.IsNullOrEmpty(Model.Heading))
+                    {
+                        <h4 class="w500">@Model.Heading</h4>
+                    }
+                    @Html.PropertyFor(m => m.MainBody)
+                </div>
+                <div class="xs-12 lg-6 mt-0 twib-media image-content">
+                    @if (image != null)
+                    {
+                        <div class="@mediaPlacementCss image-in-block">
+                            @Html.ResponsiveImage(image, responsiveImageType, true, string.Empty, string.Empty, Model.AltText, string.Empty, desktopModifier)
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @if (image != null)
+                {
+                    <div class="xs-12 mt-0 image-content">
+                        <div class="@mediaPlacementCss image-in-block">
+                            @Html.ResponsiveImage(image, responsiveImageType, true, string.Empty, string.Empty, Model.AltText)
+                        </div>
+                    </div>
+                }
+                <div class="xs-12 mt-0">
+                    @if (!string.IsNullOrEmpty(Model.Heading))
+                    {
+                        <h4 class="w500">@Model.Heading</h4>
+                    }
+                    @Html.PropertyFor(m => m.MainBody)
+                </div>
+            </div>
+        }
+    }
+
+    async Task RenderVideo(VideoDataModel videoData, double desktopModifer, string mediaPlacementCss, string responsiveImageType, string altText, string mediaPos)
+    {
+        if (mediaPos == "left")
+        {
+            <div class="row">
+                <div class="xs-12 lg-6 mt-0">
+                    @{
+                        await MediaArea(videoData, desktopModifer, $"full-width {mediaPlacementCss}", altText, responsiveImageType);
+                    }
+                </div>
+                <div class="xs-12 lg-6 mt-0">
+                    @{
+                        TextArea();
+                    }
+                </div>
+            </div>
+        }
+        else if (mediaPos == "right")
+        {
+            <div class="row twib-right">
+                <div class="xs-12 lg-6 mt-0 twib-copy">
+                    @{
+                        TextArea();
+                    }
+                </div>
+                <div class="xs-12 lg-6 mt-0 twib-media">
+                    @{
+                        await MediaArea(videoData, desktopModifer, $"full-width {mediaPlacementCss}", altText, responsiveImageType);
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @if (videoData != null)
+                {
+                    <div class="xs-12 mt-0 video-content">
+                        @{
+                            await MediaArea(videoData, desktopModifer, mediaPlacementCss, altText, responsiveImageType);
+                        }
+                    </div>
+                }
+                <div class="xs-12 mt-0">
+                    @{
+                        TextArea();
+                    }
+                </div>
+            </div>
+        }
+    }
+}

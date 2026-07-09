@@ -1,0 +1,204 @@
+﻿.global-goals {
+    --flex-default: 0 0 50%;
+    --flex-sm: 0 0 50%;
+    --flex-md: 0 0 50%;
+    --flex-lg: 0 0 50%;
+    --max-width-default: 100%;
+    --max-width-sm: 100%;
+    --max-width-md: 100%;
+    --max-width-lg: 100%;
+
+    margin: 0;
+    max-width: var(--max-width-default);
+
+    @include viewport(sm) {
+        max-width: var(--max-width-sm);
+    }
+
+    @include viewport(md) {
+        max-width: var(--max-width-md);
+    }
+
+    @include viewport(lg) {
+        max-width: var(--max-width-lg);
+    }
+
+    &__wrap {
+        //
+    }
+
+    .l-gg-badges {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 0 -.5rem;
+    }
+
+    .s-gg-badge {
+        flex: var(--flex-default);
+        margin: 0 0 1rem 0;
+        padding: 0 .5rem;
+        min-width: 0;
+
+        @include viewport(sm) {
+            flex: var(--flex-sm);
+        }
+
+        @include viewport(md) {
+            flex: var(--flex-md);
+        }
+
+        @include viewport(lg) {
+            flex: var(--flex-lg);
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+    }
+}
+
+.displaymode-one-third .global-goals,
+.globalgoalsblock.displaymode-one-third .global-goals {
+    --flex-lg: 0 0 50%;
+}
+
+.displaymode-half .global-goals,
+.globalgoalsblock.displaymode-half .global-goals {
+    --flex-lg: 0 0 33.3333333333%;
+}
+
+.displaymode-two-thirds .global-goals,
+.globalgoalsblock.displaymode-two-thirds .global-goals {
+    --flex-sm: 0 0 25%;
+    --flex-md: 0 0 25%;
+    --flex-lg: 0 0 25%;
+}
+
+.displaymode-full .global-goals,
+.globalgoalsblock.displaymode-full .global-goals {
+    --flex-sm: 0 0 25%;
+    --flex-md: 0 0 25%;
+    --flex-lg: 0 0 16.66666666%;
+}
+
+.containerblock--66-33 {
+    .containerblock__first-column {
+        .globalgoalsblock.displaymode-full .global-goals {
+            --flex-sm: 0 0 25%;
+            --flex-md: 0 0 25%;
+            --flex-lg: 0 0 25%;
+        }
+    }
+
+    .containerblock__second-column {
+        .globalgoalsblock.displaymode-full .global-goals {
+            --flex-sm: 0 0 25%;
+            --flex-md: 0 0 50%;
+            --flex-lg: 0 0 50%;
+        }
+    }
+}
+
+.containerblock--50-50 .globalgoalsblock.displaymode-full .global-goals {
+    --flex-sm: 0 0 50%;
+    --flex-md: 0 0 50%;
+    --flex-lg: 0 0 33.3333333333%;
+}
+
+.containerblock--33-66 {
+    .containerblock__second-column {
+        .globalgoalsblock.displaymode-full .global-goals {
+            --flex-sm: 0 0 25%;
+            --flex-md: 0 0 25%;
+            --flex-lg: 0 0 25%;
+        }
+    }
+
+    .containerblock__first-column {
+        .globalgoalsblock.displaymode-full .global-goals {
+            --flex-sm: 0 0 25%;
+            --flex-md: 0 0 50%;
+            --flex-lg: 0 0 50%;
+        }
+    }
+}
+
+.lg-1-6 .cards,
+.article-main-holder .cards {
+    .globalgoalsblock.displaymode-full .global-goals {
+        --flex-sm: 0 0 50%;
+        --flex-md: 0 0 33.3333333333%;
+        --flex-lg: 0 0 33.3333333333%;
+    }
+    
+    .globalgoalsblock.displaymode-half .global-goals {
+        --flex-sm: 0 0 100%;
+        --flex-md: 0 0 100%;
+        --flex-lg: 0 0 100%;
+        --max-width-md: 14.6875rem;
+        --max-width-lg: 14.6875rem;
+    }
+    
+    .globalgoalsblock.displaymode-one-third .global-goals {
+        --flex-sm: 0 0 100%;
+        --flex-md: 0 0 100%;
+        --flex-lg: 0 0 100%;
+        --max-width-md: 14.6875rem;
+    }
+    
+    .globalgoalsblock.displaymode-two-thirds .global-goals {
+        --flex-sm: 0 0 50%;
+        --flex-md: 0 0 33.3333333333%;
+        --flex-lg: 0 0 50%;
+    }
+
+    .containerblock--33-66 {
+        .containerblock__first-column {
+            .globalgoalsblock.displaymode-full .global-goals {
+                --flex-sm: 0 0 50%;
+                --flex-md: 0 0 100%;
+                --flex-lg: 0 0 100%;
+                --max-width-md: 14.6875rem;
+            }
+        }
+        
+        .containerblock__second-column {
+            .globalgoalsblock.displaymode-full .global-goals {
+                --flex-sm: 0 0 50%;
+                --flex-md: 0 0 33.3333333%;
+                --flex-lg: 0 0 50%;
+            }
+        }
+    }
+    
+    .containerblock--66-33 {
+        .containerblock__first-column {
+            .globalgoalsblock.displaymode-full .global-goals {
+                --flex-sm: 0 0 50%;
+                --flex-md: 0 0 33.3333333333%;
+                --flex-lg: 0 0 50%;
+            }
+        }
+
+        .containerblock__second-column {
+            .globalgoalsblock.displaymode-full .global-goals {
+                --flex-sm: 0 0 50%;
+                --flex-md: 0 0 100%;
+                --flex-lg: 0 0 100%;
+                --max-width-md: 14.6875rem;
+            }
+        }
+    }
+
+    .containerblock--50-50 {
+        .globalgoalsblock.displaymode-full .global-goals {
+            --flex-sm: 0 0 100%;
+            --flex-md: 0 0 100%;
+            --flex-lg: 0 0 100%;
+            --max-width-md: 14.6875rem;
+            --max-width-lg: 14.6875rem;
+        }
+    }
+}

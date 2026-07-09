@@ -1,0 +1,65 @@
+﻿@using EPiServer
+@using EPiServer.Core
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Business.Extensions
+@using Global = Ericsson.Core.Global
+@model Ericsson.Core.Models.Pages.BlogPostPage
+
+@{
+    Html.RequireCss("teaserblock").AtFooter();
+    Html.RequireCss("features-content").AtFooter();
+
+    ExtendedImageReference listingImageData = Model.GetListingImageWithFallback();
+
+    var url = Url.ContentUrl(Model.ContentLink);
+
+    var isTagOrGenericPage = ViewData["IsTagOrGenericPage"] as bool?;
+    var contentRepository = ServiceLocator.Current.GetInstance<IContentLoader>();
+}
+<div class="teaserblock" data-itemtype="" itemscope>
+    <div class="row">
+        <div class="lg-12 sm-6 xs-12 mt-0">
+            <div class="teaserblock-image mb-2">
+                <a href="@url" title="@Model.ListHeading">@Html.ResponsiveImage(listingImageData.ContentLink, Global.ResponsiveImageTypes.Wide50, false, "", listingImageData.Title, listingImageData.AltText)</a>
+            </div>
+        </div>
+        <div class="lg-12 sm-6 xs-12 mt-0">
+            <div class="mediumscreen"></div>
+            <div class="tag-grey-text">
+                <div class="small">
+                    <span>
+                        @Html.DisplayFor(m => m.StartPublish, "DateTimeNullable")
+                    </span>
+
+                    @if (isTagOrGenericPage.HasValue && isTagOrGenericPage.Value)
+                    {
+                        if (Model.TryGetValidTagPage(out var tagPage))
+                        {
+                            <span class="tag">|</span>
+                            <span>@Html.DisplayFor(m => tagPage.Name)</span>
+                        }
+                    }
+                    else
+                    {
+                        if (Model.ContributorTags != null && Model.ContributorTags.Any())
+                        {
+                            var contributorIds = contentRepository.GetPublishedItems<IContent>(Model.ContributorTags)
+                                .Select(_=>_.ContentLink).ToList();
+
+                            if (contributorIds.Any())
+                            {
+                                <span class="tag">|</span>
+                                <span class="meta-author"> @Html.PropertyFor(m => contributorIds, "ReferenceList")</span>
+                            }
+                        }
+                    }
+                    <span class="tag">|</span>
+                    <span class="meta-time"><i class="icon icon-time" title="Reading time"></i> @Model.AutomaticReadTimeEstimate min.</span>
+                </div>
+                <div itemprop="headline">
+                    <h4><a href="@url" title="@Model.ListHeading">@Model.ListHeading</a></h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

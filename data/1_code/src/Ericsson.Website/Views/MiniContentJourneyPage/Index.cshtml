@@ -1,0 +1,95 @@
+﻿@model MiniContentJourneyPageModel
+
+@{
+    Layout = "~/Views/Shared/Layouts/_MiniContentJourney.cshtml";
+
+}
+
+@section StyleSheetMiniContentJourney
+{
+    <link rel="preload stylesheet" href="@Html.VersionResource("/static/styles/listing-page.css")" as="style">
+    <link rel="preload stylesheet" href="@Html.VersionResource("/static/styles/mini-content-journey.css")" as="style">
+}
+
+<div class="mcj-page">
+    <div class="mcj-page__wrap">
+        <div class="mcj-page__sbar">
+            <div class="mcj-sidebar__tgl">
+                <div class="tgl-col-lft">
+                    <a href="/en" class="mcjp-logo" title="Ericsson logo" tabindex="0">
+                        <i class="icon icon-econ" aria-hidden="true"></i>
+                    </a>
+                    @if (!string.IsNullOrWhiteSpace(Model.CurrentPage.Title))
+                    {
+                        <div class="mcjp-tle">
+                            <span class="mcjp-tle__brd">Ericsson |</span>
+                            <span class="mcjp-tle__cxt">@Model.CurrentPage.Title</span>
+                        </div>
+                    }
+                </div>
+                <div class="mcj-sidebar-xs-toggle" title="Open menu">
+                    <i class="mcj-sidebar-xs-toggle__icon icon icon-chevron-down"></i>
+                </div>
+            </div>
+            <div class="mcj-sidebar__bgmb"></div>
+            <div class="mcj-sidebar">
+                <div class="mcj-sidebar__nav">
+                    <ul class="mcj-content-nav">
+                        @if (Model.Cards != null)
+                        {
+                            foreach (var item in Model.Cards)
+                            {
+                                var documentIconClass = "icon icon-globe";
+                                var documentTitle = "Page";
+                                var activeClass = item.TargetContent.ID == Model.CurrentContent.ContentLink.ID ? "active" : string.Empty;
+                                if (item.Type == 1)
+                                {
+                                    documentIconClass = "icon icon-document";
+                                    documentTitle = "PDF";
+                                }
+                                else if (item.Type == 2)
+                                {
+                                    documentIconClass = "icon icon-video-play";
+                                    documentTitle = "Video";
+                                }
+
+                                <li class="mcj-content-nav__item @activeClass">
+                                    <a href="@item.Url" class="mcj-nav-item">
+                                        <div class="mcj-nav-item__wrap">
+                                            <div class="mcj-nav-item__cnt">
+                                                <i class="mcj-nav-item__icn @documentIconClass" title="@documentTitle"></i>
+                                                <div class="mcj-nav-item__tle">@item.Heading</div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    @if (Model.CurrentPage.ContactUsUrl != null && !Model.CurrentPage.ContactUsUrl.IsEmpty() && !string.IsNullOrWhiteSpace(Model.CurrentPage.ContactUsText))
+                    {
+                        <div class="mcj-sidebar__contact">
+                            <a class="btn" href="@Url.ContentUrl(Model.CurrentPage.ContactUsUrl)" target="_blank">@Model.CurrentPage.ContactUsText</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="mcj-page__mcnt">
+            <div class="mcj-content">
+                @await Html.PartialAsync("Components/ContentSection", Model)
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.NextCard != null)
+{
+
+    <div class="mcj-next">
+        <div class="mcj-next__wrap">
+            <a href="@Model.NextCard.Url" class="mcj-next__btn" title="@(Model.CurrentPage.Language.TextInfo.IsRightToLeft ? "Backward" : "Forward")"><i class="icon @(Model.CurrentPage.Language.TextInfo.IsRightToLeft ? "icon-arrow-left" : "icon-arrow-right")"></i></a>
+        </div>
+    </div>
+}

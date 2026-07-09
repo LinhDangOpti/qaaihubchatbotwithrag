@@ -1,0 +1,62 @@
+# ASP.NET Core
+trigger: none
+
+parameters:
+- name: AgentName
+  displayName: 'Agent name'
+  type: string
+  default: 'Default Agent'
+  values:
+    - 'Default Agent'
+    - 'DinhPC'
+
+- name: AppServiceName
+  displayName: 'App service name'
+  type: string
+  default: 'wcm-dev1'
+  values:
+  - 'wcm-dev1'
+  - 'wcm-dev2'
+
+stages:
+- stage: start_app_service
+  displayName: "Start App ${{ parameters.AppServiceName }}"
+  jobs:
+    - job: manage_app_service_job
+      displayName: 'Start App ${{ parameters.AppServiceName }}'
+      pool:
+        ${{if eq(parameters.AgentName, 'Default Agent')}}:
+          name: 'Azure Pipelines'
+          vmImage: ubuntu-latest
+        ${{else}}:
+          name: 'Default'
+          demands:
+          - Agent.Name -equals ${{ parameters.AgentName }}
+      steps:
+      - task: AzureAppServiceManage@0
+        displayName: 'Start app service: ${{ parameters.AppServiceName }}'
+        inputs:
+          azureSubscription: 'dev1_cicd'
+          Action: 'Start Azure App Service'
+          WebAppName: '${{ parameters.AppServiceName }}'
+
+- stage: stop_app_service
+  displayName: "Stop App ${{ parameters.AppServiceName }}"
+  jobs:
+    - job: manage_app_service_job
+      displayName: 'Stop App ${{ parameters.AppServiceName }}'
+      pool:
+        ${{if eq(parameters.AgentName, 'Default Agent')}}:
+          name: 'Azure Pipelines'
+          vmImage: ubuntu-latest
+        ${{else}}:
+          name: 'Default'
+          demands:
+          - Agent.Name -equals ${{ parameters.AgentName }}
+      steps:
+      - task: AzureAppServiceManage@0
+        displayName: 'Stop app service: ${{ parameters.AppServiceName }}'
+        inputs:
+          azureSubscription: 'dev1_cicd'
+          Action: 'Stop Azure App Service'
+          WebAppName: '${{ parameters.AppServiceName }}'

@@ -1,0 +1,96 @@
+@using EPiServer
+@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.WebApi.Models.Kaltura
+@model MediaWithOffsetInfoBlock
+@inject IContentLoader ContentLoader
+
+@{
+    Html.RequireCss("video").AtFooter();
+    
+    var videoEntry = string.IsNullOrWhiteSpace(Model.QBankKalturaId) ?
+        string.IsNullOrWhiteSpace(Model.VideoEntry) ? null : Model.VideoEntry : Model.QBankKalturaId;
+    
+    var videoData = Model != null ? ViewModelHelpers.GetVideoDataModel(videoEntry) : null;
+    
+    // Check if video is Kaltura video before loading Kaltura Marketo tracking script
+    if (videoData is { IsKalturaProvider: true })
+    {
+        Html.RequireExternalJs("mktoPlayerIntegration",
+            "https://cdnapisec.kaltura.com/html5/html5lib/kwidget-ps/ps/kaltura/marketo/mktoPlayerIntegration.js", "marketing").AtFooter();
+    }
+    
+    var wideTextBoxClass = Model.IsWideTextBox ? "info-wide" : string.Empty;
+}
+
+<div class="row-mwoi @wideTextBoxClass @Model.TextBoxPosition">
+    <div class="row-mwoi__vid">
+        <div class="media-mwoi">
+            <div class="media-mwoi__wrp">
+                @if (videoData != null)
+                {
+                    <div class="videoplayer video-player js-videoplayer full-width text-with-image-block-media-top"
+                         tabindex="-1"
+                         data-videodisplaymode="inarticle" data-videodata='@Json.Serialize(videoData)'
+                         data-videoservice="@videoData.VideoProvider" data-additionalscript="@videoData.AdditionalScriptUrl"
+                         data-entry-id="@videoData.EntryId"
+                         itemscope="" itemprop="VideoObject" itemtype="https://schema.org/VideoObject">
+                        <a href="javascript:void(0);" class="videoplayer-launchplayer js-launchvideoplayer" title="Play clip">
+                            <i class="icon icon-video-play"></i>
+                            <picture class="vid-thumbnail @(ContentReference.IsNullOrEmpty(Model.BackgroundImage) ? "vid-thumbnail-notfound" : string.Empty)">
+                                @Html.ResponsiveImage(Model.BackgroundImage, Html.GetResponsiveImageType(Model), false, string.Empty, "", Model.BackgroundImageAltText, string.Empty)
+                            </picture>
+                        </a>
+                        @{
+                            var videoSchema = MediaHelpers.CreateVideoSchema(videoData, Model.KalturaMediaInformation, Model, Model.VideoEntry);
+                    
+                            if (videoSchema != null)
+                            {
+                                @await Html.PartialAsync("LayoutElements/_VideoMicrodata", videoSchema);
+                            }
+                        }
+                    </div>
+                }
+                else
+                {
+                    @Html.ResponsiveImage(Model.BackgroundImage, Html.GetResponsiveImageType(Model), true, string.Empty, string.Empty, Model.BackgroundImageAltText, string.Empty)
+                }
+            </div>
+        </div>
+    </div>
+    <div class="row-mwoi__inf">
+        <div class="card-mwoi">
+            @if (!ContentReference.IsNullOrEmpty(Model.TextBoxBackgroundImage))
+            {
+                <div class="card-mwoi__bgi">
+                    @Html.ResponsiveImage(Model.TextBoxBackgroundImage, Global.ResponsiveImageTypes.Wide33, true, string.Empty, string.Empty, Model.TextBoxBackgroundImageAltText, string.Empty)
+                </div>
+            }
+            <div class="card-mwoi__wrp">
+                <h5 class="card-mwoi__shd">@Model.SubHeading</h5>
+                <h2 class="card-mwoi__tle">@Model.Heading</h2>
+                <div class="card-mwoi__exc">@Model.Text</div>
+                @if (Model.Tags != null && Model.Tags.Any())
+                {
+                    <div class="card-mwoi__tag pills">
+                        @foreach (var tag in Model.Tags)
+                        {
+                            var tagPage = ContentLoader.Get<TagPage>(tag);
+                            if (tagPage != null)
+                            {
+                                var pillTitle = !string.IsNullOrEmpty(tagPage.Heading) ? tagPage.Heading : tagPage.Name;
+                                <span class="pill">@pillTitle</span>
+                            }
+                        }
+                    </div>
+                }
+                @if (Model.ButtonLink != null && !string.IsNullOrEmpty(Model.ButtonText))
+                {
+                    <div class="card-mwoi__atn">
+                        <a href="@Url.ContentUrl(Model.ButtonLink)" class="btn btn-white" title="@Model.Heading">@Model.ButtonText</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

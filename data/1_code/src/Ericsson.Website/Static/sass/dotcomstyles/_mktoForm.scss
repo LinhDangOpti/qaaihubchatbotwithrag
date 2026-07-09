@@ -1,0 +1,23 @@
+.mktoForm label.mktoLabel[for^=Consent_DB__c] {
+    padding-left: 15px !important;
+    float: right;
+    width: 98% !important;
+    text-align: left;
+}
+
+.thankyou-message {
+    &[data-model="message"] {
+        border: 1px solid $grey1;
+        padding: 1.2rem;
+    }
+
+    &--margin-top {
+        > .automated-highlight-block {
+            margin-top: 0.5rem;
+        }
+
+        > .tsr-blk-wrap {
+            margin-top: 1.5rem;
+        }
+    }
+}

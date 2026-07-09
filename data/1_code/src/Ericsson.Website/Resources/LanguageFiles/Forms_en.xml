@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+	<language name="English" id="en">
+		<!--ReCAPTCHA element validator message-->
+		<episerver>
+			<forms>
+				<validators>
+					<Ericsson.Core.Models.Blocks.Forms.Validators.RecaptchaValidator>
+						<message>Please complete CAPTCHA</message>
+					</Ericsson.Core.Models.Blocks.Forms.Validators.RecaptchaValidator>
+					<invalid_upload_file_name>File name must be within this range: a-z | 0-9 | _ (underscore) | - (hyphen) | (whitespace).</invalid_upload_file_name>
+					<invalid_upload_file_type>The upload file format {0} {1} not allowed or not supported</invalid_upload_file_type>
+					<episerver.forms.implementation.validation.allowedextensionsvalidator>
+						<message>The upload file format is not allowed or not supported. &lt;span class=&quot;tooltip-container&quot;&gt;&lt;span class=&quot;tooltip-trigger&quot;&gt;Restricted extensions (file types).&lt;/span&gt;&lt;div class=&quot;tooltip-box&quot;&gt;{0}&lt;/div&gt;&lt;/span&gt;</message>
+					</episerver.forms.implementation.validation.allowedextensionsvalidator>
+				</validators>
+				<messages>
+					<formsubmission>
+						<submitcancelled>Submission cancelled. Reason: </submitcancelled>
+					</formsubmission>
+				</messages>
+			</forms>
+		</episerver>
+	</language>
+</languages>

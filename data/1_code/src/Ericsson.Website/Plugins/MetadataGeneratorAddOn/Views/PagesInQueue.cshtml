@@ -1,0 +1,25 @@
+﻿@model List<Ericsson.Website.Plugins.MetadataGeneratorAddOn.ViewModels.BasePageModel>
+@{
+    var hasData = Model?.Any() == true;
+}
+<div class="pages-reference-area">
+          
+    @if (hasData)
+    {
+        foreach (var item in Model)
+        {
+
+            await Html.RenderPartialAsync("~/Plugins/MetadataGeneratorAddOn/Views/Page.cshtml", item);
+        }
+
+        <div class="all-area">
+            <button class="generate-all-button" title="Generate all checked items" id="generate-all-related-metadata">Generate Selected</button>
+            <button class="update-all-button" title="Update all checked items" id="update-all-pages">Update Selected</button>
+            <button class="delete-all-button" title="Delete all checked items" id="delete-all-pages">Remove Selected</button>
+        </div>
+    }
+    else
+    {
+        <p>No pages in queue</p>
+    }
+</div>

@@ -1,0 +1,250 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+  <language name="English" id="en">
+    <plugins>
+      <contenttypeusage>
+        <displayname>Content Type Usage</displayname>
+        <description>Use the filter button below to search for usages of selected content type. System and media content types are not displayed in this plugin.</description>
+        <contenttype>Content Type</contenttype>
+        <filter>Filter</filter>
+        <search>Search</search>
+        <close>Close</close>
+        <contentId>Content ID</contentId>
+        <name>Name</name>
+        <links>Links</links>
+        <edit>Edit</edit>
+        <view>View</view>
+        <references>References</references>
+        <editTooltip>Link to this item in EPiServer Edit mode</editTooltip>
+        <viewTooltip>Link to this item as a front-end page</viewTooltip>
+        <referencesTooltip>View list of contents linked to this block</referencesTooltip>
+        <contentInstanceSuggestions>There are currently &lt;b&gt;{0}&lt;/b&gt; instance(s) of &lt;b&gt;{1}&lt;/b&gt;.</contentInstanceSuggestions>
+        <modalDialogHeader>Reference(s) of block &lt;b&gt;&quot;{0}&quot;&lt;/b&gt; with ID &lt;b&gt;&quot;{1}&quot;&lt;/b&gt;.</modalDialogHeader>
+        <contentReferencesSuggestions>There are currently &lt;b&gt;{0}&lt;/b&gt; content(s) linked to this block.</contentReferencesSuggestions>
+        <searchSuggestions>Your search for  &lt;b&gt;{0}&lt;/b&gt; returned &lt;b&gt;{1}&lt;/b&gt; items.</searchSuggestions>
+        <itemsCount>Displaying items {0}-{1} of {2}</itemsCount>
+      </contenttypeusage>
+
+      <lastloggedinusers>
+        <displayname>Last logged-in users</displayname>
+        <description>Provide an overview on how users use the system by tracing the last logged-in date.</description>
+        <search>Search</search>
+
+        <queryLabel>Signum</queryLabel>
+        <pageSize>Number of hits per page</pageSize>
+        <startDate>Last logged-in start date</startDate>
+        <endDate>Last logged-in end date</endDate>
+        <datesCompareError>Start date must be smaller or equal to end date</datesCompareError>
+
+        <name>Signum</name>
+        <email>Email</email>
+        <active>Active</active>
+        <lockedOut>Locked out</lockedOut>
+        <lastLoggedinDate>Last logged-in date</lastLoggedinDate>
+      </lastloggedinusers>
+
+      <!--FeedbackReport-->
+      <feedbackreport>
+        <displayname>Feedback with export</displayname>
+        <description>Provide listing feedback from visitor.</description>
+        <name>Name</name>
+        <email>Email</email>
+        <rate>Rate</rate>
+        <feedback>Feedback</feedback>
+        <url>Url</url>
+        <createddate>Created date</createddate>
+      </feedbackreport>
+
+      <buttons>
+        <save>Save</save>
+        <update>Update</update>
+        <cancel>Cancel</cancel>
+        <action>Action</action>
+        <edit>Edit</edit>
+        <delete>Delete</delete>
+        <deleteall>Delete All</deleteall>
+        <export>Export to Excel file</export>
+      </buttons>
+
+      <messages>
+        <confirmdeletemessage>This action cannot be undone, proceed to delete this item?</confirmdeletemessage>
+        <confirmdeletemessageall>This action cannot be undone, proceed to delete all items?</confirmdeletemessageall>
+        <confirmexportexcel>This action cannot be undone, proceed to export all items to excel file?</confirmexportexcel>
+      </messages>
+
+      <socialmediaconfig>
+        <cachetimeoutinsec>Cache Timeout (seconds)</cachetimeoutinsec>
+
+        <facebook>
+          <displayname>Facebook Configuration</displayname>
+          <description>Administrators can configure the Facebook accounts used by the site here.</description>
+
+          <accountdisplayname>Display Name</accountdisplayname>
+          <handle>Facebook Handle</handle>
+          <facebookpageid>Facebook Page Id</facebookpageid>
+
+          <facebookhandle>Facebook Handle (Account Name)</facebookhandle>
+          <apikey>API Key</apikey>
+        </facebook>
+
+        <twitter>
+          <displayname>Twitter accounts settings</displayname>
+          <description>Administrators can configure the Twitter accounts used by the site here.</description>
+
+          <screenname>Twitter handle (without @)</screenname>
+          <consumerkey>Consumer Key</consumerkey>
+          <consumersecret>Consumer Secret</consumersecret>
+
+          <accesstoken>Access Token</accesstoken>
+          <accesstokensecret>Access Token Secret</accesstokensecret>
+        </twitter>
+
+        <youtube>
+          <displayname>YouTube Configuration</displayname>
+          <description>Administrators can configure the YouTube accounts used by the site here.</description>
+
+          <accountdisplayname>Display Name</accountdisplayname>
+          <youtubehandle>Handle</youtubehandle>
+        </youtube>
+
+        <linkedin>
+          <displayname>Linkedin Configuration</displayname>
+          <description>Administrators can configure the Linkedin accounts used by the site here.</description>
+
+          <handle>Company Name</handle>
+          <companyid>Company Id</companyid>
+          <linkedindisplayname>Display Name</linkedindisplayname>
+          <consumerkey>Consumer Key</consumerkey>
+          <consumersecret>Consumer Secret</consumersecret>
+          <accesstokensecret>Access Token Secret</accesstokensecret>
+        </linkedin>
+      </socialmediaconfig>
+
+      <cisionfeedconfig>
+        <displayname>Cision feed settings</displayname>
+        <description>Administrators can configure the Cision feed urls used by the site here.</description>
+
+        <language>Language</language>
+        <sitesettingpageid>Site Settings Page Id</sitesettingpageid>
+        <feedurl>Feed Url</feedurl>
+      </cisionfeedconfig>
+
+      <productcatalogconfig>
+        <displayname>Site settings page ID</displayname>
+        <description>Administrators can set the 'Site settings page ID' here, e.g. used for the Product Catalog import.</description>
+        <sitesettingpageid>Site Settings Page Id</sitesettingpageid>
+      </productcatalogconfig>
+
+      <changingindexvalue>
+        <displayName>Change page index value</displayName>
+        <description>Administrators can change page's index value here.</description>
+        <submit>Submit</submit>
+        <pages>Pages</pages>
+        <searchengineselectlist>Search engine visibility</searchengineselectlist>
+        <loaddata>Load data</loaddata>
+        <applyonlychild>Apply for only child pages</applyonlychild>
+        <alertchoosesearchengine>Please choose a Meta robot tag</alertchoosesearchengine>
+        <rootpageid>Root page</rootpageid>
+        <threedots>...</threedots>
+        <indexvalue>Index value</indexvalue>
+        <lastupdate>Last update</lastupdate>
+        <id>ID</id>
+        <message>Result file names "{0}" will be shown in "{1}" folder of Media when Job finishes. Please take a look.</message>
+        <mustchoosefolder>You must go to Setting page and set Change Index Value Container for contain report file</mustchoosefolder>
+        <nosettingpage>No see setting page</nosettingpage>
+        <invalidfolder>Please select a folder in Site settings</invalidfolder>
+        <pagesize>Number of items per page</pagesize>
+        <language>Language</language>
+        <changedby>Changed by</changedby>
+      </changingindexvalue>
+
+      <customlinkstatus>
+        <sourceurl>Source URL</sourceurl>
+        <selectstatus>-- Select Status --</selectstatus>
+      </customlinkstatus>
+
+      <fileindexsettingmanager>
+        <displayName>Bulk change of index value</displayName>
+        <description>You can change files's index setting here. This plugin is meant to be used to quickly update index settings of all assets under a folder.</description>
+        <select_content>Select a folder, a page, a block or a file</select_content>
+        <search_in_subfolder>Also search in subfolders</search_in_subfolder>
+        <search_button>Search inside selected folder</search_button>
+        <export_button>Export all indexable files</export_button>
+        <bulk_update_button>Update all files with empty index setting</bulk_update_button>
+        <delete_exports_button>Delete all exported results</delete_exports_button>
+        <submit_button>Update index</submit_button>
+        <affected_files>Assets</affected_files>
+        <select_new_index>Select new index value</select_new_index>
+        <message_too_many_files>The folder you've selected contains more than {0} files.</message_too_many_files>
+        <message_success_search_completed>Search completed.</message_success_search_completed>
+        <general_error>Some errors occurred, please try again.</general_error>
+        <message_update_sucess>The indexes have been updated successfully.</message_update_sucess>
+      </fileindexsettingmanager>
+
+      <excludepagefromsitemap>
+        <displayName>Exclude pages from external sitemap</displayName>
+        <description>Administrators can exclude page and its descendents from sitemap.</description>
+        <submit>Submit</submit>
+        <threedots>...</threedots>
+        <rootpageid>Root page</rootpageid>
+        <isExcluded>Is excluded</isExcluded>
+        <message>The job is processing. Please wait a minute and verify the result in page tree.</message>
+      </excludepagefromsitemap>
+
+      <includefeedbacktopage>
+        <displayName>Include Feedback to page</displayName>
+        <description>Administrators can include feedback feature to page and its descendents.</description>
+        <submit>Submit</submit>
+        <threedots>...</threedots>
+        <rootpageid>Root page</rootpageid>
+        <isincluded>Is included</isincluded>
+        <message>The job is processing. Please wait a minute and verify the result in page tree.</message>
+      </includefeedbacktopage>
+
+      <searchassetpane>
+        <displayName>Search media in asset pane</displayName>
+        <description>Show all images which are not referenced anywhere </description>
+        <folderid>Folder ID</folderid>
+        <query>Search</query>
+        <validation>Please enter value for both folder ID and search query.</validation>
+        <noresultfound>No result found</noresultfound>
+        <submit>Submit</submit>
+        <pleasewait>Please wait... I'm searching for your match</pleasewait>
+      </searchassetpane>
+
+      <eridocdownloadmanager>
+        <displayName>Eridoc download</displayName>
+        <description>Download Eridoc documents and store them in Episerver assets</description>
+      </eridocdownloadmanager>
+
+      <selectionelementblocksorting>
+        <displayName>EpiForm element sorting</displayName>
+        <description>Administrators can sort EpiForm's option values automatically here.</description>
+      </selectionelementblocksorting>
+
+      <marketplaceconfiguration>
+        <displayName>Marketplace product features</displayName>
+        <description>In this section, you will be able to configure the order, inactive categories for marketplace feature</description>
+        <successmessage>Your changes have been successfully saved!</successmessage>
+        <errormessage>Failed to save data!</errormessage>
+        <updateweightsuccessmessage>Update successful! Number of affected pages are: </updateweightsuccessmessage>
+        <updateweighterrormessage>Update failed! There were some problems running updates. Please contact with administrator</updateweighterrormessage>
+      </marketplaceconfiguration>
+
+      <recentlyChangedContents>
+          <displayname>Recently changed contents configuration</displayname>
+          <description>Administrators can manage recently publish contents here for the Content analysis word cloud, e.g. configure the time to keep items, available types and devices.</description>
+
+          <totalTimeToKeepItem>Total hours to keep items in database</totalTimeToKeepItem>
+          <enableEventType>Available content event types</enableEventType>
+
+          <enableDeviceType>Available content device types</enableDeviceType>
+          <isDisabled>Disable saving content to database</isDisabled>
+      </recentlyChangedContents>
+      <rapp_fitlers_configuration>
+        <displayName>rApp filters configuration</displayName>
+        <description>In this section, you will be able to configure the order and display name for rApp filters</description>
+      </rapp_fitlers_configuration>
+    </plugins>
+  </language>
+</languages>

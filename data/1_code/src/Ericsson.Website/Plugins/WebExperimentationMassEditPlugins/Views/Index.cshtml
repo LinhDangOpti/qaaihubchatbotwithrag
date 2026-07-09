@@ -1,0 +1,36 @@
+﻿@{
+    Layout = "~/Plugins/_AdminLayout.cshtml";
+    ViewData["Title"] = ViewData["Headline"] = "Web experimentation mass edit";
+    ViewData["Description"] = "You can manage settings for web experimentation mass edit scheduled job here.";
+    var contentTreeApiPath = EPiServer.Shell.Paths.ToResource(typeof(EPiServer.Cms.Shell.CmsModule), "ContentTree/GetContentTreeNodes");
+}
+
+@section Header {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gasparesganga-jquery-loading-overlay@2.1.7/dist/loadingoverlay.min.js" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
+    <script src="/plugins/eri-content-tree.js"></script>
+    <script src="/plugins/webexperimentationmassedits/runtime.js?v=1.0.0" defer=""></script>
+    <script src="/plugins/webexperimentationmassedits/vendors.js?v=1.0.0" defer=""></script>
+    <script src="/plugins/webexperimentationmassedits/main.js?v=1.0.0" defer></script>
+
+    <style>
+        .secondary-label {
+            font-size: 0.8rem;
+        }
+
+        .eri-spinner {
+            position: absolute;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .eri-spinner__spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+    </style>
+}
+
+<div id="appRoot"></div>
+<div id="toastRoot"></div>

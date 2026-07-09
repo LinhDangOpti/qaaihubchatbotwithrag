@@ -1,0 +1,127 @@
+
+.promo-block{
+    margin: 0;
+    height: 448px;
+    position: relative;
+    @include viewport(lg){
+        height: 600px;
+    }
+    &__bgi{
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        background-color: #000;
+        img{
+            display: block;
+            width: 100% !important;;
+            height: 100% !important;
+            object-fit: cover;
+        }
+    }
+    &__wrp{
+        overflow: hidden;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        z-index: 15;
+        padding: 0;
+        color: #fff;
+        background-image: linear-gradient(140deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 75%);
+        
+    }
+    &__cnt{
+        width: 100%;
+        padding: 1rem;
+        @include viewport(sm){
+            padding: 2rem;
+        }
+    }
+    &__tle{
+        max-width: 883px;
+        margin: 0 0 1.5rem;
+        line-height: 2.25rem;
+        font-size: 1.875rem;
+        font-weight: 400;
+        @include multi-line-ellipsis(2.25rem, 5, false);
+        @include viewport(lg){
+            line-height: 6rem;
+            font-size: 5.5rem;
+            font-weight: 300;
+            @include multi-line-ellipsis(6rem, 5, false);
+        }
+    }
+    &__stl{
+        max-width: 470px;
+        margin: 0 0 .5rem;
+        line-height: 1.375rem;
+        font-size: 1rem;
+        font-weight: 400;
+        @include viewport(lg){
+            line-height: 1.75rem;
+            font-size: 1.25rem;
+        }
+    }
+    &__stl + &__atn{
+        margin: 1.5rem 0 0;
+    }
+    &.text--full{
+        .promo-block{
+            //xx
+            &__tle{
+                max-width: 100%;
+                @include viewport(lg){
+                    max-width: 83.33%;
+                }
+            }
+            &__stl{
+                max-width: 100%;
+                @include viewport(sm){
+                    max-width: 83.33%;
+                }
+                @include viewport(lg){
+                    max-width: 66.66%;
+                }
+            }
+        }
+    }
+}
+.container-wide{
+    .promo-block{
+        &__wrp{
+            justify-content: center;
+        }
+        &__cnt{
+            width: 90vw;
+            max-width: 100%;
+            @media (min-width: 64rem) {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            @media only screen and (min-width: 90em) {
+                max-width: 90rem;
+            }
+        }
+    }
+}
+
+.container-full{
+    .promo-block{
+        &__wrp{
+            justify-content: center;
+        }
+        &__cnt{
+            width: 90vw;
+            max-width: 100%;
+            padding-left: 0;
+            padding-right: 0;
+            @media (min-width: 64rem) {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            @media only screen and (min-width: 90em) {
+                max-width: 90rem;
+            }
+        }
+    }
+}

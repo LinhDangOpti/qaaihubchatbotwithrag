@@ -1,0 +1,4 @@
+@using System.Globalization
+@using Ericsson.Core
+@model DateTime
+@Model.ToString(Global.DateTimeFormats.DateOnlyFormat, new CultureInfo("en-US"))

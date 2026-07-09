@@ -1,0 +1,79 @@
+﻿@using EPiBootstrapArea
+
+@model EventMainPageModel
+
+@{
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+@Html.FullRefreshPropertiesMetaData(new[] { nameof(Model.CurrentPage.LargeTeaser) })
+
+<div class="container @(Model.Layout.HeroSection.IsEmpty()?"":"mt-0")" data-label="featured event area">
+    @if (Model.CurrentPage.HeroSection == null || Model.CurrentPage.HeroSection.IsEmpty)
+    {
+        if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+        {
+            <div class="row">
+                <div class="xs-12 lg-9">
+                    <h1 itemprop="name headline" class="h1 standard-heading">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+                </div>
+            </div>
+        }
+    }
+
+    <div class="row" @Html.EditAttributes(m => m.CurrentPage.LargeTeaser)>
+        @if (Model.FeaturedEvent != null)
+        {
+            await Html.RenderPartialAsync("EventTeaserFeatured", Model.FeaturedEvent);
+        }
+    </div>
+
+    @if (isInEditMode || !(string.IsNullOrWhiteSpace(Model.CurrentPage.LatestEventsHeading) && string.IsNullOrWhiteSpace(Model.CurrentPage.LatestEventsPreamble)))
+    {
+        <div class="row">
+            <div class="xs-12">
+                <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.LatestEventsDividerTitle)</div>
+                <div class="row">
+                    <div class="xs-12 sm-6">
+                        <h2>@Html.PropertyFor(m => m.CurrentPage.LatestEventsHeading)</h2>
+                    </div>
+                    <div class="xs-12 sm-6">
+                        <div class="preamble">@Html.PropertyFor(m => m.CurrentPage.LatestEventsPreamble)</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="xs-12">
+                        @Html.PropertyFor(m => m.CurrentPage.UpcomingEventsArea, new { CssClass = "cards"})
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (isInEditMode || !(string.IsNullOrWhiteSpace(Model.CurrentPage.SmallTeaserHeading) && string.IsNullOrWhiteSpace(Model.CurrentPage.SmallTeaserPreamble)))
+    {
+        <div class="row">
+            <div class="xs-12">
+                <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.SmallTeaserDividerTitle)</div>
+                <div class="row">
+                    <div class="xs-12 sm-6">
+                        <h2>@Html.PropertyFor(m => m.CurrentPage.SmallTeaserHeading)</h2>
+                    </div>
+                    <div class="xs-12 sm-6">
+                        <div class="preamble">@Html.PropertyFor(m => m.CurrentPage.SmallTeaserPreamble)</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="xs-12">
+                        @Html.PropertyFor(m => m.CurrentPage.SmallTeaserEventsArea, new { CssClass = "cards"})
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

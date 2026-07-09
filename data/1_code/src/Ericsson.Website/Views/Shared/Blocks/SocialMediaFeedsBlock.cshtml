@@ -1,0 +1,22 @@
+﻿@model Ericsson.Core.Models.Blocks.SocialMediaFeedsBlock
+
+@{
+    Html.RequireCss("social-media-feeds").AtFooter();
+    Html.RequireClientResource("fa-regular", $"<link rel=\"preload\" href=\"/static/fonts/webfonts/fa-regular-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"/>");
+    Html.RequireClientResource("fa-brands", $"<link rel=\"preload\" href=\"/static/fonts/webfonts/fa-brands-400.woff2\" as=\"font\" type=\"font/woff2\" crossorigin=\"anonymous\"/>");
+}
+
+<div class="social-network-wrap" data-blockid="@Model.BlockId">
+    @if (!string.IsNullOrEmpty(Model.Headline))
+    {
+        <h4>@Model.Headline</h4>
+    }
+    <div class="preloader" style="position: relative"></div>
+    <div class="social-media-feeds-list">
+
+    </div>
+</div>
+
+@{
+    Html.RequireLocalization("infoText", "/feedBlocks/infoText").AtFooter();
+}

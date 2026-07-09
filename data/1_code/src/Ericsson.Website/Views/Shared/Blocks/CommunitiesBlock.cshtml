@@ -1,0 +1,56 @@
+﻿@using EPiServer.ServiceLocation
+@using Ericsson.Configuration
+@using Microsoft.Extensions.Configuration
+@model Ericsson.Core.Models.Blocks.BusinessPortal.CommunitiesBlock
+@{
+    var graphConfiguration = new GraphConfiguration(ServiceLocator.Current.GetInstance<IConfiguration>());
+}
+@{
+    Html.RequireCss("ebusinessportal").AtFooter();
+    var siteSettings = ServiceLocator.Current.GetInstance<ISettingRepository>()?.SiteSettings;
+    string seeAllUrl = siteSettings?.SeeAllCommunitiesLink ?? "#";
+    bool isEgadUser = ((System.Security.Claims.ClaimsIdentity) User.Identity).IsEgadUser();
+    var noResultArea = Html.Raw(string.Format(Html.Translate("/myericsson/community/communitynoresult")?.ToString(), $"<a href='{seeAllUrl}'>{Model.SeeAllButtonText}</a>"));
+}
+
+<div class="portal-dashboard">
+    <div class="communities-feed widget-spo" data-blockid="@Model.BlockId">
+        <h4 class="heading">
+            <span>@Model.Heading</span>
+            @if (isEgadUser)
+            {
+                <a href="@(siteSettings?.SpoHelpUrl ?? "#")"
+                   title="Help"
+                   class="help-icon"
+                   target="_blank"
+                   rel="noopener">
+                    <i class="icon icon-help"></i>
+                </a>
+            }
+        </h4>
+        <div class="feed-data">
+            <div class="no-result hidden">
+                <p>@noResultArea</p>
+            </div>
+        </div>
+        <span style="width: 100%" class="see-all hidden">
+            <a href="@seeAllUrl" class="btn view-all-communities-button">@Model.SeeAllButtonText</a>
+        </span>
+        <div class="preloader" style="position: relative"></div>
+        <div class="Api__Status hidden">
+            <div class="Api__Status__Message Api__Warning__Message" data-f-form-statusmessage="">
+                <p>@Html.Raw(string.Format(Html.Translate("/myericsson/community/api_error_message").ToString(), seeAllUrl))</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    window.ssoConfiguration = @Json.Serialize(new
+                              {
+                                  clientId = graphConfiguration.ClientId,
+                                  tenantId = graphConfiguration.TenantId,
+                                  redirectUri = $"{Context.Request.Scheme}://{Context.Request.Host}" ,
+                                  authority=$"https://login.microsoftonline.com/{graphConfiguration.TenantId}",
+                                  scopes = graphConfiguration.Scope.Split(" ", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+                              })
+</script>

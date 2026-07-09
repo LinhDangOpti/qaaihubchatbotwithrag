@@ -1,0 +1,54 @@
+﻿@using EPiBootstrapArea
+
+@model PageViewModel<MarketingLandingPage>
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+@{
+    // render Heading as h2 tag if Title of Hero Section rendered as h1 tag and vice versa
+    var headingTag = Model.Layout.HeroSection.UseHeroH1 ? "h2" : "h1";
+}
+
+@{
+    Html.RequireCss("marketing-landing-page").AtHeader();
+}
+
+<div class="container marketing-landing-content mt-4">
+    <div class="row">
+        <div class="xs-12 lg-6">
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                @Html.CustomPropertyFor(m => m.CurrentPage.Heading, new { CustomTag = headingTag, @class = "h1 standard-heading" })
+            }
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language mb-3">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+            <div class="marketing-main-body">
+                @Html.PropertyFor(m => m.CurrentPage.MainBody)
+            </div>
+        </div>
+        <div class="xs-12 lg-6">
+            @if (!string.IsNullOrEmpty(Model.CurrentPage.ContentAreaHeadingRightColumn))
+            {
+                <div class="mt-lg-1">
+                    <h3>@Html.PropertyFor(x => x.CurrentPage.ContentAreaHeadingRightColumn)</h3>
+                </div>
+            }
+            @Html.PropertyFor(x => x.CurrentPage.ContentAreaRight, new { Tag = RenderingTags.FullWidthTemplate })
+        </div>
+    </div>
+    <div class="row">
+        <div class="xs-12">
+            <h3>@Html.PropertyFor(x => x.CurrentPage.ContentAreaHeadingBottom)</h3>
+            @Html.PropertyFor(x => x.CurrentPage.ContentAreaBottom, new { CssClass = "contentarea row" })
+        </div>
+    </div>
+</div>
+
+

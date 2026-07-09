@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="CachingRules\**" />
+    <Compile Remove="RedisCache\**" />
+    <Compile Remove="SsoSettings\**" />
+    <EmbeddedResource Remove="CachingRules\**" />
+    <EmbeddedResource Remove="RedisCache\**" />
+    <EmbeddedResource Remove="SsoSettings\**" />
+    <None Remove="CachingRules\**" />
+    <None Remove="RedisCache\**" />
+    <None Remove="SsoSettings\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="AppSettings.cs" />
+    <Compile Remove="AppSettings_bak.cs" />
+    <Compile Remove="ResponsiveImages\ImageTypeCollection.cs" />
+    <Compile Remove="ResponsiveImages\ImageTypeElement - Copy.cs" />
+    <Compile Remove="ResponsiveImages\ImageTypeElement_bak.cs" />
+    <Compile Remove="ResponsiveImages\ViewportCollection.cs" />
+    <Compile Remove="ResponsiveImages\ViewportElement_bak.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="CachingRules\CachingRuleSection.cs" />
+    <Compile Include="CachingRules\RuleElement.cs" />
+    <Compile Include="SsoSettings\SsoSettingsSection.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.2" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

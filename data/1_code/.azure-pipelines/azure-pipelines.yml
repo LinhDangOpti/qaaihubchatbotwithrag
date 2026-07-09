@@ -1,0 +1,102 @@
+# ASP.NET Core
+trigger: none
+
+parameters:
+- name: AgentName
+  displayName: 'Agent name'
+  type: string
+  default: 'Default Agent'
+  values:
+    - 'Default Agent'
+    - 'DinhVm'
+
+variables:
+  buildConfiguration: 'Release'
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+
+jobs:
+  - job: build_integration_job
+    displayName: 'Build integration job'
+    pool:
+      ${{if eq(parameters.AgentName, 'Default Agent')}}:
+        name: 'Azure Pipelines'
+        vmImage: ubuntu-latest
+      ${{else}}:
+        name: 'Default'
+        demands:
+        - Agent.Name -equals ${{ parameters.AgentName }}
+    steps:
+    - task: UseDotNet@2
+      displayName: 'Add dotnet sdk v8.0.x'
+      inputs:
+        packageType: 'sdk'
+        version: '8.0.x'
+
+    - task: NodeTool@0
+      inputs:
+        versionSource: 'spec'
+        versionSpec: '22.x'
+
+    - task: Cache@2
+      inputs:
+        key: 'npm | "$(Agent.OS)" | $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static/package-lock.json'
+        path: $(npm_config_cache)
+      displayName: Cache npm
+
+    - script: |
+        cd $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static
+        node --version
+        npm ci --cache $(npm_config_cache)
+      displayName: 'Install npm packages'
+
+    - script: |
+        cd $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static
+        npm run test
+      displayName: 'Run FE unit test'
+
+    - script: |
+        cd $(System.DefaultWorkingDirectory)/src/Ericsson.Website/Static
+        npm run build
+      displayName: 'Build frontend'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'restore solution'
+      inputs:
+        command: restore
+        projects: '**/*.sln'
+        feedsToUse: config
+        nugetConfigPath: './NuGet.config'
+
+    - script: dotnet build --configuration $(buildConfiguration)
+      displayName: 'dotnet build $(buildConfiguration)'
+      
+    - task: DotNetCoreCLI@2
+      displayName: 'run tests'
+      inputs:
+        command: test
+        projects: '**/*Tests/*.csproj'
+        arguments: '--configuration $(buildConfiguration) --collect "Code coverage"'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'publish website'
+      inputs:
+        command: publish
+        publishWebProjects: True
+        arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory)'
+        zipAfterPublish: False
+
+    - task: ArchiveFiles@2
+      displayName: 'create deployment package'
+      inputs:
+        rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/Ericsson.Website'
+        includeRootFolder: false
+        archiveType: 'zip'
+        archiveFile: '$(Build.ArtifactStagingDirectory)/EricssonWebsite.cms.app.$(Build.BuildId).nupkg'
+        replaceExistingArchive: true
+
+    # this code takes all the files in $(Build.ArtifactStagingDirectory) and uploads them as an artifact of your build.
+    - task: PublishPipelineArtifact@1
+      displayName: 'publish artifact'
+      inputs:
+        targetPath: '$(Build.ArtifactStagingDirectory)' 
+        artifactName: 'DXP Deployment Package'

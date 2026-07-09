@@ -1,0 +1,510 @@
+﻿.search-page {
+    //
+    //
+    // ==================================================
+    // Top
+    //
+    &__top {
+
+        @include viewport(md) {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 1rem;
+        }
+
+        &-title {
+            @include viewport(md) {
+                margin: 0;
+            }
+        }
+
+        &-link {
+            //
+        }
+    }
+    //
+    //
+    // ==================================================
+    // Form
+    //
+    &__form {
+        $form: &;
+        padding: 0 0 .5rem;
+
+        @include viewport(md) {
+            .row {
+                margin-left: -.5rem;
+                margin-right: -.5rem;
+
+                & > div {
+                    margin-left: .5rem !important;
+                    margin-right: .5rem !important;
+                }
+
+                .md-3 {
+                    width: calc(25% - 1rem);
+                    margin: 1rem 1rem;
+                }
+
+
+                .md-4 {
+                    width: calc(33.33333333% - 1rem);
+                    margin: 1rem 1rem;
+                }
+
+                .md-9 {
+                    width: calc(-1px + 75% - 1rem);
+                }
+
+                .md-12 {
+                    width: calc(100% - 1rem);
+                    margin: 1rem 1rem;
+                }
+            }
+        }
+
+        .form-control {
+            width: 100%;
+        }
+
+        .search-page__form-default {
+            .options {
+                width: 100%;
+            }
+        }
+
+        input, .text-input {
+            outline: 0;
+            border-radius: 0px !important;
+            max-width: 100%;
+            overflow-x: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        &-wrap {
+            //
+        }
+
+        &-default {
+            .row {
+                .xs-12.select-match {
+                    @include viewport(sm-m) {
+                        margin-top: 0;
+                    }
+                }
+            }
+        }
+
+        &-bottom {
+            &.show-options {
+                #{$form}-options {
+                    @include viewport(sm-m) {
+                        display: block;
+                    }
+
+                    @include viewport(md) {
+                        display: none;
+                    }
+                }
+
+                #{$form}-data-toggle {
+                    .icon {
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+        }
+
+        &-data {
+            display: flex;
+            flex-direction: column-reverse;
+
+            @include viewport(md) {
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: space-between;
+            }
+
+            &-pills {
+                padding-bottom: 1rem;
+            }
+
+            &-toggle {
+                flex: 1 1 auto;
+                text-align: right;
+                margin: 0 0 .5rem;
+
+                a {
+                    color: $black1;
+                    white-space: nowrap;
+
+                    &:hover {
+                        color: $blue;
+                    }
+                }
+
+                .icon {
+                    vertical-align: top;
+                    transform: rotate(0);
+                }
+
+                .hidden-mobile {
+                    @include viewport(sm-m) {
+                        display: none;
+                    }
+
+                    @include viewport(md) {
+                        display: inline-block;
+                    }
+                }
+
+                .hidden-tablet-desktop {
+                    @include viewport(sm-m) {
+                        display: inline-block;
+                    }
+
+                    @include viewport(md) {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        &-options {
+            @include viewport(sm-m) {
+                display: none;
+            }
+
+            padding-bottom: 1.5rem;
+
+            @include viewport(md-only) {
+                padding-bottom: 1rem;
+            }
+
+            &-wrap {
+                //
+            }
+
+            &-select {
+                //
+            }
+
+            &-sorting {
+                @include viewport(sm-m) {
+                    padding-top: 1rem;
+                }
+            }
+
+            &-action {
+                @include viewport(md) {
+                    padding-top: .5rem;
+                }
+
+                @include viewport(md-only) {
+                    padding-top: 0;
+                }
+            }
+        }
+    }
+    //
+    //
+    // ==================================================
+    // Result
+    //
+    &__results {
+        &-title {
+            margin-bottom: 0;
+            border-top-color: var(--brand-gray4) !important;
+        }
+
+        &-list {
+            //
+        }
+
+        &-item {
+            /*margin-bottom: 2rem;*/
+        }
+
+        &-more {
+            margin: 1rem 0;
+            text-align: center;
+        }
+    }
+
+    .search-page__form-options-filter {
+        .pills {
+            display: none;
+        }
+    }
+    //width button
+    #search-submitbutton {
+        width: fit-content;
+    }
+
+    .btn {
+        max-width: 100%;
+        text-transform: none;
+        text-align: center;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+    }
+}
+
+.search-item {
+    &__wrap {
+        padding: 2rem 0;
+    }
+
+    &__heading {
+        margin: 0 0 .5rem;
+        @include viewport(sm-m) {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+    }
+
+    &__title {
+        margin: 0;
+        &:focus,
+        &:focus-visible{
+            outline: none !important;
+        }
+
+        @include viewport(md) {
+            display: inline;
+        }
+    }
+
+    &__badge {
+        margin: 0 0 .25rem;
+        font-size: 0;
+        position: relative;
+
+        @include viewport(md) {
+            display: inline;
+            margin: 0 0 0 .5rem;
+            vertical-align: baseline;
+            top: 1px;
+        }
+
+        span {
+            display: inline-block;
+            vertical-align: top;
+            margin: 0 .25rem .25rem 0;
+            padding: .125rem .375rem;
+            line-height: 1.25rem;
+            font-size: 1rem;
+            color: #fff;
+            background-color: $grey2;
+            border-radius: 3px;
+        }
+    }
+
+    &__excerpt {
+        margin: 0 0 1rem;
+        word-break: break-word;
+    }
+
+    &__languages {
+        margin: 0 0 .75rem;
+    }
+
+    &__metadata {
+        margin: 0 0 .75rem;
+
+        a {
+            margin-right: .5rem;
+            margin-bottom: .25rem;
+
+            @include viewport(md) {
+                margin-right: 1rem;
+            }
+        }
+
+        &__wrap {
+            @include viewport(md) {
+                display: inline;
+            }
+
+            a {
+                &:first-child {
+                    margin-right: .5rem;
+
+                    @include viewport(md) {
+                        margin-right: 1rem;
+                    }
+                }
+            }
+
+            > span:not(:last-child)::after {
+                content: "|";
+                padding-left: .5rem;
+
+                @include viewport(md) {
+                    padding-left: 1rem;
+                }
+            }
+
+            > span {
+                color: $greyText;
+                margin-right: .5rem;
+                margin-bottom: .25rem;
+
+                @include viewport(md) {
+                    margin-right: 1rem;
+                }
+            }
+        }
+    }
+
+    &__url {
+        a {
+            color: $greyText;
+            word-break: break-word;
+
+            &:hover {
+                color: $blue;
+            }
+        }
+    }
+}
+
+/*more from eds-mods to here*/
+.search-page-content {
+    .headersearch {
+        margin-top: 3rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .search-box {
+        display: flex;
+
+        .search-input {
+            flex: 1 0 8em;
+            position: relative;
+
+            .search-textfield {
+                border: solid 1px $grey3;
+                width: 100%;
+            }
+
+            &:after {
+                font-family: "Ericsson Icons" !important;
+                content: "\e98a";
+                color: $grey3;
+                font-size: 1.2rem;
+                position: absolute;
+                top: 0;
+                right: 0.5rem;
+                line-height: 2.3rem;
+            }
+        }
+
+        .search-submitbutton {
+            flex: 0 0 7.5rem;
+            background-color: $blue-2;
+            color: #fff;
+            border: solid 1px $blue-2;
+            cursor: pointer;
+
+            &:hover {
+                background: #4188FF;
+            }
+        }
+    }
+
+    .search-total-results {
+        display: block;
+        border-top: 1px solid $grey1;
+        margin-bottom: 1.5rem;
+        padding-top: .75rem;
+        text-transform: uppercase;
+        color: $black1;
+    }
+
+    .search-hit {
+        margin-bottom: 2rem;
+
+        > a {
+            color: $greyText;
+            font-size: 0.875rem;
+
+            &:hover {
+                color: $blue;
+            }
+        }
+    }
+
+    .search-hit + .search-hit {
+        display: block;
+        border-top: 1px solid $grey4;
+        padding-top: 1rem;
+        font-size: 1rem;
+        color: $black1;
+    }
+
+    .pager {
+        ul.pager-list {
+            padding: 0;
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: flex-end;
+
+            li.pager-listitem {
+                list-style: none;
+                margin: 0 0.5rem;
+                line-height: 2.5rem;
+
+                &:before {
+                    content: none !important;
+                }
+
+                &.is-current {
+                    position: relative;
+                    font-weight: 600;
+
+                    &:after {
+                        content: '';
+                        position: absolute;
+                        left: .45rem;
+                        bottom: 0.225rem;
+                        margin: 0 auto;
+                        height: 2px;
+                        width: 70%;
+                        background-color: $blue;
+                    }
+                }
+
+                > a {
+                    display: flex;
+                    flex-flow: row wrap;
+                    justify-content: center;
+                    align-items: center;
+                    color: $black1;
+                    width: 1.5rem;
+                    line-height: 2.5rem;
+
+                    &:hover {
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.bsp-seach-wrap {
+    display: flex;
+    align-items: center;
+
+    .input-field {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .btn {
+        flex: 0 0 auto;
+    }
+}

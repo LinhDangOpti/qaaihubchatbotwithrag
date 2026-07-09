@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Custom Convert Content Types";
+
+}
+
+<script >
+
+    const setupContent = ()=>{
+        const iframe = document.createElement('iframe')
+        iframe.src ='/EPiServer/EPiServer.Cms.UI.Admin/default#/Tools/ConvertPages';
+        iframe.style.width = '100vw';
+        iframe.style.height = '100vh';
+        iframe.style.display = 'none';
+        
+        iframe.onload = () => {
+            iframe.contentDocument.body.classList.add("custom-admin-tool");
+            const link = document.createElement('link');
+            link.href = `/ClientResources/Styles/Styles.css`
+            link.rel ='stylesheet'
+            iframe.contentDocument.head.append(link);
+
+            link.onload = () => {
+                setTimeout(()=>{
+                    iframe.style.display = 'block';
+                }, 0);
+            }
+            const script = document.createElement('script');
+            script.src = `/ClientResources/Scripts/convert-content-type.js`
+            iframe.contentDocument.head.append(script);
+           
+        }
+        document.body.append(iframe)
+    }
+
+
+    setupContent();
+
+</script>

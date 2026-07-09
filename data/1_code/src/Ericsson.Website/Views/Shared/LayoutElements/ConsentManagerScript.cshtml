@@ -1,0 +1,8 @@
+@*This code using in Content manager as user loggedin then social media icon not to be hidden, always show chatbot icon,...*@
+
+@if (User.Identity.HasEBizAccess())
+{
+  <script>
+    document.documentElement && document.documentElement.classList.add('logged-in');
+  </script>
+}

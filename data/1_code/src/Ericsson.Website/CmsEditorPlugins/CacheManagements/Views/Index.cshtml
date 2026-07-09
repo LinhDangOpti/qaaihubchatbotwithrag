@@ -1,0 +1,39 @@
+﻿@using Ericsson.Website
+
+@{
+    ViewData["Title"] = ViewData["Headline"] = "Page and Mediabank cache purger";
+    ViewData["Description"] = "You can purge cache in external services here.";
+}
+
+@section Header {
+    <script src="/editorplugins/cachemanagements/views/dist/runtime.js?v=1" defer=""></script>
+    <script src="/editorplugins/cachemanagements/views/dist/vendors.js?v=1" defer=""></script>
+    <script src="/editorplugins/cachemanagements/views/dist/main.js?v=1.0.2" defer></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <style>
+    .secondary-label {
+        font-size: 0.8rem;
+    }
+
+    .eri-spinner {
+        position: absolute;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .eri-spinner__spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+</style>
+}
+
+<div class="container-fluid d-flex flex-column flex-item--auto overflow--auto">
+    <app id="app"></app>
+</div>
+
+@section EndOfBody {
+    <app id="toastRoot"></app>
+}

@@ -1,0 +1,248 @@
+@using Ericsson.Website.WebApi.Models
+@using Ericsson.Website.WebApi.Models.Entities
+@using EPiServer.Framework.Localization
+
+@model TagPageModel
+
+@{
+    Html.RequireCss("blogs").AtHeader();
+    Html.RequireCss("tags-page").AtHeader();
+    if (Model.CurrentPage.FeaturedBlogs != null && Model.CurrentPage.FeaturedBlogs.FilteredItems.Any())
+    {
+        Html.RequireCss("features-content").AtHeader();
+    }
+}
+
+@{
+    ListWithPagingModel<PublicContentModel> listWithPaging = null;
+
+    if (Model.InitialList != null)
+    {
+        listWithPaging = Model.InitialList as ListWithPagingModel<PublicContentModel>;
+    }
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+<div class="container tags-page filtered-contents-page">
+    @if (!string.IsNullOrWhiteSpace(Model.CurrentPage.Heading)
+         || !string.IsNullOrWhiteSpace(Model.CurrentPage.Preamble)
+         || Model.CurrentPage.MainBody != null
+         || isInEditMode)
+    {
+        <div class="row">
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentPage.Heading) || isInEditMode)
+            {
+                <div class="xs-12 sm-6 mt-0 mb-0">
+                    <div>
+                        <h1>@Html.PropertyFor(t => t.CurrentPage.Heading)</h1>
+                    </div>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentPage.Preamble)
+                 || Model.CurrentPage.MainBody != null
+                 || isInEditMode)
+            {
+                <div class="xs-12 sm-6 mt-0 mb-0">
+                    @if (!string.IsNullOrEmpty(Model.CurrentPage.Preamble) || isInEditMode)
+                    {
+                        <div>
+                            @Html.CustomPropertyFor(m => m.CurrentPage.Preamble, new { CustomTag = "p", CssClass = "preamble" })
+                        </div>
+                    }
+                    @if (Model.CurrentPage.MainBody != null || isInEditMode)
+                    {
+                        <div>
+                            @Html.CustomPropertyFor(m => m.CurrentPage.MainBody)
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    @Html.PropertyFor(m => m.CurrentPage.FeaturedBlogs, new { featuredcontent = true, rowcssclass = "featured-contents" })
+
+    <div class="row">
+        <div class="xs-12 mt-3 mb-0" id="scrollAnchor">
+            <div class="h6 content-title">@Html.Translate("/tagpage/filtering")</div>
+        </div>
+    </div>
+
+    <div class="row filter-form filter-tag-form">
+        <div class="xs-12 md-6 lg-3 content-type-col" id="contentTypeList" name="contentTypeList">
+            <div class="eds-select-wrapper">
+                <div class="select-input eds-select" data-type="input-multi" id="selectContentType">
+                    <label id="label-selectContentType" for="input-selectContentType" class="sr-only">Content type</label>
+
+                    <div class="clickable current-options">
+                        <input
+                            aria-autocomplete="list"
+                            role="combobox"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="options-list-selectContentType"
+                            type="text"
+                            placeholder="Content type"
+                            id="input-selectContentType"
+                            aria-labelledby="label-selectContentType"
+                        />
+                    </div>
+
+                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectContentType" aria-labelledby="label-selectContentType">
+                        @{
+                            var locationIndex = 0;
+                        }
+                        @foreach (var item in Model.ContentTypes)
+                        {
+                            <div class="item" id="@("selectContentType-"+ locationIndex)" role="option" data-value="@item.Value">@item.Text</div>
+                            locationIndex++;
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="xs-12 md-6 lg-3" id="locationList" name="locationList">
+            <div class="eds-select-wrapper">
+                <div class="select-input eds-select" data-type="input-multi" id="selectLocation">
+                    <label id="label-selectLocation" for="input-selectLocation" class="sr-only">Location</label>
+
+                    <div class="clickable current-options">
+                        <input
+                            aria-autocomplete="list"
+                            role="combobox"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="options-list-selectLocation"
+                            type="text"
+                            placeholder="Location"
+                            id="input-selectLocation"
+                            aria-labelledby="label-selectLocation"
+                        />
+                    </div>
+
+                    <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectLocation" aria-labelledby="label-selectLocation">
+                        @{
+                            var index = 0;
+                        }
+                        @foreach (var item in Model.Locations)
+                        {
+                            <div class="item" id="@("selectLocation-"+ index)" role="option" data-value="@item.Value">@item.Text</div>
+                            index++;
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="categoryList" name="categoryList" data-content-tags="@Model.CurrentPage.ContentLink.ID" class="hidden"></div>
+        <div class="show-tablet md-12 lg-3 action-filter align-right-md">
+            <button class="btn secondary" id="clearFilters" name="clearFilters">@Html.Translate("/tagpage/clearallfilters")</button>
+            <button class="btn primary" id="applyFilters" name="applyFilters">Apply</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="xs-12 filter-list my-0">
+            <span class="filter-pills pills" id="contentTypePills" name="contentTypePills" data-label="Content type pills holder">
+            </span>
+            <span class="filter-pills pills" id="locationPills" name="locationPills" data-label="Location pills holder">
+            </span>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="xs-12 show-mobile align-right-md action-filter">
+            <button class="btn secondary" id="clearFiltersMobile" name="clearFiltersMobile">@Html.Translate("/tagpage/clearallfilters")</button><button class="btn primary" id="applyFiltersMobile" name="applyFilters">Apply</button>
+        </div>
+    </div>
+
+    <div class="row filtered-tags" data-tagePageId="@Model.CurrentPage.ContentLink.ID" data-scrollanchor="#scrollAnchor"
+         data-emptyresultmessage='@LocalizationService.Current.GetString("/tagpage/emptyresult")'
+         data-availablelanguagemessage="@Html.Translate("/latestnewspage/messages/availablelanguage")"
+         data-global-market-id="@Model.GlobalMarketId" data-page-name="@Model.CurrentPage.Name" tabindex="0">
+
+        <div class="xs-12">
+            <div class="content-title news-title">
+                @if (listWithPaging != null)
+                {
+                    await Html.RenderPartialAsync("PagePartials/_PaginationCounter", new Tuple<int, int, int>(listWithPaging.PageNum, listWithPaging.PageSize, listWithPaging.Total));
+                }
+            </div>
+        </div>
+
+        <div class="xs-12">
+            <div class="content-list cards">
+                <!--Render the initial listing data on the page so that search engine can index the site-->
+                @if (listWithPaging != null)
+                {
+                    if (listWithPaging.Data.Any())
+                    {
+                        for (var i = 0; i < listWithPaging.Data.Count(); i++)
+                        {
+                            var item = listWithPaging.Data.ElementAt(i);
+                            <div class="card">
+
+                                <div class="card-image">
+                                    <a href="@item.Url">@Html.Raw(item.ListImageMarkup)</a>
+                                </div>
+                                <p class="card-description date-author">
+                                    <span class="date">@item.PublishedDateString</span>
+                                    @if (!string.IsNullOrWhiteSpace(item.ContentTag))
+                                    {
+                                        <text> | </text>
+                                        <span>
+                                            @item.ContentTag
+                                        </span>
+                                    }
+                                </p>
+                                <h4 class="card-title">
+                                    <a href="@item.Url">@item.Headline</a>
+                                </h4>
+                                <p class="card-subtitle text-muted card-lists mb-2">
+                                    @await Html.PartialAsync("PagePartials/_CommaSeparatedTagList", item.ListHashTag)
+                                </p>
+                                <div class="card-subtitle text-muted card-lists">
+                                    @if (item.AvailableInOtherLanguages)
+                                    {
+                                        <div class="languages-available">
+                                            <div class="other-languages other-languages--inline">
+                                                <ul class="other-languages__list">
+                                                    <li>
+                                                        <span class="other-languages__label">@Html.Translate("/latestnewspage/messages/availablelanguage"):</span>
+                                                    </li>
+
+                                                    @for (int j = 0; j < item.OtherLanguages.Count; j++)
+                                                    {
+                                                        <li>
+                                                            <a href="@item.OtherLanguages[j].Item2">@item.OtherLanguages[j].Item1</a>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        @Html.Raw(Html.Translate("/tagpage/emptyresult"))
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row pagination-filter-blogs">
+        <div class="xs-12 mx-0">
+            <nav aria-label="Blog navigation holder" class="paginator">
+                @if (listWithPaging != null)
+                {
+                    await Html.RenderPartialAsync("PagePartials/_ListingPaginator", new Tuple<int, int, string>(listWithPaging.PageNum,
+                        (int)Math.Ceiling((decimal)listWithPaging.Total / listWithPaging.PageSize), "page"));
+                }
+            </nav>
+        </div>
+    </div>
+</div>

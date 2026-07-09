@@ -1,0 +1,70 @@
+﻿@using Ericsson.Core.Models.Interfaces
+
+@model IPageViewModel<ChannelPartnerPage>
+
+@{
+    var hasLeftMenu = Model.CurrentPage.ShowLeftMenu && Model.Layout.LeftNavigation != null
+                      && Model.Layout.LeftNavigation.AllItems != null && Model.Layout.LeftNavigation.AllItems.Any();
+
+    var mainContainerClass = hasLeftMenu ? "" : "container";
+}
+
+@{
+    Html.RequireCss("channel-partner-list");
+}
+
+<div class="@mainContainerClass">
+    <div class="row">
+        <div class="xs-12 lg-12 mt-0">
+            @Html.CustomPropertyFor(x => x.CurrentPage.ChannelPartnerName, new { CustomTag = "h1", CssClass = "standard-heading" })
+        </div>
+        <div class="xs-12 lg-12">
+            @Html.CustomPropertyFor(x => x.CurrentPage.Preamble, new { CustomTag = "p", CssClass = "preamble" })
+        </div>
+    </div>
+    <div class="row channel-partner-container">
+        <div class="xs-12 lg-12">
+            <h4 class="content-title">@Html.Translate("/channelpartner/title")</h4>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/industry"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@Html.PropertyFor(x => x.CurrentPage.Industry)</div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/location"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@Html.PropertyFor(x => x.CurrentPage.Location)</div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/geographicalfocus"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@Html.PropertyFor(x => x.CurrentPage.GeographicalFocus)</div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/founded"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@Html.PropertyFor(x => x.CurrentPage.Founded)</div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/headquarters"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@Html.PropertyFor(x => x.CurrentPage.Headquarters)</div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/ceo"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@Html.PropertyFor(x => x.CurrentPage.CEO)</div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/contactemail"):</span></div>
+                <div class="xs-6 sm-8 lg-9"><a href="mailto:@Model.CurrentPage.ContactEmail" @Html.EditAttributes(t => t.CurrentPage.ContactEmail)>@Model.CurrentPage.ContactEmail</a></div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/website"):</span></div>
+                <div class="xs-6 sm-8 lg-9"><a href="@Url.ContentUrl(Model.CurrentPage.Website)" target="_blank" @Html.EditAttributes(t => t.CurrentPage.Website)>@Model.CurrentPage.Website</a></div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/productareas"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@string.Join(", ", Model.CurrentPage.ProductAreaStringList)</div>
+            </div>
+            <div class="row">
+                <div class="xs-6 sm-4 lg-3"><span>@Html.Translate("/channelpartner/description"):</span></div>
+                <div class="xs-6 sm-8 lg-9">@Html.PropertyFor(x => x.CurrentPage.Description)</div>
+            </div>
+        </div>
+    </div>
+</div>

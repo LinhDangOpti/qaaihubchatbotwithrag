@@ -1,0 +1,308 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="Polish" id="pl">
+
+    <mainnavigation>
+      <signin>Sign in</signin>
+      <home>Home</home>
+      <search>Szukaj</search>
+	  <navigation>Mapa witryny internetowej</navigation>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>Spis treści</anchorindex>
+    </sectionstartpage>
+
+    <blogstartpage>
+      <filtering>Filtrowanie</filtering>
+      <search>Szukaj</search>
+      <clearallfilters>Resetuj</clearallfilters>
+      <searchplaceholdertext>Szukaj</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Brak elementów pasujących do wybranych filtrów. Spróbuj usunąć filtry lub przejdź do &lt;a href=&quot;/en/search&quot;&gt;wyszukiwania na stronie&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>Subskrybuj filtrowane wynik</subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>POWIĄZANA ZAWARTOŚĆ</relatedcontent>
+      <labels>
+        <blogpost>Wpisy na blogu</blogpost>
+      </labels>
+	  <contributor>Autorzy</contributor>
+    </blogpostpage>
+
+    <contributorpage>
+      <relatedcontent>OWIĄZANA ZAWARTOŚĆ</relatedcontent>
+	  <follow>Obserwuj</follow>
+	  <seeallbuttontitle>Zobacz wszystko</seeallbuttontitle>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>POWIĄZANA ZAWARTOŚĆ</relatedcontent>
+      <categories>Kategoria</categories>
+      <hashtags>Hashtagi</hashtags>
+	  <categoryhashtags>Kategoria, hashtagi</categoryhashtags>
+	  <categoryandhashtags>Kategoria i hashtagi</categoryandhashtags>
+    </tagged>
+
+    <searchpage>
+      <search>Szukaj</search>
+      <noresults>Brak wyników</noresults>
+      <resultsfor>wyniki dla</resultsfor>
+      <emptyquery>Wpisz wyszukiwaną frazę</emptyquery>
+	  <category>Kategoria</category>
+    </searchpage>
+
+    <pager>
+      <next>Następny</next>
+      <previous>Poprzedni</previous>
+    </pager>
+
+    <channelpartner>
+      <title>Partner biznesowy</title>
+      <industry>Branża</industry>
+      <country>Kraj</country>
+      <location>Lokalizacja</location>
+      <geographicalfocus>Zakres geograficzny</geographicalfocus>
+      <founded>Założono</founded>
+      <headquarters>Siedziby</headquarters>
+      <ceo>CEO</ceo>
+      <contactemail>E-mail kontaktowy</contactemail>
+      <website>Strona internetowa</website>
+      <partner>Partner</partner>
+      <productarea>Obszar produktu</productarea>
+      <productareas>Obszary produktu</productareas>
+      <noresulttext>Nie można znaleźć partnerów biznesowych </noresulttext>
+      <description>Opis</description>
+      <filterbuttontext>Filtruj</filterbuttontext>
+      <clearfilterbuttontext>Resetuj</clearfilterbuttontext>
+      <chooseitem>--- Wybierz ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>Rozwiń</expand>
+      <collapse>Zwiń</collapse>
+      <benefits>NASZE GŁÓWNE ZALETY</benefits>
+      <productfamilies>Nasza oferta produktów</productfamilies>
+      <seeallcategories>Zobacz wszystkie</seeallcategories>
+      <links>Łącza</links>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>Nasza oferta produktów</productfamilies>
+    </productcataloglisting>
+
+    <relatedLinks>
+      <defaultHeading>POWIĄZANE ŁĄCZA</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>Udostępnij tę stronę</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>POWIĄZANA ZAWARTOŚĆ</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>POWIĄZANE PLIKI</relatedFiles>
+      <relatedImages>POWIĄZANE OBRAZY</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>Wydarzenie cyfrowe</webinar>
+      <timeto> do </timeto>
+      <tags>KATEGORIA</tags>
+      <localtime>czas lokalny</localtime>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>Myślę, że z zainteresowaniem przeczytasz ten artykuł ze strony Ericsson LG.</isawthis>
+	    <lg_isawthis>Myślę, że z zainteresowaniem przeczytasz ten artykuł ze strony Ericsson.</lg_isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>Nazwa</label>
+          <validations>
+            <required>Nazwa jest polem obowiązkowym.</required>
+          </validations>
+        </name>
+        <email>
+          <label>E-mail</label>
+          <validations>
+            <required>E-mail jest polem obowiązkowym.</required>
+            <email>Wpisz poprawny adres e-mail.</email>
+          </validations>
+        </email>
+        <company>
+          <label>Firma</label>
+        </company>
+        <regulatoryPR>
+          <label>Subskrybuj tylko prawne oświadczenia prasowe</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>Zaznacz to pole obowiązkowe.</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>Wyślij</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>Szukaj</searchplaceholdertext>
+      <search>Szukaj</search>
+      <labels>
+        <viewall>Wyświetl wszystkie</viewall>
+        <generalpressreleases>Ogólne oświadczenia prasowe</generalpressreleases>
+        <regulatoryreleases>Oświadczenia prawne</regulatoryreleases>
+        <news>Wiadomości</news>
+        <clearfilter>Resetuj</clearfilter>
+        <subcribetopressreleases>Subskrybuj oświadczenia prasowe</subcribetopressreleases>
+        <subscribetofilteredresults>Subskrybuj filtrowane wyniki</subscribetofilteredresults>
+        <filtering>Filtrowanie</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>Dostępne także w</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Brak elementów pasujących do wybranych filtrów. Spróbuj usunąć filtry lub przejdź do &lt;a href=&quot;/en/search&quot;&gt;wyszukiwania na stronie&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt;Wybierz co najmniej jeden rodzaj wiadomości.&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>Wpisz poprawną datę (rrrr-mm-dd).</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>Filtrowanie</filtering>
+        <clearfilter>Resetuj</clearfilter>
+      </labels>
+      <search>Szukaj</search>
+      <searchplaceholdertext>Szukaj</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Brak elementów pasujących do wybranych filtrów. Spróbuj usunąć filtry lub przejdź do &lt;a href=&quot;/en/search&quot;&gt;wyszukiwania na stronie&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices>Nasze biura</ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <otherlanguage>Inny język</otherlanguage>
+      <availablelanguage>Dostępne w</availablelanguage>
+      <inthissection>W tej sekcji</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        Wyrażam zgodę na przechowywanie i przetwarzanie moich danych osobowych w celu otrzymywania treści i informacji od firmy Ericsson.*&lt;br /&gt;
+        Przyjmuję do wiadomości, że moje dane będą przetwarzane w sposób opisany w polityce prywatności firmy Ericsson&#8217; i rozumiem, że mogę w dowolnej chwili anulować subskrypcję i usunąć moje dane.
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs>Do wyświetlenia kodu reCAPTCHA wymagany jest JavaScript.</requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>FILTROWANIE</filtering>
+      <clearallfilters>Resetuj</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;Brak elementów pasujących do wybranych filtrów. Spróbuj usunąć filtry lub przejdź do &lt;a href=&quot;/en/search&quot;&gt;wyszukiwania na stronie&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>Twoja lokalizacja określona jako</locationstring>
+        <changelocationtext>Zmień lokalizację</changelocationtext>
+        <selectlocationtext>Wybierz lokalizację</selectlocationtext>
+        <selectbuttontext>Wybierz</selectbuttontext>
+        <cancelbuttontext>Anuluj</cancelbuttontext>
+        <visitstartpage>Odwiedź stronę lokalizacji</visitstartpage>
+      </globalizationdialog>
+      <labels>
+        <signin>Sign in</signin>
+        <signout>Sign out</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>Anuluj</cancel>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>Blog</blogheading>
+      <contactusheading>Skontaktuj się z nami</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>Wyślij e-mail po wysłaniu formularza (z wysłanymi plikami jako załącznikami i usuń następnie pliki). Uwaga: maks. jeden plik na wysyłany element.</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>Zobacz wszystko</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+
+    <podcast>
+	    <relatedcontent>POPRZEDNIE WPISY</relatedcontent>
+	    <episode>Episode</episode>
+	    <category>Category</category>
+	    <categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+	    <listenhere>Listen Here</listenhere>
+	    <host>Host</host>
+	    <guests>Goście</guests>
+	    <hostguests>Host, goście</hostguests>
+	    <hostandguests>Host i goście</hostandguests>
+	    <previousepisodes>POPRZEDNIE WPISY</previousepisodes>
+    </podcast>
+
+  </language>
+
+</languages>

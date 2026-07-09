@@ -1,0 +1,74 @@
+﻿@using System.Globalization
+@using EPiBootstrapArea
+@using Ericsson.Core.Factories
+
+@model Ericsson.Core.Models.Blocks.CounterBlock
+
+@{
+    Html.RequireCss("counterTickerblock").AtHeader();
+}
+
+@{
+    // set default culture for parsing double number
+    var culture = new System.Globalization.CultureInfo("en-US");
+    var heading = Model.HeadingSize;
+    var theme = Model.Theme;
+    var displayOption = Html.GetDisplayOption(Model);
+    var itemWidth = (double)100 / (double)Model.Counters.Count;
+    var itemGutter = 16 + "px";
+    var counterIndex = 0;
+    bool isInsideContainerBlock = Convert.ToBoolean(ViewBag.IsInsideContainerBlock);
+    string containerBlockColumnWidth = ViewBag.ColumnWidth;
+    if (displayOption?.Tag == ContentAreaTags.HalfWidth || (isInsideContainerBlock && containerBlockColumnWidth == ContainerBlockColumnWidth.HalfWidth))
+    {
+        if (Model.Counters.Count >= 2)
+        {
+            itemWidth = (double)100 / 2;
+            itemGutter = 18 + "px";
+        }
+        else
+        {
+            itemWidth = 100;
+        }
+    }
+    else if (displayOption?.Tag == ContentAreaTags.TwoThirdsWidth || (isInsideContainerBlock && containerBlockColumnWidth == ContainerBlockColumnWidth.TwoThirdWidth))
+    {
+        itemWidth = (double)100 / (double)Model.Counters.Count;
+        itemGutter = 16 + "px";
+    }
+    else if (displayOption?.Tag == ContentAreaTags.OneThirdWidth || (isInsideContainerBlock && containerBlockColumnWidth == ContainerBlockColumnWidth.OneThirdWidth))
+    {
+        itemWidth = 100;
+        itemGutter = 0 + "px";
+    }
+    else
+    {
+        if (Model.Counters.Count == 1)
+        {
+            itemGutter = 4 + "px";
+        }
+        else if ((Model.Counters.Count) == 2)
+        {
+            itemGutter = 12 + "px";
+        }
+        else if ((Model.Counters.Count) == 3)
+        {
+            itemGutter = 16 + "px";
+        }
+    }
+}
+
+<div class="counterblock-container">
+    @foreach (var counter in Model.Counters)
+    {
+        var formattedItemWidth = itemWidth.ToString("0.00", culture);
+        <div class="counter-block-item @theme" style="width: calc(@(formattedItemWidth)% - @itemGutter)">
+            <div class="@heading counter-heading">
+                <span>@counter.Prefix</span> <span class="counter" count="0">@counter.Value.ToString("F2", new CultureInfo("en-US").NumberFormat)</span> <span>@counter.Postfix</span>
+            </div>
+            <div class="h4">@counter.Title</div>
+        </div>
+
+        counterIndex++;
+    }
+</div>

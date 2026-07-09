@@ -1,0 +1,51 @@
+﻿@using Ericsson.Website.Plugins.MetadataGeneratorAddOn.ViewModels
+@{
+    Layout = null;
+}
+@if (Model is BasePageModel basePageModel)
+{
+    <h3>@basePageModel.Title</h3>
+    @if (basePageModel.Pages?.Any() == true)
+    {
+        <div class="pages-reference-area">
+            @foreach (var pagesById in basePageModel.Pages.GroupBy(m => m.ContentLinkId))
+            {
+                <div class="toggle-area">
+                    <span class="toggle-button">
+                        <svg title="Click to collapse" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-right close" viewBox="0 0 16 16">
+                            <path d="M6 12.796V3.204L11.481 8 6 12.796zm.659.753 5.48-4.796a1 1 0 0 0 0-1.506L6.66 2.451C6.011 1.885 5 2.345 5 3.204v9.592a1 1 0 0 0 1.659.753z">
+                            </path>
+                        </svg>
+                        <svg title="Click to expand" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-down open" viewBox="0 0 16 16">
+                            <path d="M3.204 5h9.592L8 10.481 3.204 5zm-.753.659 4.796 5.48a1 1 0 0 0 1.506 0l4.796-5.48c.566-.647.106-1.659-.753-1.659H3.204a1 1 0 0 0-.753 1.659z" />
+                        </svg>
+                        <label>(@pagesById.FirstOrDefault()?.PageName)</label>
+                    </span>
+                    @foreach (var item in pagesById)
+                    {
+                        <div class="detail-page other-page "
+             data-contentIdentify="@item.ContentIdentify"
+             editablePreviewUrl="@item.EditUrl"
+             itemDetail="@item.GetJsonDetail()">
+                            <div class="selected-area" style="display: inline-flex;">
+                                <input class="selected-item" title="Check to add to list action of generate or update all" type="checkbox" name="update-checkbox">
+                                <a class="item-title-detail" target="_blank" href="@item.CmsViewLink">@item.PageName (@item.Language)</a>
+                            </div>
+
+                            <textarea class="related-metadata">@item.CurrentMetadata</textarea>
+                            <div class="error-area"></div>
+
+                            <div id="update-field-area">
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <h3>@basePageModel.NoItemMessage</h3>   
+    }
+
+}

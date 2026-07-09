@@ -1,0 +1,233 @@
+@using EnumsNET
+@using EPiServer
+@using EPiServer.Core
+@using EPiServer.Editor
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Models.UpdateContentReferences
+@using Ericsson.Core.Schedulers.ReplaceLinksJobs
+@using Ericsson.Core.Services.ContentsUpdate.Models.Bases
+@using Ericsson.Core.Services.ContentsUpdate.Models.UpdateResults
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model Ericsson.Website.Plugins.RelatedContentsAddon.Backend.Models.HistoryViewModel
+@{
+    Layout = "~/Plugins/_EmptyLayout.cshtml";
+    var addOnName = "RelatedContentsAddon";
+    var contentRepo = ServiceLocator.Current.GetInstance<IContentRepository>();
+}
+<style>
+    .secondary-label {
+        font-size: 0.8rem;
+    }
+
+    .eri-spinner {
+        position: absolute;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .eri-spinner__spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .history-list {
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .error {
+        color: red;
+    }
+
+    p {
+        margin: 5px;
+    }
+
+    .success {
+        color: green;
+    }
+
+    .history-detail .history-section {
+        padding: 5px 20px;
+    }
+</style>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+
+<div id="root">
+    <h3>Menu Navigation</h3>
+    <ul>
+        <li>
+            <a href="/addons/related-contents/schedule-job-queue-list">Schedule Job Queue List</a>
+        </li>
+        <li>
+            <a target="_blank" href="/EPiServer/EPiServer.Cms.UI.Admin/default#/ScheduledJobs/detailScheduledJob/@ReplaceLinksScheduleJob.JobGuid">Replace Link Job</a>
+
+        </li>
+    </ul>
+    <h1>History List</h1>
+    <ul class="history-list">
+        @foreach (var item in Model.LogIds)
+        {
+            <li><a href="@item.Url">@item.Name</a></li>
+        }
+    </ul>
+
+    @if (Model.ActiveHistory?.UpdateReferencesResults != null)
+    {
+        <h3>History Detail Information:</h3>
+        <div class="history-detail">
+            <div class="history-section">
+                <p>User update info: </p>
+                <ul class="user-update-info">
+                    <li>Changed by: @Model.ActiveHistory.UpdateReferencesResults.ChangedBy</li>
+                    <li>Changed on: @Model.ActiveHistory.UpdateReferencesResults.ChangedOn</li>
+                </ul>
+            </div>
+
+            <div class="history-section update-request-info">
+                <p>Update Request info: </p>
+                <div class="history-section">
+                    @if (Model.ActiveHistory.UpdateRequest is ReplaceInternalLinkModel replaceLinkBaseModel)
+                    {
+                        await Html.RenderPartialAsync("_ReplaceInternalLink.cshtml", replaceLinkBaseModel);
+                    }
+                    else if (Model.ActiveHistory.UpdateRequest is ReplaceExternalLinkModel replaceExternalLink)
+                    {
+                        await Html.RenderPartialAsync("_ReplaceExternalLink.cshtml", replaceExternalLink);
+                    }
+                    else
+                    {
+                        <ul>
+                            <li>
+                                @Model.ActiveHistory.UpdateRequestData
+
+                            </li>
+                        </ul>
+                    }
+
+                    <br/>
+                </div>
+
+            </div>
+            <div class="history-section update-detail-info">
+                <h3>Update Details: </h3>
+                <ul>
+                    @foreach (var item in Model.ActiveHistory.UpdateReferencesResults.UpdateInfos)
+                    {
+                        <li class="update-detail @(item.Status is UpdateStatus.Failure ? "error" : "success")">
+                            <p>Content:
+                                <span>
+                                    @if (contentRepo.TryGet<IContent>(item.ContentLink, out var content))
+                                    {
+                                        var localizableContent = content as ILocalizable;
+                                        <span>
+                                            <a target="_blank"
+                                               href="@PageEditing.GetEditUrl(content.ContentLink)">Name: "@content.Name" (@localizableContent!.Language.Name)</a></span>
+                                    }
+                                    else
+                                    {
+                                        <span>"Is Deleted"</span>
+                                    }
+                                    - @item.ContentLink
+                                </span>
+                            </p>
+                            <ul>
+                                <li>Status: @item.Status.AsString()</li>
+                                @if (!string.IsNullOrWhiteSpace(item.Message))
+                                {
+                                    <li>Message: @item.Message</li>
+                                }
+                                @if (item.ValidationErrors?.Any() == true || item.Properties?.Any() == true || item.CustomProperties?.Any() == true)
+                                {
+                                    <li>
+                                        <p>Property Information:</p>
+                                        <ul>
+                                            @if (item.ValidationErrors?.Any() == true)
+                                            {
+                                                <li>
+                                                    <span>Validation Results:</span>
+                                                    <ul class="basic-properties">
+
+                                                        @foreach (var property in item.ValidationErrors.Where(_ => !_.IsSkipped))
+                                                        {
+                                                            <li>
+                                                                <p>Property Name: @property.PropertyName</p>
+                                                                <ul>
+                                                                    <li>Property Name: @property.PropertyName</li>
+                                                                    @if (!string.IsNullOrWhiteSpace(property.ErrorMessage))
+                                                                    {
+                                                                        <li>Message: @property.ErrorMessage</li>
+                                                                    }
+                                                                </ul>
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                </li>
+                                            }
+                                            @if (item.Properties?.Any() == true)
+                                            {
+                                                <li>
+                                                    <span>Basic properties:</span>
+                                                    <ul class="basic-properties">
+
+                                                        @foreach (var property in item.Properties)
+                                                        {
+                                                            RenderProperty(property);
+                                                        }
+                                                    </ul>
+                                                </li>
+                                            }
+
+
+                                            @if (item.CustomProperties?.Any() == true)
+                                            {
+                                                <li>
+                                                    <p>Custom properties (Property list):</p>
+                                                    <ul class="custom-properties">
+                                                        @foreach (var property in item.CustomProperties)
+                                                        {
+                                                            RenderProperty(property);
+                                                        }
+                                                    </ul>
+                                                </li>
+                                            }
+
+                                        </ul>
+
+
+                                    </li>
+                                }
+
+                            </ul>
+
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+
+</div>
+@{
+    void RenderProperty(UpdatePropInfo property)
+    {
+        <li>
+            <p>Property Name: @property.PropertyName</p>
+            <ul>
+                <li>Total changes: @property.TotalChanges</li>
+                <li>Status: @property.Status.AsString()</li>
+                @if (!string.IsNullOrWhiteSpace(property.Message))
+                {
+                    <li>Message: @property.Message</li>
+                }
+                @if (property is UpdatePropertyListInfo updatePropertyListInfo && updatePropertyListInfo.Properties.Any())
+                {
+                    foreach (var subProp in updatePropertyListInfo.Properties)
+                    {
+                        RenderProperty(subProp);
+                    }
+                }
+            </ul>
+        </li>
+    }
+}

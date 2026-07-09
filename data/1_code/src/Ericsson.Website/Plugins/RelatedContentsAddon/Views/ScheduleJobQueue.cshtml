@@ -1,0 +1,109 @@
+@using EPiServer
+@using EPiServer.Core
+@using EPiServer.Editor
+@using EPiServer.ServiceLocation
+@using Ericsson.Core.Models.UpdateContentReferences
+@using Ericsson.Core.Schedulers.ReplaceLinksJobs
+@using Ericsson.Website.Plugins.RelatedContentsAddon.Backend.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model Ericsson.Website.Plugins.RelatedContentsAddon.Backend.Models.ScheduleJobQueueViewModel
+@{
+    Layout = "~/Plugins/_EmptyLayout.cshtml";
+    var addOnName = "RelatedContentsAddon";
+    var contentRepo = ServiceLocator.Current.GetInstance<IContentRepository>();
+}
+<style>
+    .history-list {
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .error {
+        color: red;
+    }
+
+    p {
+        margin: 5px;
+    }
+
+    .success {
+        color: green;
+    }
+
+    .history-detail .history-section {
+        padding: 5px 20px;
+    }
+</style>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+
+<div id="root">
+    
+    <h3>Menu Navigation</h3>
+    <ul>
+        <li>
+            <a href="/addons/related-contents/history">History List</a>
+        </li>
+        <li>
+            <a target="_blank" href="/EPiServer/EPiServer.Cms.UI.Admin/default#/ScheduledJobs/detailScheduledJob/@ReplaceLinksScheduleJob.JobGuid">Replace Link Job</a>
+            
+        </li>
+    </ul>
+  
+    <h3>List Schedule Jobs Queue</h3>
+    
+    @if (Model.JobQueueDetailViewModels?.Count > 0)
+    {
+         <p><strong>These tasks will be executed at : @Model.NextRun UTC time</strong></p>
+    <ul>
+        @foreach (var item in Model.JobQueueDetailViewModels)
+        {
+            <li>
+                <h3>Configuration Detail Information:</h3>
+                <div class="history-detail">
+                    <ul>
+                        <li>
+                            <div class="history-section">
+                                <p>User update info: </p>
+                                @if (item is IScheduleJobQueue scheduleJobQueue)
+                                {
+                                    <ul class="user-update-info">
+                                        <li>Created by: @scheduleJobQueue.CreatedBy</li>
+                                        <li>Created at: @scheduleJobQueue.CreatedDate</li>
+                                    </ul>
+                                }
+
+                            </div>
+                        </li>
+                        <li>
+                            <div class="history-section update-request-info">
+                                <p>Update Request info: </p>
+                                <div class="history-section">
+                                    @if (item is ReplaceInternalLinkModel replaceLinkBaseModel)
+                                    {
+                                        await Html.RenderPartialAsync("_ReplaceInternalLink.cshtml", replaceLinkBaseModel);
+                                    }
+                                    else if (item is ReplaceExternalLinkModel replaceExternalLink)
+                                    {
+                                        await Html.RenderPartialAsync("_ReplaceExternalLink.cshtml", replaceExternalLink);
+                                    }
+                                    <br/>
+                                </div>
+
+                            </div>
+                        </li>
+                    </ul>
+                    
+
+                   
+
+                </div>
+            </li>
+        }
+    </ul>
+    }
+    else
+    {
+        <h4>No Configuration was found.</h4>
+    }
+   
+</div>

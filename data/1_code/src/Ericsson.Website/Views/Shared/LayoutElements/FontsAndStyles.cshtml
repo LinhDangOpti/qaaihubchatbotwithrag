@@ -1,0 +1,27 @@
+﻿@using EPiServer.Web
+@using Ericsson.Core.Models.Interfaces
+@model IPageViewModel<Ericsson.Core.Models.Pages.Abstractions.PublicContentPage>
+
+@if (Model.CurrentPage is EtrReportPage or EtrStartPage)
+{
+    <link rel="preload" href="https://www.ericsson.com/cdn/fonts/ericsson-hilda-extra-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+}
+
+<link rel="preload" href="https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="https://www.ericsson.com/cdn/fonts/ericsson-icons.ttf" as="font" type="font/ttf" crossorigin="anonymous" />
+<link rel="preload" href="https://www.ericsson.com/cdn/fonts/ericsson-hilda-light.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="https://www.ericsson.com/cdn/fonts/ericsson-hilda-medium.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+<link rel="preload stylesheet" href="@Html.VersionResource("/static/styles/global.bundle.css")" as="style">
+<noscript>
+    <link rel="stylesheet" href="@Html.VersionResource("/static/styles/global.bundle.css")">
+</noscript>
+
+@{
+    var contextModeResolver = Context.RequestServices.GetService<IContextModeResolver>();
+    if (contextModeResolver.CurrentMode == ContextMode.Edit)
+    {
+        <link rel="stylesheet" href="/ClientResources/Styles/OnPageEdit.css">
+    }
+}

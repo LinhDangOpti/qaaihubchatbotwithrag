@@ -1,0 +1,127 @@
+@using EPiServer.Core
+@using Ericsson.Core.Models.ViewModels.Pages.MwcPages
+@model Ericsson.Core.Models.ViewModels.Pages.Speaker.SpeakerPageViewModel
+
+@await Html.PartialAsync("PagePartials/MwcPages/MwcPageHero", Model.PageHeroModel)
+
+<div class="container mt-5">
+    <div class="row-mwoi info-wide">
+        <div class="row-mwoi__vid">
+            <div class="media-mwoi">
+                <div class="media-mwoi__wrp">
+                    @Html.ResponsiveImage(Model.CurrentPage.Image, Html.GetResponsiveImageType(Model.CurrentPage), true, string.Empty, string.Empty, Model.CurrentPage.ImageAltText, string.Empty)
+                </div>
+            </div>
+        </div>
+        <div class="row-mwoi__inf">
+            <div class="card-mwoi">
+                <div class="card-mwoi__wrp">
+                    <h2 class="card-mwoi__tle">@Html.TranslateFallback("SpeakerPage/About", "About")</h2>
+                    <div class="card-mwoi__exc">@Html.PropertyFor(model => model.CurrentPage.MainBody)</div>
+                    @if (Model.TagNames.Any())
+                    {
+                        <div class="card-mwoi__tag pills">
+                            @foreach (var tagName in Model.TagNames)
+                            {
+                                <span class="pill">@tagName</span>
+                            }
+                        </div>
+                    }
+                </div>
+
+                @if (!ContentReference.IsNullOrEmpty(Model.CurrentPage.BiographyBackgroundImage))
+                {
+                    <div class="card-mwoi__bgi">
+                        @Html.ResponsiveImage(Model.CurrentPage.BiographyBackgroundImage, Html.GetResponsiveImageType(Model.CurrentPage), true, string.Empty, string.Empty, string.Empty, string.Empty)
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.SessionModels.Count > 0)
+{
+    <div class="container">
+        <div class="row">
+            <div class="xs-12">
+                <div class="heading-container">
+                    <h2 id="sessions"
+                        class="">
+                        @Html.TranslateFallback("/SpeakerPage/Sessions/Sessions", "Sessions")
+                    </h2>
+                    @if (!string.IsNullOrEmpty(Model.ViewAllSessionsLink))
+                    {
+                        <div class="heading-more h5">
+                            <a href="@Model.ViewAllSessionsLink">@Html.TranslateFallback("/SpeakerPage/Sessions/ViewAll", "View all sessions")</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="md-4" aria-hidden="true"></div>
+            <div class="md-8">
+                <div class="row">
+                    <div class="xs-12 lg-9">
+                        @foreach (var item in Model.SessionModels)
+                        {
+                            @await Html.PartialAsync("PagePartials/SessionsSpeaker", item)
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.SpeakerModels.Count > 0)
+{
+    <div class="container light-grey my-0">
+        <div class="row">
+            <div class="xs-12">
+                <div class="heading-container">
+                    <h2 id="sessions" class="">@Html.TranslateFallback("/SpeakerPage/Speakers", "Speakers")</h2>
+                    @if (!string.IsNullOrEmpty(Model.ViewAllSpeakersLink))
+                    {
+                        <div class="heading-more h5">
+                            <a href="@Model.ViewAllSpeakersLink">@Html.TranslateFallback("/SpeakerPage/ViewAllSpeakers", "View all speakers")</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="row" data-layout="@(Model.CurrentPage.SpeakerListStaggered ? "staggered" : string.Empty)">
+            @foreach (var item in Model.SpeakerModels)
+            {
+                @await Html.PartialAsync("Pages/SpeakerPagePartial", item)
+            }
+        </div>
+    </div>
+}
+
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea,
+    RenderedContentArea = Html.PropertyFor(m => m.CurrentPage.ContentArea, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentAreaWidth,
+    BackgroundColor = Model.CurrentPage.ContentAreaBackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentAreaStaggered
+})
+@await Html.PartialAsync("PagePartials/MwcPages/ContentAreaSection", new ContentAreaSectionModel
+{
+    ContentArea = Model.CurrentPage.ContentArea2,
+    RenderedContentArea = Html.PropertyFor(m => m.CurrentPage.ContentArea2, new
+    {
+        CssClass = "contentarea row"
+    }),
+    Width = Model.CurrentPage.ContentArea2Width,
+    BackgroundColor = Model.CurrentPage.ContentArea2BackgroundColor,
+    UseStaggered = Model.CurrentPage.ContentArea2Staggered
+})
+
+@await Html.PartialAsync("LayoutElements/MWCScript")

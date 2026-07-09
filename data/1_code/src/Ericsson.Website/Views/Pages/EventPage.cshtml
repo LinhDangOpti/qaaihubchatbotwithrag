@@ -1,0 +1,239 @@
+﻿@using System.Globalization
+@using EPiServer.Core
+@using Ericsson.Core
+@using Ericsson.Core.Business.Extensions
+@using Ericsson.Core.Models.Interfaces;
+@using TimeZoneNames
+@model IPageViewModel<EventPage>
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+@{
+    // render Heading as h2 tag if Title of Hero Section rendered as h1 tag and vice versa
+    var headlineTag = Model.Layout.HeroSection.UseHeroH1 ? "h2" : "h1";
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+
+    var showTaxonomy = isInEditMode || (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any());
+    var showAction = isInEditMode || (Model.CurrentPage.RegisterLink != null && !Model.CurrentPage.RegisterLink.IsEmpty() && !string.IsNullOrEmpty(Model.CurrentPage.RegisterButtonText));
+    var showEventSidebar = (!string.IsNullOrEmpty(Model.CurrentPage.EventStartTime) || (Model.CurrentPage.IsWebinar || !string.IsNullOrEmpty(Model.CurrentPage.EventLocation)) || showAction) || showTaxonomy;
+}
+
+@{
+    Html.RequireCss("event-featured").AtHeader();
+}
+
+@Html.FullRefreshPropertiesMetaData(new[]
+{
+    nameof(Model.CurrentPage.ContentTags),
+    nameof(Model.CurrentPage.HashTags), nameof(Model.CurrentPage.RegisterLink)
+})
+
+<div class="container mt-3 event-page">
+    <div class="row">
+        <div class="xs-12 lg-9">
+            @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.Heading))
+            {
+                @Html.CustomPropertyFor(m => m.CurrentPage.Heading, new { CustomTag = headlineTag, @class = "h1 standard-heading" })
+            }
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+        </div>
+    </div>
+    <div class="row">
+        @if(showEventSidebar) {
+        <div class="xs-12 sm-4 lg-3 meta-holder">
+            <div class="event-sidebar">
+                @if (!string.IsNullOrEmpty(Model.CurrentPage.EventStartTime)
+                     || (Model.CurrentPage.IsWebinar || !string.IsNullOrEmpty(Model.CurrentPage.EventLocation))
+                     || showAction)
+                {
+                    <div class="content-title">
+                        <div class="event-detail">
+                            @if (Model.CurrentPage.ConvertedEventStartTime != DateTime.MinValue)
+                            {
+                                var timeZone = string.IsNullOrEmpty(Model.CurrentPage.TimeZone) ? Html.Translate("/eventpage/localtime").ToString() : TZNames.GetAbbreviationsForTimeZone(Model.CurrentPage.TimeZone, "en-US").Standard;
+
+                                <div class="event-entry">
+                                    <div class="event-icon" title="Event date">
+                                        <span class="icon icon-calendar" title="Event date"></span>
+                                    </div>
+                                    <div class="event-datetime date">
+                                        @if (isInEditMode)
+                                        {
+                                            @Html.PropertyFor(m => m.CurrentPage.EventStartTime)
+                                            <span>@Html.Translate("/eventpage/timeto")</span>
+                                            @Html.PropertyFor(m => m.CurrentPage.EventEndTime)
+                                        }
+                                        else
+                                        {
+                                            // NOTE-WILL-CHANGE: suppose that a valueable EventEndTime if it is > EventStartTime
+                                            var endTime = Model.CurrentPage.ConvertedEventEndTime != DateTime.MinValue &&
+                                                          Model.CurrentPage.ConvertedEventEndTime > Model.CurrentPage.ConvertedEventStartTime ?
+                                                Model.CurrentPage.ConvertedEventEndTime :
+                                                Model.CurrentPage.ConvertedEventStartTime;
+
+                                            var sameTime = endTime.Equals(Model.CurrentPage.ConvertedEventStartTime);
+
+                                            var sameDay = endTime.Date.Equals(Model.CurrentPage.ConvertedEventStartTime.Date);
+
+                                            <div>
+                                                @Model.CurrentPage.ConvertedEventStartTime.ToString(Global.DateTimeFormats.DateTimeFormat, new CultureInfo("en-US")) @(sameTime ? " (" + timeZone + ")" : "")
+                                            </div>
+                                            if (!sameTime)
+                                            {
+                                                <div>
+                                                    <span>@Html.Translate("/eventpage/timeto")</span>
+                                                    @if (sameDay)
+                                                    {
+                                                        @endTime.ToString(Global.DateTimeFormats.TimeOnlyFormat, new CultureInfo("en-US"))
+                                                    }
+                                                    else
+                                                    {
+                                                        @endTime.ToString(Global.DateTimeFormats.DateTimeFormat, new CultureInfo("en-US"))
+                                                    }
+                                                    @Html.Raw(" (" + timeZone + ")")
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                            @if (Model.CurrentPage.IsWebinar)
+                            {
+                                <div class="event-webinar">
+                                    <div class="event-icon" title="Event type">
+                                        <svg version="1.1" x="0px" y="0px" viewBox="0 0 16 16" style="enable-background:new 0 0 16 16; width: 16px; height: 16px;" xml:space="preserve">
+                                            <g>
+                                                <path class="st0" d="M14.5,1.5h-13C0.7,1.5,0,2.2,0,3v8c0,0.8,0.7,1.5,1.5,1.5h6v1H4v1h8v-1H8.5v-1h6c0.8,0,1.5-0.7,1.5-1.5V3 C16,2.2,15.3,1.5,14.5,1.5z M15,11c0,0.3-0.2,0.5-0.5,0.5h-13C1.2,11.5,1,11.3,1,11V3c0-0.3,0.2-0.5,0.5-0.5h13 C14.8,2.5,15,2.7,15,3V11z"/><polygon class="st0" points="7,8.5 9.6,7 7,5.5"/>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div class="event-datetime">
+                                        <span>@Html.Translate("/eventpage/webinar")</span>
+                                    </div>
+                                </div>
+                            }
+                            else if (isInEditMode || !string.IsNullOrEmpty(Model.CurrentPage.EventLocation))
+                            {
+                                <div class="event-location">
+                                    <div class="event-icon" title="Event location">
+                                        <span class="icon icon-position"></span>
+                                    </div>
+                                    <div class="event-datetime" @Html.EditAttributes(m => m.CurrentPage.EventLocation)>@Html.DisplayFor(m => m.CurrentPage.EventLocation, "MultilineString")</div>
+                                </div>
+                            }
+                        </div>
+
+                        @if (showAction)
+                        {
+                            <div class="register-action">
+                                @if (isInEditMode)
+                                {
+                                    <a class="btn primary" href="#">
+                                        <span @Html.EditAttributes(m => m.CurrentPage.RegisterButtonText)>@Model.CurrentPage.RegisterButtonText</span> <i class="fas" @Html.EditAttributes(m => m.CurrentPage.RegisterLink)></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.ContentUrl(Model.CurrentPage.RegisterLink)" class="btn primary">
+                                        <span @Html.EditAttributes(m => m.CurrentPage.RegisterButtonText)>@Model.CurrentPage.RegisterButtonText</span> <i class="fas" @Html.EditAttributes(m => m.CurrentPage.RegisterLink)></i>
+                                    </a>
+                                }
+                            </div>
+                        }
+                        @* Only show download link in new calendar which enter select timezone correctly *@
+                        @if (Model.CurrentPage.IsFutureEvent())
+                        {
+                            <div class="register-atc">
+                                <a class="js-add-event-to-calendar" data-title="@(Model.CurrentPage.Heading)" data-event-type="@(Model.CurrentPage.IsWebinar ? @Html.Translate("/eventpage/webinar") : "Event")" href="@Global.DownloadEventCalendarUrl/@Model.CurrentPage.ContentLink.ID">@Html.Translate("/eventpage/addtocalendar")</a>
+                            </div>
+                        }
+                    </div>
+                }
+                @if (showTaxonomy)
+                {
+                    <div class="h6 content-title hash-tag">
+                        <text>HASHTAGS</text>
+                    </div>
+
+                    <div class="blog-taxonomy">
+                        @if (isInEditMode || Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                        {
+                            <div class="blog-tags" @Html.EditAttributes(m => m.CurrentPage.HashTags)>
+                                @await Html.PartialAsync("PagePartials/HashTags")
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        }
+        
+        <div class="xs-12 sm-8 lg-9 main-holder">
+            @Html.CustomPropertyFor(m => m.CurrentPage.Preamble, new { CustomTag = "p", CssClass = "preamble" })
+            @if (isInEditMode || !ContentReference.IsNullOrEmpty(Model.CurrentPage.MainImage))
+            {
+                <div class="mainimage" @Html.EditAttributes(m => m.CurrentPage.MainImage)>
+                    @Html.ResponsiveImage(Model.CurrentPage.MainImage, Global.ResponsiveImageTypes.Wide100, true, "", Model.CurrentPage.ImageCaption, Model.CurrentPage.AltText, string.Empty, 0.75, showWatermarkIcon: true)
+                </div>
+                <span class="article-imagecaption smalltxt">
+                    @Html.PropertyFor(x => x.CurrentPage.ImageCaption)
+                </span>
+            }
+            <div class="mainbody">
+                @Html.PropertyFor(m => m.CurrentPage.MainBody)
+            </div>
+        </div>
+    </div>
+</div><!-- .container -->
+
+@if (isInEditMode || (Model.CurrentPage.ContentArea1 != null && Model.CurrentPage.ContentArea1.FilteredItems.Any()))
+{
+    <div class="container">
+        <div class="row">
+            <div class="xs-12">
+                @if (!string.IsNullOrEmpty(Model.CurrentPage.ContentAreaHeading1))
+                {
+                    <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.ContentAreaHeading1)</div>
+                }
+                @Html.PropertyFor(m => m.CurrentPage.ContentArea1, new { CssClass = "cards" })
+            </div>
+        </div>
+    </div>
+}
+@if (isInEditMode || (Model.CurrentPage.ContentArea2 != null && Model.CurrentPage.ContentArea2.FilteredItems.Any()))
+{
+    <div class="container">
+        <div class="row">
+            <div class="xs-12">
+                @if (!string.IsNullOrEmpty(Model.CurrentPage.ContentAreaHeading2))
+                {
+                    <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.ContentAreaHeading2)</div>
+                }
+                @Html.PropertyFor(m => m.CurrentPage.ContentArea2, new { CssClass = "cards" })
+            </div>
+        </div>
+    </div>
+}
+@if (isInEditMode || (Model.CurrentPage.ContentArea3 != null && Model.CurrentPage.ContentArea3.FilteredItems.Any()))
+{
+    <div class="container">
+        <div class="row">
+            <div class="xs-12">
+                @if (!string.IsNullOrEmpty(Model.CurrentPage.ContentAreaHeading3))
+                {
+                    <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.ContentAreaHeading3)</div>
+                }
+                @Html.PropertyFor(m => m.CurrentPage.ContentArea3, new { CssClass = "cards" })
+            </div>
+        </div>
+    </div>
+}

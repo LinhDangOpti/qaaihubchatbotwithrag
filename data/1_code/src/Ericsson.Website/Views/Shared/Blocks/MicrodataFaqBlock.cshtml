@@ -1,0 +1,29 @@
+﻿@model MicrodataFaqBlock
+
+@{
+    Html.RequireCss("expandable-block");
+
+    var responsiveImageType = Html.GetResponsiveImageType(Model);
+}
+
+<div class="accordion microdatafaqblock">
+    @foreach (var item in Model.FaqItems)
+    {
+        string questionId = $"{item.Headline.GetScriptSafeIdentifier()}{Model.BlockId}{Guid.NewGuid()}";
+
+        <div class="accordion-item">
+            <div class="accordion-title" aria-controls="@questionId" >@item.Headline</div>
+            <div class="accordion-details">
+                @if (item.MainImage != null)
+                {
+                    <div class="accordion-details__image">
+                        @Html.ResponsiveImage(item.MainImage.GetResponsiveImageData(responsiveImageType, string.Empty, string.Empty, item.AltText), true)
+                    </div>
+                }
+                <div class="accordion-details__text">
+                    @Html.PropertyFor(x => item.MainBody)
+                </div>
+            </div>
+        </div>
+    }
+</div>

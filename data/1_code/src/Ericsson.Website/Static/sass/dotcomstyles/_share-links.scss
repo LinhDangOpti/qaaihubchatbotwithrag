@@ -1,0 +1,42 @@
+﻿.sharelinks {
+    i {
+        font-size: 1.125rem;
+
+        &.fa-twitter {
+            color: #1DA1F2;
+        }
+
+        &.fa-linkedin-in {
+            color: #006A99;
+        }
+
+        &.fa-facebook-f {
+            color: #3C5A99;
+        }
+
+        &.fa-envelope {
+            color: $black1;
+        }
+    }
+}
+
+
+.sharelinks {
+    margin-left: -.5rem;
+}
+
+.sharelinks > a {
+    display: inline-block;
+    padding: 0px .5rem;
+    text-decoration: none;
+    border-bottom: 0;
+
+    &:hover {
+        text-decoration: none;
+        border-bottom: 0;
+    }
+
+    & > img {
+        display: block;
+    }
+}

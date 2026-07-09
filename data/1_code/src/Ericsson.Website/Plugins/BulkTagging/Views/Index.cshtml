@@ -1,0 +1,109 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = ViewData["Headline"] = "Bulk tagging content";
+    ViewData["Description"] = "Upload an Excel file (.xlsx) to add, replace, remove, or clear tags on multiple pages at once. Maximum 500 pages per file.";
+}
+
+<div class="epi-padding">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="alert alert-info mb-3" role="alert">
+                <strong>How to use:</strong>
+                <ol class="mb-0 mt-1">
+                    <li>Download the <a href="/BulkTagging/DownloadTemplate" class="alert-link">sample Excel
+                            template</a>.
+                    </li>
+                    <li>Fill in page URLs and the tag values for each tag group column.</li>
+                    <li>Upload the file and validate before triggering the job.</li>
+                </ol>
+            </div>
+
+            <div class="card mb-4">
+                <h5 class="card-header">Upload Excel file</h5>
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label for="excelFile" class="form-label fw-bold">Excel file <span class="text-muted">(accepted format: .xlsx)</span></label>
+                        <input type="file" id="excelFile" accept=".xlsx" class="form-control"/>
+                        <div class="form-text text-muted">Maximum 500 pages per upload.</div>
+                    </div>
+
+                    <strong class="mt-1">Action explanation:</strong>
+                    <ul>
+                        <li><strong>Add:</strong> Appends new tags to the existing list. (Separate multiple tags with commas.)</li>
+                        <li><strong>Replace:</strong> Clears all current tags and sets them to the new list. (Separate multiple tags with commas.)</li>
+                        <li><strong>Remove:</strong> Deletes only the specified tags from the current list. (Separate multiple tags with commas.)</li>
+                        <li><strong>Clear:</strong> Removes all tags from the page.</li>
+                    </ul>
+                    
+                    <div id="validationResult" class="d-none mb-3" role="alert"></div>
+
+                    <div class="d-flex gap-2 align-items-center">
+                        <button type="button" id="btnUpload" class="btn btn-primary">
+                            Upload &amp; Validate
+                        </button>
+                        <span id="uploadSpinner" class="spinner-border spinner-border-sm text-primary d-none"
+                              role="status" aria-hidden="true"></span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section EndOfBody {
+    <script>
+        (function () {
+            const antiforgeryToken = $('input[name="__RequestVerificationToken"]').val();
+
+            $('#btnUpload').on('click', function () {
+                const fileInput = document.getElementById('excelFile');
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    showResult(false, 'Please select a .xlsx file before uploading.');
+                    return;
+                }
+
+                let formData = new FormData();
+                formData.append('File', fileInput.files[0]);
+
+                $('#btnUpload').prop('disabled', true);
+                $('#uploadSpinner').removeClass('d-none');
+
+                hideResult();
+
+                $.ajax({
+                    url: '/BulkTagging/UploadExcel',
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    headers: {'RequestVerificationToken': antiforgeryToken},
+                    success: function (response) {
+                        showResult(response.isSuccess, response.message);
+                    },
+                    error: function (xhr) {
+                        showResult(false, 'An unexpected error occurred. Please try again.');
+                    },
+                    complete: function () {
+                        $('#btnUpload').prop('disabled', false);
+                        $('#uploadSpinner').addClass('d-none');
+                    }
+                });
+            });
+
+            function showResult(isSuccess, message) {
+                var el = $('#validationResult');
+                el.removeClass('d-none alert-success alert-danger')
+                    .addClass(isSuccess ? 'alert alert-success' : 'alert alert-danger')
+                    .html(message);
+            }
+
+            function hideResult() {
+                $('#validationResult').addClass('d-none').text('');
+            }
+        })();
+    </script>
+}

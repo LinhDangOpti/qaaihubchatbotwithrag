@@ -1,0 +1,171 @@
+@font-face {
+	font-family: "Ericsson Hilda";
+	src: url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.eot");
+	src: local("Ericsson Hilda Regular"), local("ericsson-hilda-regular"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.eot?#iefix") format("embedded-opentype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.woff2") format("woff2"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.woff") format("woff"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.ttf") format("truetype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-regular.svg#ericsson-hilda-regular") format("svg");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: "Ericsson Hilda";
+    src: url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.eot");
+    src: local("Ericsson Hilda Bold"), local("ericsson-hilda-bold"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.eot?#iefix") format("embedded-opentype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.woff2") format("woff2"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.woff") format("woff"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.ttf") format("truetype"), url("https://www.ericsson.com/cdn/fonts/ericsson-hilda-bold.svg#ericsson-hilda-bold") format("svg");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+	font-family: "Ericsson Icons";
+	src: url("https://www.ericsson.com/cdn/fonts/ericsson-icons.eot");
+	src: url("https://www.ericsson.com/cdn/fonts/ericsson-icons.eot#iefix") format("embedded-opentype"), url("https://www.ericsson.com/cdn/fonts/ericsson-icons.ttf") format("truetype"), url("https://www.ericsson.com/cdn/fonts/ericsson-icons.woff") format("woff"), url("https://www.ericsson.com/cdn/fonts/ericsson-icons.svg#ericsson-icons") format("svg");
+	font-style: normal;
+	font-display: swap;
+}
+
+@mixin ericsson-font {
+  font-family: "Ericsson Hilda", Helvetica, Arial, sans-serif !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+}
+
+.video-player {
+  .playkit-player {
+    @include ericsson-font;
+  
+    * {
+      @include ericsson-font;
+    }
+  
+    .playkit-bottom-bar {
+      color: #e8e8e8 !important;
+    }
+  
+    .playkit-top-bar {
+      .playkit-upper-bar-icon {
+        &.playkit-control-picture-in-picture {
+          width: auto;
+          height: auto;
+          padding: 0;
+          margin: 0;
+          
+          .playkit-control-button {
+            width: 36px;
+            height: 36px;
+            
+            i {
+              width: 36px;
+              height: 36px;
+            }
+          }
+        }
+      }
+    }
+  
+    input {
+      border: 0 !important;
+    }
+  
+    [class^="navigaton__root__"]  [class^="InputField__input-field-wrapper__"] [class^="InputField__clear-icon__"] {
+      display: flex;
+    }
+  
+    &.playkit-size-xs {
+      .playkit-top-bar {
+        .playkit-upper-bar-icon {
+          width: 32px;
+          height: 32px;
+
+          &.playkit-control-picture-in-picture {
+            .playkit-control-button {
+              width: 32px;
+              height: 32px;
+              
+              i {
+                width: 32px;
+                height: 32px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .playkit-player.playkit-size-sm:not(.playkit-state-idle).playkit-hover .playkit-player-gui>.playkit-playback-controls .playkit-icon, .playkit-player.playkit-size-sm:not(.playkit-state-idle).playkit-hover .playkit-center-playback-controls .playkit-icon, .playkit-player.playkit-size-xs:not(.playkit-state-idle).playkit-hover .playkit-player-gui>.playkit-playback-controls .playkit-icon, .playkit-player.playkit-size-xs:not(.playkit-state-idle).playkit-hover .playkit-center-playback-controls .playkit-icon, .playkit-player.playkit-touch:not(.playkit-state-idle).playkit-hover .playkit-player-gui>.playkit-playback-controls .playkit-icon, .playkit-player.playkit-touch:not(.playkit-state-idle).playkit-hover .playkit-center-playback-controls .playkit-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .playkit-player.playkit-touch.playkit-iOS select option, .playkit-player.playkit-size-sm.playkit-iOS select option, .playkit-player.playkit-size-xs.playkit-iOS select option,
+  .playkit-player.playkit-touch.playkit-Android select option, .playkit-player.playkit-size-sm.playkit-Android select option, .playkit-player.playkit-size-xs.playkit-Android select option {
+    color: #000;
+    background-color: #fff;
+  }
+
+  .playkit-unmute-icon-container {
+    vertical-align: middle;
+  }
+
+  .kaltura-player-container {
+    border-radius: 0;
+  }
+
+  .playkit-right-controls {
+    .modal__hotspots.has-video & {
+      float: left;
+      margin-right: 0;
+      margin-left: 16px;
+    }
+
+    .modal__hotspots.has-video.has-content & {
+      @media only screen and (min-width: 1025px) {
+        float: right;
+        margin-right: 16px;
+        margin-left: 0;
+      }
+    }
+  }
+
+  .playkit-overlay.playkit-share-overlay .playkit-overlay-contents .overlay-screen {
+    justify-content: center;
+  }
+
+  .playkit-overlay.playkit-share-overlay .playkit-close-overlay,
+  .playkit-overlay.playkit-active .playkit-close-overlay {
+    &:hover {
+      border: 0;
+    }
+
+    .modal__hotspots.has-video & {
+      right: initial !important;
+      left: 15px !important;
+    }
+
+    .modal__hotspots.has-video.has-content & {
+      @media only screen and (min-width: 1025px) {
+        right: 15px !important;
+        left: initial !important;
+      }
+    }
+  }
+
+  .playkit-player .playkit-time-display {
+    line-height: 32px !important;
+    padding: 0 6px;
+
+    span {
+      line-height: 32px !important;
+    }
+  }
+
+  .playkit-overlay .playkit-overlay-contents {
+    background-color: $grey1 !important;
+  }
+
+  .playkit-icon-twitter {
+    width: 25px;
+    height: 25px;
+  }
+}

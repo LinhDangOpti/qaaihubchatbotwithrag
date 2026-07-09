@@ -1,0 +1,37 @@
+@using Ericsson.Core
+@model Ericsson.Core.Models.ViewModels.Pages.Speaker.SpeakerViewModel
+
+@{
+    var index = Model.Index % 3 == 0 ? 1 : Model.Index % 3 + 1;
+}
+
+<div class="speaker-section @(Model.IsPartialView ? "sm-12 md-6 lg-4" : string.Empty)" data-staggered-index="@index">
+    <div class="speaker-section__image">
+        @Html.ResponsiveImage(Model.Image, Global.ResponsiveImageTypes.ListPage, true, title: Model.Title, altText: Model.ImageAltText)
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Title))
+    {
+        <div class="speaker-section__title mb-3 h4">@Html.PropertyFor(model => model.Title)</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.Role))
+    {
+        <div class="speaker-section__role mb-4 h5">@Html.PropertyFor(model => model.Role)</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.Description))
+    {
+        <div class="speaker-section__description">@Html.PropertyFor(model => model.Description)</div>
+    }
+
+    <div class="speaker-section__tags pills mb-3">
+        @foreach (var tagName in Model.TagNames)
+        {
+            <span class="pill">@tagName</span>
+        }
+    </div>
+
+    <a class="speaker-section__link"
+       href="@Model.Url">@Html.TranslateFallback("SpeakerPage/ViewProfile", "View profile")</a>
+</div>

@@ -1,0 +1,2619 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Ericsson API Documentation",
+    "description": "# Introduction\nThe Ericsson API built on HTTP, ues the [OAuth 2.0](https://oauth.net/2/) protocol to protocol to authorize applications to access data on behalf of users, and the requests and responses are formatted according to the [JSON:API](https://jsonapi.org/) specification\n# Authentication\nThe vast majority of our API endpoints require an OAuth 2.0 bearer token. You need to initiate the authorization flow by enter client ID and secret\n# API Category\nThe APIs are divided in 3 separate categories, to make things easy to discover. Below is how these APIs are arranged\n\n  - eBusiness\n  - Product Catalog\n  - Eridoc\n  \n",
+    "termsOfService": "https://www.ericsson.com/en/about-us",
+    "contact": {
+      "email": "contact@ericsson.com"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://apigwy-qa.ericsson.net/",
+      "description": "QA server"
+    },
+    {
+      "url": "https://apigwy-acc.ericsson.net/",
+      "description": "ACC server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "eBusiness",
+      "description": "Operations about eBusiness Portal"
+    },
+    {
+      "name": "Product Catalog",
+      "description": "Operations about product catalog"
+    },
+    {
+      "name": "Eridoc",
+      "description": "Operations about Eridoc"
+    }
+  ],
+  "paths": {
+    "/I210214/v1/Notifications/{username}/{accountId}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get all notifications",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "enrypted logged-in username",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "enrypted logged-in accountId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notifications"
+                },
+                "example": {
+                  "countReadMessage": 0,
+                  "notificationURL": "https://int.ebusiness.ericsson.net/admin/notification/view-notification",
+                  "countTotalMessage": 0,
+                  "lstNotifications": [
+                    {
+                      "bulletinid": 157,
+                      "isRead": true,
+                      "bulletinheader": "This is a header",
+                      "bulletintext": "This is a content"
+                    },
+                    {
+                      "bulletinid": 57,
+                      "isRead": false,
+                      "bulletinheader": "This is a header",
+                      "bulletintext": "This is a content"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/Community/{email}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get all communities",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "description": "enrypted logged-in user's email address",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Communities"
+                },
+                "example": [
+                  {
+                    "id": 113708,
+                    "email": "john.doe@ericsson.com",
+                    "webURL": "https://ericsson.sharepoint.com/sites/ChayanExternal",
+                    "title": "ChayanExternal",
+                    "spoImageURL": "https://accebusiness.ericsson.net/siteminderagent/forms/images/1_temp.jpg",
+                    "editorImageURL": "https://accebusiness.ericsson.net/siteminderagent/forms/images/1_temp.jpg",
+                    "updated_Date": "2021-07-05T08:10:58",
+                    "selected": 1,
+                    "shortorder": 100,
+                    "webTemplate": "GROUP#0",
+                    "isRead": false,
+                    "logoText": "C"
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/MyCommunity/GetExtranetSitesDocInfo": {
+      "post": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get extranet site document info",
+        "requestBody": {
+          "description": "document info data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExtranetDocumentInfo"
+              },
+              "example": {
+                "SPOToken": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Imwzc1EtNTBjQ0g0eEJWWkxIVEd3blNSNzY4MCIsImtpZCI6Imwzc1EtNTBjQ0g0eEJWWkxIVEd3blNSNzY4MCJ9.eyJhdWQiOiJodHRwczovL2VyaWNzc29uLnNoYXJlcG9pbnQuY29tIiwiaXNzIjoiaHR0cHM6Ly9zdHMud2luZG93cy5uZXQvOTJlODRjZWItZmJmZC00N2FiLWJlNTItMDgwYzZiODc5NTNmLyIsImlhdCI6MTYzMjkwNzE4NywibmJmIjoxNjMyOTA3MTg3LCJleHAiOjE2MzI5MTEwODcsImFjciI6IjEiLCJhaW8iOiJBWFFBaS84VEFBQUFjUU1Dd0VYZHN5ajI3YVd0aWFqNGcwYzk3Wk1ZRXAxSUxXVGtCTDRXTjVUUi8wNDNBOEQ1YUdLYm0zZ081MlRVTldYMmhIK3pybGxsSzhHelVaWjJzUHZ2S0pZQmt0d2tWWXg1QXFGUjlMTllITDlBSHRSZCt2TzhPQURLaC9aTC8xeVd1OURuZmtSU0R2bnV1LzhWWGc9PSIsImFtciI6WyJwd2QiLCJtZmEiXSwiYXBwX2Rpc3BsYXluYW1lIjoiV0NNIEVyaWNzc29uLmNvbSAtIERldiBBcHAgUmVnIiwiYXBwaWQiOiI3ZTJlZWU4My1jZWIwLTQxOWMtODEzMy01NTVlMmJmYWQ3MzkiLCJhcHBpZGFjciI6IjEiLCJmYW1pbHlfbmFtZSI6Ik5ndXllbiIsImdpdmVuX25hbWUiOiJWdW9uZyIsImlkdHlwIjoidXNlciIsImlwYWRkciI6IjEwMy4zNy4yOS4xMDYiLCJuYW1lIjoiVnVvbmcgTmd1eWVuIiwib2lkIjoiNDNhMTVjODAtZDJhYi00OTVjLWIyYTYtN2UxNTA5YjI1MWZlIiwib25wcmVtX3NpZCI6IlMtMS01LTIxLTE1Mzg2MDczMjQtMzIxMzg4MTQ2MC05NDAyOTUzODMtMTc1NDc4OSIsInB1aWQiOiIxMDAzMDAwMEFERDI2QTM3IiwicmgiOiIwLkFSRUE2MHpva3YzN3EwZS1VZ2dNYTRlVlA0UHVMbjZ3enB4QmdUTlZYaXY2MXprUkFPYy4iLCJzY3AiOiJBbGxTaXRlcy5SZWFkIERpcmVjdG9yeS5SZWFkLkFsbCBTaXRlcy5SZWFkLkFsbCBVc2VyLlJlYWQgVXNlci5SZWFkLkFsbCIsInNpZCI6IjNmM2QyOGZmLWE3ZWUtNDA0My05MGFlLWQwOTEzZjAzY2Y3NyIsInN1YiI6ImcyY1NaTk9OZHhUUm5aRE9YMkpPSU00TnVUZ3VZRTFyS0dILVNrNGZSR0UiLCJ0aWQiOiI5MmU4NGNlYi1mYmZkLTQ3YWItYmU1Mi0wODBjNmI4Nzk1M2YiLCJ1bmlxdWVfbmFtZSI6InZ1b25nLm5ndXllbkBlcmljc3Nvbi5jb20iLCJ1cG4iOiJ2dW9uZy5uZ3V5ZW5AZXJpY3Nzb24uY29tIiwidXRpIjoidXVzQndjUFMwME9ZdTdjSVpwTmNBQSIsInZlciI6IjEuMCIsIndpZHMiOlsiYjc5ZmJmNGQtM2VmOS00Njg5LTgxNDMtNzZiMTk0ZTg1NTA5Il19.ngJxc16evtdumt4RpvlFaPlXICnuj7ke54CgAxUPFuVnO7iZntgnps-8z6rZRZgmTXJRlUHLTZTYwbtlQPiLhzPQorG4-zfMWu63f3fSXFl0ZP41A4z9PATMaZIJOsvQTT2Rvg8EYNwvhKEYTAkHAjVcvSOKpUKsyKeVzK1zaBjc9uyX5Z6ui_6FiLQGuZUMTE_mPlEYYbp0BWC6Tm8wsbeAZa8DV2N4ZSaAGAjp_Jn3ReCTvwSiHDZFtPf3ydIRF4TDPZuH-OyiHwwTcnACujPh_xByAGhhR2ahFBxjeZnB32_qsuZ6n8VzX0LI_l3uMTCshMapsoLDHv1BacRPBA",
+                "SiteUrl": [
+                  "https://ericsson.sharepoint.com/sites/ChayanExternal"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "sucessfully operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/AllTools/GetMyTools/{username}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get application list for logged-in user",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "encrypted logged-in username",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "sucessfully operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/AllTools/BySignum/{username}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get all application list",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "description": "encrypted logged-in username",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "sucessfully operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationList"
+                },
+                "example": [
+                  {
+                    "systemId": 1324,
+                    "name": "Manuals and Instructions",
+                    "link": "https://cpi.ericsson.net/",
+                    "linkTitle": "Product Manuals",
+                    "groupId": 0,
+                    "categoryId": null,
+                    "description": "<p class=\"article-paragraph-text-RTB\">The Manuals and Instructions includes all technical documentation for Ericsson products. The contents are based on the commercial agreements for each customer or partner.</p>",
+                    "displayType": "New",
+                    "idmActive": null
+                  },
+                  {
+                    "systemId": 1684,
+                    "name": "MINI-LINK Radio Planning Tool",
+                    "link": "https://mlplanning.ericsson.net/",
+                    "linkTitle": "MINI-LINK Radio Planning Tool",
+                    "groupId": 0,
+                    "categoryId": null,
+                    "description": "<p><strong>MINI-LINK Radio Planning Tool</strong></p>\r\n<p>MINI-LINK radio network planning can be performed in several external programs. All of these programs need several radio parameters (output power, receiver threshold, radio frequency, etc.) as input data. These input files are product specific and are called equipment files. All MINI-LINK equipment files for different radio network planning programs can be downloaded via the application &ldquo;MINI-LINK Radio Planning Tool&rdquo;. Users in the eBusiness portal will only be able to read and download data from the application. The data will be updated/changed by authorized users a couple of times per year via an Ericsson Internal interface connected to the same database.</p>\r\n<p>Today we support equipment files for:</p>\r\n<ul>\r\n<li>Pathloss</li>\r\n<li>Aircom Connect</li>\r\n<li>iQ&middot;link<sup>XG</sup></li>\r\n<li>Mentum Ellipse</li>\r\n<li>Atoll</li>\r\n</ul>",
+                    "displayType": "Self",
+                    "idmActive": null
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/sms-ext/csr-search": {
+      "post": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get customer service request",
+        "requestBody": {
+          "description": "document info data",
+          "required": true,
+          "content": {
+            "text/xml": {
+              "schema": {
+                "type": "object",
+                "xml": {
+                  "name": "GenerateValidRequest",
+                  "namespace": "http://example.com/mock/v1"
+                },
+                "example": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "sucessfully operation",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": {
+                  "text/xml": "<project><foo>1</foo><bar>2</bar></project>"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/AccountDetails/{username}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get account details",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "encrypted username",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccountDetails"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/EcdCheck/GetUser/{username}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "ECD check - get user profile",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "encrypted username",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ECDUserProfile"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/EcdCheck/updateECD/{nopId}/{username}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "update ECD",
+        "parameters": [
+          {
+            "name": "nopId",
+            "in": "path",
+            "required": true,
+            "description": "encrypted NOP Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "encrypted username",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/EcdCheck/UpdateCountryCompanyFromECD/{username}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "update ECD country company",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "encrypted username",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/Notifications/ReadNotifications": {
+      "post": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Mark notification as read",
+        "requestBody": {
+          "description": "document info data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadNotificationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/EnetUserLog/InsertChatbotLog": {
+      "post": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Insert chatbot log",
+        "requestBody": {
+          "description": "document info data",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string",
+                "example": "evuxoan"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/portfoliocommerce-marketplace/v1/products": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Market place products api",
+        "parameters": [
+          {
+            "name": "modifiedFrom",
+            "in": "query",
+            "description": "Query market place from date",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageStart",
+            "in": "query",
+            "description": "Start Page to query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "Number of items will be displayed each page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketPlaces/Products"
+                },
+                "example": [
+                  {
+                    "paginationData": {
+                      "currentPage": 1,
+                      "numberOfPages": 87,
+                      "pageSize": 1,
+                      "totalNumberOfResults": 87
+                    },
+                    "products": [
+                      {
+                        "approvalStatus": "approved",
+                        "badge": [
+                          {
+                            "badgeId": "Connected",
+                            "url": {
+                              "url": "https://mediabank.ericsson.net/portfolio/source_asset/147040_a59bde89c55f3071de38b38964f8e065.jpg"
+                            }
+                          }
+                        ],
+                        "categories": [
+                          {
+                            "categoryCode": "Gateway & Dongles",
+                            "categoryName": "Gateway & Dongles"
+                          }
+                        ],
+                        "companyInformation": [
+                          {
+                            "description": "MultiTech designs, develops and manufactures communications equipment for the Industrial Internet of Things – connecting physical assets to business processes to deliver enhanced value. More than 25 Million MultiTech devices can be found across industries all over the world.",
+                            "id": "Multitech",
+                            "name": "Multitech",
+                            "url": "https://www.multitech.com/"
+                          }
+                        ],
+                        "contactInfo": "dquant@multitech.com",
+                        "creationTime": "2021-06-24T15:22:43Z",
+                        "datasheet": [
+                          {
+                            "url": "https://mediabank.ericsson.net/portfolio/source_asset/147078_944f2316807a8fa41341499d1009d199.pdf"
+                          }
+                        ],
+                        "description": "Private LTE OnGo CBRS Cat 6 USB Cellular Modem",
+                        "descriptionhtml": "<p>MultiConnect&reg;microCell is a compact and simple communications platform that makes adding private LTE connectivity to existing assets quick and easy. Intended for use in settings such as vending, control systems, digital signage, smart parking, smart inventory, audio devices, notebooks and tablets. The MultiConnect microCell is part of MultiTech&rsquo;s comprehensive portfolio of cellular connectivity products optimized for M2M (machine-to-machine) applications. The MultiConnect microCell comes with support for Windows and Linux drivers and is CDC ACM compliant to ensure a plug-and-play experience. The device&#39;s modem driver provides a virtual CDC Ethernet interface for ease of installation, configuration and management of cellular connectivity. MultiConnect microCell has one USB communication port which is also used for power, and external SMA connectors to accommodate two external antennas for cellular connectivity. With LTE Cat 6 CBRS OnGo shared wireless spectrum, the MultiConnect microCell has more than enough speed to meet the needs of almost any IoT application.</p>",
+                        "ean": "MTCM2-L6G1-B03-KIT",
+                        "fccId": "2AAGMCB610L",
+                        "image": [
+                          {
+                            "url": "https://mediabank.ericsson.net/portfolio/main/147430_f07ba452c7f16782dd6c445eb1d33ca1.jpg"
+                          }
+                        ],
+                        "media": "https://mediabank.ericsson.net/portfolio/main/147430_f07ba452c7f16782dd6c445eb1d33ca1.jpg",
+                        "modifiedTime": "2022-05-04T14:32:10Z",
+                        "productFeatures": [
+                          {
+                            "otherFeatures": [
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "Manufacturing"
+                                  },
+                                  {
+                                    "value": "Airports"
+                                  },
+                                  {
+                                    "value": "Ports"
+                                  },
+                                  {
+                                    "value": "Warehouse"
+                                  },
+                                  {
+                                    "value": "Other"
+                                  }
+                                ],
+                                "name": "Vertical Industry"
+                              },
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "Americas"
+                                  }
+                                ],
+                                "name": "Region"
+                              },
+                              {
+                                "featureAttributes": [],
+                                "name": "5G Band Support"
+                              },
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "USB"
+                                  }
+                                ],
+                                "name": "Input output"
+                              },
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "Cat-6"
+                                  }
+                                ],
+                                "name": "Cellular Category"
+                              },
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "B48"
+                                  }
+                                ],
+                                "name": "LTE Band Support"
+                              },
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "FCC"
+                                  }
+                                ],
+                                "name": "Certification"
+                              },
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "Monitoring"
+                                  },
+                                  {
+                                    "value": "Maintenance"
+                                  },
+                                  {
+                                    "value": "Remote operation"
+                                  },
+                                  {
+                                    "value": "Industrial automation"
+                                  },
+                                  {
+                                    "value": "Quality assurance & inspection"
+                                  },
+                                  {
+                                    "value": "Video Surveillance"
+                                  },
+                                  {
+                                    "value": "Material handling"
+                                  },
+                                  {
+                                    "value": "Logistic"
+                                  },
+                                  {
+                                    "value": "Augmented workforce"
+                                  },
+                                  {
+                                    "value": "Other"
+                                  }
+                                ],
+                                "name": "Use Cases"
+                              },
+                              {
+                                "featureAttributes": [
+                                  {
+                                    "value": "Industry 4.0"
+                                  }
+                                ],
+                                "name": "Ecosystems"
+                              }
+                            ],
+                            "productInformation": [
+                              {
+                                "featureValues": [
+                                  {
+                                    "id": "Product Category",
+                                    "value": "Hardware"
+                                  },
+                                  {
+                                    "id": "Product Type",
+                                    "value": "Gateway & Dongles"
+                                  },
+                                  {
+                                    "id": "Certification ID",
+                                    "value": "2AAGMCB610L"
+                                  },
+                                  {
+                                    "id": "MTBF(Years)",
+                                    "value": "264"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "productId": "Multitech_MTCM2-L6G1-B03-KIT",
+                        "productName": "MultiConnect microCell",
+                        "purchasesPageUrl": "https://shop.multitech.com/mtcm2-l6g1-b03-kit.html",
+                        "quoteEmail": "sales@multitech.com",
+                        "sapId": "Multitech_MTCM2-L6G1-B03-KIT"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuthMarketPlace": []
+          }
+        ]
+      }
+    },
+    "/portfoliocommerce-marketplace/v1/partners": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Market place partners api",
+        "parameters": [
+          {
+            "name": "modifiedFrom",
+            "in": "query",
+            "description": "Query market place from date",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageStart",
+            "in": "query",
+            "description": "Start Page to query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "Number of items will be displayed each page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketPlaces/Partners"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuthMarketPlace": []
+          }
+        ]
+      }
+    },
+    "/I210214/v1/LastVisitedApplication/GetLastVisitedApplicationDataExternal/{username}": {
+      "get": {
+        "tags": [
+          "eBusiness"
+        ],
+        "summary": "Get last visited application data",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "encrypted username",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LastVisitedAppResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/catalog-structure/v1/categories": {
+      "get": {
+        "tags": [
+          "Product Catalog"
+        ],
+        "summary": "Get all product catalog",
+        "operationId": "getCatalogStructure",
+        "parameters": [
+          {
+            "name": "user",
+            "in": "query",
+            "description": "The name that needs to be fetched. Use `ericomdoc` for testing. ",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "ericomdoc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStructure"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user supplied",
+            "content": {}
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/catalog-structure/v1/category": {
+      "get": {
+        "tags": [
+          "Product Catalog"
+        ],
+        "summary": "get product details",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "description": "The product code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogStructure"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user supplied",
+            "content": {}
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    },
+    "/d2rest/repositories/eridoca/objects/{objectId}": {
+      "get": {
+        "servers": [
+          {
+            "url": "https://erid2rest-t1.ericsson.net/"
+          }
+        ],
+        "tags": [
+          "Eridoc"
+        ],
+        "summary": "Get document details by object Id",
+        "parameters": [
+          {
+            "name": "objectId",
+            "in": "path",
+            "description": "document object id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skipSSO",
+            "in": "query",
+            "description": "ignore SSO (Single sign-on).",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "CF-Access-Client-Id",
+            "description": "CloudFlare access client id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CF-Access-Client-Secret",
+            "description": "CloudFlare access client secret",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Eridoc"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user supplied",
+            "content": {}
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/d2rest/repositories/eridoca/objects/{objectId}/content-media": {
+      "get": {
+        "servers": [
+          {
+            "url": "https://erid2rest-t1.ericsson.net/"
+          }
+        ],
+        "tags": [
+          "Eridoc"
+        ],
+        "summary": "download document by object Id",
+        "parameters": [
+          {
+            "name": "objectId",
+            "in": "path",
+            "description": "document object id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skipSSO",
+            "in": "query",
+            "description": "ignore SSO (Single sign-on).",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "type of document (pdf, MS Word...)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "pdf"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "current page",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "CF-Access-Client-Id",
+            "description": "CloudFlare access client id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CF-Access-Client-Secret",
+            "description": "CloudFlare access client secret",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A PDF file",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user supplied",
+            "content": {}
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/d2rest/repositories/eridoca/eridocument": {
+      "get": {
+        "servers": [
+          {
+            "url": "https://erid2rest-t1.ericsson.net/"
+          }
+        ],
+        "tags": [
+          "Eridoc"
+        ],
+        "summary": "Get document details by document number",
+        "parameters": [
+          {
+            "name": "document-number",
+            "in": "query",
+            "description": "document number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skipSSO",
+            "in": "query",
+            "description": "ignore SSO (Single sign-on).",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "current page",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "description": "version of document",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "APPROVED"
+            }
+          },
+          {
+            "name": "CF-Access-Client-Id",
+            "description": "CloudFlare access client id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CF-Access-Client-Secret",
+            "description": "CloudFlare access client secret",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Eridoc"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid user supplied",
+            "content": {}
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/d2rest/repositories/eridoca/eridocument/download": {
+      "get": {
+        "servers": [
+          {
+            "url": "https://erid2rest-t1.ericsson.net/"
+          }
+        ],
+        "tags": [
+          "Eridoc"
+        ],
+        "summary": "Download Eridoc document by document number",
+        "parameters": [
+          {
+            "name": "document-number",
+            "in": "query",
+            "description": "document number",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skipSSO",
+            "in": "query",
+            "description": "ignore SSO (Single sign-on).",
+            "required": true,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "current page",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "description": "version of document",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "APPROVED"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "format of document (PDF, MS Word..).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "pdf"
+            }
+          },
+          {
+            "name": "CF-Access-Client-Id",
+            "description": "CloudFlare access client id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CF-Access-Client-Secret",
+            "description": "CloudFlare access client secret",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A PDF file",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    }
+
+  },
+  "components": {
+    "schemas": {
+      "Category": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parentCategories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          "subCategories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        },
+        "xml": {
+          "name": "Category"
+        }
+      },
+      "Eridoc": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/EridocProperty"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rel": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "EridocProperty": {
+        "type": "object",
+        "properties": {
+          "object_name": {
+            "type": "string"
+          },
+          "r_object_type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "a_status": {
+            "type": "string"
+          },
+          "r_creation_date": {
+            "type": "string"
+          },
+          "r_modify_date": {
+            "type": "string"
+          },
+          "r_modifier": {
+            "type": "string"
+          },
+          "r_access_date": {
+            "type": "string"
+          },
+          "a_is_hidden": {
+            "type": "boolean"
+          },
+          "i_is_deleted": {
+            "type": "boolean"
+          },
+          "a_archive": {
+            "type": "boolean"
+          },
+          "a_link_resolved": {
+            "type": "boolean"
+          },
+          "i_reference_cnt": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "i_has_folder": {
+            "type": "boolean"
+          },
+          "i_folder_id": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "r_link_cnt": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "r_link_high_cnt": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "r_assembled_from_id": {
+            "type": "string"
+          },
+          "r_frzn_assembly_cnt": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "r_has_frzn_assembly": {
+            "type": "boolean"
+          },
+          "r_is_virtual_doc": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "i_contents_id": {
+            "type": "string"
+          },
+          "a_content_type": {
+            "type": "string"
+          },
+          "r_page_cnt": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "r_content_size": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "a_full_text": {
+            "type": "boolean"
+          },
+          "a_storage_type": {
+            "type": "string"
+          },
+          "i_cabinet_id": {
+            "type": "string"
+          },
+          "owner_name": {
+            "type": "string"
+          },
+          "owner_permit": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "group_permit": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "world_permit": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "i_antecedent_id": {
+            "type": "string"
+          },
+          "i_chronicle_id": {
+            "type": "string"
+          },
+          "i_latest_flag": {
+            "type": "boolean"
+          },
+          "r_version_label": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "i_branch_cnt": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "i_direct_dsc": {
+            "type": "boolean"
+          },
+          "r_immutable_flag": {
+            "type": "boolean"
+          },
+          "r_frozen_flag": {
+            "type": "boolean"
+          },
+          "r_has_events": {
+            "type": "boolean"
+          },
+          "acl_domain": {
+            "type": "string"
+          },
+          "acl_name": {
+            "type": "string"
+          },
+          "i_is_reference": {
+            "type": "boolean"
+          },
+          "r_creator_name": {
+            "type": "string"
+          },
+          "r_is_public": {
+            "type": "boolean"
+          },
+          "r_policy_id": {
+            "type": "string"
+          },
+          "r_resume_state": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "r_current_state": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "r_alias_set_id": {
+            "type": "string"
+          },
+          "language_code": {
+            "type": "string"
+          },
+          "a_is_template": {
+            "type": "string"
+          },
+          "r_full_content_size": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "a_is_signed": {
+            "type": "boolean"
+          },
+          "i_partition": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "i_is_replica": {
+            "type": "boolean"
+          },
+          "i_vstamp": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "prepared_by": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "secrecy_class": {
+            "type": "string"
+          },
+          "approved_by": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "approved_date": {
+            "type": "string"
+          },
+          "imported_by": {
+            "type": "string"
+          },
+          "doc_name": {
+            "type": "string"
+          },
+          "prepared_date": {
+            "type": "string"
+          },
+          "doc_no_chk": {
+            "type": "string"
+          },
+          "last_prel_revision": {
+            "type": "string"
+          },
+          "doc_number": {
+            "type": "string"
+          },
+          "eri_modifier": {
+            "type": "string"
+          },
+          "eri_modify_date": {
+            "type": "string"
+          },
+          "eri_conf_class": {
+            "type": "string"
+          },
+          "eri_doc_responsible": {
+            "type": "string"
+          },
+          "eri_published": {
+            "type": "string"
+          },
+          "eri_subject_responsible": {
+            "type": "string"
+          },
+          "eri_category": {
+            "type": "string"
+          },
+          "eri_number_part": {
+            "type": "string"
+          },
+          "eri_audience": {
+            "type": "string"
+          },
+          "eri_sub_category": {
+            "type": "string"
+          },
+          "eri_information_type": {
+            "type": "string"
+          },
+          "eri_document_type": {
+            "type": "string"
+          },
+          "eri_ext_conf": {
+            "type": "string"
+          },
+          "eri_revise_valid_period": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "granted": {
+            "type": "boolean"
+          },
+          "r_object_id": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "messageType": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogStructure": {
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Notifications": {
+        "properties": {
+          "countReadMessage": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "notificationURL": {
+            "type": "string"
+          },
+          "countTotalMessage": {
+            "type": "integer",
+            "format": "INT32"
+          },
+          "lstNotifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bulletinid": {
+                  "type": "integer",
+                  "format": "INT32"
+                },
+                "isRead": {
+                  "type": "boolean"
+                },
+                "bulletinheader": {
+                  "type": "string"
+                },
+                "bulletintext": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Communities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "email": {
+              "type": "string"
+            },
+            "webURL": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "spoImageURL": {
+              "type": "string"
+            },
+            "editor": {
+              "type": "string"
+            },
+            "editorImageURL": {
+              "type": "string"
+            },
+            "updated_Date": {
+              "type": "string"
+            },
+            "selected": {
+              "type": "integer"
+            },
+            "shortorder": {
+              "type": "integer"
+            },
+            "webTemplate": {
+              "type": "string"
+            },
+            "isRead": {
+              "type": "boolean"
+            },
+            "logoText": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "MarketPlaces": {
+        "Partners": {
+          "type": "object",
+          "properties": {
+            "paginationData": {
+              "type": "object",
+              "properties": {
+                "currentPage": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "numberOfPages": {
+                  "type": "integer",
+                  "example": 86
+                },
+                "pageSize": {
+                  "type": "integer",
+                  "example": 1
+                },
+                "totalNumberOfResults": {
+                  "type": "integer",
+                  "example": 86
+                }
+              },
+              "xml": {
+                "name": "paginationData"
+              }
+            },
+            "partners": {
+              "type": "object",
+              "properties": {
+                "activeFlag": {
+                  "type": "bool",
+                  "example": true
+                },
+                "badges": {
+                  "type": "object",
+                  "properties": {
+                    "badgeId": {
+                      "type": "string",
+                      "example": "Ericsson Connected"
+                    },
+                    "url": {
+                      "type": "string",
+                      "example": "https://mediabank.ericsson.net/portfolio/source_asset/147040_a59bde89c55f3071de38b38964f8e065.jpg"
+                    }
+                  }
+                },
+                "companyLink": {
+                  "type": "string",
+                  "example": "https://www.adlinktech.com/en/index"
+                },
+                "companyLogo": {
+                  "type": "string",
+                  "example": "https://mediabank.ericsson.net/portfolio/source_asset/147620_bc83f62f9d4a6117f3faceb1ffe7c211.jpg"
+                },
+                "companyStatement": {
+                  "type": "string",
+                  "example": "ADLINK’s MXE-210 series of high performance ultra-compact platforms delivers maximum connectivity - 4G LTE, 5G NR and other technologies. Supporting Edge application IoT solution development, including ADLINK IoT EDGE"
+                },
+                "createdTime": {
+                  "type": "string",
+                  "example": "2021-06-24T12:30:07Z"
+                },
+                "ecoSystem": {
+                  "type": "string",
+                  "example": "Industry 4.0"
+                },
+                "modifiedTime": {
+                  "type": "string",
+                  "example": "2022-06-28T08:55:44Z"
+                },
+                "name": {
+                  "type": "string",
+                  "example": "Adlink"
+                },
+                "partnerId": {
+                  "type": "string",
+                  "example": "Adlink"
+                }
+              }
+            }
+          },
+          "xml": {
+            "name": "partners"
+          }
+        },
+        "Products": {
+          "type": "object",
+          "properties": {
+            "paginationData": {
+              "type": "object",
+              "properties": {
+                "currentPage": {
+                  "type": "integer"
+                },
+                "numberOfPages": {
+                  "type": "integer"
+                },
+                "pageSize": {
+                  "type": "integer"
+                },
+                "totalNumberOfResults": {
+                  "type": "integer"
+                }
+              }
+            },
+            "products": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "approvalStatus": {
+                    "type": "string"
+                  },
+                  "badge": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "badgeId": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "categories": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "categoryCode": {
+                          "type": "string"
+                        },
+                        "categoryName": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "companyInformation": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "description": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "contactInfo": {
+                    "type": "string"
+                  },
+                  "creationTime": {
+                    "type": "string"
+                  },
+                  "datasheet": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "descriptionhtml": {
+                    "type": "string"
+                  },
+                  "ean": {
+                    "type": "string"
+                  },
+                  "fccId": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "media": {
+                    "type": "string"
+                  },
+                  "modifiedTime": {
+                    "type": "string"
+                  },
+                  "productFeatures": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "otherFeatures": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featureAttributes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "productInformation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "featureValues": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "productId": {
+                    "type": "string"
+                  },
+                  "productName": {
+                    "type": "string"
+                  },
+                  "purchasesPageUrl": {
+                    "type": "string"
+                  },
+                  "quoteEmail": {
+                    "type": "string"
+                  },
+                  "sapId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+
+        }
+      },
+      "ExtranetDocumentInfo": {
+        "properties": {
+          "SPOToken": {
+            "type": "string"
+          },
+          "SiteUrl": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Application": {
+        "properties": {
+          "systemId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "linkTitle": {
+            "type": "string"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "categoryId": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "displayType": {
+            "type": "string"
+          },
+          "isLastVisitedApp": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ApplicationList": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Application"
+        }
+      },
+      "AccountDetails": {
+        "properties": {
+          "accountID": {
+            "type": "integer"
+          },
+          "loginId": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "logo": {
+            "type": "string"
+          },
+          "roleType": {
+            "type": "string"
+          },
+          "signum": {
+            "type": "string"
+          },
+          "isAdmin": {
+            "type": "integer"
+          },
+          "unreadNotificationsNumber": {
+            "type": "integer"
+          },
+          "isSelected": {
+            "type": "boolean"
+          },
+          "productManuals": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "idmAccount": {
+            "type": "string"
+          }
+        }
+      },
+      "ECDUserProfile": {
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "signum": {
+                "type": "string"
+              },
+              "nopid": {
+                "type": "string"
+              },
+              "cpiProfile": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "userType": {
+                "type": "string"
+              },
+              "userRole": {
+                "type": "string"
+              },
+              "userTitle": {
+                "type": "string"
+              },
+              "mobile": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "fName": {
+                "type": "string"
+              },
+              "lName": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "employeeType": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ReadNotificationRequest": {
+        "properties": {
+          "BulletinId": {
+            "type": "string"
+          },
+          "AccountId": {
+            "type": "string"
+          },
+          "Signum": {
+            "type": "string"
+          }
+        }
+      },
+      "LastVisitedAppResponse": {
+        "properties": {
+          "signum": {
+            "type": "string"
+          },
+          "applicationShortName": {
+            "type": "string"
+          },
+          "applicationName": {
+            "type": "string"
+          },
+          "applicationUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "EncryptionResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "result": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "oAuth": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://apigwy-qa.ericsson.net/invoke/pub.apigateway.oauth2/getAccessToken",
+            "scopes": {}
+          }
+        }
+      },
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      },
+      "csrAuth": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://apigwy-qa.ericsson.net/invoke/pub.apigateway.oauth2/getAccessToken",
+            "scopes": {}
+          }
+        }
+      },
+      "oAuthMarketPlace": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://login.microsoftonline.com/92e84ceb-fbfd-47ab-be52-080c6b87953f/oauth2/v2.0/token",
+            "scopes": {
+              ".default": "default"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+﻿@using EPiServer.Core
+@model Ericsson.Core.Models.ViewModels.Blocks.DonutChartBlockViewModel
+
+@{
+    Html.RequireCss("eds-chart").AtFooter();
+    var dataColor = String.Join(",", Model.ChartColors).ToLower();
+    var activeFirstItemCssClass = Model.CurrentBlock.IsActiveFirstItem ? "active-first-item" : "";
+    var blockName = (Model.CurrentBlock as IContent).Name;
+}
+
+<div class="chart-graph-inf">
+    @Html.PropertyFor(m => m.CurrentBlock.Description, new { CssClass = "" })
+</div>
+
+<div class="donut-graph @activeFirstItemCssClass"
+     data-colors="@dataColor"
+     data-showValue="@Model.CurrentBlock.ShowValue.ToString().ToLower()"
+     data-unit="@Model.CurrentBlock.Unit"
+     data-format=",.1~f"
+     data-showAbsoluteValue="@Model.CurrentBlock.ShowAbsoluteValue.ToString().ToLower()"
+     data-data="@Model.CurrentBlock.InputChartParametersBase64"
+     data-blockname="@blockName"></div>
+
+@if (!string.IsNullOrEmpty(Model.CurrentBlock.Caption))
+{
+    <div class="chart-caption donut-chart-caption">@Model.CurrentBlock.Caption</div>    
+}
+

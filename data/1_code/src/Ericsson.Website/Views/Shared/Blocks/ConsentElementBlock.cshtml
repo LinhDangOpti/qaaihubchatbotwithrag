@@ -1,0 +1,20 @@
+﻿<!--
+    ====================================
+    Version: 4.22.0.0. Modified: 20181218
+    ====================================
+-->
+@using EPiServer.Forms.Helpers.Internal
+@using Ericsson.Core.Models.Blocks.Forms
+
+@model ConsentElementBlock
+
+@using (Html.BeginElement(Model, new { id = Model.FormElement.Guid, @class = "FormChoice" + Model.GetValidationCssClasses(), data_f_type = "choice", required="" }, true))
+{
+<fieldset>
+    <label>
+        <input type="checkbox" name="@Model.FormElement.ElementName" value="Yes" class="FormChoice__Input FormChoice__Input--Checkbox" data-f-datainput />
+        @Html.Raw(Html.Translate("/consentelementblock/consent"))
+    </label>
+    @Html.ValidationMessageFor(Model)
+</fieldset>
+}

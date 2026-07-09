@@ -1,0 +1,11 @@
+﻿@model DividerBlock
+@if (!string.IsNullOrEmpty(Model.Heading))
+{
+    <div class="h6 @(!Model.HideDivider ? "content-title" : "")">
+        @Model.Heading
+    </div>
+}
+else if (Model.HideDivider)
+{
+    <div class="no-divider-border"></div>
+}

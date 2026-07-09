@@ -1,0 +1,175 @@
+﻿@using EPiServer.Framework.Localization
+
+@model Ericsson.Core.Models.ViewModels.Pages.PodcastPageModel
+
+@{
+    Html.RequireCss("blogs").AtHeader();
+    Html.RequireCss("podcast").AtHeader();
+
+    var categoryHashtags = "";
+
+    if (Model.CurrentPage.HashTags != null
+             && Model.CurrentPage.HashTags.Any())
+    {
+        categoryHashtags = Html.Translate("/tagged/hashtags").ToString();
+    }
+
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+<div class="container podcast-page mt-0">
+    <div class="row">
+        <div class="xs-12 md-12 lg-3 mt-0">
+            @if (Model.Attendees != null && Model.Attendees.Any())
+            {
+                <div class="podcast-authors">
+                    @foreach (var attendee in Model.Attendees)
+                    {
+                        await Html.RenderPartialAsync("PagePartials/PodcastAttendeeSimple", attendee);
+                    }
+                </div>
+            }
+
+            @if (isInEditMode || Model.Attendees != null && Model.Attendees.Any())
+            {
+                <div class="podcast-authors podcast-authors-tablet-mobile">
+                    @{
+                        var firstElement = Model.Attendees.FirstOrDefault();
+
+                        if (isInEditMode)
+                        {
+                            <div @Html.EditAttributes(m => m.CurrentPage.ContributorTags)>
+                                @{
+                                    if (firstElement != null)
+                                    {
+                                        await Html.RenderPartialAsync("PagePartials/PodcastAttendeeSimple", firstElement);
+                                    }
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            if (firstElement != null)
+                            {
+                                await Html.RenderPartialAsync("PagePartials/PodcastAttendeeSimple", firstElement);
+                            }
+                        }
+
+                        if (firstElement != null)
+                        {
+                            Model.Attendees.Remove(firstElement);
+                        }
+                    }
+
+                    @if (Model.Attendees.Count >= 1)
+                    {
+                        var guestHost = "";
+
+                        var checkIsHost = Model.Attendees.FirstOrDefault(m => m.IsHost) != null;
+                        var checkIsGuest = Model.Attendees.FirstOrDefault(m => m.IsHost == false) != null;
+
+                        if (checkIsHost && checkIsGuest)
+                        {
+                            guestHost = Html.Translate("/podcast/hostandguests").ToString();
+                        }
+                        else if (checkIsHost)
+                        {
+                            guestHost = Html.Translate("/podcast/host").ToString();
+                        }
+                        else if (checkIsGuest)
+                        {
+                            guestHost = Html.Translate("/podcast/guests").ToString();
+                        }
+
+                        <div class="accordion-contributors-list">
+                            <div class="contributors-list-title">@guestHost (+@(Model.Attendees.Count))</div>
+                            <div class="contributors-list-item" @Html.EditAttributes(m => m.CurrentPage.Guests)>
+                                @for (int i = 0; i < Model.Attendees.Count; i++)
+                                {
+                                    await Html.RenderPartialAsync("PagePartials/PodcastAttendeeSimple", Model.Attendees.ElementAt(i));
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+
+            @if (isInEditMode || Model.CurrentPage.HasHashTags || Model.CurrentPage.HasLinks)
+            {
+                <div class="blog-taxonomy">
+                    @{
+                        bool showCategorySectionInMobile = (Model.CurrentPage.HasHashTags
+                        || Model.CurrentPage.HasLinks);
+                    }
+                    <div class="cat-topic-tags">
+                        @if (isInEditMode || Model.CurrentPage.HasHashTags)
+                        {
+                            <div class="blog-tags hash-tag" @Html.EditAttributes(m => m.CurrentPage.HashTags)>
+                                <div class="h6 content-title">@Html.Translate("/tagged/hashtags")</div>
+
+                                <div class="blog-tags__list">@await Html.PartialAsync("PagePartials/HashTags")</div>
+                            </div>
+                        }
+
+                        @if (isInEditMode)
+                        {
+                            <div class="blog-tags">
+                                <div class="h6 content-title">@Html.Translate("/Podcast/listenhere")</div>
+                                <div class="" @Html.EditAttributes(m => m.CurrentPage.Links)></div>
+                            </div>
+                        }
+                        else if (Model.CurrentPage.HasLinks)
+                        {
+                            <div class="blog-tags">
+                                <div class="h6 content-title">@Html.Translate("/Podcast/listenhere")</div>
+                                @foreach (var link in Model.Links)
+                                {
+                                    <a href="@link.LinkUrl" rel="nofollow" target="@link.LinkTarget" title="@link.LinkTitle">@link.LinkText</a>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="xs-12 md-12 lg-6 main-holder mt-0">
+            @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+        </div><!-- .xs-6.main-holder -->
+
+    </div>
+</div><!-- .container -->
+
+@if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentAreaHeading)
+     || Model.CurrentPage.ContentArea != null && Model.CurrentPage.ContentArea.FilteredItems.Any())
+{
+    <div class="container mt-0 mb-0">
+        <div class="row">
+            <div class="xs-12">
+                @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentAreaHeading) && !string.IsNullOrWhiteSpace(Model.CurrentPage.ContentAreaHeading))
+                {
+                    <div class="h6 content-title">@Html.PropertyFor(m => m.CurrentPage.ContentAreaHeading)</div>
+                }
+
+                @if (isInEditMode || Model.CurrentPage.ContentArea != null && Model.CurrentPage.ContentArea.FilteredItems.Any())
+                {
+                    @Html.PropertyFor(m => m.CurrentPage.ContentArea, new { CssClass = "cards" })
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<div class="container mt-0 mb-0">
+    <div class="row">
+        @{
+            var viewData = new ViewDataDictionary(ViewData)
+            {
+                {"placeHolderCss", "related-podcast"},
+                {"heading", LocalizationService.Current.GetString("/Podcast/previousepisodes")}
+            };
+        }
+
+        @await Html.PartialAsync("PagePartials/RelatedContents", Model.RelatedSection, viewData)
+    </div>
+</div>

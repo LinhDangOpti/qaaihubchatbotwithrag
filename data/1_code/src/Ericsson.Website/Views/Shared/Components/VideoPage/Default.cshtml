@@ -1,0 +1,113 @@
+@using EPiServer.Core
+@using Ericsson.Core
+
+@model Ericsson.Core.Models.ViewModels.VideoDataModel
+
+@{
+    Html.RequireCss("video").AtFooter();
+
+    // Check if video is Kaltura video before loading Kaltura Marketo tracking script
+    if (Model != null && Model.IsKalturaProvider)
+    {
+        if (!Model.IsAudio)
+        {
+            Html.RequireExternalJs("mktoPlayerIntegration",
+                "https://cdnapisec.kaltura.com/html5/html5lib/kwidget-ps/ps/kaltura/marketo/mktoPlayerIntegration.js", "marketing").AtFooter();
+        }
+    }
+}
+
+@functions
+{
+    private async Task VideoRender(string heading, string preamble, string caption, string altText, ContentReference thumbnail, VideoDataModel vdoModel)
+    {
+        <div class="videoplayer video-player js-videoplayer mb-3" tabindex="-1" data-videodisplaymode="inarticle" data-videodata='@Json.Serialize(vdoModel)'
+             data-videoservice="@vdoModel.VideoProvider" 
+             data-additionalscript="@vdoModel.AdditionalScriptUrl" 
+             data-entry-id="@vdoModel.EntryId">
+            <a href="#" class="videoplayer-launchplayer js-launchvideoplayer" title="Play clip">
+                <i class="icon icon-video-play"></i>
+                <picture class="vid-thumbnail @(ContentReference.IsNullOrEmpty(thumbnail)? "vid-thumbnail-notfound" : string.Empty)">
+                    @Html.ResponsiveImage(thumbnail, Global.ResponsiveImageTypes.Wide100, false, string.Empty, caption, altText)
+                </picture>
+            </a>
+            @{
+                string videoEntryFromQuery = Context.Request.GetVideoEntryFromQueryParameters();
+                if (vdoModel.EntryId.Equals(videoEntryFromQuery, StringComparison.OrdinalIgnoreCase))
+                {
+                    this.Context.Items[Global.VideoDialogConstants.ViewData_ThumbnailUrl] = Url.ContentUrl(thumbnail)?.ToAbsoluteUrl(Context.Request);
+                }
+                
+                var videoSchema = MediaHelpers.CreateVideoSchema(vdoModel, Url.ContentUrl(thumbnail));
+                if (videoSchema != null)
+                {
+                    @(await Html.PartialAsync("LayoutElements/_VideoMicrodata", videoSchema));
+                }
+            }
+
+        </div>
+
+        if (!string.IsNullOrWhiteSpace(heading))
+        {
+            <h4 class="videoblock-heading"><a href="@Url.ContentUrl(Model.TargetPage)">@heading</a></h4>
+        }
+
+        if (!string.IsNullOrWhiteSpace(caption))
+        {
+            <p class="description videoblock-preamble">@caption</p>
+        }
+        else if (!string.IsNullOrWhiteSpace(preamble))
+        {
+            <p class="description videoblock-preamble">@preamble</p>
+        }
+    }
+
+    private void AudioRender(string audioPlayerId, string caption, VideoDataModel vdoModel, string imageUrl = null)
+    {
+        var requiredJsUrl = $"https://cdnapisec.kaltura.com/p/{vdoModel.PartnerId}/embedPlaykitJs/uiconf_id/{vdoModel.UiConfId}";
+
+        <div class="audio-player-media-block-wrapper" style="@(imageUrl != null ? "--bg-image: url(" + imageUrl + ")" : string.Empty)">
+            <div id="@audioPlayerId" data-additional-script="@requiredJsUrl" data-partner-id="@vdoModel.PartnerId" data-ui-conf-id="@vdoModel.UiConfId" data-entry-id="@vdoModel.EntryId.Trim()" class="js-audio-player-media-block audio-player-media-block"></div>
+        </div>
+        if (!string.IsNullOrWhiteSpace(caption))
+        {
+            <p class="videoblock-caption">@caption</p>
+        }
+    }
+
+    private void ImageRender(string altText, ContentReference thumbnail)
+    {
+        <div class="image-in-block" data-block="imageblock-inner">
+            @Html.ResponsiveImage(thumbnail, Global.ResponsiveImageTypes.Wide100, true, string.Empty, string.Empty, altText)
+        </div>
+    }
+}
+
+
+@if (Model != null)
+{
+    var heading = ViewData["Heading"] as string;
+    var preamble = ViewData["Preamble"] as string;
+    var thumbnail = ViewData["Thumbnail"] as ContentReference;
+    var caption = ViewData["Caption"] as string;
+    var altText = ViewData["AltText"] as string;
+
+    if (string.IsNullOrWhiteSpace(Model.EntryId) && thumbnail != null)
+    {
+        ImageRender(altText, thumbnail);
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.EntryId))
+    {
+        if (Model.IsAudio)
+        {
+            var audioPlayerId = $"audio_player_{Model.EntryId.Trim()}_{new Random().Next()}";
+
+            var imgUrl = thumbnail != null ? $"/cdn-cgi/image/format=auto,fit=crop,width=450,height=450/{Url.ContentUrl(thumbnail).TrimStart('/')}" : null;
+            AudioRender(audioPlayerId, caption, Model, imgUrl);
+        }
+        else
+        {
+            await VideoRender(heading, preamble, caption, altText, thumbnail, Model);
+        }
+    }
+}

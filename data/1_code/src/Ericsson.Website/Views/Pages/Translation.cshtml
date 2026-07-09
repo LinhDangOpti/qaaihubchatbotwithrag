@@ -1,0 +1,173 @@
+@using Ericsson.Core.Models.Translation
+@model Ericsson.Core.Models.Translation.ContentDisplay
+@{
+    Layout = null;
+}
+
+<style>
+    body {
+        font-family: sans-serif;
+    }
+
+    .groups {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .group-card {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .05);
+    }
+
+    .group-header {
+        background: #f5f5f5;
+        padding: .5rem 1rem;
+    }
+
+    .group-body {
+        padding: 1rem;
+    }
+
+    /* Export button styled like card */
+    .action-card {
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .action-card button {
+        background: #4a90e2;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: .75rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+        transition: background 0.2s;
+    }
+
+    .action-card button:hover {
+        background: #357ABD;
+    }
+
+    .property {
+        margin-bottom: 1rem;
+        padding-bottom: .5rem;
+        border-bottom: 1px dashed #ddd;
+    }
+
+    .property-name {
+        font-weight: bold;
+        margin-bottom: .25rem;
+    }
+
+    .property-string-value {
+        margin-bottom: .5rem;
+    }
+
+</style>
+
+<div class="translation-view">
+    @RenderContentDisplay(Model)
+    <div class="group-card action-card">
+        <button id="exportPdfBtn">Export to PDF</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("exportPdfBtn").addEventListener("click", function () {
+            window.print();
+        });
+    });
+</script>
+
+@functions {
+    private IHtmlContent RenderContentDisplay(ContentDisplay contentDisplay)
+    {
+        var groups = contentDisplay.Properties.GroupBy(p => p.GroupName).ToList();
+
+        var builder = new HtmlContentBuilder();
+
+        builder.AppendHtml("<div class='content-display'>");
+        builder.AppendHtml($"<h2 class='content-title'>{contentDisplay.ContentName} - {contentDisplay.ContentId}</h2>");
+
+        builder.AppendHtml("<div class='groups'>");
+        foreach (var group in groups)
+        {
+            var propertyGroup = new PropertyGroup
+            {
+                GroupName = group.Key,
+                Properties = group.ToList()
+            };
+            builder.AppendHtml(RenderPropertyGroup(propertyGroup));
+        }
+        builder.AppendHtml("</div>"); // groups
+
+        builder.AppendHtml("</div>"); // content-display
+
+        return builder;
+    }
+
+    private IHtmlContent RenderPropertyGroup(PropertyGroup propertyGroup)
+    {
+        var builder = new HtmlContentBuilder();
+
+        builder.AppendHtml("<div class='group-card'>");
+        builder.AppendHtml("<div class='group-header'>");
+        builder.AppendHtml($"<h3>{propertyGroup.GroupName}</h3>");
+        builder.AppendHtml("</div>");
+
+        builder.AppendHtml("<div class='group-body'>");
+        foreach (var prop in propertyGroup.Properties.OrderBy(p => p.Order))
+        {
+            builder.AppendHtml(RenderPropertyItem(prop));
+        }
+        builder.AppendHtml("</div>"); // group-body
+
+        builder.AppendHtml("</div>"); // group-card
+
+        return builder;
+    }
+
+    private IHtmlContent RenderPropertyItem(PropertyItem propertyItem)
+    {
+        var builder = new HtmlContentBuilder();
+
+        builder.AppendHtml("<div class='property'>");
+        builder.AppendHtml($"<div class='property-name'>{propertyItem.PropertyName}</div>");
+
+        if (!string.IsNullOrEmpty(propertyItem.PropertyStringValue))
+        {
+            builder.AppendHtml($"<div class='property-string-value'>{propertyItem.PropertyStringValue}</div>");
+        }
+
+        if (propertyItem.NestedContents?.Count > 0)
+        {
+            foreach (var content in propertyItem.NestedContents)
+            {
+                builder.AppendHtml(RenderContentDisplay(content));
+            }
+        }
+
+        if (propertyItem.PropertyListValue?.Count > 0)
+        {
+            builder.AppendHtml("<div class='property-list'>");
+            foreach (var stringProperty in propertyItem.PropertyListValue)
+            {
+                builder.AppendHtml("<div class='property-list-item'>");
+                builder.AppendHtml(RenderPropertyItem(stringProperty));
+                builder.AppendHtml("</div>");
+            }
+            builder.AppendHtml("</div>");
+        }
+
+        builder.AppendHtml("</div>"); // property
+
+        return builder;
+    }
+}

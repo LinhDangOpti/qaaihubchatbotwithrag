@@ -1,0 +1,36 @@
+﻿@using Ericsson.Core
+
+@model HeadingBlock
+
+@{
+    string tag = !string.IsNullOrWhiteSpace(Model.HeadingSize) ? Model.HeadingSize : Global.HeadingSize.H2;
+    string className = Model.ShowInToC ? $"section-menu-target id_{Guid.NewGuid()}" : string.Empty;
+}
+
+<div class="heading-container">
+    @if (!string.IsNullOrEmpty(Model.Heading))
+    {
+        switch (tag)
+        {
+            case "h2":
+                <h2 @Html.EditAttributes(t => t.HeadingSize) id="@Model.Heading.ToHeadingId()" class="@className">@Model.Heading</h2>;
+                break;
+            case "h3":
+                <h3 @Html.EditAttributes(t => t.HeadingSize) id="@Model.Heading.ToHeadingId()" class="@className">@Model.Heading</h3>;
+                break;
+            case "h4":
+                <h4 @Html.EditAttributes(t => t.HeadingSize) id="@Model.Heading.ToHeadingId()" class="@className">@Model.Heading</h4>;
+                break;
+            default:
+                <div @Html.EditAttributes(t => t.HeadingSize) id="@Model.Heading.ToHeadingId()" class="@className">@Model.Heading</div>;
+                break;
+        }
+    }
+
+    @if (Model.MoreInfoLink != null && Model.MoreInfoText != null)
+    {
+        <div class="heading-more h5">
+            <a href="@Url.ContentUrl(Model.MoreInfoLink)">@Model.MoreInfoText</a>
+        </div>
+    }
+</div>

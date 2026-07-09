@@ -1,0 +1,94 @@
+.block{
+    .submenu{
+        --item-margin: 0 8px 0 0;
+        --align-x: left;
+        @include viewport(lg){
+            --item-margin: 0 70px 8px 0;
+        }
+        background-color: transparent;
+        ul{
+            list-style: none;
+            li{
+                display: inline-block;
+            }
+        }
+        &.align-center{
+            --align-x: center;
+        }
+        a,span{
+            display: block;
+            white-space: nowrap;
+            outline-offset: toRem(-4);
+        }
+        &__list{
+            padding: 0;
+            margin: 0;
+            display: block;
+            white-space: nowrap;
+            text-align: var(--align-x);
+            font-size: 0;
+            overflow: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            @include viewport(lg){
+                white-space: normal;
+            }
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+        &__item{
+            display: inline-block;
+            vertical-align: top;
+            font-size: 1rem;
+            margin: var(--item-margin);
+            &:last-child{
+                margin: 0;
+            }
+            &.active{
+                .submenu__label,
+                .submenu__link{
+                    border-bottom-color: var(--e-text-color);
+                    &:hover{
+                        color: var(--e-text-color);
+                    }
+                }
+            }
+        }
+        &__label,
+        &__link{
+            display: block;
+            padding: 8px 8px 7px;
+            line-height: 1.25rem;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--e-text-color);
+            border-bottom: 1px solid transparent;
+        }
+        &__label{
+            cursor: default;
+        }
+        &__link{
+            &:hover{
+                color: var(--e-link-color);
+                border-bottom-color: transparent;
+            }
+        }
+    }
+    .rtl & .submenu{
+        --item-margin: 0 0 0 8px;
+        @include viewport(lg){
+            --item-margin: 0 0 0 70px;
+        }
+    }
+    .container:not(.light-grey):not(.theme--dark) & .submenu{
+        @include viewport(sm-m){
+            margin-left: -4.5vw;
+            margin-right: -4.5vw;
+            &__list{
+                padding-left: 4.5vw;
+                padding-right: 4.5vw;
+            }
+        }
+    }
+}

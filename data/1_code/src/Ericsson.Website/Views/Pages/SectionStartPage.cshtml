@@ -1,0 +1,310 @@
+﻿@using System.Linq.Expressions
+@using EPiServer.Core
+@using Ericsson.Core.Models.Properties.ContentAreaWidth
+
+@model PageViewModel<SectionStartPage>
+
+@{
+    Html.RequireCss("section-start-page").AtHeader();
+
+    ViewBag.CustomPageClassName = "section-start-page-container";
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+
+    // render Heading as h2 tag if Title of Hero Section rendered as h1 tag and vice versa
+    var headlineTag = Model.Layout.HeroSection.UseHeroH1 ? "h2" : "h1";
+    var mainContainerClass = HasLeftMenu() ? "" : "container";
+    var mainWidthClass = HasLeftMenu() ? "xs-12 sm-12 lg-12" : "xs-12 md-10 lg-0-8";
+    var areaContainerClass = HasLeftMenu() ? "" : "container";
+}
+
+@section HeroSectionContent
+{
+    @await Html.PartialAsync("PagePartials/HeroSection", Model.Layout.HeroSection)
+}
+
+<div class="@mainContainerClass section-start-page mt-3 mb-0">
+
+    <div class="row">
+        <div class="xs-12 lg-6 mt-0 mb-0">
+            @Html.CustomPropertyFor(m => m.CurrentPage.Heading, new { CustomTag = headlineTag, @class = "h1 standard-heading", itemprop = "name headline" })
+
+            @if (Model.Layout.LeftNavigation.OtherLanguages.Count > 1)
+            {
+                <div class="page-language">
+                    @await Html.PartialAsync("PagePartials/OtherLanguages", Model.Layout.LeftNavigation.OtherLanguages)
+                </div>
+            }
+        </div><!-- .xs-6 -->
+        <div class="xs-12 lg-6 mt-0 mb-0">
+            @if (!string.IsNullOrEmpty(Model.CurrentPage.Preamble))
+            {
+                <p class="preamble" @Html.EditAttributes(m => m.CurrentPage.Preamble)>
+                    @Model.CurrentPage.Preamble
+                </p>
+            }
+            @if (isInEditMode || (Model.CurrentPage.ContentTypeTag != null && !ContentReference.IsNullOrEmpty(Model.CurrentPage.ContentTypeTag))
+                              || (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any()))
+            {
+                <div class="page-meta">
+                    @if (isInEditMode || !string.IsNullOrWhiteSpace(Model.Layout.ContentTypeTag))
+                    {
+                        <div class="page-meta__ctype">
+                            <span
+                                @Html.EditAttributes(m => m.CurrentPage.ContentTypeTag)>@Model.Layout.ContentTypeTag</span>
+                        </div>
+                    }
+                    @if (Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                    {
+                        <div class="page-meta__tag">
+                            @if (isInEditMode || Model.CurrentPage.HashTags != null && Model.CurrentPage.HashTags.Any())
+                            {
+                                <div style="display: inline;" @Html.EditAttributes(m => m.CurrentPage.HashTags)>
+                                    @{
+                                        await Html.RenderPartialAsync("PagePartials/HashTags");
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div><!-- .xs-9 -->
+    </div>
+</div><!-- .container -->
+@if (isInEditMode || Model.CurrentPage.MainBody != null)
+{
+    <div class="@areaContainerClass mb-0 mt-0 container-ssp-main">
+        <div class="row">
+            <div class="col-content @mainWidthClass">
+                @Html.PropertyFor(m => m.CurrentPage.MainBody, new { CssClass = "mainbody" })
+            </div>
+        </div>
+    </div>
+    <!-- .container -->
+}
+
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading1,
+       x => Model.CurrentPage.ContentHeading1,
+       Model.CurrentPage.ContentArea1Width,
+       Model.CurrentPage.ContentArea1BackgroundColor,
+       Model.CurrentPage.ContentArea1,
+       x => Model.CurrentPage.ContentArea1,
+       1); }
+
+<!-- Content area 2-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading2,
+       x => Model.CurrentPage.ContentHeading2,
+       Model.CurrentPage.ContentArea2Width,
+       Model.CurrentPage.ContentArea2BackgroundColor,
+       Model.CurrentPage.ContentArea2,
+       x => Model.CurrentPage.ContentArea2,
+       2); }
+
+<!-- Content area 3-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading3,
+       x => Model.CurrentPage.ContentHeading3,
+       Model.CurrentPage.ContentArea3Width,
+       Model.CurrentPage.ContentArea3BackgroundColor,
+       Model.CurrentPage.ContentArea3,
+       x => Model.CurrentPage.ContentArea3,
+       3); }
+
+<!-- Content area 4-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading4,
+       x => Model.CurrentPage.ContentHeading4,
+       Model.CurrentPage.ContentArea4Width,
+       Model.CurrentPage.ContentArea4BackgroundColor,
+       Model.CurrentPage.ContentArea4,
+       x => Model.CurrentPage.ContentArea4,
+       4); }
+
+<!-- Content area 5-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading5,
+       x => Model.CurrentPage.ContentHeading5,
+       Model.CurrentPage.ContentArea5Width,
+       Model.CurrentPage.ContentArea5BackgroundColor,
+       Model.CurrentPage.ContentArea5,
+       x => Model.CurrentPage.ContentArea5,
+       5); }
+
+<!-- Content area 6-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading6,
+       x => Model.CurrentPage.ContentHeading6,
+       Model.CurrentPage.ContentArea6Width,
+       Model.CurrentPage.ContentArea6BackgroundColor,
+       Model.CurrentPage.ContentArea6,
+       x => Model.CurrentPage.ContentArea6,
+       6); }
+
+<!-- Content area 7-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading7,
+       x => Model.CurrentPage.ContentHeading7,
+       Model.CurrentPage.ContentArea7Width,
+       Model.CurrentPage.ContentArea7BackgroundColor,
+       Model.CurrentPage.ContentArea7,
+       x => Model.CurrentPage.ContentArea7,
+       7); }
+
+<!-- Content area 8-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading8,
+       x => Model.CurrentPage.ContentHeading8,
+       Model.CurrentPage.ContentArea8Width,
+       Model.CurrentPage.ContentArea8BackgroundColor,
+       Model.CurrentPage.ContentArea8,
+       x => Model.CurrentPage.ContentArea8,
+       8); }
+
+<!-- Content area 9-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading9,
+       x => Model.CurrentPage.ContentHeading9,
+       Model.CurrentPage.ContentArea9Width,
+       Model.CurrentPage.ContentArea9BackgroundColor,
+       Model.CurrentPage.ContentArea9,
+       x => Model.CurrentPage.ContentArea9,
+       9); }
+
+<!-- Content area 10-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading10,
+       x => Model.CurrentPage.ContentHeading10,
+       Model.CurrentPage.ContentArea10Width,
+       Model.CurrentPage.ContentArea10BackgroundColor,
+       Model.CurrentPage.ContentArea10,
+       x => Model.CurrentPage.ContentArea10,
+       10); }
+
+<!-- Content area 11-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading11,
+       x => Model.CurrentPage.ContentHeading11,
+       Model.CurrentPage.ContentArea11Width,
+       Model.CurrentPage.ContentArea11BackgroundColor,
+       Model.CurrentPage.ContentArea11,
+       x => Model.CurrentPage.ContentArea11,
+       11); }
+
+<!-- Content area 12-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading12,
+       x => Model.CurrentPage.ContentHeading12,
+       Model.CurrentPage.ContentArea12Width,
+       Model.CurrentPage.ContentArea12BackgroundColor,
+       Model.CurrentPage.ContentArea12,
+       x => Model.CurrentPage.ContentArea12,
+       12); }
+
+<!-- Content area 13-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading13,
+       x => Model.CurrentPage.ContentHeading13,
+       Model.CurrentPage.ContentArea13Width,
+       Model.CurrentPage.ContentArea13BackgroundColor,
+       Model.CurrentPage.ContentArea13,
+       x => Model.CurrentPage.ContentArea13,
+       13); }
+
+<!-- Content area 14-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading14,
+       x => Model.CurrentPage.ContentHeading14,
+       Model.CurrentPage.ContentArea14Width,
+       Model.CurrentPage.ContentArea14BackgroundColor,
+       Model.CurrentPage.ContentArea14,
+       x => Model.CurrentPage.ContentArea14,
+       14); }
+
+<!-- Content area 15-->
+@{ RenderContentArea(
+       Model.CurrentPage.ContentHeading15,
+       x => Model.CurrentPage.ContentHeading15,
+       Model.CurrentPage.ContentArea15Width,
+       Model.CurrentPage.ContentArea15BackgroundColor,
+       Model.CurrentPage.ContentArea15,
+       x => x.CurrentPage.ContentArea15,
+       15); }
+
+@if (Model.CurrentPage.References != null && Model.CurrentPage.References.Any())
+{
+    <div class="@areaContainerClass container--references">
+        @Html.PropertyFor(m => m.CurrentPage.References, "References")
+    </div>
+}
+
+@functions
+{
+    string GetContentAreaWithCssClass(string width, bool isHeadingContainer = false)
+    {
+        var containerCssClass = "container";
+
+        if (HasLeftMenu())
+            return "";
+
+        if (isHeadingContainer)
+            return containerCssClass;
+
+        return string.Equals(width, ContentAreaWidthConstant.FullValue) ? "container-full no-gap" : containerCssClass;
+    }
+
+    string GetNarrowRowCssClass(string width)
+    {
+        return string.Equals(width, ContentAreaWidthConstant.NarrowValue) ? "justify-content-center" : "";
+    }
+
+    string GetNarrowColumnWidths(string width, bool isHeadingRow = false)
+    {
+        var fallbackClasses = isHeadingRow ? "sm-12 lg-10" : "";
+
+        return string.Equals(width, ContentAreaWidthConstant.NarrowValue) ? "sm-8 lg-6" : fallbackClasses;
+    }
+
+    bool HasLeftMenu()
+    {
+        return Model.CurrentPage.ShowLeftMenu &&
+               Model.Layout.LeftNavigation != null &&
+               Model.Layout.LeftNavigation.AllItems != null &&
+               Model.Layout.LeftNavigation.AllItems.Any();
+    }
+
+    void RenderContentArea(string heading,
+        Expression<Func<PageViewModel<SectionStartPage>, string>> contentAreaHeadingExpression,
+        string width, string backgroundColor, ContentArea contentArea,
+        Expression<Func<PageViewModel<SectionStartPage>, object>> contentAreaExpression,
+        int contentAreaNumber)
+    {
+        if (ViewDataHelper.IsInEditMode() || !string.IsNullOrWhiteSpace(heading))
+        {
+            <div class="@GetContentAreaWithCssClass(width, true) mb-0 @backgroundColor">
+                <div class="row @GetNarrowRowCssClass(width)">
+                    <div class="xs-12 @GetNarrowColumnWidths(width, true)">
+                        <div class="contentarea-container">
+                            <h2 class="heading section-menu-target id_@Guid.NewGuid()" id="@heading.ToHeadingId()">
+                                @Html.PropertyFor(contentAreaHeadingExpression, new { CustomTag = "h2", CssClass = "contentarea-heading" })
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        if (ViewDataHelper.IsInEditMode() || contentArea != null)
+        {
+            <div class="@GetContentAreaWithCssClass(width) mt-0 @backgroundColor">
+                <div class="row @GetNarrowRowCssClass(width)">
+                    <div class="@GetNarrowColumnWidths(width) xs-12 mt-0 mb-0">
+                        @Html.PropertyFor(contentAreaExpression, new { CssClass = "contentarea row" })
+                    </div>
+                </div>
+            </div>
+        }
+    }
+}
+

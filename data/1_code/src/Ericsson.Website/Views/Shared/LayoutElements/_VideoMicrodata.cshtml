@@ -1,0 +1,15 @@
+﻿@using System.Globalization
+@using Ericsson.Core
+@model Ericsson.Core.Models.StructuredData.SchemaVideo
+
+@if (Model != null)
+{
+    <meta itemprop="name" content="@Model.Name"/>
+    <meta itemprop="uploadDate" content="@Model.UploadDate.ToString(Global.DateTimeFormats.Iso8601DateTimeFormat, CultureInfo.InvariantCulture)"/>
+    <meta itemprop="duration" content="@Model.Duration"/>
+    <meta itemprop="description" content="@Model.Description"/>
+    <meta itemprop="thumbnailUrl" content="@Model.ThumbnailUrl?.FirstOrDefault()?.BuildAbsoluteUrl()"/>
+    <meta itemprop="contentURL" content="@Model.ContentUrl"/>
+}
+
+

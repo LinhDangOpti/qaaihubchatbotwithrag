@@ -1,0 +1,53 @@
+﻿@using EPiServer.ServiceLocation
+@using Global = Ericsson.Core.Global
+
+@model Ericsson.Core.Models.Blocks.GlobalGoalsBlock
+
+@{
+    Html.RequireCss("globalgoals").AtFooter();
+
+    var settingRepository = ServiceLocator.Current.GetInstance<ISettingRepository>();
+    var isInEditMode = ViewDataHelper.IsInEditMode();
+}
+
+@if (Model.Goals != null && Model.Goals.Any())
+{
+    var splitCssClass = "";
+
+    if (Model.Goals.Count > 1)
+    {
+        splitCssClass = "global-goals--3i";
+    }
+
+    <div class="global-goals @splitCssClass">
+        <div class="global-goals__wrap">
+            <div class="l-gg-badges">
+                <div class="s-gg-badge">
+                    <img src="@Url.Content("~/Static/img/SDG_Logo.svg")" alt="Sustainable development goals"/>
+                </div>
+                @foreach (var goal in Model.Goals)
+                {
+                    var goalTile = Global.Goal.Dictionary.FirstOrDefault(i => i.Key == goal.Type).Value;
+                    <div class="s-gg-badge">
+                        @if (goal.Link != null)
+                        {
+                            <a href="@Url.ContentUrl(goal.Link)" title="@goalTile">
+                                <img src="@goal.Type" alt="@goalTile" />
+                            </a>
+                        }
+                        else
+                        {
+                            <img src="@goal.Type" title="@goalTile" />
+                        }
+                    </div>
+                }
+            </div>
+            @if (!string.IsNullOrEmpty(settingRepository.SiteSettings.GlobalGoalSubHeading) || isInEditMode)
+            {
+                <h4 class="h4">@settingRepository.SiteSettings.GlobalGoalSubHeading</h4>
+            }
+
+            @Html.PropertyFor(m => settingRepository.SiteSettings.GlobalGoalFollowingText)
+        </div>
+    </div>
+}

@@ -1,0 +1,69 @@
+#findbar {
+  &.doorHanger {
+    input[type="checkbox"] {
+      border: 0;
+      box-shadow: none;
+
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+
+    #findbarOptionsOneContainer {
+      display: flex;
+      align-items: center;
+
+      .toolbarLabel {
+        line-height: 1;
+      }
+    }
+
+    #findbarOptionsTwoContainer {
+      display: flex;
+      align-items: center;
+
+      .toolbarLabel {
+        line-height: 1;
+      }
+    }
+  }
+}
+
+@media print {
+    .mcj-page__sbar,
+    .mcj-next,
+    .mcj-prev {
+        display: none;
+    }
+
+    #lb-app-container {
+        position: static !important;
+    }
+
+    #printContainer {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+
+        & > div {
+            width: 100%;
+            height: 100%;
+            break-after: page;
+            break-inside: avoid;
+
+            canvas,
+            img {
+                display: block;
+                page-break-inside: initial;
+                page-break-after: initial;
+                max-width: initial;
+            }
+        }
+    }
+}

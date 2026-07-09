@@ -1,0 +1,111 @@
+﻿.tsr-blk-wrap {
+    [class^="text-with-image-block-media"] {
+        a {
+            border: 0;
+            display: block;
+
+            * {
+                vertical-align: top;
+            }
+        }
+    }
+
+    .tsr-blk-top {
+        .text-with-image-block-media-top {
+            margin-bottom: 1rem;
+        }
+    }
+
+    &.bgc-blue {
+        .tsr-blk-top {
+            .text-with-image-block-media-top {
+                margin-bottom: 0;
+            }
+        }
+
+        .tsr-blk-lft {
+            .lg-6 {
+                margin-bottom: 0;
+
+                @include viewport(lg) {
+                    &:first-child {
+                        margin-right: 0;
+                    }
+
+                    &:last-child {
+                        width: 50%;
+                        margin-left: 0;
+                    }
+                }
+            }
+
+            .tsr-blk-cnt {
+                min-height: 100%;
+            }
+        }
+
+        .tsr-blk-rgt {
+            .lg-6 {
+                margin-bottom: 0;
+
+                @include viewport(lg) {
+                    &:first-child {
+                        width: 50%;
+                        margin-right: 0;
+                    }
+
+                    &:last-child {
+                        margin-left: 0;
+                    }
+                }
+            }
+
+            .tsr-blk-cnt {
+                min-height: 100%;
+            }
+        }
+
+        .tsr-blk-cnt {
+            padding: 1rem 1.5rem 1.5rem;
+            color: #fff;
+            background-color: $blue-3;
+
+            h4 {
+                a {
+                    color: #fff;
+                    border-bottom-color: $white;
+
+                    &:hover {
+                        border-color: #fff;
+                    }
+                }
+            }
+
+            .btn {
+                background-color: transparent;
+                border-color: #fff;
+                color: #fff;
+
+                &:hover {
+                    color: $black1;
+                    background-color: #fff;
+                }
+
+                &:active {
+                    color: $black1;
+                    background-color: $grey4;
+                }
+            }
+        }
+    }
+
+    &.title-clickable:not(.bgc-blue) {
+        .tsr-blk-cnt {
+            .teaser-editorial-title {
+                a {
+                    color: var(--e-link-color);
+                }
+            }
+        }
+    }
+}

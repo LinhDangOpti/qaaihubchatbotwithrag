@@ -1,0 +1,308 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="Korean" id="ko">
+
+    <mainnavigation>
+      <signin>Sign in</signin>
+      <home>Home</home>
+      <search>검색</search>
+	  <navigation>내비게이션</navigation>
+    </mainnavigation>
+
+    <sectionstartpage>
+      <anchorindex>목록</anchorindex>
+    </sectionstartpage>
+
+    <blogstartpage>
+      <filtering>필터링</filtering>
+      <search>검색</search>
+      <clearallfilters>재설정</clearallfilters>
+      <searchplaceholdertext>검색</searchplaceholdertext>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt;선택한 필터와 일치하는 항목 없음. 필터를 제거하거나 웹 사이트 검색으로 &lt;a href=&quot;/en/search&quot;&gt;가십시오&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      <subscribetofilteredresults>필터링된 결과를 구독</subscribetofilteredresults>
+    </blogstartpage>
+
+    <blogpostpage>
+      <relatedcontent>관련 콘텐츠</relatedcontent>
+      <labels>
+        <blogpost>블로그 게시물</blogpost>
+      </labels>
+	 <contributor>컨트리뷰터</contributor>
+    </blogpostpage>
+
+    <contributorpage>
+      <relatedcontent>관련 콘텐츠</relatedcontent>
+	  <follow>팔로우</follow>
+	  <seeallbuttontitle>모두 보기</seeallbuttontitle>
+    </contributorpage>
+
+    <tagged>
+      <relatedcontent>관련 콘텐츠</relatedcontent>
+      <categories>카테고리</categories>
+      <hashtags>해시태그</hashtags>
+	  <categoryhashtags>카테고리, 해시태그</categoryhashtags>
+	  <categoryandhashtags>카테고리 &amp; 해시태그</categoryandhashtags> 
+    </tagged>
+
+    <searchpage>
+      <search>검색</search>
+      <noresults>결과 없음</noresults>
+      <resultsfor>다음에 대한 결과:</resultsfor>
+      <emptyquery>검색 문구를 입력하십시오</emptyquery>
+	  <category>카테고리</category>
+    </searchpage>
+
+    <pager>
+      <next>다음</next>
+      <previous>이전</previous>
+    </pager>
+
+    <channelpartner>
+      <title>채널 파트너</title>
+      <industry>산업</industry>
+      <country>국가</country>
+      <location>위치</location>
+      <geographicalfocus>지리적 초점</geographicalfocus>
+      <founded>설립</founded>
+      <headquarters>본사</headquarters>
+      <ceo>CEO</ceo>
+      <contactemail>연락 이메일</contactemail>
+      <website>웹사이트</website>
+      <partner>파트너</partner>
+      <productarea>제품 영역</productarea>
+      <productareas>제품 영역들</productareas>
+      <noresulttext>채널 파트너를 찾을 수 없음</noresulttext>
+      <description>설명</description>
+      <filterbuttontext>필터</filterbuttontext>
+      <clearfilterbuttontext>재설정</clearfilterbuttontext>
+      <chooseitem>--- 선택 ---</chooseitem>
+    </channelpartner>
+
+    <productcatalogpage>
+      <expand>확장</expand>
+      <collapse>축소</collapse>
+      <benefits>당사 핵심 장점</benefits>
+      <productfamilies>당사 제품 범위</productfamilies>
+      <seeallcategories>모두 보기</seeallcategories>
+      <links>링크</links>
+    </productcatalogpage>
+
+    <productcataloglisting>
+      <productfamilies>당사 제품 범위</productfamilies>
+    </productcataloglisting>
+
+    <relatedLinks>
+      <defaultHeading>관련 링크</defaultHeading>
+    </relatedLinks>
+
+    <sharelinks>
+      <defaultHeading>이 페이지 공유</defaultHeading>
+    </sharelinks>
+
+    <relatedContents>
+      <defaultHeading>관련 콘텐츠</defaultHeading>
+    </relatedContents>
+
+    <pressReleasePage>
+      <relatedFiles>관련 파일</relatedFiles>
+      <relatedImages>관련 이미지</relatedImages>
+    </pressReleasePage>
+
+    <eventpage>
+      <webinar>디지털 이벤트</webinar>
+      <timeto> 다음으로: </timeto>
+      <tags>카테고리</tags>
+      <localtime>현지 시간</localtime>
+    </eventpage>
+
+    <socialmediashare>
+      <isawthis>이 내용을 Ericsson 웹 사이트에서 발견하고 이 내용에 관심이 있을 것이라고 생각했습니다.</isawthis>
+	  <lg_isawthis>이 내용을 Ericsson LG 웹 사이트에서 발견하고 이 내용에 관심이 있을 것이라고 생각했습니다.</lg_isawthis>
+    </socialmediashare>
+
+    <pressreleasesubscriptionformblock>
+      <fields>
+        <name>
+          <label>이름</label>
+          <validations>
+            <required>이름을 반드시 입력해야 합니다.</required>
+          </validations>
+        </name>
+        <email>
+          <label>이메일</label>
+          <validations>
+            <required>이메일을 반드시 입력해야 합니다.</required>
+            <email>유효한 이메일 주소를 입력하십시오.</email>
+          </validations>
+        </email>
+        <company>
+          <label>회사</label>
+        </company>
+        <regulatoryPR>
+          <label>규제 보도 자료만 구독하십시오.</label>
+        </regulatoryPR>
+        <consent>
+          <validations>
+            <required>이 필수 입력 필드를 체크표시하십시오.</required>
+          </validations>
+        </consent>
+        <submit>
+          <label>제출</label>
+        </submit>
+      </fields>
+    </pressreleasesubscriptionformblock>
+
+    <latestnewspage>
+      <searchplaceholdertext>검색</searchplaceholdertext>
+      <search>검색</search>
+      <labels>
+        <viewall>모두 보기</viewall>
+        <generalpressreleases>일반 보도 자료</generalpressreleases>
+        <regulatoryreleases>규제 보도 자료</regulatoryreleases>
+        <news>뉴스</news>
+        <clearfilter>재설정</clearfilter>
+        <subcribetopressreleases>보도 자료 구독</subcribetopressreleases>
+        <subscribetofilteredresults>필터링된 결과를 구독</subscribetofilteredresults>
+        <filtering>필터링</filtering>
+      </labels>
+      <messages>
+        <availablelanguage>다른 언어</availablelanguage>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 선택한 필터와 일치하는 항목 없음. 필터를 제거하거나 웹 사이트 검색으로 &lt;a href=&quot;/en/search&quot;&gt; 가십시오&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+        <emptytypefilter>&lt;div class=&quot;xs-12&quot;&gt; 최소 한 종류의 뉴스를 선택하십시오.&lt;/div&gt;</emptytypefilter>
+        <invalidDateFormat>유효한 일자(년년년년-월월-일일)를 입력하십시오..</invalidDateFormat>
+      </messages>
+    </latestnewspage>
+
+    <genericlistpage>
+      <labels>
+        <filtering>필터링</filtering>
+        <clearfilter>재설정</clearfilter>
+      </labels>
+      <search>검색</search>
+      <searchplaceholdertext>검색</searchplaceholdertext>
+      <messages>
+        <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 선택한 필터와 일치하는 항목 없음. 필터를 제거하거나 웹 사이트 검색으로 &lt;a href=&quot;/en/search&quot;&gt; 가십시오&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+      </messages>
+    </genericlistpage>
+
+    <locationPage>
+      <ourOffices>당사 사무실</ourOffices>
+    </locationPage>
+
+    <leftnavigation>
+      <otherlanguage>기타 언어</otherlanguage>
+      <availablelanguage>다른 언어</availablelanguage>
+      <inthissection>이 섹션에서</inthissection>
+    </leftnavigation>
+
+    <consentelementblock>
+      <consent>
+        Ericsson으로부터 정보와 콘텐츠를 수령하기 위해 내 개인 데이터를 저장하고 처리하는 것에 동의합니다.*&lt;br /&gt;
+        내 데이터를 Ericsson &#8217; 의 개인 정보 보호 정책에 설명된 방식으로 처리되는 것에 동의하며 언제라도 내가 구독을 취소하거나 내 데이터 처리를 취소할 수 있다는 것을 이해합니다.
+      </consent>
+    </consentelementblock>
+
+    <recaptchaelementblock>
+      <requirejs> JavaScript는 reCAPTCHA를 표시하는 데 필요합니다.</requirejs>
+    </recaptchaelementblock>
+
+    <tagpage>
+      <filtering>필터링</filtering>
+      <clearallfilters>재설정</clearallfilters>
+      <emptyresult>&lt;div class=&quot;xs-12&quot;&gt; 선택한 필터와 일치하는 항목 없음. 필터를 제거하거나 웹 사이트 검색으로 &lt;a href=&quot;/en/search&quot;&gt; 가십시오&lt;/a&gt;.&lt;/div&gt;</emptyresult>
+    </tagpage>
+
+    <topnavigation>
+      <globalizationdialog>
+        <locationstring>귀하의 위치는 다음과 같이 열거되어 있음:</locationstring>
+        <changelocationtext>위치 변경</changelocationtext>
+        <selectlocationtext>위치 선택</selectlocationtext>
+        <selectbuttontext>선택</selectbuttontext>
+        <cancelbuttontext>취소</cancelbuttontext>
+        <visitstartpage>위치 페이지 방문</visitstartpage>
+      </globalizationdialog>
+      <labels>
+        <signin>Sign in</signin>
+        <signout>Sign out</signout>
+        <manageapplication>Manage app launcher</manageapplication>
+        <ericssoncom>ericsson.com</ericssoncom>
+        <myericsson>My Ericsson</myericsson>
+        <search>Search...</search>
+        <cancel>취소</cancel>
+      </labels>
+    </topnavigation>
+
+    <ebusiness>
+      <profilemenu>
+        <notifications>Notifications</notifications>
+        <userpreferences>User reports</userpreferences>
+        <contactus>Contact us</contactus>
+        <support>Support</support>
+      </profilemenu>
+      <switchaccountmodal>
+        <heading>Sign in to My Ericsson</heading>
+        <description>You have multiple My Ericsson portal accounts. Please select which account you want to access in this menu below, then click Submit.</description>
+        <promptlabel>Portal account</promptlabel>
+      </switchaccountmodal>
+    </ebusiness>
+
+    <visitorgroup>
+      <criteria>
+        <market>
+          <marketId>Market name</marketId>
+        </market>
+      </criteria>
+    </visitorgroup>
+
+    <socialmedialinkblock>
+      <twitterheading>X</twitterheading>
+      <linkedinheading>LinkedIn</linkedinheading>
+      <youtubeheading>Youtube</youtubeheading>
+      <facebookheading>Facebook</facebookheading>
+      <flickrheading>Flickr</flickrheading>
+      <instagramheading>Instagram</instagramheading>
+      <wechatheading>WeChat</wechatheading>
+      <weiboheading>Weibo</weiboheading>
+      <blogheading>블로그</blogheading>
+      <contactusheading>우리에게 연락</contactusheading>
+    </socialmedialinkblock>
+
+    <episerver>
+      <forms>
+        <submissionactors>
+          <Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+            <displayname>양식 제출 후 이메일을 보내십시오(첨부로 업로드된 파일들과 함께 그리고 이후에 파일들을 삭제하십시오). 참고: 업로드된 요소 당 최대 한 개 파일.</displayname>
+          </Ericsson.Core.Business.EPiForms.SendEmailWithAttachmentsAfterSubmissionActor>
+        </submissionactors>
+      </forms>
+    </episerver>
+
+    <!-- Ebiz -->
+    <customerServiceRequestBlock>
+      <labels>
+        <myCsrs>My CSRs</myCsrs>
+        <companyCsrs>Company CSRs</companyCsrs>
+        <seeAll>모두 보기</seeAll>
+      </labels>
+      <message>
+        <apiFailure>&lt;br /&gt;We are currently unable to fetch your data.&lt;br /&gt;For more information, please visit &lt;a href=&quot;{0}&quot;&gt;CSR Online&lt;/a&gt;</apiFailure>
+      </message>
+    </customerServiceRequestBlock>
+
+    <podcast>
+	    <relatedcontent>이전 에피소드</relatedcontent>
+	    <episode>Episode</episode>
+	    <category>카테고리</category>
+	    <categoryandlinks>Category &amp; Hashtags</categoryandlinks>
+	    <listenhere>Listen Here</listenhere>
+	    <host>Host</host>
+	    <guests>게스트</guests>
+	    <hostguests>호스트, 게스트</hostguests>
+	    <hostandguests>호스트 &amp; 게스트</hostandguests>
+	    <previousepisodes>이전 에피소드</previousepisodes>
+    </podcast>
+
+  </language>
+
+</languages>

@@ -1,0 +1,293 @@
+@using Ericsson.Website.WebApi.Models
+@using Ericsson.Website.WebApi.Models.Entities
+@using EPiServer.Framework.Localization
+@using EPiServer.Core
+
+@model LatestNewsPageModel
+
+@{
+    Html.RequireCss("blogs").AtHeader();
+    Html.RequireCss("latest-news-page").AtHeader();
+}
+
+@{
+    ListWithPagingModel<PublicContentModel> listWithPaging = null;
+    if (Model.InitialList != null)
+    {
+        listWithPaging = Model.InitialList as ListWithPagingModel<PublicContentModel>;
+    }
+}
+
+<div class="container latest-news-page filtered-contents-page">
+
+    <div class="row">
+        <div class="xs-12 lg-9 my-0">
+            <h1 itemprop="name headline" class="standard-heading">@Html.PropertyFor(m => m.CurrentPage.Heading)</h1>
+        </div>
+        <div class="xs-12 lg-3 my-0 subcribe-pressrelease-link">
+            <a href="@Url.ContentUrl(Model.CurrentPage.SubscribeToPressReleases)">@Html.Translate("/latestnewspage/labels/subcribetopressreleases")</a>
+        </div>
+    </div>
+
+    <!--Search section-->
+    <div class="row">
+        <div class="xs-12 my-0">
+            <div class="h6 content-title" id="scrollAnchor">
+                @Html.Translate("/latestnewspage/labels/filtering")
+            </div>
+        </div>
+    </div>
+
+    <div class="row search-row">
+        <div class="xs-12 lg-9 mt-0">
+            <div class="bsp-seach-wrap input-group input-group-combined icon icon-search">
+                <label class="sr-only" for="txtSearch">Search</label>
+                <input id="hidQuery" type="hidden" />
+                <input id="txtSearch" name="Query" type="text" class="input-field" placeholder="@Html.Translate("/latestnewspage/searchplaceholdertext")" />
+                <button name="Search" type="button" class="btn primary" id="btnSearch">
+                    @Html.Translate("/latestnewspage/search")
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row filter-group">
+
+        <!-- Advanced filter section -->
+        <div class="row xs-12 filter-form" id="rowAdvancedSearch">
+            <div class="xs-12 md-3 lg-3 category-col">
+                <div class="eds-select-wrapper">
+                    <div class="select-input eds-select" data-type="input-multi" id="selectCategory">
+                        <label id="label-selectCategory" for="input-selectCategory" class="sr-only">Category</label>
+
+                        <div class="clickable current-options">
+                            <input
+                                aria-autocomplete="list"
+                                role="combobox"
+                                aria-haspopup="listbox"
+                                aria-expanded="false"
+                                aria-controls="options-list-selectCategory"
+                                type="text"
+                                placeholder="Category"
+                                id="input-selectCategory"
+                                aria-labelledby="label-selectCategory"
+                            />
+                        </div>
+
+                        <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectCategory" aria-labelledby="label-selectCategory">
+                            @{
+                                var index = 0;
+                            }
+                            @foreach (var item in Model.Categories)
+                            {
+                                <div class="item" id="@("selectCategory-" + index)" role="option" data-value="@item.Value">@item.Text</div>
+
+                                index++;
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="date-picker xs-6 md-3 lg-2" id="calendar-from" data-label="Start date" title="Start date">
+                <label class="sr-only" for="dtFrom">Start date</label>
+                <input type="text"
+                       class="input-field date-picker-input"
+                       name="datepicker"
+                       maxlength="10"
+                       id="dtFrom"
+                       autocomplete="off">
+            </div>
+            <div class="date-picker xs-6 md-3 lg-2" id="calendar-to" data-label="End date" title="End date">
+                <label class="sr-only" for="dtTo">End date</label>
+                <input type="text"
+                       class="input-field date-picker-input"
+                       name="datepicker"
+                       maxlength="10"
+                       id="dtTo"
+                       autocomplete="off">
+            </div>
+            <div class="xs-12 md-3 lg-2 location-col">
+                <div class="eds-select-wrapper">
+                    <div class="select-input eds-select" data-type="input-multi" id="selectLocation">
+                        <label id="label-selectLocation" for="input-selectLocation" class="sr-only">Location</label>
+
+                        <div class="clickable current-options">
+                            <input
+                                aria-autocomplete="list"
+                                role="combobox"
+                                aria-haspopup="listbox"
+                                aria-expanded="false"
+                                aria-controls="options-list-selectLocation"
+                                type="text"
+                                placeholder="Location"
+                                id="input-selectLocation"
+                                aria-labelledby="label-selectLocation"
+                            />
+                        </div>
+
+                        <div class="options-list" tabindex="-1" role="listbox" id="options-list-selectLocation" aria-labelledby="label-selectLocation">
+                            @{
+                                var locationIndex = 0;
+                            }
+                            @foreach (var item in Model.Locations)
+                            {
+                                <div class="item" id="@("selectLocation-"+ locationIndex)" role="option" data-value="@item.Value">@item.Text</div>
+                                locationIndex++;
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="show-tablet md-12 lg-3 action-filter align-right-md">
+                <button class="btn secondary" id="clearFilters" name="clearFilters">@Html.Translate("/latestnewspage/labels/clearfilter")</button>
+                <button class="btn primary" id="applyFilters" name="applyFilters">Apply</button>
+            </div>
+        </div>
+
+        <!-- Selected filters (pills) section-->
+        <div class="row xs-12 filter-pills-group">
+            <div class="xs-12 filter-list my-0">
+                <span class="filter-pills pills" id="categoryPills" name="categoryPills" data-label="Category pills holder">
+                </span><span class="filter-pills pills" id="locationPills" name="locationPills" data-label="Location pills holder">
+                </span>
+            </div>
+        </div>
+
+        <!--Filter section-->
+        <div class="row xs-12 last-news-filter" id="divFilterSelection">
+            <div class="row xs-12 lg-9">
+                <div class="xs-6 md-3 view-all-checkbox">
+                    <label class="control control-checkbox Form__Element__Caption">
+                        <input type="checkbox" name="AllType" value="1" class="FormChoice__Input FormChoice__Input--Checkbox" checked="checked" data-display-text="@Html.Translate("/latestnewspage/labels/viewall")"/>
+                        @Html.Translate("/latestnewspage/labels/viewall")
+                        <div class="control_indicator"></div>
+                    </label>
+                </div>
+                <div class="xs-6 md-3">
+                    <label class="control control-checkbox Form__Element__Caption">
+                        <input type="checkbox" name="GeneralPRs" value="2" class="FormChoice__Input FormChoice__Input--Checkbox" checked="checked" data-display-text="@Html.Translate("/latestnewspage/labels/generalpressreleases")" />
+                        @Html.Translate("/latestnewspage/labels/generalpressreleases")
+                        <div class="control_indicator"></div>
+                    </label>
+                </div>
+                <div class="xs-6 md-3">
+                    <label class="control control-checkbox Form__Element__Caption">
+                        <input type="checkbox" name="RegulatoryPRs" value="3" class="FormChoice__Input FormChoice__Input--Checkbox" checked="checked" data-display-text="@Html.Translate("/latestnewspage/labels/regulatoryreleases")" />
+                        @Html.Translate("/latestnewspage/labels/regulatoryreleases")
+                        <div class="control_indicator"></div>
+                    </label>
+                </div>
+                <div class="xs-6 md-3 news-checkbox">
+                    <label class="control control-checkbox Form__Element__Caption">
+                        <input type="checkbox" name="News" value="4" class="FormChoice__Input FormChoice__Input--Checkbox" checked="checked" data-display-text="@Html.Translate("/latestnewspage/labels/news")" />
+                        @Html.Translate("/latestnewspage/labels/news")
+                        <div class="control_indicator"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="xs-12 show-mobile align-right-md latest-news-page__form-action">
+            <button class="btn secondary" id="clearFiltersMobile" name="clearFiltersMobile">@Html.Translate("/latestnewspage/labels/clearfilter")</button><button class="btn primary" id="applyFiltersMobile" name="applyFiltersMobile">Apply</button>
+        </div>
+    </div>
+
+<div class="row filtered-news" data-scrollanchor="#scrollAnchor" 
+     data-emptyresultmessage='@LocalizationService.Current.GetString("/latestnewspage/messages/emptyresult")'
+     data-availablelanguagemessage="@Html.Translate("/latestnewspage/messages/availablelanguage")"
+     data-emptytypefiltermessage='@LocalizationService.Current.GetString("/latestnewspage/messages/emptytypefilter")'
+     data-invaliddateformatmessage="@Html.Translate("/latestnewspage/messages/invaliddateformat")"
+     data-global-market-id="@Model.GlobalMarketId"
+     data-page-name="@Model.CurrentPage.Name" tabindex="0">
+        <div class="xs-12">
+            <div class="content-title news-title">
+                @if (listWithPaging != null)
+                {
+                    await Html.RenderPartialAsync("PagePartials/_PaginationCounter", new Tuple<int, int, int>(listWithPaging.PageNum, listWithPaging.PageSize, listWithPaging.Total));
+                }
+
+                <div class="subscribe-filtered">
+                    <a href="#" id="latest-news-feed" title="RSS feed" rel="nofollow">@Html.Translate("/latestnewspage/labels/subscribetofilteredresults")</a>
+                </div>
+            </div>
+        </div>
+        <div class="xs-12">
+            <div class="news-list">
+                <!--Render the initial listing data on the page so that search engine can index the site-->
+                @if (listWithPaging != null)
+                {
+                    if (listWithPaging.Data.Any())
+                    {
+                        for (var i = 0; i < listWithPaging.Data.Count(); i++)
+                        {
+                            var item = listWithPaging.Data.ElementAt(i);
+                            var displayTagName = item.IsPressRelease ? item.PressReleaseContentTag : item.ContentTag;
+                            var hasTag = !string.IsNullOrWhiteSpace(displayTagName);
+                            <div class="row">
+                                <div class="lg-3 sm-4 xs-12 mb-0 mb-sm-3">
+                                    <a href="@item.Url">
+                                        @Html.Raw(item.ListImageMarkup)
+                                    </a>
+                                </div>
+                                <div class="lg-9 sm-8 xs-12 mediumscreen">
+                                    <div class="row">
+                                        <div class="lg-10 xs-12 mt-2 mt-sm-3">
+                                            <div class="card">
+                                                <p class="card-description date-author">
+                                                    <span class="date">@item.PublishedDateString</span>@if(hasTag)@Html.Raw(" | ")<span>@displayTagName</span>
+                                                </p><h4 class="card-title"><a href="@item.Url">@item.Headline</a></h4>
+                                                <p></p>
+                                                <div class="preamble-content">@Html.Raw(item.Preamble)</div>
+                                                <div class="card-subtitle text-muted card-lists">
+                                                    @if (item.AvailableInOtherLanguages)
+                                                    {
+                                                        <div class="languages-available">
+                                                            <div class="other-languages other-languages--inline">
+                                                                <ul class="other-languages__list">
+                                                                    <li>
+                                                                        <span class="other-languages__label">@Html.Translate("/latestnewspage/messages/availablelanguage"):</span>
+                                                                    </li>
+
+                                                                    @for (int j = 0; j < item.OtherLanguages.Count; j++)
+                                                                    {
+                                                                        <li>
+                                                                            <a href="@item.OtherLanguages[j].Item2">@item.OtherLanguages[j].Item1</a>
+                                                                        </li>
+                                                                    }
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="row">
+                            @Html.Raw(Html.Translate("/latestnewspage/messages/emptyresult"))
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row pagination-filter-news">
+        <div class="xs-12 mx-0">
+            <nav aria-label="News navigation holder" class="paginator">
+                @if (listWithPaging != null)
+                {
+                    await Html.RenderPartialAsync("PagePartials/_ListingPaginator", new Tuple<int, int, string>(listWithPaging.PageNum,
+                        (int)Math.Ceiling((decimal)listWithPaging.Total / listWithPaging.PageSize), "pageNum"));
+                }
+            </nav>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell.Web.Mvc.Html
+
+@model string
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString($"/reports/tagpages/index/name");
+    ViewData["Headline"] = LocalizationService.Current.GetString($"/reports/tagpages/index/name");
+    ViewData["Description"] = LocalizationService.Current.GetString($"/reports/tagpages/index/description");
+}
+
+@using (Html.BeginForm("ExportExcel", "TagPagesReport", FormMethod.Post, new { id = "form" }))
+{
+    <div class="epi-contentContainer epi-padding">
+        <div class="epi-formArea">
+            <div class="epitoolbuttonrow">
+                <span class="epitoolbutton"><input type="submit" class="btn btn-primary" value="@Html.Translate("/reports/tagpages/index/generate")" style="_padding-left:20px;" /></span>
+            </div>
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    var message = '@Html.Raw(Model ?? string.Empty)';
+    if (message !== null && message !== '') {
+        alert(message);
+    }
+</script>

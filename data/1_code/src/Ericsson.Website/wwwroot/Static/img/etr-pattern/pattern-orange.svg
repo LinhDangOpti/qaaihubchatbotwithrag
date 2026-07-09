@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1512px" height="504px" viewBox="0 0 1512 504" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>pattern/pattern-purple</title>
+    <g id="pattern/pattern-purple" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="shapes-blue" fill="#1174E6">
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(84, 84) rotate(-90) translate(-84, -84)translate(0, 8)">
+                <path d="M0,136 L168,136 L168,128 L0,128 L0,136 Z M0,152 L168,152 L168,144 L0,144 L0,152 Z M0,120 L168,120 L168,112 L0,112 L0,120 Z M0,104 L168,104 L168,96 L0,96 L0,104 Z M0,88 L168,88 L168,80 L0,80 L0,88 Z M0,72 L168,72 L168,64 L0,64 L0,72 Z M0,56 L168,56 L168,48 L0,48 L0,56 Z M0,40 L168,40 L168,32 L0,32 L0,40 Z M0,24 L168,24 L168,16 L0,16 L0,24 Z M0,8 L168,8 L168,-3.71107924e-16 L0,-3.71107924e-16 L0,8 Z" id="stripes"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(252, 84) rotate(-360) translate(-252, -84)translate(168, 0)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.6" transform="translate(252, 252) rotate(-360) translate(-252, -252)translate(168, 168)">
+                <path d="M168,0 L168,84 C121.608081,84 84,121.608081 84,168 L0,168 C0,75.2162333 75.2162333,0 168,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.6" transform="translate(1092, 84) rotate(-360) translate(-1092, -84)translate(1008, 0)">
+                <path d="M0,152 L168,152 L168,144 L0,144 L0,152 Z M0,168 L168,168 L168,160 L0,160 L0,168 Z M0,136 L168,136 L168,128 L0,128 L0,136 Z M0,120 L168,120 L168,112 L0,112 L0,120 Z M0,104 L168,104 L168,96 L0,96 L0,104 Z M0,88 L168,88 L168,80 L0,80 L0,88 Z M0,72 L168,72 L168,64 L0,64 L0,72 Z M0,56 L168,56 L168,48 L0,48 L0,56 Z M0,40 L168,40 L168,32 L0,32 L0,40 Z M0,24 L168,24 L168,16 L0,16 L0,24 Z M0,8 L168,8 L168,0 L0,0 L0,8 Z" id="stripes"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(588, 84) rotate(-360) translate(-588, -84)translate(504, 0)">
+                <path d="M168,0 L168,168 L84,168 C129.927965,168 167.246959,131.140285 167.988746,85.3890925 L168,84 C168,38.0720355 131.140285,0.75304071 85.3890925,0.0112536106 L84,0 C38.0720355,0 0.75304071,36.8597151 0.0112536106,82.6109075 L0,84 C0,129.927965 36.8597151,167.246959 82.6109075,167.988746 L84,168 L0,168 L0,0 L168,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(840, 0)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.3" transform="translate(1008, 168)">
+                <path d="M168,0 L168,168 L0,168 C0,75.2162333 75.2162333,0 168,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.3" transform="translate(462, 84) rotate(-90) translate(-462, -84)translate(378, 42)">
+                <path d="M0,0 L168,0 L168,84 C168,37.6081166 130.391883,0 84,0 C37.6081166,0 0,37.6081166 0,84 L0,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.615722656" transform="translate(756, 84) rotate(-180) translate(-756, -84)translate(672, 0)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.300339472" transform="translate(588, 252) rotate(-180) translate(-588, -252)translate(504, 168)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+        </g>
+        <g id="shapes-theme" fill="#FF8C0A">
+            <g id="pattern-tile" transform="translate(1428, 84) scale(1, -1) rotate(-360) translate(-1428, -84)translate(1344, 0)">
+                <path d="M168,0 L168,168 L0,168 C0,75.2162333 75.2162333,0 168,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" transform="translate(378, 84) scale(-1, 1) rotate(-90) translate(-378, -84)translate(294, 42)">
+                <path d="M168,84 C168,37.6081166 130.391883,0 84,0 C37.6081166,0 0,37.6081166 0,84 C0,84 168,84 168,84 Z" id="Path"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.55" transform="translate(84, 420) scale(1, -1) rotate(-360) translate(-84, -420)translate(0, 336)">
+                <path d="M168,0 L168,84 C121.608081,84 84,121.608081 84,168 L0,168 C0,75.2162333 75.2162333,0 168,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.55" transform="translate(1260, 420) scale(-1, -1) translate(-1260, -420)translate(1176, 336)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+        </g>
+    </g>
+</svg>

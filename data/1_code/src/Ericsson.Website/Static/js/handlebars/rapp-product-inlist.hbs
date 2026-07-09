@@ -1,0 +1,21 @@
+﻿{{#each Data}}
+<div class="xs-12 md-6 lg-4">
+    <div class="card-prd">
+        <div class="card-prd__wrap">
+            <div class="wrap-top">
+                <div class="card-prd__mda">
+                    <a href="{{PageUrl}}" title="{{ProductName}}">{{{Media}}}</a>
+                </div>
+                <div class="card-prd__cnt">
+                    <h4 class="card-prd__tle h4">
+                        <a href="{{PageUrl}}" title="{{ProductName}}">{{ProductName}}</a>
+                    </h4>
+                    <div class="card-prd__dcr">
+                        {{{Description}}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{/each}}

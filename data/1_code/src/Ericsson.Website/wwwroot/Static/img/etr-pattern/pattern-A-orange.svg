@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1512px" height="504px" viewBox="0 0 1512 504" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>pattern/pattern-A-purple</title>
+    <g id="pattern/pattern-A-purple" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="shapes-blue" transform="translate(-0, -0)" fill="#1174E6">
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(168, 84) rotate(-360) translate(-168, -84)">
+                <path d="M0,152 L336,152 L336,144 L0,144 L0,152 Z M0,168 L336,168 L336,160 L0,160 L0,168 Z M0,136 L336,136 L336,128 L0,128 L0,136 Z M0,120 L336,120 L336,112 L0,112 L0,120 Z M0,104 L336,104 L336,96 L0,96 L0,104 Z M0,88 L336,88 L336,80 L0,80 L0,88 Z M0,72 L336,72 L336,64 L0,64 L0,72 Z M0,56 L336,56 L336,48 L0,48 L0,56 Z M0,40 L336,40 L336,32 L0,32 L0,40 Z M0,24 L336,24 L336,16 L0,16 L0,24 Z M0,8 L336,8 L336,0 L0,0 L0,8 Z" id="stripes"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(420, 84) rotate(-360) translate(-420, -84)translate(336, 0)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.3" transform="translate(252, 252) rotate(-360) translate(-252, -252)translate(168, 168)">
+                <path d="M168,0 L168,84 C121.608081,84 84,121.608081 84,168 L0,168 C0,75.2162333 75.2162333,0 168,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(840, 0)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.299339658" transform="translate(1092, 0)">
+                <path d="M0,152 L420,152 L420,144 L0,144 L0,152 Z M0,168 L420,168 L420,160 L0,160 L0,168 Z M0,136 L420,136 L420,128 L0,128 L0,136 Z M0,120 L420,120 L420,112 L0,112 L0,120 Z M0,104 L420,104 L420,96 L0,96 L0,104 Z M0,88 L420,88 L420,80 L0,80 L0,88 Z M0,72 L420,72 L420,64 L0,64 L0,72 Z M0,56 L420,56 L420,48 L0,48 L0,56 Z M0,40 L420,40 L420,32 L0,32 L0,40 Z M0,24 L420,24 L420,16 L0,16 L0,24 Z M0,8 L420,8 L420,0 L0,0 L0,8 Z" id="stripes"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.3" transform="translate(756, 84) rotate(-180) translate(-756, -84)translate(672, 0)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.300339472" transform="translate(588, 252) rotate(-180) translate(-588, -252)translate(504, 168)">
+                <polygon id="Fill-18" points="168 168 168 0 0 0"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.300339472" transform="translate(756, 420) rotate(-180) translate(-756, -420)translate(672, 336)">
+                <polygon id="Fill-114" points="168 168 168 1.25055521e-12 -6.17221987e-14 168"></polygon>
+                <path d="M155.475,0 L155.475,11.313 L11.313,155.475 L9.61459341e-13,155.475 L155.475,0 Z M155.475,22.627 L155.475,33.941 L33.941,155.475 L22.627,155.475 L155.475,22.627 Z M155.475,45.255 L155.475,56.568 L56.568,155.475 L45.255,155.475 L155.475,45.255 Z M155.475,67.981 L155.475,79.294 L79.294,155.475 L67.981,155.475 L155.475,67.981 Z M155.475,90.608 L155.475,101.921 L101.921,155.475 L90.608,155.475 L155.475,90.608 Z M155.475,113.235 L155.475,124.549 L124.549,155.475 L113.235,155.475 L155.475,113.235 Z M155.475,135.863 L155.475,147.176 L147.176,155.475 L135.863,155.475 L155.475,135.863 Z" id="Shape" transform="translate(77.7375, 77.7375) scale(-1, -1) translate(-77.7375, -77.7375)"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.3" transform="translate(630, 84) scale(-1, 1) rotate(-90) translate(-630, -84)translate(546, 42)">
+                <path d="M0,0 L168,0 L168,84 C168,37.6081166 130.391883,0 84,0 C37.6081166,0 0,37.6081166 0,84 L0,0 Z" id="Combined-Shape"></path>
+            </g>
+        </g>
+        <g id="shapes-theme" transform="translate(0, -0)" fill="#FF8C0A">
+            <g id="pattern-tile" transform="translate(1344, 84) rotate(-360) translate(-1344, -84)translate(1260, 0)">
+                <path d="M0,84 L0,84 C0,130.391883 37.6081166,168 84,168 L84,168 C130.391883,168 168,130.391883 168,84 L168,84 C168,37.6081166 130.391883,0 84,0 L84,0 C37.6081166,0 0,37.6081166 0,84" id="Fill-23"></path>
+            </g>
+            <g id="pattern-tile" transform="translate(1050, 126) rotate(-360) translate(-1050, -126)translate(1008, 84)">
+                <polygon id="pattern/shapes/triangle-half" points="0 0 84 41.9994897 0 84"></polygon>
+            </g>
+            <g id="pattern-tile" transform="translate(1050, 42) rotate(-360) translate(-1050, -42)translate(1008, 0)">
+                <polygon id="pattern/shapes/triangle-half" points="0 0 84 41.9994897 0 84"></polygon>
+            </g>
+            <g id="pattern-tile" opacity="0.55" transform="translate(84, 420) scale(1, -1) rotate(-360) translate(-84, -420)translate(0, 336)">
+                <path d="M168,0 L168,84 C121.608081,84 84,121.608081 84,168 L0,168 C0,75.2162333 75.2162333,0 168,0 Z" id="Combined-Shape"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.55" transform="translate(1260, 462) scale(1, -1) translate(-1260, -462)translate(1176, 420)">
+                <path d="M168,84 C168,37.6081166 130.391883,0 84,0 C37.6081166,0 0,37.6081166 0,84 C0,84 168,84 168,84 Z" id="Path"></path>
+            </g>
+            <g id="pattern-tile" transform="translate(546, 84) rotate(-90) translate(-546, -84)translate(462, 42)">
+                <path d="M168,84 C168,37.6081166 130.391883,0 84,0 C37.6081166,0 0,37.6081166 0,84 C0,84 168,84 168,84 Z" id="Path"></path>
+            </g>
+            <g id="pattern-tile" opacity="0.55" transform="translate(1259.9997, 336.0009) rotate(-90) translate(-1259.9997, -336.0009)translate(1175.9997, 252.0007)">
+                <path d="M167.383,2.57176386e-14 L168,0.617 L168,1.211 L1.211,168.000517 L0,168.000517 L0,157.898 L157.898,2.57176386e-14 L167.383,2.57176386e-14 Z M168,12.525 L168,23.838 L23.838,168 L12.525,168 L168,12.525 Z M168,35.152 L168,46.466 L46.466,168 L35.152,168 L168,35.152 Z M168,57.78 L168,69.093 L69.093,168 L57.78,168 L168,57.78 Z M168,80.506 L168,91.819 L91.819,168 L80.506,168 L168,80.506 Z M168,103.133 L168,114.446 L114.446,168 L103.133,168 L168,103.133 Z M168,125.76 L168,137.074 L137.074,168 L125.76,168 L168,125.76 Z M168,148.388 L168,159.701 L159.701,168 L148.388,168 L168,148.388 Z M146.585,2.57176386e-14 L0,146.585 L0,135.271 L135.271,2.57176386e-14 L146.585,2.57176386e-14 Z M123.957,2.57176386e-14 L0,123.957 L0,112.643 L112.643,2.57176386e-14 L123.957,2.57176386e-14 Z M101.33,2.57176386e-14 L0,101.33 L0,90.016 L90.016,2.57176386e-14 L101.33,2.57176386e-14 Z M78.702,2.57176386e-14 L0,78.702 L0,67.389 L67.389,2.57176386e-14 L78.702,2.57176386e-14 Z M56.075,2.57176386e-14 L0,56.075 L0,44.761 L44.761,2.57176386e-14 L56.075,2.57176386e-14 Z M33.447,2.57176386e-14 L0,33.447 L0,22.134 L22.134,2.57176386e-14 L33.447,2.57176386e-14 Z M10.82,2.57176386e-14 L0,10.82 L0.000911493052,0.000517063336 L10.82,2.57176386e-14 Z" id="Shape"></path>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,263 @@
+﻿.product-families {
+    h5 a,
+    h4 a {
+        color: $black1;
+        text-decoration: none;
+
+        &:hover {
+            color: $blue;
+        }
+    }
+
+    .product-sub-category {
+        padding: 0;
+        margin: 2rem 0;
+
+        li {
+            list-style-type: none;
+            border-top: solid 1px $grey4;
+            padding: 0.25rem 0;
+            margin-bottom: 0 !important;
+            margin-top: 0 !important;
+
+            &:hover {
+                background: $grey5;
+                position: relative;
+
+                &:after {
+                    font-family: "Ericsson Icons" !important;
+                    font-style: normal;
+                    margin: 0 0.25rem;
+                    content: "\e90c";
+                    display: block;
+                    position: absolute;
+                    right: 0;
+                    top: 4px;
+                    pointer-events: none;
+                }
+            }
+
+            > a {
+                display: block;
+                font-size: 0.875rem;
+                color: $black1;
+                border-bottom: 0;
+
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+
+            &:last-child {
+                border-bottom: solid 1px $grey4;
+            }
+        }
+    }
+}
+
+.product-custom-tabs .tabscontent {
+    margin-top: 1rem;
+}
+.product-custom-tabs .tabscontent > div:not(.selected) {
+    display: none;
+}
+
+.product-benefits > h3:empty{
+    display: none;
+}
+
+.product-highlights {
+    border-top: solid 1px;
+    border-top-color: $grey4 !important;
+
+    img {
+        display: block;
+        width: 100%;
+    }
+    .xs-12:first-child > a{
+        display: block;
+    }
+    a {
+        h4 {
+            color: $black1;
+        }
+    }
+}
+
+.productimg-mb {
+    display: block;
+    margin: 0 0 .5rem;
+
+    @include viewport(md){
+        display: none;
+    }
+}
+.productimg-dt {
+    display: none;
+
+    @include viewport(md){
+        display: block;
+    }
+}
+
+.product-documents {
+    .tabs {
+        &--pdoc {
+            border-bottom: 1px solid $grey3;
+
+            .tab-title {
+                @media (max-width: 768px) {
+                    width: 100%;
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+    .pdoc-tab-content {
+        padding: 1.5rem 0;
+    }
+
+    
+}
+.eds-table {
+    &--pdoc {
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            border-top: 1px solid $grey3;
+        }
+
+        tr {
+            &:nth-child(odd):last-of-type {
+                td {
+                    border-bottom: 1px solid $grey4;
+                }
+            }
+
+            td {
+                &, &:hover, &:focus, &:active {
+                    border-bottom: 1px solid $grey4;
+                }
+            }
+
+            &:not(:hover) td,
+            &:nth-child(even):not(:hover) td {
+                background-color: #fff;
+            }
+        }
+
+        .pdoc-ct-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+    }
+}
+
+.pdoc-download-icn-w-type {
+    .icon {
+        margin-right: 5px;
+    }
+}
+.row--product-page {
+    position: relative;
+
+    @include viewport(lg) {
+        min-height: 420px;
+    }
+
+    &.row--rapp-page {
+        @include viewport(lg) {
+            min-height: 0;
+        }
+
+        .product-img {
+            @include viewport(lg) {
+                width: calc(25% - 2rem);
+            }
+        }
+    }
+    
+    .product-img {
+        margin: 0 0 .5rem;
+
+        img {
+            width: 100%;
+        }
+
+        @include viewport(lg) {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: calc(50% - 2rem);
+            margin: 1rem 1rem;
+        }
+    }
+}
+
+.product-link-image {
+    display: block;
+    border-bottom: 0 !important;
+
+    img {
+        width: 100%;
+    }
+}
+
+.rapp-prd {
+    &__stn {
+        .mp-stn-tle {
+            margin: 0 0 1rem;
+        }
+
+        .mp-stn-cnt {
+            margin: 0 0 1rem;
+        }
+    }
+}
+
+.rapp-fet-sgl {
+    &__tle {
+        margin: 0 0 2rem;
+    }
+
+    &__lst {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+
+        li {
+            margin: 0;
+            padding: 1rem 0;
+            border-bottom: 1px solid $grey4;
+
+            &:first-child {
+                border-top: 1px solid $grey4;
+            }
+
+            &.fet-row {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+
+                & > div {
+                    margin: 0 1rem 0 0;
+                    max-width: 65%;
+                    word-break: break-word;
+
+                    &:last-child {
+                        margin: 0;
+                        text-align: right;
+                    }
+                }
+            }
+        }
+    }
+
+    & + & {
+        margin: 2rem 0 0;
+    }
+}

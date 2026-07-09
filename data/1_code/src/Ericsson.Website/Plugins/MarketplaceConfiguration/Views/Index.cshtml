@@ -1,0 +1,399 @@
+﻿@using EPiServer.Framework.Localization
+@using EPiServer.Shell.Web.Mvc.Html
+@using Ericsson.Core.Business
+@using Ericsson.Core.Business.Constants
+@model Ericsson.Website.Plugins.MarketplaceConfiguration.ViewModels.MarketplaceConfigurationViewModel
+
+@{
+    ViewData["Title"] = LocalizationService.Current.GetString("/plugins/marketplaceconfiguration/displayName");
+    ViewData["Headline"] = LocalizationService.Current.GetString("/plugins/marketplaceconfiguration/displayName");
+    ViewData["Description"] = LocalizationService.Current.GetString("/plugins/marketplaceconfiguration/description");
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
+<!-- Bootstrap 4 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-fQybjgWLrvvRgtW6bFlB7jaZrFsaBXjsOMm/tB9LTS58ONXgqbR9W8oWht/amnpF" crossorigin="anonymous"></script>
+
+<div class="epi-padding">
+
+    <div class="epi-formArea epi-padding Vertical-small">
+        <div class="row mb-3">
+            <div class="col-md-8">
+                <div class="card">
+                    <h5 class="card-header">Feature list</h5>
+                    <div class="card-body">
+                        <table class="table table-hover" id="featureTable">
+                            <thead>
+                                <tr>
+                                    <th>Index</th>
+                                    <th>Id</th>
+                                    <th>Name</th>
+                                    <th>Order</th>
+                                    <th>Inactive categories</th>
+                                    <th>Display option</th>
+                                    <th>Display name</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Features != null && Model.Features.Any())
+                                {
+                                    var index = 1;
+
+                                    foreach (var item in Model.Features)
+                                    {
+                                        <tr>
+                                            <td>@index</td>
+                                            <td>@item.Id</td>
+                                            <td>@item.Name</td>
+                                            <td>@item.Order</td>
+                                            <td>@item.InactiveCategories</td>
+                                            <td>@item.DisplayOption</td>
+                                            <td>@item.DisplayName</td>
+                                        </tr>
+
+                                        index++;
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <h5 class="card-header">Edit feature</h5>
+                    <div class="card-body">
+                        <form>
+                            <div class="form-group">
+                                <label for="id">Id</label>
+                                <input type="text" class="form-control disabled" id="id" placeholder="Id" disabled="disabled">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" class="form-control disabled" id="name" placeholder="Name" disabled="disabled">
+                            </div>
+                            <div class="form-group">
+                                <label for="order">Order</label>
+                                <input type="number" class="form-control" id="order" placeholder="Order">
+                            </div>
+                            <div class="form-group">
+                                <label>Inactive categories</label>
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" class="inactive-categories" value="@MarketplaceProductSpecialCategoryConstant.Software.ToLower().Replace(" ", "-")">
+                                        @MarketplaceProductSpecialCategoryConstant.Software
+                                    </label>
+                                </div>
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" class="inactive-categories" value="@MarketplaceProductSpecialCategoryConstant.Hardware.ToLower().Replace(" ", "-")">
+                                        @MarketplaceProductSpecialCategoryConstant.Hardware
+                                    </label>
+                                </div>
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" class="inactive-categories" value="@MarketplaceProductSpecialCategoryConstant.Service.ToLower().Replace(" ", "-")">
+                                        @MarketplaceProductSpecialCategoryConstant.Service
+                                    </label>
+                                </div>
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" class="inactive-categories" value="@MarketplaceProductSpecialCategoryConstant.Solutions.ToLower().Replace(" ", "-")">
+                                        @MarketplaceProductSpecialCategoryConstant.Solutions
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Display option</label>
+                                @foreach (MarketplaceFeatureDisplayOption option in (MarketplaceFeatureDisplayOption[])Enum.GetValues(typeof(MarketplaceFeatureDisplayOption)))
+                                {
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="displayOptionsRadios" id="@option.ToString()" value="@option.ToString()" class="mkpl-display-option">@option.ToString()
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Display name</label>
+                                <input type="text" class="form-control disabled" id="displayName" placeholder="Display name">
+                            </div>
+                            <button type="button" class="btn btn-primary" id="marketplaceSubmitBtn">Submit</button>
+                        </form>
+                        <br />
+                        <div id="message" class="hidden mt-5" role="alert" data-success="@Html.Translate("/plugins/marketplaceconfiguration/successmessage")" data-error="@Html.Translate("/plugins/marketplaceconfiguration/errormessage")"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <h5 class="card-header">Update marketplace product weight</h5>
+                    <div class="card-body">
+                        <form class="form-inline">
+                            <div class="form-group mx-sm-3">
+                                <div class="checkbox">
+                                    <label>
+                                        <input type="checkbox" id="updateWeightChk"> Are you sure you want to update product weight?
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="updateWeightBtn" disabled="disabled">Update weight</button>
+                        </form>
+                        <br />
+                        <div id="updateWeightMessage" class="hidden" data-success="@Html.Translate("/plugins/marketplaceconfiguration/updateweightsuccessmessage")" data-error="@Html.Translate("/plugins/marketplaceconfiguration/updateweighterrormessage")"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    $(document).ready(function () {
+
+        var _$lastSelectedRow;
+
+        $("#featureTable").find('tr').each(function (index, row) {
+
+            $(row).on('click', function (ev) {
+
+                _$lastSelectedRow = this;
+
+                //reset form
+                $("#message").removeClass();
+                $("#message").addClass("hidden");
+
+                $('.inactive-categories').each(function (index, item) {
+                    $(item).prop('checked', false);
+                });
+
+                $('.mkpl-display-option').each(function (index, item) {
+                    $(item).prop('checked', false);
+                });
+
+                //add selected row's value to form
+                $(row).find('td').each(function (i, column) {
+
+                    if (i === 1) {
+                        $('#id').val(column.innerHTML);
+                    }
+
+                    if (i === 2) {
+                        $('#name').val(column.innerHTML);
+                    }
+
+                    if (i === 3) {
+                        $('#order').val(column.innerHTML);
+                    }
+
+                    if (i === 4) {
+                        if (column.innerHTML != null && column.innerHTML != '') {
+                            var categories = column.innerHTML.split(',');
+
+                            $.each(categories, function (index, item) {
+
+                                $('.inactive-categories').each(function (i, chk) {
+
+                                    if ($(chk).attr('value') == item) {
+                                        $(chk).prop('checked', true);
+                                    }
+                                });
+                            });
+                        }
+                    }
+
+                    if (i === 5) {
+                        if (column.innerHTML != null && column.innerHTML != '') {
+                            $('.mkpl-display-option').each(function (index, radio) {
+
+                                if ($(radio).attr('value') == column.innerHTML) {
+                                    $(radio).prop('checked', true);
+                                }
+                            });
+                        }
+                    }
+
+                    if (i === 6) {
+                        $('#displayName').val(column.innerHTML);
+                    }
+                });
+            });
+        });
+
+        $('#marketplaceSubmitBtn').click(function (e) {
+            e.preventDefault();
+
+            var self = this;
+
+            let selectedCategories = [];
+
+            $('.inactive-categories').each(function (index, item) {
+                if ($(item).prop('checked')) {
+                    selectedCategories.push($(item).val());
+                }
+            });
+
+            let inactiveCategories = '';
+
+            if (selectedCategories.length > 0) {
+                inactiveCategories = selectedCategories.join();
+            }
+
+            let selectedDisplayOption = '';
+
+            if (document.querySelector('input[name="displayOptionsRadios"]:checked') != null) {
+                selectedDisplayOption = document.querySelector('input[name="displayOptionsRadios"]:checked').value;
+            }
+
+            let data = {
+                id: $('#id').val(),
+                name: $('#name').val(),
+                order: $('#order').val(),
+                inactiveCategories: inactiveCategories,
+                displayOption: selectedDisplayOption,
+                displayName: $('#displayName').val()
+            }
+
+            if (validateFeature(data)) {
+
+                $(self).prop('disabled', true);
+
+                $.ajax({
+                    url: '@Url.Action("UpdateFeature", "MarketplaceConfiguration")',
+                    type: "POST",
+                    dataType: "JSON",
+                    data: data,
+                    success: function (response) {
+
+                        if (response != null && response.id > 0) {
+                            $(_$lastSelectedRow).find("td:eq(3)").html(response.order);
+                            $(_$lastSelectedRow).find("td:eq(4)").html(response.inactiveCategories);
+                            $(_$lastSelectedRow).find("td:eq(5)").html(response.displayOption);
+                            $(_$lastSelectedRow).find("td:eq(6)").html(response.displayName);
+
+                            $("#message").removeClass();
+                            $("#message").addClass("alert alert-success");
+                            $("#message").html($("#message").data('success'));
+                        }
+                    },
+                    error: function (response) {
+                        $("#message").removeClass();
+                        $("#message").addClass("alert alert-danger");
+                        $("#message").html($("#message").data('error'));
+                    },
+                    complete: function () {
+                        $(self).prop('disabled', false);
+                    }
+                });
+            }
+
+        });
+
+        $("#updateWeightChk").change(function () {
+
+            if ($(this).is(":checked")) {
+                $("#updateWeightBtn").prop("disabled", false);
+            } else {
+                $("#updateWeightBtn").prop("disabled", true);
+            }
+        });
+
+        $("#updateWeightBtn").click(function (e) {
+
+            e.preventDefault();
+
+            var self = this;
+
+            $("#updateWeightMessage").removeClass();
+            $("#updateWeightMessage").addClass("hidden");
+
+            $.ajax({
+                url: '@Url.Action("UpdateMarketplaceProductWeight", "MarketplaceConfiguration")',
+                type: "POST",
+                dataType: "JSON",
+                success: function (response) {
+                    $("#updateWeightMessage").removeClass();
+
+                    if (response != null && response.succeeded) {
+                        $("#updateWeightMessage").addClass("alert alert-success");
+                        $("#updateWeightMessage").html($("#updateWeightMessage").data('success') + ' ' + response.result);
+                    } else {
+                        $("#updateWeightMessage").addClass("alert alert-danger");
+                        $("#updateWeightMessage").html($("#updateWeightMessage").data('error'));
+                        console.log(response.responseError);
+                    }
+                },
+                error: function (response) {
+                    console.log(response);
+                },
+                complete: function () {
+                    $(self).prop('disabled', true);
+                    $("#updateWeightChk").prop('checked', false);
+                }
+            });
+        });
+
+        function validateFeature(feature) {
+
+            let result = true;
+
+            //validate order
+            $("#featureTable").find('tr').each(function (index, row) {
+
+                let existingOrder = 0;
+                let existingFeatureId = 0;
+
+                let orderColumn = $(row).find("td:eq(3)")[0];
+                let featureIdColumn = $(row).find("td:eq(1)")[0];
+
+                if (orderColumn) {
+                    existingOrder = $(row).find("td:eq(3)")[0].innerHTML;
+                }
+
+                if (featureIdColumn) {
+                    existingFeatureId = $(row).find("td:eq(1)")[0].innerHTML;
+                }
+
+                if (existingOrder > 0 && existingFeatureId != feature.id && existingOrder == feature.order) {
+                    result = false;
+
+                    setFeatureMessage(false, 'The order is already used by another. Please select other number');
+
+                    return false;
+                }
+            });
+
+            return result;
+
+        }
+
+        function setFeatureMessage(isSuccess, message) {
+
+            $("#message").removeClass();
+
+            if (message == undefined || message == null) {
+                if (isSuccess)
+                    message = $("#message").data('success');
+                else {
+                    message = $("#message").data('error');
+                }
+            }
+
+            let cssClass = "alert alert-danger";
+
+            if (isSuccess) {
+                cssClass = "alert alert-success";
+            }
+
+            $("#message").addClass(cssClass);
+            $("#message").html(message);
+        }
+
+    });
+
+</script>

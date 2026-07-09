@@ -1,0 +1,99 @@
+.preloader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 300px;
+    &::after {
+        content: "\e930";
+        font-family: "Ericsson Icons" !important;
+        -webkit-animation: rotateAnimation 2s infinite ease-in-out;
+        animation: rotateAnimation 2s infinite ease-in-out;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin-top: -16px;
+        margin-left: -16px;
+        width: 32px;
+        height: 32px;
+        font-size: 1.5rem;
+        line-height: 32px;
+        text-align: center;
+        transform-origin: center center;
+    }
+}
+
+.loader-icon {
+    display: inline-block;
+    vertical-align: middle;
+
+    .icon {
+        display: block;
+
+        &.spin {
+            -webkit-animation: rotateAnimation 2s infinite ease-in-out !important;
+            animation: rotateAnimation 2s infinite ease-in-out !important;
+        }
+    }
+}
+
+// custom loading icon (overrided)
+@keyframes rotateAnimation {
+    0% {
+        -webkit-transform: rotate(0);
+        transform: rotate(0);
+    }
+
+    25% {
+        -webkit-transform: rotate(300deg);
+        transform: rotate(300deg);
+    }
+
+    100% {
+        -webkit-transform: rotate(0);
+        transform: rotate(0);
+    }
+}
+
+.loadingoverlay {
+    &_element {
+        -webkit-animation: rotateAnimation 2s infinite ease-in-out !important;
+        animation: rotateAnimation 2s infinite ease-in-out !important;
+
+        svg {
+            display: none !important;
+        }
+
+        &:after {
+            position: absolute;
+            display: block;
+            height: 120px;
+            width: 120px;
+            top: 50%;
+            right: 50%;
+            margin-top: -60px;
+            margin-right: -60px;
+            line-height: 120px;
+            width: 120px;
+            height: 120px;
+            content: "\e930";
+            font-family: "Ericsson Icons" !important;
+            font-size: 120px;
+            text-align: center;
+            transform-origin: center;
+            transform: scale(.5);
+
+            @media (min-width: 30em) {
+                transform: scale(.6125);
+            }
+
+            @media (min-width: 48em) {
+                transform: scale(.75);
+            }
+
+            @media (min-width: 75em) {
+                transform: scale(1);
+            }
+        }
+    }
+}

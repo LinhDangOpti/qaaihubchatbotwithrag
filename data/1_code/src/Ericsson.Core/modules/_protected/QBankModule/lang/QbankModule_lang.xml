@@ -1,0 +1,546 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<languages>
+
+  <language name="English" id="en">
+    <qbank>
+      <exampledata>
+        <person>Contact person</person>
+        <akey>A translated sequence (example)</akey>
+      </exampledata>
+      <editdialog>
+        <viewstyles>
+          <exampleqbanksoft>Soft image</exampleqbanksoft>
+          <exampleqbankcorners>Round corners</exampleqbankcorners>
+        </viewstyles>
+        <modulenotready>Note: The QBank module have not yet been set up! Go to Admin mode, choose QBank and choose Evaluation settings to get started.</modulenotready>
+        <mainservicetitle>QBank Portal</mainservicetitle>
+        <mainserviceurlname>Open the QBank Portal</mainserviceurlname>
+        <uploadtitle>Upload</uploadtitle>
+        <searchtitle>Search</searchtitle>
+        <folderstitle>Folders</folderstitle>
+        <categoriestitle>Categories</categoriestitle>
+        <choosefiletooltip>Choose a file to upload. Always follow this by uploading the file.</choosefiletooltip>
+        <uploadfile>Upload file</uploadfile>
+        <uploadfiletooltip>Upload the file choosen under Browse.</uploadfiletooltip>
+        <errorcannotupload>The media could not be uploaded to the server.</errorcannotupload>
+        <errorcannotdeploy>The media is uploaded but could not be deployed to the default site.</errorcannotdeploy>
+        <errorcannotaddtofolder>The media is uploaded and deployed but it could not be added to the default folder.</errorcannotaddtofolder>
+        <search>Search</search>
+        <searching>Searching...</searching>
+        <noresults>No items found.</noresults>
+        <listview>List view</listview>
+        <imageview>Image view</imageview>
+        <dialogsettingslabel>Image settings</dialogsettingslabel>
+        <selectmedia>Select media</selectmedia>
+        <toselected>Back to selected</toselected>
+        <toselectedtooltip>Click to go back to previously selected media.</toselectedtooltip>
+        <chooseimageorvideo>Choose another image or video.</chooseimageorvideo>
+        <insertbutton>Insert</insertbutton>
+        <insertbuttontitle>Select the current settings and insert the media. If you have choosen an image, QBank will now scale, convert and crop the media for you.</insertbuttontitle>
+        <closetiny>Close</closetiny>
+        <closetitle>Close the QBank Media Editor without saving the media data.</closetitle>
+        <imagetemplate>Image template</imagetemplate>
+        <viewstyle>View style</viewstyle>
+        <imagedescription>Image description</imagedescription>
+        <imagetitle>Title</imagetitle>
+        <propertylabel1>Property 1</propertylabel1>
+        <propertylabel2>Property 2</propertylabel2>
+        <propertylabel3>Property 3</propertylabel3>
+        <qbankeditordelete>Delete</qbankeditordelete>
+        <qbankeditoredit>Edit</qbankeditoredit>
+        <qbankeditortooltip>Click to add or modify media</qbankeditortooltip>
+        <widthandheight>W x H (px)</widthandheight>
+        <widthandheight>W x H (px)</widthandheight>
+        <resolution>Resolution</resolution>
+        <filetype>Filetype</filetype>
+        <videoplayer>Video player</videoplayer>
+        <volume>Volume</volume>
+        <autostart>Autostart</autostart>
+        <croptext>Optional: Crop the image by selecting just a part of it.</croptext>
+        <revertbutton>Revert to original</revertbutton>
+        <reverttitle>Reload the original image to redo the cropping.</reverttitle>
+        <keeporiginaldropdowntext>[Keep original]</keeporiginaldropdowntext>
+        <customdropdowntext>[Custom]</customdropdowntext>
+      </editdialog>
+    </qbank>
+    <admin>
+      <qbank>
+        <updatemediajob>
+          <displayname>Update QBank Media</displayname>
+          <description>The job will update additional media versions and videos. Set it to a 1 minute interval.</description>
+        </updatemediajob>
+        <updatemediausageblockjob>
+          <displayname>Update QBank Media Usage of Epi Blocks</displayname>
+          <description>The job will update QBank meta data (usage) of Episerver Blocks.</description>
+        </updatemediausageblockjob>
+
+        <heading>QBank Settings</heading>
+        <description>
+          {p}The settings on this page will tell the QBank module what account to use when communicating with the QBank Media Service. It will also include meta data such as image types and styles available in the media selector. Generate evaluation setting using the button on this page or require the meta data from Kaigan.{/p}
+          {p}{strong}Note!!! The site will be restarted when settings are saved.{/strong}{/p}
+          {p}After the restart, add the QBank Tiny Plugin Tool to properties using the Tiny Editor, either manually or by selecting the "Add the QBank tool..."-button below{/p}
+          {p}{a href="http://www.kaigan.se/vart-erbjudande/qbank-mediabank/" target="_new" }Read more here about the QBank Module.{/a}{/p}
+        </description>
+
+        <tabs>
+          <overview>Overview</overview>
+          <config>Basic configuration</config>
+          <tiny>TinyMCE</tiny>
+          <site>Site Settings</site>
+          <property>Property Settings</property>
+          <maintenance>Maintenance</maintenance>
+        </tabs>
+
+        <numberofitemsinqueue>Number of items in queue</numberofitemsinqueue>
+        <numberoffaileditems>Number of failed items</numberoffaileditems>
+        <numberofimages>Number of images</numberofimages>
+        <numberofvideos>Number of videos</numberofvideos>
+        <numberofdocuments>Number of documents</numberofdocuments>
+        <updatejobnotrunning>The scheduled Update Job does not seem to run. This might prevent media from being updated correctly.</updatejobnotrunning>
+        <statisticsnotready>Warning! The statistics for this site has not yet been fully updated.</statisticsnotready>
+        <itemsinqueue>Items in the queue: </itemsinqueue>
+
+        <username>Editorial user name</username>
+        <usernametooltip>The user name is used for connection to QBank in Edit mode. Provided by Kaigan. Leave this value blank to use personal login over OAuth.</usernametooltip>
+        <password>Editorial password</password>
+        <passwordtooltip>The password is used for connection to QBank in Edit mode. Provided by Kaigan. Note! The password field is blank as default and if you don´t enter a value, the previous value will not be changed.</passwordtooltip>
+
+        <qbankusername>Username</qbankusername>
+        <qbankusernametooltip>The personal username that is used to connect to QBank. </qbankusernametooltip>
+        <qbankpassword>Password</qbankpassword>
+        <qbankpasswordtooltip>The personal password that is used to connect to QBank. </qbankpasswordtooltip>
+
+        <serviceusername>Service user name</serviceusername>
+        <serviceusernametooltip>The user name is used for connection to the QBank Service. Provided by Kaigan.</serviceusernametooltip>
+        <servicepassword>Service password</servicepassword>
+        <servicepasswordtooltip>The password is used for connection to the QBank Service. Provided by Kaigan. Note! The password field is blank as default and if you don´t enter a value, the previous value will not be changed.</servicepasswordtooltip>
+    
+        <personalsettings>Use personal settings</personalsettings>
+        <personalsettingstooltip></personalsettingstooltip>
+          
+        <clientid>Client Id</clientid>
+        <clientidtooltip>Client Id is used for OAuth and is provided by QBank.</clientidtooltip>
+        <serviceurl>Service address (url)</serviceurl>
+        <serviceurltooltip>Address pointing to the QBank Service, provided by QBank.</serviceurltooltip>
+        <deployurl>Deployment Url</deployurl>
+        <deployurltooltip>Url pointing out where to reach media for download.</deployurltooltip>
+        <uiurl>UI Url</uiurl>
+        <uiurltooltip>Address pointing to the QBank UI, provided by QBank.</uiurltooltip>
+        <videostyle>Video style</videostyle>
+        <videostyletooltip>Video CSS style to use as default for video tags. E.g. 'width:300px;border:1px solid red;'</videostyletooltip>
+        <downloadvideo>Avoid download of video and audio</downloadvideo>
+        <downloadvideotooltip>Stop downloading the video and audio files to EpiServer</downloadvideotooltip>
+        
+        
+        <isusecdn>Use CDN</isusecdn>
+        <isusecdntooltip>Media will be fetch using the provided CDN Url.</isusecdntooltip>
+        
+        <cdnurl>CDN Url</cdnurl>
+        <cdnurltooltip>CDN Url for media.</cdnurltooltip>
+        
+        <defaultvideotemplate>Default video template</defaultvideotemplate>
+        <defaultvideotemplatetooltip>Default video template</defaultvideotemplatetooltip>
+        
+        <defaultimagetemplate>Default image template</defaultimagetemplate>
+        <defaultimagetemplatetooltip>Default image template</defaultimagetemplatetooltip>
+        
+       
+        
+
+        <tinymediaformats>Media formats in TinyMce</tinymediaformats>
+        <tinymediaformatstooltip>A selection of comma separated media formats available in TinyMCE. Leave blank for all formats.</tinymediaformatstooltip>
+        <tinytemplate>HTML template used in Tiny</tinytemplate>
+        <tinytemplatetooltip>Create a html-template to be used when adding media in TinyMce. Leave empty for default template.</tinytemplatetooltip>
+        <imageextensions>Image extensions (comma separated)</imageextensions>
+        <imageextensionstooltip>List of image extensions such as 'jpg,jpeg,png,gif'. Comma separated.</imageextensionstooltip>
+        <videoextensions>Video extensions (comma separated)</videoextensions>
+        <videoextensionstooltip>List of video extensions such as 'mp4,swf,wmv,ogg,mpeg,flv'. Comma separated.</videoextensionstooltip>
+        <mediaroot>Media root folder name</mediaroot>
+        <mediaroottooltip>Media root name is the top level segemnt in the image path. Default is 'qbank'.</mediaroottooltip>
+        <mediasegment>Media segment</mediasegment>
+        <mediasegmenttooltip>Media segment is an way to arrange the address to the images within EPiServer.</mediasegmenttooltip>
+        <responsivelightactive>Activate Responsive Light</responsivelightactive>
+        <responsivelight>Responsive light levels (px)</responsivelight>
+        <responsivelighttooltip>This is a very simple built in support system for responsive image management. Enter up to five sizes in px of the web site. Clear all values to render standard image tags.</responsivelighttooltip>
+        <baseonpropertysizes>Base on property sizes</baseonpropertysizes>
+        <baseonpropertysizestooltip>Render images based on sizes defined when the media was create instead of the current settings. Note: Not implemented for TinyMCE-media.</baseonpropertysizestooltip>
+        <profile>Profile</profile>
+        <profiletooltip>Each profile will handle a specific virtual path. A special profile is the evaluation profile that is included in the base system.</profiletooltip>
+        <demoprofile>Evaluation profile</demoprofile>
+        <productionprofile>Production profile</productionprofile>
+        <enabled>Enabled</enabled>
+        <enabledtooltip>Enter valid data and enable the profile to use it in the system. The site needs to be restarted after a change.</enabledtooltip>
+        <virtualpath>Virtual Path</virtualpath>
+        <virtualpathtooltip>The Virtual Path, e.g. '~/qbank/'. Don´t change this value after media links have been added.</virtualpathtooltip>
+        <hashsalt>Service hash salt</hashsalt>
+        <hashsalttooltip>Hashsalt to protect the password when sent to QBank. Provided by Kaigan.</hashsalttooltip>
+        <adminurl>Admin URL</adminurl>
+        <adminurltooltip>URL pointing to the Admin portal where media can be managed at QBank. Provided by Kaigan.</adminurltooltip>
+        <apiaddress>API Address</apiaddress>
+        <apiaddresstooltip>API Address to the new API v2.</apiaddresstooltip>
+        <baseurl>Base URL</baseurl>
+        <baseurltooltip>Base URL where media will be available for the EPiServer VPP. Provided by Kaigan.</baseurltooltip>
+        <webserviceurl>WebService URL</webserviceurl>
+        <webserviceurltooltip>WebService URL for APi calls. Provided by Kaigan.</webserviceurltooltip>
+        <redirectpage>Redirect page URL</redirectpage>
+        <redirectpagetooltip>Redirect page URL used by the API. Provided by Kaigan.</redirectpagetooltip>
+        <defaultsiteid>Default site id</defaultsiteid>
+        <defaultsiteidtooltip>The default site id in the QBank system for deploying uploaded files. It is the id of the View Site Template and could typically be 1, 2, 3 etc.</defaultsiteidtooltip>
+        <defaultfolderid>Default folder id</defaultfolderid>
+        <defaultfolderidtooltip>The default folder id in the QBank system for saving uploaded files.</defaultfolderidtooltip>
+        <defaultcategoryid>Default category id</defaultcategoryid>
+        <defaultcategoryidtooltip>The default category in the QBank system for uploaded files. The id is typically a low number such as 1, 2 3 or 4.</defaultcategoryidtooltip>
+        <cachedirectories>Cache directories</cachedirectories>
+        <cachedirectoriestooltip>Check 'Cache directories' to improve performance. File and directory paths will now be cached for up till 6 hours.</cachedirectoriestooltip>
+        <qbankmode>QBank mode</qbankmode>
+        <qbankmodetooltip>Choose Stream mode to get media from QBank and choose Local to get the strem from a local copy of the media. The latter will improve performance.</qbankmodetooltip>
+        <localpath>Local path</localpath>
+        <localpathtooltip>Enter the local path for storing cached media on server disk. E.g. C:\episerver\vpp\qbank_images. Note that the web application must have read/write access to that folder.</localpathtooltip>
+        <addqbanktool>Add the QBank tool to the Tiny-editor</addqbanktool>
+        <fillwithdemodata>Fill with evaluation data</fillwithdemodata>
+        <fillwithdemodatatooltip>Fill with evaluation data to evaluate QBank.</fillwithdemodatatooltip>
+        <imagestyles>Image styles (comma separated)</imagestyles>
+        <imagestylestooltip>Image styles available in local css-files that could be used to render the image in a specific way. Comma separated.</imagestylestooltip>
+        <videostyles>Video styles (comma separated)</videostyles>
+        <videostylestooltip>Video styles available in local css-files that could be used to render the image in a specific way. Comma separated.</videostylestooltip>
+
+        <showadditional>Show additional TinyMCE settings</showadditional>
+        <propertyname1>Property 1 - name and label</propertyname1>
+        <propertyname1tooltip>Enter the name (first field) and label (second field) of a QBank Property to show and inherit from in TinyMCE. It is also possible to enter a languagae key like '/qbank/properties/label1' if this key also exist in the language file.</propertyname1tooltip>
+        <propertyname2>Property 2 - name and label</propertyname2>
+        <propertyname2tooltip>Enter the name (first field) and label (second field) of a QBank Property to show and inherit from in TinyMCE. It is also possible to enter a languagae key like '/qbank/properties/label1' if this key also exist in the language file.</propertyname2tooltip>
+        <propertyname3>Property 3 - name and label (text)</propertyname3>
+        <propertyname3tooltip>Enter the name (first field) and label (second field) of a QBank Property to show and inherit from in TinyMCE. This field will be shown as a textbox.  It is also possible to enter a languagae key like '/qbank/properties/label1' if this key also exist in the language file.</propertyname3tooltip>
+        <tinytemplateimage>HTML template used in Tiny for Images</tinytemplateimage>
+        <tinytemplateimagetooltip>Create a html-template to be used when adding image media in TinyMce. Leave empty for default template.</tinytemplateimagetooltip>
+        <tinytemplatevideo>HTML template used in Tiny for Videos</tinytemplatevideo>
+        <tinytemplatevideotooltip>Create a html-template to be used when adding video media in TinyMce. Leave empty for default template.</tinytemplatevideotooltip>
+        <tinytemplatedocument>HTML template used in Tiny for Document</tinytemplatedocument>
+        <tinytemplatedocumenttooltip>Create a html-template to be used when adding document media in TinyMce. Leave empty for default template.</tinytemplatedocumenttooltip>
+        <templateregexp>Filter templates based on RegExp</templateregexp>
+        <templateregexptooltip>Enter a regular expression to filter what templates to show. Leave blank for all templates or enter 'AAAAA' to hide all.</templateregexptooltip>
+        <templateadditional>Additional templates after RegExp</templateadditional>
+        <templateadditionaltooltip>Add a list of comma separated templates to show additinal to the templates shown after filtering from the RegExp expression.</templateadditionaltooltip>
+        <removecropping>Turn off cropping</removecropping>
+        <removecroppingtooltip>Turn of the cropping feature</removecroppingtooltip>
+        <cropbeforeresizing>Crop before resizing</cropbeforeresizing>
+        <cropbeforeresizingtooltip>Check this to get an image of the size of the format and not the cropped size</cropbeforeresizingtooltip>
+        <sitedata>Site data</sitedata>
+        <assetsfolderid>Assets folder id in EPiServer</assetsfolderid>
+        <rootfolderinqbank>Root folder id in QBank (optional)</rootfolderinqbank>
+        <deploymentsiteid>Deployment site id in QBank</deploymentsiteid>
+        <usagesourceid>Usage source id</usagesourceid>
+        <defaultvideotemplateid>Template Id for video</defaultvideotemplateid>
+        <defaultviewpath>Full path to deployed video files</defaultviewpath>
+        <customsettings>Custom</customsettings>
+        <customsettingscontenttype>Content Type</customsettingscontenttype>
+        <customsettingspropertyname>Property Name</customsettingspropertyname>
+        <baseformat>Base format</baseformat>
+        <alternativeformats>Alternative formats</alternativeformats>
+
+        <selectmediafolder>Select a media folder...</selectmediafolder>
+        <globalassets>Global assets</globalassets>
+        <siteassets>Site Assets</siteassets>
+        <dontusesegments>Don´t use segments</dontusesegments>
+        <patternyearmonth>Year/Month (e.g. /{0}2015/01/image.jpg)</patternyearmonth>
+        <patternyearmonhday>Year/Month/Day (e.g. /{0}2015/01/19/image.jpg)</patternyearmonhday>
+
+        <preparebutton>Remove existing QBank media</preparebutton>
+        <prepareforuninstall>Prepare for uninstall </prepareforuninstall>
+        <prepareforuninstallinfododelete>Check the checkbox and write the word 'DODELETE' in the textbox below to delete QBank media. If this is not done a list of 'media to delete' will be shown bit no media will be deleted.</prepareforuninstallinfododelete>
+
+        <prepareforuninstallinfo>When the site is prepared for uninstallation of QBank, all published QBank-media will be deleted from the site. Original media at QBank will however not be effected and all pages and blocks with QBank media will still work but media such as images and movies will no longer be displayed. It can be noted that if the site contains a large number of media items, this job can take several minutes to run.</prepareforuninstallinfo>
+        <prepareforuninstallinfoimportant>IMPORTANT: Running this function will permanently erase all QBank media on the site. Secure that a backup is made of the site before the job is run.</prepareforuninstallinfoimportant>
+        <prepareforuninstallprerun>Uninstall has been run in test mode. The follwing media would have been deleted.</prepareforuninstallprerun>
+        <prepareforuninstalldone>Uninstall of media is done. The follwing media have been deleted.</prepareforuninstalldone>
+
+        <assetsfoldermissing>Warning! At least one site has no media folder connected to it and this will prevent the QBank Module to work properly. Please select a media folder under Site Settings!</assetsfoldermissing>
+      </qbank>
+      <tinymce>
+        <plugins>
+          <qbank>
+            <qbankbtn>
+              <displayname>QBank</displayname>
+              <description>Button to click for magic things to happen</description>
+            </qbankbtn>
+          </qbank>
+        </plugins>
+      </tinymce>
+    </admin>
+    <tinymce>
+      <qbankmodule>
+        <qbankmodulebtn_desc>QBank!</qbankmodulebtn_desc>
+      </qbankmodule>
+    </tinymce>
+    <api>
+        <errormessages>
+            <usersettingsnull>Your user settings are empty. Click OK to be redirected to my settings page. </usersettingsnull>
+        </errormessages>
+    </api>
+  </language>
+
+  <language name="svenska" id="sv">
+    <qbank>
+      <exampledata>
+        <akey>En översatt sekvens (exempel)</akey>
+        <person>Kontaktperson</person>
+      </exampledata>
+      <editdialog>
+        <viewstyles>
+          <exampleqbanksoft>Softad bild</exampleqbanksoft>
+          <exampleqbankcorners>Runda hörn</exampleqbankcorners>
+        </viewstyles>
+
+        <modulenotready>Notera: QBank-modulen har ännu inte aktiverats. Gå till administrationsläget, välj QBank och välj att använda Utvärderingsinställningar för att komma igång.</modulenotready>
+        <mainservicetitle>QBank-portalen</mainservicetitle>
+        <mainserviceurlname>Till QBank-portalen</mainserviceurlname>
+        <uploadtitle>Ladda upp</uploadtitle>
+        <searchtitle>Sök</searchtitle>
+        <folderstitle>Foldrar</folderstitle>
+        <categoriestitle>Kategorier</categoriestitle>
+        <choosefiletooltip>Välj fil att ladda upp. Välj alltid att ladda upp filen efter urvalet gjorts.</choosefiletooltip>
+        <uploadfile>Ladda upp fil</uploadfile>
+        <uploadfiletooltip>Ladda upp fil som just valts.</uploadfiletooltip>
+        <errorcannotupload>Media-filen kunde inte laddas upp till servern.</errorcannotupload>
+        <errorcannotdeploy>Media-filen laddades upp men kunde inte publiceras (Deploy) till standardplatsen.</errorcannotdeploy>
+        <errorcannotaddtofolder>Media-filen är uppladdad och publicerad men den kunde inte placeras i standardfoldern.</errorcannotaddtofolder>
+        <search>Sök</search>
+        <searching>Söker...</searching>
+        <noresults>Hittade inget.</noresults>
+        <listview>Listvy</listview>
+        <imageview>Bildvy</imageview>
+        <dialogsettingslabel>Bildinställningar</dialogsettingslabel>
+        <selectmedia>Välj media</selectmedia>
+        <toselected>Tillbaka till vald</toselected>
+        <toselectedtooltip>Välj detta för att åter visa det media som tidigare valts.</toselectedtooltip>
+        <chooseimageorvideo>Välj en annan bild eller video.</chooseimageorvideo>
+        <insertbutton>Infoga</insertbutton>
+        <insertbuttontitle>Använd nuvarande inställningar och infoga den valda media-filen. Om du valt en bild så kommer QBank nu skala om och beskära bilden.</insertbuttontitle>
+        <closetiny>Stäng</closetiny>
+        <closetitle>Stäng QBank mediaredigeraren utan att spara eller ändra något.</closetitle>
+        <imagetemplate>Bildmall</imagetemplate>
+        <viewstyle>Visningsformat</viewstyle>
+        <imagedescription>Bildbeskrivning</imagedescription>
+        <imagetitle>Bildtitel</imagetitle>
+        <propertylabel1>Egenskap 1</propertylabel1>
+        <propertylabel2>Egenskap 2</propertylabel2>
+        <propertylabel3>Egenskap 3</propertylabel3>
+        <qbankeditordelete>Ta bort</qbankeditordelete>
+        <qbankeditoredit>Redigera</qbankeditoredit>
+        <qbankeditortooltip>Klicka här för att lägga till eller redigera media</qbankeditortooltip>
+        <widthandheight>W x H (px)</widthandheight>
+        <widthandheight>B x H (px)</widthandheight>
+        <resolution>Upplösning</resolution>
+        <filetype>Filtyp</filetype>
+        <videoplayer>Vidoespelare</videoplayer>
+        <volume>Volum</volume>
+        <autostart>Autostart</autostart>
+        <croptext>Valfritt: Beskär bilden genom att välja ut en del av den.</croptext>
+        <revertbutton>Återgå till originalet</revertbutton>
+        <reverttitle>Ladda om originalet för att på nytt beskära bilden.</reverttitle>
+        <keeporiginaldropdowntext>[Behåll original]</keeporiginaldropdowntext>
+        <customdropdowntext>[Anpassad]</customdropdowntext>
+      </editdialog>
+    </qbank>
+    <admin>
+      <qbank>
+        <updatemediajob>
+          <displayname>Uppdatera QBank-media</displayname>
+          <description>Jobbet kommer att uppdatera extra media versioner och video-media. Välj ett uppdateringsinterval på en minut.</description>
+        </updatemediajob>
+
+        <heading>QBank-inställningar</heading>
+        <description>
+          {p}Inställningarna på denna sida kommer att bestämma vilka anslutningsuppgifter som ska användas då modulen kommunicerar med QBank-tjänsten. Det går också att ange vilka mediatyper och visningsformat som är tillgängliga i mediaredigeraren. Utvärdera modulen genom att välja Utvärderingsdata längst ner på sidan eller ange data erhållna från Kaigan.{/p}
+          {p}{strong}OBS! Webbplatsen kommer att startas då dessa inställningar sparas.{/strong}{/p}
+          {p}Efter omstarten kan den nya mediaeditorn läggas till de sidegenskaper som ska ha stöd för QBank-media manuellt eller genom att välja "Lägg till QBank-verktyget..."-knappen nedan.{/p}
+          {p}{a href="http://www.kaigan.se/vart-erbjudande/qbank-mediabank/"  target="_new" }Läs mer här om QBank-modulen.{/a}{/p}
+        </description>
+
+        <tabs>
+          <overview>Översikt</overview>
+          <config>Grundkonfiguration</config>
+          <tiny>TinyMCE</tiny>
+          <site>Webbplatsinställningar</site>
+          <property>Egenskapsinställningar</property>
+          <maintenance>Underhåll</maintenance>
+        </tabs>
+
+        <numberofitemsinqueue>Antal i kö</numberofitemsinqueue>
+        <numberoffaileditems>Antal felaktiga media</numberoffaileditems>
+        <numberofimages>Antal bilder</numberofimages>
+        <numberofvideos>Antal videos</numberofvideos>
+        <numberofdocuments>Antal dokument</numberofdocuments>
+        <updatejobnotrunning>Det schemalagda uppdateringsjobbet tycks inte köras på denna webbserver. Detta innebär att media inte uppdateras korrekt.</updatejobnotrunning>
+        <statisticsnotready>Obs! Statistiken för denna webbplats har ännu inte helt uppdaterats.</statisticsnotready>
+        <itemsinqueue>Media i kön: </itemsinqueue>
+
+        <username>Användanamn för redaktörsläget</username>
+        <usernametooltip>Användarnamnet används för att ansluta till QBank-tjänsten i redaktörsläget. Erhålles av Kaigan.</usernametooltip>
+        <password>Lösenord  för redaktörsläget</password>
+        <passwordtooltip>Lösenordet används för att ansluta till QBank-tjänsten i redaktörsläget. Erhålles av Kaigan. Notera att lösenordsfältet är tomt som standard men om du inte anger något nytt värde så kommer det gamla värdet att återanvänds när inställningarna lagras.</passwordtooltip>
+
+        <qbankusername>Personligt användarnamn</qbankusername>
+        <qbankusernametooltip>Personlig användanamnet används fär att ansluta till QBank-tjänsten. </qbankusernametooltip>
+        <qbankpassword>Personligt lösenord</qbankpassword>
+        <qbankpasswordtooltip>Personlig användanamnet används fär att ansluta till QBank-tjänsten. </qbankpasswordtooltip>
+
+        <serviceusername>Användanamn för serviceanrop</serviceusername>
+        <serviceusernametooltip>Användarnamnet används för att ansluta till den bakomliggande QBank-tjänsten. Erhålles av Kaigan.</serviceusernametooltip>
+        <servicepassword>Lösenord  för serviceanrop</servicepassword>
+        <servicepasswordtooltip>Lösenordet används för att ansluta till den bakomliggande QBank-tjänsten. Erhålles av Kaigan. Notera att lösenordsfältet är tomt som standard men om du inte anger något nytt värde så kommer det gamla värdet att återanvänds när inställningarna lagras.</servicepasswordtooltip>
+
+        <personalsettings>Personlig inställningar</personalsettings>
+        <personalsettingstootlip></personalsettingstootlip>
+              
+        <clientid>Klientid (Client id)</clientid>
+        <clientidtooltip>Klientid används av OAuth och det erhålles av QBank.</clientidtooltip>
+        <serviceurl>Serviceadress (url)</serviceurl>
+        <serviceurltooltip>Adress som pekar på qbank-tjänsten. Erhålles av QBank.</serviceurltooltip>
+        <deployurl>Medianerladdningsadress</deployurl>
+        <deployurltooltip>Adressen till den punkt där konverterad media kan laddas ner från QBank.</deployurltooltip>
+        <uiurl>Gränssnittsurl</uiurl>
+        <uiurltooltip>Adress som pekar på qbanks gränssnitt. Erhålles av QBank.</uiurltooltip>
+        <videostyle>Video styling</videostyle>
+        <videostyletooltip>CSS för video-taggar Eexempel: 'width:300px;border:1px solid red;'</videostyletooltip>
+
+
+        <tinymediaformats>Mediaformat i TinyMce</tinymediaformats>
+        <tinymediaformatstooltip>Ett urval av kommaseparerade mediaformat att låta redaktören välja från. Lämna blankt för att tillåta alla format.</tinymediaformatstooltip>
+        <tinytemplate>HTML-mall för media i TinyMCE</tinytemplate>
+        <tinytemplatetooltip>Skapa en html-mall för att visa media i TinyMCE. Lämna tom för att använda defaultmallen.</tinytemplatetooltip>
+        <imageextensions>Bildändelser (kommaseparerade)</imageextensions>
+        <imageextensionstooltip>En lista med filändelser för bilder såsom 'jpg,jpeg,png,gif'. Kommasepararad lista.</imageextensionstooltip>
+        <videoextensions>Videoändelser (kommaseparerade)</videoextensions>
+        <videoextensionstooltip>En lista med filändelser för videor såsom 'mp4,swf,wmv,ogg,mpeg,flv'. Kommasepararad lista.</videoextensionstooltip>
+
+
+        <mediaroot>Namn på Media-katalogen</mediaroot>
+        <mediaroottooltip>Detta namn blir det första segmentet i bildernas adresser. Standardnamnet är'qbank'.</mediaroottooltip>
+        <mediasegment>Mediasegment</mediasegment>
+        <mediasegmenttooltip>Mediasegment gör det möjligt att gruppera in bilder i underkataloger i EPiServer.</mediasegmenttooltip>
+        <responsivelightactive>Aktivera Responsive Light</responsivelightactive>
+        <responsivelight>Responsiv indelning (px)</responsivelight>
+        <responsivelighttooltip>Detta är en mycket enkel inbyggs funktion för att rita ut bilder i olika storlekar. Ange brytvärde i px för fem brytnivåer. Töm alla fält för att rita ut vanliga bildlänkar.</responsivelighttooltip>
+        <baseonpropertysizes>Basera på egenskapsvärden</baseonpropertysizes>
+        <baseonpropertysizestooltip>Rita ut media i olika storlekar beroende på de storlekar som gällde då mediet skapades. Notera att detta ej är implementerat för meida i TinyMCE.</baseonpropertysizestooltip>
+
+        <profile>Profil</profile>
+        <profiletooltip>Varje profil kommer att hantera en unik virtuell sökväg. Utvärderingsprofilen kan användas för att testa modulen.</profiletooltip>
+        <demoprofile>Utvärderingsprofil</demoprofile>
+        <productionprofile>Produktionsprofil</productionprofile>
+        <enabled>Aktiv</enabled>
+        <enabledtooltip>Ange inställningar och aktivera profilen för att använda den i systemet. Webbplatsen måste startas om efter ändringarna.</enabledtooltip>
+        <virtualpath>Virtuell sökväg</virtualpath>
+        <virtualpathtooltip>Ange här den virtuella sökvägen, t ex '~/qbank/'. Ändra inte detta värde när väl media har lagts till på webbplatsen.</virtualpathtooltip>
+        <hashsalt>Hashsalt-nyckel för serviceanrop</hashsalt>
+        <hashsalttooltip>Hashsalt-nyckeln används för att skydda lösenordet när anslutning sker till den bakomliggande QBank-tjänsten. Erhålles av Kaigan. </hashsalttooltip>
+        <adminurl>Administrativ adress (URL)</adminurl>
+        <adminurltooltip>Denna URL ska peka mot den tjänsteportal där mer avancerat mediaunderhåll i QBank kan göras.</adminurltooltip>
+        <apiaddress>API-adress</apiaddress>
+        <apiaddresstooltip>API-adress till nya API:et version 2.</apiaddresstooltip>
+        <baseurl>Basadress (URL)</baseurl>
+        <baseurltooltip>Basadress där media hämtas från QBank-tjänsten. Erhålles från Kaigan.</baseurltooltip>
+        <webserviceurl>WebService-adress (URL)</webserviceurl>
+        <webserviceurltooltip>WebService-adress för att anropa QBank:S API. Erhålles från Kaigan.</webserviceurltooltip>
+        <redirectpage>Ompekningssida (URL)</redirectpage>
+        <redirectpagetooltip>Ompekningssidan används av modulen för att hämta media. Erhålles från Kaigan.</redirectpagetooltip>
+        <defaultsiteid>Standardplatsens id</defaultsiteid>
+        <defaultsiteidtooltip>Den standardplats där uppladdade filer publiceras. Id-numret är det id som syns i QBanks tjänsteportal under "View Site Template". Värdet är typiskt 1, 2, 3eller likande.</defaultsiteidtooltip>
+        <defaultfolderid>Standardfolder-id</defaultfolderid>
+        <defaultfolderidtooltip>Id:et på standardfoldern angger var uppladdade filer ska placera i folder-strukturen.</defaultfolderidtooltip>
+        <cachedirectories>Cache på foldrar</cachedirectories>
+        <cachedirectoriestooltip>Välj detta alternativ för att öka prestanda. Sökvägar kommer nu inte längre att hämtas från den bakomliggande QBank-tjänsten utan lagras på den lokala webbplasen vilket snabbar upp hanteringen.</cachedirectoriestooltip>
+        <qbankmode>QBank-läge</qbankmode>
+        <qbankmodetooltip>Välj "stream" för att hela tiden ladda media från QBank-tjänsten och välj "local" för att hämta en lagrad kopia från webbservern. Prestanda ökar avsevärt om "local" används.</qbankmodetooltip>
+        <localpath>Lokal sökväg</localpath>
+        <localpathtooltip>Ange lokal sökväg där mediafiler ska lagras på webbservern. Exempel: C:\episerver\vpp\qbank_images. Notera att webbtjänsten måste ha läs och skrivrättigheter till denna folder.</localpathtooltip>
+        <addqbanktool>Lägg till QBank-verktyget till Tiny-editorn</addqbanktool>
+        <fillwithdemodata>Fyll med utvärderingsdata</fillwithdemodata>
+        <fillwithdemodatatooltip>Fyll med utvärderingsdata för att utvärdera QBank-modulen.</fillwithdemodatatooltip>
+        <imagestyles>Visningsformat (kommaseparerade)</imagestyles>
+        <imagestylestooltip>Visningsformat (css-klasser) som ska användas för att rita ut bilden. Angivna css-klasser måste finnas laddade på sidor som visare bidlden. Kommaseparerade.</imagestylestooltip>
+        <videostyles>Videovisningsformat (kommaseparerade)</videostyles>
+        <videostylestooltip>Visningsformat (css-klasser) som ska användas för att rita ut videospelaren. Angivna css-klasser måste finnas laddade på sidor som visare bidlden. Kommaseparerade.</videostylestooltip>
+
+        <showadditional>Visa fler inställningar för TinyMCE</showadditional>
+        <propertyname1>Egenskap 1 - namn och rubrik</propertyname1>
+        <propertyname1tooltip>Ange namnet på den QBank-egenskap (första fältet) och den rubrik ( andra fältet) som ska användas i TinyMCE. Det går också att ange en språknyckel såsom '/qbank/properties/label1' om denna finns i språkfilen.</propertyname1tooltip>
+        <propertyname2>Egenskap 2 - namn och rubrik</propertyname2>
+        <propertyname2tooltip>Ange namnet på den QBank-egenskap (första fältet) och den rubrik ( andra fältet) som ska användas i TinyMCE. Det går också att ange en språknyckel såsom '/qbank/properties/label1' om denna finns i språkfilen.</propertyname2tooltip>
+        <propertyname3>Egenskap 3 - namn och rubrik (text)</propertyname3>
+        <propertyname3tooltip>Ange namnet på den QBank-egenskap (första fältet) och den rubrik ( andra fältet) som ska användas i TinyMCE. Detta fält komer visas som ett textfält. Det går också att ange en språknyckel såsom '/qbank/properties/label1' om denna finns i språkfilen.</propertyname3tooltip>
+        <tinytemplateimage>HTML-mall för bild-media i TinyMCE</tinytemplateimage>
+        <tinytemplateimagetooltip>Skapa en html-mall för att visa bild-media i TinyMCE. Lämna tom för att använda defaultmallen.</tinytemplateimagetooltip>
+        <tinytemplatevideo>HTML-mall för video-media i TinyMCE</tinytemplatevideo>
+        <tinytemplatevideotooltip>Skapa en html-mall för att visa vidoe-media i TinyMCE. Lämna tom för att använda defaultmallen.</tinytemplatevideotooltip>
+        <tinytemplatedocument>HTML-mall för document i TinyMCE</tinytemplatedocument>
+        <tinytemplatedocumenttooltip>Skapa en html-mall för att visa document i TinyMCE. Lämna tom för att använda defaultmallen.</tinytemplatedocumenttooltip>
+        <templateregexp>Filtrera mallar med RegExp</templateregexp>
+        <templateregexptooltip>Ange ett C# Regular Exporession för att filtrerar vilka mallar som ska visas. Lämna blankt för att se alla. Ange til exempel 'AAAAA' för att gömma alla.</templateregexptooltip>
+        <templateadditional>Mallar utöver RegExp-filter</templateadditional>
+        <templateadditionaltooltip>Skriv in en komma separaread lista med mallnamn som ska visas utöver de som filtreras fram i RegExp-uttrycket.</templateadditionaltooltip>
+        <removecropping>Stäng av beskärning</removecropping>
+        <removecroppingtooltip>Stäng av beskärningsfunktionen.</removecroppingtooltip>
+        <cropbeforeresizing>Beskör före skalning</cropbeforeresizing>
+        <cropbeforeresizingtooltip>Markera detta laternativ om den slutliga bilden ska ha en storlek enligt formatmallen och inte som den beskurna bilden</cropbeforeresizingtooltip>
+
+
+        <sitedata>Webbplats</sitedata>
+        <assetsfolderid>Resursfolder i EPiServer</assetsfolderid>
+        <rootfolderinqbank>Rotfolderid i QBank (frivilligt)</rootfolderinqbank>
+        <deploymentsiteid>Publiceringssajt i QBank</deploymentsiteid>
+        <usagesourceid>Användnings-id</usagesourceid>
+        <defaultvideotemplateid>Mallid för video</defaultvideotemplateid>
+        <defaultviewpath>Url till färdigskapade videos</defaultviewpath>
+        <customsettings>Anpassad</customsettings>
+        <customsettingscontenttype>Innehållstyp</customsettingscontenttype>
+        <customsettingspropertyname>Egsnaksnamn</customsettingspropertyname>
+
+        <baseformat>Basformat</baseformat>
+        <alternativeformats>Alternativa format</alternativeformats>
+
+        <selectmediafolder>Välj mediafolder...</selectmediafolder>
+        <globalassets>Globala resurser</globalassets>
+        <siteassets>Webbplatsresurser</siteassets>
+        <dontusesegments>Använd inte segment</dontusesegments>
+        <patternyearmonth>År/Månad (ex: /{0}2015/01/bild.jpg)</patternyearmonth>
+        <patternyearmonhday>År/Månad/Dag (ex: /{0}2015/01/19/bild.jpg)</patternyearmonhday>
+
+        <preparebutton>Radera QBank-media</preparebutton>
+        <prepareforuninstall>Förbered för avinstallation av QBank</prepareforuninstall>
+        <prepareforuninstallinfododelete>Kryssa för kryssrutan och skriv in 'DODELETE' i textrutan nedan för att radera QBank-media. Om detta inte är gjort kommer en lista med 'media att radera' visas men inga media kommer tas bort.</prepareforuninstallinfododelete>
+ 
+        <prepareforuninstallinfo>Då webbplatsen förbereds för avinstallation av QBank så kommer alla publicerade QBank-media att tas bort från webbplatsen. Originalmedia hos QBank kommer ej att påverkas och alla sidor och block som har QBank-media kommer fortsätta att fungera men media såsom bilder och filmer kommer inte längre visas. Notera att om webbplatsen innehåller många media så kan detta jobb ta flera minuter att köra.</prepareforuninstallinfo>
+        <prepareforuninstallinfoimportant>VIKTIGT: Då denna funktion körs kommer alla QBank-media att raderas permanent. Säkerställ så att en säkerhetskopia finns innan jobbet körs.</prepareforuninstallinfoimportant>
+        <prepareforuninstallprerun>Avinstallation testkörs. Nedanstående media skulle ha tagists bort.</prepareforuninstallprerun>
+        <prepareforuninstalldone>Avinstallationen är klar. Nedanstående media har tagists bort.</prepareforuninstalldone>
+
+        <assetsfoldermissing>Varning! Minst en sajt saknar mediafolder och utan mediafolder angiven så kommer QBank-modulen inte att fungera som den ska. Gå till Webbplatsinställningar och ange en mediafolder för alla sajter!</assetsfoldermissing>
+       
+      </qbank>
+      <tinymce>
+        <plugins>
+          <qbank>
+            <qbankbtn>
+              <displayname>QBank</displayname>
+              <description>Knapp för att se magiska saker.</description>
+            </qbankbtn>
+          </qbank>
+        </plugins>
+      </tinymce>
+    </admin>
+    <tinymce>
+      <qbankmodule>
+        <qbankmodulebtn_desc>QBank!</qbankmodulebtn_desc>
+      </qbankmodule>
+    </tinymce>
+      <api>
+          <errormessages>
+              <usersettingsnull>Dina personliga inställningar är tomma. Tryck på ok att för att gå vidare till dina personliga inställningar. </usersettingsnull>
+          </errormessages>
+      </api>
+  </language>
+
+
+</languages>
