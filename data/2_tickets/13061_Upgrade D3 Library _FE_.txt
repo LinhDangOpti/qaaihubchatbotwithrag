@@ -1,0 +1,12 @@
+# User Story: Upgrade D3 Library (FE)
+
+**ID:** 13061
+
+## Description
+As a front-end developer working on an Optimizely CMS 12 site, I want the project’s D3.js library upgraded to a supported, stable modern version, so that charting code uses the latest bug fixes, performance improvements, and security patches while remaining compatible with our site’s tooling and existing visualizations.  Background: The site uses D3 for client-side data visualizations embedded into Optimizely CMS 12 pages and blocks. Optimizely CMS 12 runs on ASP.NET Core and typically serves front-end assets via the app’s static files pipeline or via CDN. The current D3 version is out-of-date and may contain bugs, incompatibilities with modern browsers/TypeScript, or security concerns. Upgrading D3 requires consideration of breaking API changes introduced between the old version and the target version, the project’s bundling/build pipeline (npm/webpack/Gulp/Babel), and integration with server-side rendered Razor views or client-side widget initialization that the CMS uses.    6. Upgrade D3 Library (FE)  Upgrade d3 from version 5.16.0 to v7 for performance improvements, bug fixes, and modern features.
+
+## Acceptance Criteria
+Update D3 dependency. Test and adjust visualization code for API changes. Validate all charts render correctly.
+
+## Technical Solution
+N/A

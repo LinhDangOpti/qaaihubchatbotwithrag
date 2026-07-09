@@ -1,0 +1,12 @@
+# Bug: b2: Issues printing pages with Lazy loading
+
+**ID:** 11641
+
+## Description
+Steps to Reproduce 2  Access the CMS Page. Log in to the CMS and Navigate to any page that utilizes lazy loading for its content blocks or components. Prepare for Printing Open the selected page in a web browser (e.g., Chrome, Firefox). Do not scroll to the bottom, ensuring that not all lazy-loaded content is loaded. Initiate Print Command: Press Ctrl + P (Windows/Linux) or Cmd + P (macOS) to open the print dialog. Alternatively, use the browser’s menu to select the "Print" option. Review Print Preview: Observe the content displayed in the print preview window.      Expected BehaviorComplete Content Inclusion: All page components and blocks, including those managed by lazy loading, should appear in the print preview regardless of the user's scroll position. Accurate Representation: The printout should faithfully capture the entire page content as intended, ensuring no missing sections. User-Friendly Process: Users should be able to print the full page without needing to manually scroll through all content to trigger lazy loading.   Actual Behavior Missing Content in Print Preview: Several blocks and components that rely on lazy loading do not appear in the print preview if the user hasn't scrolled to the end of the page. Incomplete Printouts :The printed page lacks certain sections, leading to incomplete documentation and potential misinformation. Dependent on User Interaction: Users must manually scroll to load all content before printing, which is not intuitive and disrupts the user experience.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

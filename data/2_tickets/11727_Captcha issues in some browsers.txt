@@ -1,0 +1,12 @@
+# User Story: Captcha issues in some browsers
+
+**ID:** 11727
+
+## Description
+As a Technical Manager, I want to ensure that the Cloudflare CAPTCHA works correctly across browsers, so that our users can access the website without being hindered by CAPTCHA issues.  Background  Cloudflare's CAPTCHA is designed to automatically verify users without manual intervention. However, some users are experiencing issues where the automatic CAPTCHA acceptance fails, and they're not presented with an option to manually complete the CAPTCHA (e.g., clicking on images). This results in users being stuck and unable to access the website, affecting user experience and potentially leading to a loss of traffic.
+
+## Acceptance Criteria
+change cloudflare captcha to "manage" so users get prompted with an acceptance box if the automatic process fails testing in acc first (for all visits) to make sure the prompt is acceptably placed/designed when approved, go live with "Managed challenge" where Cloudflare chooses to challenge or not
+
+## Technical Solution
+N/A

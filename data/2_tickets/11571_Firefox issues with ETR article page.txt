@@ -1,0 +1,12 @@
+# Bug: Firefox issues with ETR article page
+
+**ID:** 11571
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

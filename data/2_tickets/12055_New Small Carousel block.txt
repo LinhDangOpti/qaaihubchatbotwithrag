@@ -1,0 +1,12 @@
+# User Story: New Small Carousel block
+
+**ID:** 12055
+
+## Description
+As startpage owner, I want to be able to highlight topics in a smaller type of carousel.  Background As part of the startpage revamp, new content blocks will be introduced with the aim of increase the interactivity while offering a sense of newness.
+
+## Acceptance Criteria
+Similar block GUI as for the large Carousel block but with fewer options:    Minimum 3 Maximum 7 tiles may be added The tile that is added at the top of the GUI list will be the one that shows up first as default The tiles that are not in focus should have a 50% #ffffff overlay Each tile should have the following heading text image (as well as alt text in block) date (from the page - publish date for news, press releases, blogposts but event date for events and modified date for all other types of content) content type (from the page, but also in block that overrides page content type)  link  Tiles will change based on time or active click Active click may be used on either the arrows or on the progress bar at the bottom of the carousel (swipe on mobile) The progress bar has two types of elements: dots for indicating number of tiles and orienting the user which tile they are currently viewing; bar that fills up from #e0e0e0 to #0c0c0c as seconds pass by. When bar us fully filled (4s), the tile switches to the next in line.  The Small Carousel should only be allowed at 100% width and not in narrow content areas Data layer similar to the normal carousel should be added
+
+## Technical Solution
+N/A

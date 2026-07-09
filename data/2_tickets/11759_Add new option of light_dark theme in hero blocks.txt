@@ -1,0 +1,12 @@
+# User Story: Add new option of light/dark theme in hero blocks
+
+**ID:** 11759
+
+## Description
+As Brand owner, I want to introduce a type of light theme in accordance with the latest Brand guidelines. Background Brand team has pushed out new brand guidelines. It will include reduced number of secondary colors, which will have an impact of our blocks and page templates, but also the option of presenting content using a light theme.
+
+## Acceptance Criteria
+A new option for light theme vs dark theme will be introduced The current darker overlay coupled with white text will be considered the 'dark' theme and migration job will be needed to match current state to this new designation The 'light' theme will switch the overlay to white (same fading), coupled with black text (#0C0C0C) and blue button This relates to Big hero, Small hero, and Simple hero.
+
+## Technical Solution
+N/A

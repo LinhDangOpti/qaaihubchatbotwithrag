@@ -1,0 +1,12 @@
+# Bug: CloudFlare purge issue
+
+**ID:** 13128
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,31 @@
+# User Story: AT : New test cases for desktop for Playwright, 22 - cont
+
+**ID:** 11336
+
+## Description
+Add more automated test cases for Block Types, new Page Types, new Mini Site using Playwright (for both desktop and mobile viewport)  this is a rest ticket #11276
+
+## Acceptance Criteria
+Test should work and be performed in at least the following devices: tablet (iPad), mobile (Samsung, iPhone). Automate all smoke tests pre / post deployment  All​ automated test cases for desktop run on Selenium must also run normally on Playwright
+
+## Technical Solution
+Below is the list of all automated testcases based on manual checklist:            Automation Regression Testcase  Scope for this sprint:  Test cases of Sprint 139 (tab Sprint 139): 1. Verify clicking to feature item (mega menu) 2. Verify data layer push when clicking on Ericsson logo: 3. Verify data layer push when clicking on menu items 4. Verify data layer push when clicking an item under "My Apps" 5. Verify 'Feature items' should work properly with personalized 6. Update existed test cases for "My Apps" - "App Launcher" in My Ericsson Page (desktop + mobile) 7. Update existed test cases of "User Profile" in My Ericsson page (desktop + mobile) 8. Verify Automated highlight block should output data properly 9. Capture screenshot for App launcher popup and User Profile popup in My Ericsson page    Write Unit test to check default value of some property fields (tab Unit test - Default value): Scope for this sprint is these below pages (will implement in next sprint  - 141 as this sprint I do not have enough time) 
+
+  Generic
+  list page 
+
+  Latest news page 
+
+  Location page 
+
+  Market tag page 
+
+  Marketing landing page 
+
+  Marketplace badge page 
+
+  Marketplace company page 
+
+  Marketplace list page 
+
+  Marketplace product page

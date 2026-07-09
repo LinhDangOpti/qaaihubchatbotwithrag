@@ -1,0 +1,12 @@
+# User Story: Sitemap Generation Job
+
+**ID:** 13278
+
+## Description
+As a Search‑Engine Optimisation (SEO) engineer, I want  an automated sitemap‑generation job that runs on a scheduled basis and publishes a standards‑compliant `sitemap.xml` for each site, so that search engines can reliably discover and index all public pages, improving organic traffic and reducing manual effort.   Background: Sitemap Generation Job Currently issue:   The job currently hits both Episerver find and the database extensively because it retrieves all site pages on each run. Proposed Solution:   Instead of getting all contents from database and epi Find to regenerate the entire sitemap each time, update the existing sitemap.xml only for recently changed content.
+
+## Acceptance Criteria
+Pre-condition: backend requires re-index all content types that start with "BaseType" => run the custom index job. 1). Make sure sitemap should work as it is 2). Performance should be improved
+
+## Technical Solution
+Implement delta-based sitemap generation that only processes changes rather than regenerating everything from scratch on each scheduled run.

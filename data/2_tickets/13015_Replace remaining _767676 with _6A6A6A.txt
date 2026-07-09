@@ -1,0 +1,12 @@
+# User Story: Replace remaining #767676 with #6A6A6A
+
+**ID:** 13015
+
+## Description
+As a technical manager I want to replace remaining #767676 with #6A6A6A, so that we comply to new color guidelines in EDS. Background EDS and design team is updating colors to use on the web site. Comment from design team: Yes, the color #767676 is completely replaced by #6A6A6A, This applies to fills, border, font colors, lines/separators, outlines, and everywhere in the light theme.
+
+## Acceptance Criteria
+All places we use #767676 should be updated with #6A6A6A.
+
+## Technical Solution
+N/A

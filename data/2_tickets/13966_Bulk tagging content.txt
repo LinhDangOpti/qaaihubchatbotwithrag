@@ -1,0 +1,12 @@
+# User Story: Bulk tagging content
+
+**ID:** 13966
+
+## Description
+As a business tech lead I want to be able to have a tool for bulk tagging of content, so that it's possible to re-tag a lot of content at once.  Background A new project will start up regarding tagging. The outcome of the tagging will most likely result in that a lot of content will need to be re-tagged.
+
+## Acceptance Criteria
+Create a function where it's possible to upload an excel file with URLs. Include the tag groups  Visible to market   Content type   Category   Internal tags     It should be possible to chose it you want to add tags, replace tags or remove tags It should be possible to clear tags from the content IF a new tag group is created this should also be added to this page/functionality
+
+## Technical Solution
+We will create admin tool which will give option for admin to upload excel file by which they can update category tags. We will set a scheduled job once file is uploaded which can be run manually by admin. Maximum 500 pages can be run at a time, else we will show error message to admin for excel limit.

@@ -1,0 +1,12 @@
+# Bug: related content missing heading
+
+**ID:** 13785
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

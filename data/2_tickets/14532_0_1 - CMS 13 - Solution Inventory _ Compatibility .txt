@@ -1,0 +1,13 @@
+# User Story: 0.1 - CMS 13 - Solution Inventory & Compatibility Assessment
+
+**ID:** 14532
+**Sprint:** Sprint 165
+
+## Description
+As a Solution Architect I want a complete inventory of the current solution (packages, integrations, customizations, search usage) So that I can plan the upgrade with full visibility of risks and effort.
+
+## Acceptance Criteria
+Inventory of all NuGet packages (Optimizely + third-party) with current version, latest CMS 13–compatible version, and compatibility status (✅ compatible / ⚠️ needs update / ❌ no support). Inventory of all custom code touching CMS APIs, scheduled jobs, initialization modules, and editor/admin UI extensions. Inventory of all Search & Navigation (Find) usages: search queries, indexing conventions, facets, unified search, boosting rules. List of integrations (APIs, headless/Content Delivery API, CMS UI, indexing pipelines). Current hosting topology documented (Azure resources, App Service, DB, CDN, storage). Current .NET TFM and runtime documented.
+
+## Technical Solution
+N/A

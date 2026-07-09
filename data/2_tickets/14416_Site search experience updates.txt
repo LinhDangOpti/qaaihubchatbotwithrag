@@ -1,0 +1,30 @@
+# User Story: Site search experience updates
+
+**ID:** 14416
+
+## Description
+As a business tech lead I would like to improve the site search experience on the site, so that people that use site search find the content they look for earlier.  Background Search behavior is changing to more prompt like queries, which mean that we need to prepare for this and make the visitor support on the search page better so that they understand, and can use functionality provided in a good way.  Design Design delivery – FigmaComments from the design teamNavigation bar, updates: 
+ Addition of search
+     button directly in the navbar for tablet and mobile. 
+
+  When
+      clicked: opens the search tab (See next section) and switches the search
+      icon into a cross icon that closes the search tab. 
+
+ Removal of the location
+     code for tablet and mobile, and only keep the globe icon.  Figma link updated navigation bar: https://www.figma.com/design/1lEnMYctAEbaUiFkdT9hpG/Design-delivery?node-id=349-895&t=oDzpoh6iGf2csYhm-1    Search tab, new: An expandable tab that contains the search bar, search history and
+suggested search queries. 
+ Animated expansion of
+     the tab: Ease in and out, 600ms for expansion, 400ms for contraction. 
+ Darkened background when
+     expanded, similar to location selector  
+
+  See
+      details in prototype: https://www.figma.com/proto/1lEnMYctAEbaUiFkdT9hpG/Design-delivery?node-id=351-3038&viewport=-394%2C-5324%2C0.57&t=Iz2lpSdeXPiIyrEV-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A40&starting-point-node-id=351%3A3038  
+  Figma link search tab: https://www.figma.com/design/1lEnMYctAEbaUiFkdT9hpG/Design-delivery?node-id=349-1726&t=oDzpoh6iGf2csYhm-1
+
+## Acceptance Criteria
+Remove the search and country code from the mobile navigation drop down   Add the magnifier to all screen sizes Update search input field for the mega menu to the new design  "Previous searches" is connected to this #13548 "Suggested searches" can be configured in site-settings until we can get data from GST  Design Design delivery – Figma
+
+## Technical Solution
+N/A

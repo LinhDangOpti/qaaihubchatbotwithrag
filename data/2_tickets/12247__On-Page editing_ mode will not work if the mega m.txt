@@ -1,0 +1,12 @@
+# Bug: 'On-Page editing' mode will not work if the mega menu includes a null item
+
+**ID:** 12247
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

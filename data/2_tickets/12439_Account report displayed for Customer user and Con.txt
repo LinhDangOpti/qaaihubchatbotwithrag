@@ -1,0 +1,12 @@
+# Bug: Account report displayed for Customer user and Console error
+
+**ID:** 12439
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

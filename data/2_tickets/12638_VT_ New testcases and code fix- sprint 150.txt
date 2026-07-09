@@ -1,0 +1,12 @@
+# User Story: VT: New testcases and code fix- sprint 150
+
+**ID:** 12638
+
+## Description
+As an Automation tester, I want to add more visual test cases and update the screenshots of the existing tests, so that we can better detect and prevent unwanted changes to the site Background  The Optimizely CMS sites are frequently updated, which increases the risk of unintended visual changes being introduced. To maintain a high standard of quality and consistency, automated visual testing is being developed and enhanced. This ensures that any unexpected UI changes are quickly identified and addressed, reducing manual testing effort and improving release confidence
+
+## Acceptance Criteria
+- Additional visual test cases are created to cover new and high-risk UI areas.  - Existing visual test cases are updated with current, accurate screenshots.  - All visual tests pass in the CI/CD pipeline without false positives or negatives.
+
+## Technical Solution
+N/A

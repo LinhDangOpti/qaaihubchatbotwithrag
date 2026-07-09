@@ -1,0 +1,12 @@
+# User Story: Enable preamble option for generic list page
+
+**ID:** 13066
+
+## Description
+As a technical manager I want to implement a preamble option for generic list page, so that editors can chose to display a small intro to the listed items.     Background Some stakeholders want to be able to give more information to the visitors to make it more clear what the listed item is about.
+
+## Acceptance Criteria
+Add a checkbox in the generic list page, similar to the generic feeds block If the checkbox is ticked, add another paragraph directly below the heading with the preamble of the listed content Limit the amount of characters in the preamble to 150 charters and end with "..." it it exceeds this Fallback should follow usual logic - to main body if preamble is missing etc.
+
+## Technical Solution
+N/A

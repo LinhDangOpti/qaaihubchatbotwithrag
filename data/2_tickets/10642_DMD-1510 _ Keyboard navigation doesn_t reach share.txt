@@ -1,0 +1,12 @@
+# Bug: DMD-1510 : Keyboard navigation doesn't reach share icons, 3 - cont.
+
+**ID:** 10642
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

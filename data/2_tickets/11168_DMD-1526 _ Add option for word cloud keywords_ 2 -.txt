@@ -1,0 +1,12 @@
+# User Story: DMD-1526 : Add option for word cloud keywords, 2 - other Listing blocks
+
+**ID:** 11168
+
+## Description
+As a site owner I want to investigate how to add an option for word cloud keywords in automatic feeds, so that we don't have to rely on editors manual tagging to find topic specific content. Backgroundthis is a rest ticket #10905        We want to move away from manual tagging of Category tags to more relevant keywords in the word cloud. Therefore we want to investigate how we can do that in the best way, and what pro's and con's this will have.
+
+## Acceptance Criteria
+Input field(s) should be added in EditorGUI, so that editors can add what the block should display on frontend. This regards automated feeds for: Generic feeds block.
+
+## Technical Solution
+We will use content analysis keywords to check for relevant information. We will check matching keywords in pages in system. We will check with priority to combination of keywords + number of occurrences of keywords in a page.

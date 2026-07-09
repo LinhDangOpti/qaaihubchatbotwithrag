@@ -1,0 +1,12 @@
+# User Story: Increased options in line chart block
+
+**ID:** 11653
+
+## Description
+As site owner, I want to add more options to the Line chart block in order to meet stakeholder's needs. Background Stakeholders need to be able to name both X and Y axis, as well as be able to limit the data displayed by limiting the axis ranges.
+
+## Acceptance Criteria
+It should be possible to specify what is being visualized not only on the Y-axis, but also the X-axis (like in Area chart block):   X-axis unit should line up with the right edge of the block, like in the Area chart block or Bar chart: It should be possible to limit the range shown of the X and Y axis even though more data has been entered into the input field. Example from Excel below where the lower graph has the same data but with limited range: This only relates to the Line chart block
+
+## Technical Solution
+N/A

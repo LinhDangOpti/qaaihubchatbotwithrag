@@ -1,0 +1,12 @@
+# Bug: dataLayer push for shown blocks misses a lot of views
+
+**ID:** 11231
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

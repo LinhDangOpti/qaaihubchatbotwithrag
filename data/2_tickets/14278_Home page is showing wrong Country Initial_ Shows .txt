@@ -1,0 +1,13 @@
+# Bug: Home page is showing wrong Country Initial: Shows RUS except of Finland
+
+**ID:** 14278
+**Sprint:** Sprint 165
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Site has been down couple times recently, 2 - cont
+
+**ID:** 13325
+
+## Description
+As a Technical Support Engineer, I want to investigate and resolve the high CPU utilization issue on the worker instance, so that the site remains stable and performant without unexpected downtime.  • Background: rest ticket #13037  Optimizely Ticket: #1773784 A site running on Optimizely CMS 12 has been experiencing intermittent downtime due to one of its worker instances (ln1sdlwk002CYA) reaching near 100% CPU utilization. To maintain stable operations and ensure good user experience, it is critical to diagnose the root cause of this resource spike, possibly related to CMS processes, third-party integrations, or custom code within the Optimizely environment, and implement a sustainable fix. This is relevant as high CPU usage impacts Optimizely CMS’s performance, scalability, and reliability. tion  Optimizely Ticket: #1770379 HTTP Status 500 for GET StartPage/Index [area]
+
+## Acceptance Criteria
+Identify and document the cause of high CPU utilization on the worker instance Implement monitoring or logging to capture detailed diagnostics during incidents Recycle or restart worker instance automatically or provide manual recovery steps Validate resolution across supported browsers and devices accessing the CMS front end/backend Ensure no functional degradation or content delivery impact within Optimizely CMS 12 Meet performance benchmarks, keeping CPU usage within normal thresholds under typical and peak loads Verify security permissions when collecting logs or memory dumps to avoid data leaks Provide test coverage via unit and integration tests for any code changes or diagnostic tools developed Update relevant documentation, including support and runbook guides Validate deployment changes do not affect existing CMS configurations or integrations
+
+## Technical Solution
+N/A

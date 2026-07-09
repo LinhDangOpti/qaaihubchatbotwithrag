@@ -1,0 +1,20 @@
+# User Story: ADD JSON-LD data to pages
+
+**ID:** 14405
+
+## Description
+As a business tech lead I want to update pages with JSON-LD data, so that we push information about modified and publish time to search engines etc.  Background Some search engines doesn't seem to understand our dcterms metadata, which is why we want to introduce JSON-LD data to give them an alternative.We should add data in the following format to all pages, except listing page: <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Your Page Title",
+  "url": "https://example.com/your-page",
+  "datePublished": "2024-02-10T09:00:00+00:00",
+  "dateModified": "2024-04-01T11:00:00+00:00"
+}</script>
+
+## Acceptance Criteria
+Add JSON-LD data in the above format to all pages, except listing pages Use same values as for dc.terms<meta content="2025-02-27T04:47:53&#x2B;00:00" name="dcterms.issued" /><meta content="2026-05-04T07:45:56&#x2B;00:00" name="dcterms.modified" /> Validation should shouldn't report any errors https://validator.schema.org/ Review current JSON LD problem for nested @type items    Also review the JSON LD for events, we currently get an error for one value (tested with online event)
+
+## Technical Solution
+N/A

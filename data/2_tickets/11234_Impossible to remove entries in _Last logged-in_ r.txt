@@ -1,0 +1,12 @@
+# Bug: Impossible to remove entries in 'Last logged-in' report
+
+**ID:** 11234
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

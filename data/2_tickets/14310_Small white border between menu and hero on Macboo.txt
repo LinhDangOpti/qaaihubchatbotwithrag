@@ -1,0 +1,12 @@
+# Bug: Small white border between menu and hero on Macbook on start page
+
+**ID:** 14310
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

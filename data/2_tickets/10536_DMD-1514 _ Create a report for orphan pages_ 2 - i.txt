@@ -1,0 +1,12 @@
+# User Story: DMD-1514 : Create a report for orphan pages, 2 - impl.
+
+**ID:** 10536
+
+## Description
+As a site owner I want to have a report for orphan pages, so that it's possible to identify pages that are not linked to in the site structure.  Background rest ticket #10433           Links status report is currently inactive since it show several links with incorrect link status, which make it cumbersome to work with.
+
+## Acceptance Criteria
+The report should list all pages without a referenceThe report must consider that the reference is visible on the site, meaning a reference to a page in an unused block will still make the page an orphan. The report should containPage name     Source url     Publication date    Last changed     Change by     Language     Page type It should be possible to download the report in xlsx format
+
+## Technical Solution
+N/A

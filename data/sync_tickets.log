@@ -1,0 +1,51 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260707104502
+Username: EP\LiDa
+RunAs User: EP\LiDa
+Configuration Name: 
+Machine: LIDA658 (Microsoft Windows NT 10.0.26200.0)
+Host Application: PowerShell.exe -ExecutionPolicy Bypass -File E:\Ericsson_QA_Hub_AI\scripts\run_ticket_sync.ps1
+Process ID: 37032
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\Ericsson_QA_Hub_AI\data\sync_tickets.log
+[RUN] Syncing and embedding tickets for current sprint...
+[STEP 2] Fetching tickets for Sprint 166...
+  Found 37 work items
+  Saved: 33 tickets, Skipped: 4
+E:\Ericsson_QA_Hub_AI\scripts\sync_and_embed_tickets.py:169: LangChainDeprecationWarning: The class `HuggingFaceEmbeddin
+gs` was deprecated in LangChain 0.2.2 and will be removed in 1.0. An updated version of the class exists in the langchai
+n-huggingface package and should be used instead. To use it run `pip install -U langchain-huggingface` and import as `fr
+om langchain_huggingface import HuggingFaceEmbeddings`.
+  embeddings   = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and
+faster downloads.
+Loading weights: 100%|█████████████████████████████████████████████████████████████| 103/103 [00:00<00:00, 2668.68it/s]
+E:\Ericsson_QA_Hub_AI\scripts\sync_and_embed_tickets.py:170: LangChainDeprecationWarning: The class `Chroma` was depreca
+ted in LangChain 0.2.9 and will be removed in 1.0. An updated version of the class exists in the langchain-chroma packag
+e and should be used instead. To use it run `pip install -U langchain-chroma` and import as `from langchain_chroma impor
+t Chroma`.
+  vectorstore  = Chroma(
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+
+[STEP 3] Removing old chunks for sprint: Sprint 166...
+  [DELETE] Old chunks removed
+
+[STEP 4] Embedding 33 tickets...
+  [ADD] 123 ticket chunks embedded
+
+[DONE] 33 tickets saved, 123 chunks embedded
+  Sprint: Sprint 166
+**********************
+Windows PowerShell transcript end
+End time: 20260707104629
+**********************

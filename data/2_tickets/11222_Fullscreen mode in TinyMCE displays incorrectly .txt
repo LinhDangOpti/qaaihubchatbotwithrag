@@ -1,0 +1,12 @@
+# Bug: Fullscreen mode in TinyMCE displays incorrectly 
+
+**ID:** 11222
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

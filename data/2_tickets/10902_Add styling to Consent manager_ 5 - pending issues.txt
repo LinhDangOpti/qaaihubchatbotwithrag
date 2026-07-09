@@ -1,0 +1,12 @@
+# User Story: Add styling to Consent manager, 5 - pending issues
+
+**ID:** 10902
+
+## Description
+As a site owner I want to add styling to Consent manager, so that it will look the same as the current Cookiebot styling  Backgroundthis is a rest ticket #9790  When we now move over from Cookiebot to Consent manager, we want the styling of the cookie banner to still be the same. So we need to style it in Consent manager.
+
+## Acceptance Criteria
+The styling of the cookie banner should look the same as with Cookiebot This regard the new cookie banner for Consent manager  STILL PENDING ISSUES:  Remove old Cookiebot code, see comment below. 'Cookie name's should be readable, the column is to narrow now. Basic information about the cookies should be there, when you click '?' I.e. no empty companies. 'Sample value' shouldn't be there.
+
+## Technical Solution
+N/A

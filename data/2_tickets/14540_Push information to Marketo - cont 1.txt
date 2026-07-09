@@ -1,0 +1,13 @@
+# User Story: Push information to Marketo - cont 1
+
+**ID:** 14540
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to investigate if we can push information to Marketo for signed-in users, so that we can collect more first party data which later can be used for personalization.  Background We earlier created a functionality that forwarded information about signed-in users to Marketo. As I recall this included information about email address and the value of the _mkto_trk cookie. The idea was that the Marketo team then should look-up the e-mail in Auzre AD to get the remaining content they needed for the user. At that point they were not able to complete this work and we removed out functionality as well. Now we want to explore if we can revisit this again since the Marketo tool is more mature and we have other possibilities. We need to ensure that we can forward the data in a secure and GDPR compliant way. We need to make sure that we don't over utilize the API in Marketo. They need to provide us with API details, make sure they can receive the information in a good way, look up the remaining data they need and populate the fields in Marketo.      Client Id: d8c42314-c1f7-4d06-9bb2-b984e079f0e8Client Secret: ln7sVS3C4I3urSpAVOXwWZ0zV3wjC8qUAuthorized User: dataobjectextract@ericsson.com Here you can find the documentation. https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/home   For the tests, we should use the SandBox instance ID: 873-HDO-560  Home | Adobe Marketo Engage Master Marketo Engage APIs with docs for Getting Started, REST, Webhooks, client libraries, email scripting, lead tracking, mobile, and web personalization.
+
+## Acceptance Criteria
+It should be possible to include or exclude a group for which the hidden form submission should be enabled based on "Account" or "email domain".
+
+## Technical Solution
+N/A

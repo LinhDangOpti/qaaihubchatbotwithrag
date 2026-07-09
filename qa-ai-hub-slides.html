@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA-AI-Hub — RAG Chatbot</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #0096ff;
+      --blue-dark:  #0060d0;
+      --cyan:       #00d4c8;
+      --green:      #00e676;
+      --orange:     #ff9800;
+      --bg:         #060c18;
+      --card:       rgba(255,255,255,0.04);
+      --border:     rgba(255,255,255,0.1);
+      --muted:      rgba(255,255,255,0.52);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ─── SLIDE SYSTEM ─────────────────────────────────── */
+    .deck { position: relative; width: 100%; height: 100vh; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 56px 88px;
+      opacity: 0;
+      transform: translateX(44px);
+      transition: opacity .45s ease, transform .45s ease;
+      pointer-events: none;
+    }
+    .slide.active  { opacity: 1; transform: none; pointer-events: all; }
+    .slide.out     { opacity: 0; transform: translateX(-44px); }
+
+    /* ─── SHARED ────────────────────────────────────────── */
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: rgba(0,150,255,.12);
+      border: 1px solid rgba(0,150,255,.3);
+      padding: 5px 18px;
+      border-radius: 100px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .section-title .accent { color: var(--blue); }
+
+    .section-sub {
+      font-size: 19px;
+      color: var(--muted);
+      margin-bottom: 34px;
+      font-weight: 300;
+    }
+
+    /* ─── SLIDE 1 : TITLE ───────────────────────────────── */
+    #s1 {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 640px 500px at 18% 55%, rgba(0,96,208,.13) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 360px at 82% 22%, rgba(0,212,200,.08) 0%, transparent 70%),
+        var(--bg);
+    }
+
+    #s1 h1 {
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1.06;
+      margin-bottom: 18px;
+      background: linear-gradient(150deg, #fff 35%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #s1 .hero-sub {
+      font-size: 26px;
+      font-weight: 300;
+      color: rgba(255,255,255,.58);
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 42px;
+    }
+    #s1 .hero-sub strong { color: #fff; font-weight: 600; }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: rgba(255,255,255,.75);
+    }
+    .pill.hl {
+      background: rgba(0,150,255,.12);
+      border-color: rgba(0,150,255,.4);
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .pill-sep {
+      color: rgba(255,255,255,.28);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .pill-sep.arrow { color: rgba(0,150,255,.6); font-size: 22px; }
+
+    /* ─── SLIDE 2 : WHY ─────────────────────────────────── */
+    #s2 {
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse 700px 480px at 78% 22%, rgba(0,96,208,.1) 0%, transparent 68%),
+        var(--bg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .3s;
+    }
+    .card:hover { border-color: rgba(0,150,255,.35); }
+
+    .card .c-icon { font-size: 40px; margin-bottom: 16px; }
+
+    .card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card h3 .accent { color: var(--blue); }
+
+    .card p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 18px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(0,230,118,.1);
+      border: 1px solid rgba(0,230,118,.3);
+      color: var(--green);
+      align-self: flex-start;
+    }
+
+    /* ─── SLIDE 3 : HYBRID ──────────────────────────────── */
+    #s3 {
+      padding: 40px 88px;
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse 600px 400px at 50% 35%, rgba(0,96,208,.1) 0%, transparent 68%),
+        var(--bg);
+    }
+
+    /* ── flow diagram ── */
+    .flow-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 28px;
+      width: 100%;
+    }
+
+    .sources-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* fixed height so SVG bezier Y coords match exactly */
+    .src-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 18px;
+      height: 52px;           /* 52×3 + 10×2 = 176px total */
+      min-width: 188px;
+      flex-shrink: 0;
+    }
+    .src-box .e { font-size: 22px; }
+    .src-box .lbl { display: flex; flex-direction: column; }
+    .src-box .lbl strong { font-size: 16px; font-weight: 700; }
+    .src-box .lbl span   { font-size: 12px; color: var(--muted); }
+
+    /* SVG: height=176, box centres at y=26, y=88, y=150 */
+    .conn-svg { flex-shrink: 0; width: 68px; height: 176px; }
+
+    .hub {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      border-radius: 16px;
+      padding: 22px 26px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,150,255,.25), 0 0 80px rgba(0,150,255,.1);
+    }
+    .hub .he { font-size: 30px; display: block; margin-bottom: 5px; }
+    .hub h4  { font-size: 18px; font-weight: 800; margin-bottom: 2px; }
+    .hub p   { font-size: 10.5px; opacity: .75; }
+
+    .out-arrow {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+    }
+
+    .result {
+      flex-shrink: 0;
+      background: rgba(0,230,118,.08);
+      border: 1px solid rgba(0,230,118,.3);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+    .result .re { font-size: 26px; display: block; margin-bottom: 4px; }
+    .result span { font-size: 12px; font-weight: 700; color: var(--green); line-height: 1.45; }
+
+    /* ── comparison ── */
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 13px;
+      width: 100%;
+    }
+
+    .cmp {
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+    .cmp.warn {
+      background: rgba(255,152,0,.07);
+      border: 1px solid rgba(255,152,0,.25);
+    }
+    .cmp.win {
+      background: rgba(0,150,255,.1);
+      border: 1px solid rgba(0,150,255,.4);
+    }
+    .cmp .ci { font-size: 24px; margin-bottom: 5px; display: block; }
+    .cmp h4  { font-size: 16.5px; font-weight: 700; margin-bottom: 5px; }
+    .cmp.warn h4 { color: var(--orange); }
+    .cmp.win  h4 { color: var(--blue); }
+    .cmp p    { font-size: 15px; color: var(--muted); line-height: 1.55; }
+    .cmp .note { font-size: 11px; color: rgba(255,255,255,.3); font-style: italic; margin-top: 3px; }
+
+    /* ─── SLIDE 10 : FUTURE ROADMAP ────────────────────────── */
+    #s10 {
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 80px;
+      padding-bottom: 36px;
+      background:
+        radial-gradient(ellipse 700px 500px at 80% 20%, rgba(0,212,200,.07) 0%, transparent 65%),
+        radial-gradient(ellipse 500px 400px at 10% 80%, rgba(0,80,200,.1) 0%, transparent 60%),
+        var(--bg);
+    }
+    #s10 .tag { margin-bottom: 12px; }
+    #s10 .section-title { font-size: 34px; margin-bottom: 4px; }
+    #s10 .section-sub { font-size: 16px; margin-bottom: 16px; }
+
+    .road-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+    .road-card {
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: transform .2s;
+    }
+    .road-card.highlight {
+      border-color: rgba(0,150,255,.45);
+      background: rgba(0,150,255,.08);
+      box-shadow: 0 0 28px rgba(0,150,255,.1);
+    }
+    .road-card.highlight2 {
+      border-color: rgba(0,212,200,.4);
+      background: rgba(0,212,200,.06);
+      box-shadow: 0 0 28px rgba(0,212,200,.08);
+    }
+    .road-card .rc-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      width: fit-content;
+      margin-bottom: 4px;
+    }
+    .road-card .rc-tag.soon  { color: var(--blue);   background: rgba(0,150,255,.15); }
+    .road-card .rc-tag.prod  { color: var(--green);  background: rgba(0,230,118,.12); }
+    .road-card .rc-tag.later { color: var(--cyan);   background: rgba(0,212,200,.12); }
+    .road-card .rc-icon { font-size: 34px; }
+    .road-card h4 { font-size: 19px; font-weight: 800; }
+    .road-card p  { font-size: 15px; color: var(--muted); line-height: 1.5; }
+    .road-card code {
+      display: inline-block;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12.5px;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+
+    .prod-banner {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(0,230,118,.08), rgba(0,150,255,.08));
+      border: 1px solid rgba(0,230,118,.3);
+      border-radius: 14px;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .prod-banner .pb-icon { font-size: 28px; flex-shrink: 0; }
+    .prod-banner p { font-size: 15px; color: rgba(255,255,255,.82); line-height: 1.6; }
+    .prod-banner strong { color: var(--green); }
+
+    /* ─── NAVIGATION ─────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      z-index: 999;
+    }
+
+    .nbtn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, border-color .2s;
+      backdrop-filter: blur(8px);
+    }
+    .nbtn:hover { background: rgba(0,150,255,.15); border-color: rgba(0,150,255,.4); }
+
+    .dots { display: flex; gap: 7px; align-items: center; }
+
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.22);
+      cursor: pointer;
+      transition: all .25s;
+    }
+    .dot.active { background: var(--blue); width: 22px; border-radius: 4px; }
+
+    .counter {
+      position: fixed;
+      bottom: 34px;
+      right: 46px;
+      font-size: 12px;
+      color: rgba(255,255,255,.27);
+      font-weight: 500;
+      z-index: 999;
+    }
+
+    /* ─── SLIDE 4 : WHY RAG ──────────────────────────────── */
+    #s4 {
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse 520px 440px at 20% 60%, rgba(0,80,200,.12) 0%, transparent 65%),
+        var(--bg);
+    }
+    .rag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.12fr;
+      gap: 18px;
+      width: 100%;
+    }
+    .rag-card {
+      border-radius: 16px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .rag-card.bad  { background: rgba(255,80,80,.05);   border: 1px solid rgba(255,80,80,.18); }
+    .rag-card.good { background: rgba(0,150,255,.1);    border: 1px solid rgba(0,150,255,.4);
+                     box-shadow: 0 0 28px rgba(0,150,255,.1); }
+    .rag-card .rc-icon { font-size: 34px; margin-bottom: 10px; }
+    .rag-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .rag-card.bad  h3 { color: rgba(255,120,120,.9); }
+    .rag-card.good h3 { color: var(--blue); }
+    .rag-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .rag-list li {
+      font-size: 16px; color: var(--muted);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.4;
+    }
+    .rag-list li .ico { flex-shrink: 0; font-size: 14px; }
+    .rag-card.good .rag-list li { color: rgba(255,255,255,.82); }
+
+    /* comparison table under rag-grid */
+    .rag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+    .rag-table th {
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .rag-table th.good-col { color: var(--blue); }
+    .rag-table td {
+      padding: 7px 14px;
+      color: rgba(255,255,255,.7);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .rag-table td:first-child { color: rgba(255,255,255,.45); font-size: 12px; }
+    .rag-table td.good-col { color: rgba(255,255,255,.92); font-weight: 600; }
+
+    /* ─── SLIDE 5 : LIVE DEMO ────────────────────────────── */
+    #s5 {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 700px 600px at 50% 50%, rgba(0,80,200,.14) 0%, transparent 68%),
+        var(--bg);
+    }
+    #s5 .demo-ring {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 44px;
+      margin: 0 auto 28px;
+      box-shadow: 0 0 56px rgba(0,150,255,.4), 0 0 110px rgba(0,150,255,.15);
+    }
+    #s5 h2 {
+      font-size: 60px; font-weight: 900; margin-bottom: 14px;
+      background: linear-gradient(150deg, #fff 40%, var(--blue) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    #s5 .demo-sub { font-size: 18px; color: var(--muted); font-weight: 300; }
+
+    /* ─── SLIDE 11 : Q&A ────────────────────────────────── */
+    #s11 {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 800px 700px at 50% 50%, rgba(0,96,208,.15) 0%, transparent 70%),
+        var(--bg);
+    }
+    #s11 .qa-ring {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-dark), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 54px;
+      margin: 0 auto 32px;
+      box-shadow: 0 0 60px rgba(0,150,255,.45), 0 0 120px rgba(0,212,200,.15);
+    }
+    #s11 h2 {
+      font-size: 80px; font-weight: 900; margin-bottom: 16px;
+      background: linear-gradient(150deg, #fff 30%, var(--cyan) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    #s11 .qa-sub { font-size: 20px; color: var(--muted); font-weight: 300; }
+
+    /* ─── SLIDE 6 : OVERALL FLOW ─────────────────────────── */
+    #s6 {
+      padding: 40px 64px;
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse 600px 400px at 55% 40%, rgba(0,96,208,.1) 0%, transparent 68%),
+        var(--bg);
+    }
+    .pipeline {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .pipe-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .pipe-node {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      margin-bottom: 9px;
+    }
+    .pipe-node.hl  { background: linear-gradient(135deg,var(--blue-dark),var(--blue)); border-color:var(--blue);
+                     box-shadow: 0 0 18px rgba(0,150,255,.3); }
+    .pipe-node.gl  { background: rgba(0,230,118,.1); border-color: rgba(0,230,118,.4); }
+    .pipe-label { font-size: 15.5px; font-weight: 700; margin-bottom: 7px; color: #fff; }
+    .pipe-chip {
+      font-size: 12.5px; color: var(--muted);
+      background: var(--card); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 4px; padding: 2px 7px; margin-top: 3px;
+      font-family: 'Consolas', monospace; max-width: 130px;
+    }
+    .pipe-arr {
+      flex-shrink: 0;
+      padding: 0 4px;
+      padding-top: 22px; /* aligns arrow with center of 60px node */
+      display: flex; align-items: flex-start;
+    }
+
+    /* ─── SLIDE 6 DUAL-FLOW GRID ──────────────────────────── */
+    .s6-grid {
+      display: grid;
+      grid-template-columns: 80px 1fr 40px 128px 40px 1fr;
+      grid-template-rows: auto 28px auto;
+      gap: 0 8px;
+      width: 100%;
+      align-items: center;
+    }
+    .s6-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      padding: 8px 6px;
+      border-radius: 8px;
+      text-align: center;
+      align-self: center;
+      line-height: 1.5;
+    }
+    .s6-badge small {
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0;
+      opacity: .6;
+      text-transform: none;
+    }
+    .s6-badge.ingest-b {
+      background: rgba(0,150,255,.12);
+      border: 1px solid rgba(0,150,255,.3);
+      color: var(--blue);
+    }
+    .s6-badge.query-b {
+      background: rgba(0,230,118,.08);
+      border: 1px solid rgba(0,230,118,.28);
+      color: var(--green);
+    }
+    .s6-h-arr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      justify-content: center;
+    }
+    .s6-arr-lbl {
+      font-size: 9.5px;
+      white-space: nowrap;
+    }
+    .s6-chroma {
+      grid-column: 4;
+      grid-row: 1 / span 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      padding: 4px 0;
+    }
+    .s6-chroma-vline {
+      width: 1.5px;
+      flex: 1;
+      min-height: 12px;
+    }
+    .s6-chroma-vline.write { background: linear-gradient(to bottom, rgba(0,150,255,.55), rgba(0,150,255,.2)); }
+    .s6-chroma-vline.read  { background: linear-gradient(to bottom, rgba(0,230,118,.2), rgba(0,230,118,.55)); }
+
+    /* ─── SLIDE 6 SIZE OVERRIDES ──────────────────────────── */
+    #s6 .pipe-node {
+      width: 76px; height: 76px;
+      font-size: 34px;
+      border-radius: 16px;
+    }
+    #s6 .pipe-label  { font-size: 17px; }
+    #s6 .pipe-chip   { font-size: 13.5px; max-width: 150px; padding: 3px 9px; }
+    #s6 .s6-badge    { font-size: 12px; padding: 10px 8px; min-width: 88px; }
+    #s6 .s6-badge small { font-size: 10.5px; }
+    #s6 .s6-arr-lbl  { font-size: 11px; }
+    #s6 .section-title { font-size: 46px; }
+    #s6 .section-sub   { font-size: 21px; }
+
+    /* ─── SLIDE 7 : CHUNKING & EMBEDDING ─────────────────── */
+    #s7 {
+      padding: 44px 88px;
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse 500px 400px at 75% 30%, rgba(0,180,255,.1) 0%, transparent 68%),
+        var(--bg);
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+    .col-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 26px 28px;
+      transition: border-color .3s;
+    }
+    .col-card:hover { border-color: rgba(0,150,255,.35); }
+    .col-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 26px; font-weight: 800; margin-bottom: 5px; color: var(--blue);
+    }
+    .col-tool-tag {
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      font-family: 'Consolas', monospace;
+      margin-bottom: 16px; padding: 3px 10px;
+      background: rgba(255,255,255,.05); border-radius: 5px;
+      border: 1px solid rgba(255,255,255,.08); display: inline-block;
+    }
+    .feat-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .feat-list li {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 19px; color: rgba(255,255,255,.82); line-height: 1.45;
+    }
+    .feat-list li .fi { flex-shrink: 0; font-size: 22px; margin-top: 1px; }
+    .feat-list li .sub { color: var(--muted); font-size: 15px; display: block; margin-top: 1px; }
+    .meta-box {
+      margin-top: 16px; padding: 12px 14px;
+      background: rgba(0,180,255,.07); border: 1px solid rgba(0,180,255,.2); border-radius: 10px;
+    }
+    .meta-box .meta-title {
+      font-size: 13px; font-weight: 700; color: var(--blue);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px;
+    }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .meta-tag {
+      font-size: 13px; font-family: 'Consolas', monospace;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 4px; padding: 2px 8px; color: rgba(255,255,255,.75);
+    }
+
+    /* ─── SLIDE 8 : QUERY INTELLIGENCE ───────────────────── */
+    #s8 {
+      padding: 40px 88px;
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse 600px 500px at 30% 50%, rgba(0,80,200,.12) 0%, transparent 68%),
+        var(--bg);
+    }
+    .query-flow { display: flex; flex-direction: column; gap: 9px; width: 100%; margin-bottom: 20px; }
+    .qstep {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 18px;
+      transition: border-color .3s;
+    }
+    .qstep:hover { border-color: rgba(0,150,255,.3); }
+    .qstep-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .qstep-icon { font-size: 20px; flex-shrink: 0; }
+    .qstep-content { flex: 1; }
+    .qstep-content strong { font-size: 16.5px; font-weight: 700; display: block; margin-bottom: 1px; }
+    .qstep-content span  { font-size: 14px; color: var(--muted); }
+    .qstep-tag {
+      font-size: 13px; padding: 3px 10px; border-radius: 100px; font-weight: 600; flex-shrink: 0;
+      background: rgba(0,150,255,.1); border: 1px solid rgba(0,150,255,.3); color: var(--blue);
+    }
+    .query-hl-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; width: 100%; }
+    .qhl {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; text-align: center;
+    }
+    .qhl .qhl-icon { font-size: 22px; margin-bottom: 5px; display: block; }
+    .qhl p { font-size: 15px; color: var(--muted); line-height: 1.5; }
+    .qhl strong { color: #fff; }
+
+    /* ─── SLIDE 9 : SCHEDULED SYNC ───────────────────────── */
+    #s9 {
+      padding: 44px 88px;
+      align-items: flex-start;
+      background:
+        radial-gradient(ellipse 500px 400px at 80% 28%, rgba(0,180,120,.08) 0%, transparent 65%),
+        var(--bg);
+    }
+    .sync-flow {
+      display: flex; align-items: flex-start;
+      width: 100%; margin-bottom: 26px;
+    }
+    .sync-step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .ss-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 8px;
+    }
+    .ss-icon.green { background: rgba(0,230,118,.1); border-color: rgba(0,230,118,.35); }
+    .ss-label { font-size: 15.5px; font-weight: 700; color: rgba(255,255,255,.88); margin-bottom: 3px; }
+    .ss-sub   { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .sync-arr {
+      flex-shrink: 0; padding: 0 4px; padding-top: 16px; /* center with 52px icon */
+      display: flex; align-items: flex-start;
+    }
+    .sync-features { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; width: 100%; }
+    .sf { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .sf .sf-icon { font-size: 22px; margin-bottom: 7px; display: block; }
+    .sf h4 { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: var(--green); }
+    .sf p  { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+  </style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 1 — TITLE
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide active" id="s1">
+    <span class="tag">🤖 AI-Powered · RAG · Knowledge Assistant</span>
+
+    <h1>QA-AI-Hub<br>Chatbot with RAG</h1>
+
+    <p class="hero-sub">
+      Turn scattered code, tickets, and docs into<br>
+      <strong>instant, reliable answers</strong>
+    </p>
+
+    <div class="pill-row">
+      <div class="pill">💻 Source Code</div>
+      <span class="pill-sep">+</span>
+      <div class="pill">🎫 Tickets</div>
+      <span class="pill-sep">+</span>
+      <div class="pill">📄 Documents</div>
+      <span class="pill-sep arrow">→</span>
+      <div class="pill hl">🤖 Instant Answers</div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 2 — WHY
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s2">
+    <h2 class="section-title">Why <span class="accent">QA-AI-Hub</span> Chatbot?</h2>
+    <p class="section-sub">Two problems. One solution.</p>
+
+    <div class="card-grid">
+
+      <div class="card">
+        <span class="c-icon">⚡</span>
+        <h3>Accelerated <span class="accent">Onboarding</span></h3>
+        <p>
+          Cuts onboarding time dramatically.<br>
+          Less effort for trainers · faster ramp-up for new team members.
+        </p>
+        <div class="badge">✓ Faster Time-to-Productivity</div>
+      </div>
+
+      <div class="card">
+        <span class="c-icon">📖</span>
+        <h3>Documentation <span class="accent">From Zero</span></h3>
+        <p>
+          Solves the <em>"No Doc"</em> dilemma.<br>
+          Synthesizes project wikis directly from raw tickets
+          and undocumented codebases — automatically.
+        </p>
+        <div class="badge">✓ Zero Doc → Full Knowledge Base</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 3 — HYBRID KNOWLEDGE
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s3">
+    <h2 class="section-title">🧩 Hybrid <span class="accent">Knowledge</span> Foundation</h2>
+    <p class="section-sub">No single source tells the full story — QA-AI-Hub combines all three</p>
+
+    <!-- ── FLOW DIAGRAM ── -->
+    <div class="flow-wrap">
+
+      <!-- Sources col: 3 × 52px + 2 × 10px gap = 176px -->
+      <div class="sources-col">
+        <div class="src-box">
+          <span class="e">💻</span>
+          <div class="lbl"><strong>Source Code</strong><span>Logic &amp; Implementation</span></div>
+        </div>
+        <div class="src-box">
+          <span class="e">🎫</span>
+          <div class="lbl"><strong>Tickets</strong><span>Context &amp; Rationale</span></div>
+        </div>
+        <div class="src-box">
+          <span class="e">📄</span>
+          <div class="lbl"><strong>Documents</strong><span>Specs &amp; References</span></div>
+        </div>
+      </div>
+
+      <!--
+        SVG connector (viewBox 0 0 68 176)
+        Box centres:  y=26 (top), y=88 (mid), y=150 (bot)
+        Convergence:  x=48, y=88
+        Bezier: C cx cy, cx cy, ex ey — two cubic handles = smooth S-curve
+      -->
+      <svg class="conn-svg" viewBox="0 0 68 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- top source → convergence -->
+        <path d="M 0 26 C 26 26, 26 88, 48 88"
+              stroke="rgba(0,150,255,0.5)" stroke-width="1.5"/>
+        <!-- middle source → convergence (straight) -->
+        <line x1="0" y1="88" x2="48" y2="88"
+              stroke="rgba(0,150,255,0.65)" stroke-width="1.5"/>
+        <!-- bottom source → convergence -->
+        <path d="M 0 150 C 26 150, 26 88, 48 88"
+              stroke="rgba(0,150,255,0.5)" stroke-width="1.5"/>
+        <!-- arrow shaft -->
+        <line x1="48" y1="88" x2="60" y2="88"
+              stroke="#0096ff" stroke-width="2"/>
+        <!-- arrowhead -->
+        <polygon points="57,83 68,88 57,93" fill="#0096ff"/>
+      </svg>
+
+      <!-- Hub -->
+      <div class="hub">
+        <span class="he">🤖</span>
+        <h4>QA-AI-Hub Chatbot</h4>
+        <p>RAG Engine</p>
+      </div>
+
+      <!-- Output arrow -->
+      <div class="out-arrow">
+        <svg width="48" height="20" viewBox="0 0 48 20" fill="none">
+          <line x1="0" y1="10" x2="40" y2="10" stroke="#00e676" stroke-width="2"/>
+          <polygon points="37,5 48,10 37,15" fill="#00e676"/>
+        </svg>
+      </div>
+
+      <!-- Result -->
+      <div class="result">
+        <span class="re">💡</span>
+        <span>Complete<br>Answers</span>
+      </div>
+
+    </div><!-- /flow-wrap -->
+
+    <!-- ── COMPARISON ── -->
+    <div class="cmp-row">
+
+      <div class="cmp warn">
+        <span class="ci">⚠️</span>
+        <h4>Code Only</h4>
+        <p>Loses business rationale<br>Missing the <em>"why"</em></p>
+      </div>
+
+      <div class="cmp win">
+        <span class="ci">✅</span>
+        <h4>QA-AI-Hub Chatbot</h4>
+        <p>Full context · full accuracy<br>Technical + Business</p>
+      </div>
+
+      <div class="cmp warn">
+        <span class="ci">⚠️</span>
+        <h4>Ticket Only</h4>
+        <p>Misses technical reality</p>
+        <p class="note">e.g. Rovo</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 4 — WHY RAG?
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s4">
+    <h2 class="section-title">Why <span class="accent">RAG</span>?</h2>
+    <p style="font-size:15px;font-weight:700;color:var(--blue);letter-spacing:1px;margin-bottom:6px;">
+      RAG = <span style="color:rgba(255,255,255,.75);font-weight:400;">Retrieval-Augmented Generation</span>
+    </p>
+    <p class="section-sub">Not all approaches are equal — RAG is the right fit for this problem</p>
+
+    <div class="rag-grid">
+
+      <div class="rag-card bad">
+        <span class="rc-icon">🔌</span>
+        <h3>MCP Server</h3>
+        <ul class="rag-list">
+          <li><span class="ico">❌</span> Requires a running server &amp; endpoint</li>
+          <li><span class="ico">❌</span> Network latency on every query</li>
+          <li><span class="ico">❌</span> Complex infra to build &amp; maintain</li>
+          <li><span class="ico">❌</span> Private data must be API-exposed</li>
+        </ul>
+      </div>
+
+      <div class="rag-card bad">
+        <span class="rc-icon">⚙️</span>
+        <h3>Fine-tuning</h3>
+        <ul class="rag-list">
+          <li><span class="ico">❌</span> Expensive — GPU time &amp; cost</li>
+          <li><span class="ico">❌</span> Re-train from scratch on every update</li>
+          <li><span class="ico">❌</span> No source citation — black box</li>
+          <li><span class="ico">❌</span> Overfits to stale data over time</li>
+        </ul>
+      </div>
+
+      <div class="rag-card good">
+        <span class="rc-icon">✨</span>
+        <h3>RAG — Our Choice</h3>
+        <ul class="rag-list">
+          <li><span class="ico">✅</span> Always up-to-date — just ingest new data</li>
+          <li><span class="ico">✅</span> 100% local — private data never leaves</li>
+          <li><span class="ico">✅</span> Cites exact source (file / ticket)</li>
+          <li><span class="ico">✅</span> No server infra needed</li>
+          <li><span class="ico">✅</span> Low cost to update knowledge</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <table class="rag-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>MCP Server</th>
+          <th>Fine-tuning</th>
+          <th class="good-col">RAG ✦</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Data freshness</td><td>⚡ Live query</td><td>❌ Re-train needed</td><td class="good-col">✅ Ingest &amp; done</td></tr>
+        <tr><td>Private data safety</td><td>⚠️ Endpoint required</td><td>⚠️ Upload to GPU cloud</td><td class="good-col">✅ Fully local</td></tr>
+        <tr><td>Source citation</td><td>⚠️ Depends on impl.</td><td>❌ None</td><td class="good-col">✅ Always</td></tr>
+        <tr><td>Update cost</td><td>💸 Infra &amp; ops</td><td>💸💸 GPU + time</td><td class="good-col">🆓 Near zero</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 5 — LIVE DEMO
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s5">
+    <div class="demo-ring">🎬</div>
+    <h2>Live Demo</h2>
+    <p class="demo-sub">Let's see it in action</p>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 6 — TOOLS & OVERALL FLOW
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s6">
+    <h2 class="section-title">🔧 Tools &amp; <span class="accent">Overall Flow</span></h2>
+    <p class="section-sub">
+      <span style="color:var(--blue)">INGEST</span> builds the knowledge base ·
+      <span style="color:var(--green)">QUERY</span> searches &amp; answers
+    </p>
+
+    <div class="s6-grid">
+
+      <!-- ══ ROW 1 : INGEST ══════════════════════════════════ -->
+
+      <!-- col 1 -->
+      <div class="s6-badge ingest-b">📥 INGEST<br><small>scheduled</small></div>
+
+      <!-- col 2 : ingest pipeline -->
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-node">📁</div>
+          <div class="pipe-label">Raw Data</div>
+          <span class="pipe-chip">ADO Tickets</span>
+          <span class="pipe-chip">Source Code</span>
+          <span class="pipe-chip">Docs / Specs</span>
+        </div>
+        <div class="pipe-arr">
+          <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+            <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,150,255,0.45)" stroke-width="1.5"/>
+            <polygon points="17,3 26,7 17,11" fill="rgba(0,150,255,0.6)"/>
+          </svg>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-node">✂️</div>
+          <div class="pipe-label">Chunking</div>
+          <span class="pipe-chip">LangChain</span>
+          <span class="pipe-chip">RecursiveText</span>
+          <span class="pipe-chip">Splitter</span>
+        </div>
+        <div class="pipe-arr">
+          <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+            <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,150,255,0.45)" stroke-width="1.5"/>
+            <polygon points="17,3 26,7 17,11" fill="rgba(0,150,255,0.6)"/>
+          </svg>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-node">🔢</div>
+          <div class="pipe-label">Embedding</div>
+          <span class="pipe-chip">SentenceTransformer</span>
+          <span class="pipe-chip">all-MiniLM</span>
+          <span class="pipe-chip">-L6-v2</span>
+        </div>
+      </div>
+
+      <!-- col 3 : write arrow -->
+      <div class="s6-h-arr">
+        <svg width="36" height="14" viewBox="0 0 36 14" fill="none">
+          <line x1="0" y1="7" x2="28" y2="7" stroke="rgba(0,150,255,0.55)" stroke-width="1.5"/>
+          <polygon points="25,3 36,7 25,11" fill="rgba(0,150,255,0.75)"/>
+        </svg>
+        <span class="s6-arr-lbl" style="color:rgba(0,150,255,.75)">write</span>
+      </div>
+
+      <!-- col 4 → occupied by .s6-chroma (spans rows 1–3) -->
+
+      <!-- col 5 : empty row 1 -->
+      <div></div>
+      <!-- col 6 : empty row 1 -->
+      <div></div>
+
+      <!-- ══ ROW 2 : SPACER (cols 1,2,3,5,6 empty) ══════════ -->
+      <div></div><div></div><div></div>
+      <!-- col 4 → still occupied by .s6-chroma -->
+      <div></div><div></div>
+
+      <!-- ══ ROW 3 : QUERY ═══════════════════════════════════ -->
+
+      <!-- col 1 -->
+      <div class="s6-badge query-b">💬 QUERY<br><small>per question</small></div>
+
+      <!-- col 2 : query left pipeline (Question → Embedding) -->
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-node">❓</div>
+          <div class="pipe-label">User Question</div>
+          <span class="pipe-chip">Natural</span>
+          <span class="pipe-chip">Language</span>
+        </div>
+        <div class="pipe-arr">
+          <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+            <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,230,118,0.45)" stroke-width="1.5"/>
+            <polygon points="17,3 26,7 17,11" fill="rgba(0,230,118,0.65)"/>
+          </svg>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-node">🔢</div>
+          <div class="pipe-label">Embedding</div>
+          <span class="pipe-chip">SentenceTransformer</span>
+          <span class="pipe-chip">all-MiniLM</span>
+          <span class="pipe-chip">-L6-v2</span>
+        </div>
+      </div>
+
+      <!-- col 3 : search arrow -->
+      <div class="s6-h-arr">
+        <svg width="36" height="14" viewBox="0 0 36 14" fill="none">
+          <line x1="0" y1="7" x2="28" y2="7" stroke="rgba(0,230,118,0.45)" stroke-width="1.5"/>
+          <polygon points="25,3 36,7 25,11" fill="rgba(0,230,118,0.65)"/>
+        </svg>
+        <span class="s6-arr-lbl" style="color:rgba(0,230,118,.65)">search</span>
+      </div>
+
+      <!-- col 4 → still occupied by .s6-chroma -->
+
+      <!-- col 5 : top-K arrow -->
+      <div class="s6-h-arr">
+        <svg width="36" height="14" viewBox="0 0 36 14" fill="none">
+          <line x1="0" y1="7" x2="28" y2="7" stroke="rgba(0,230,118,0.45)" stroke-width="1.5"/>
+          <polygon points="25,3 36,7 25,11" fill="rgba(0,230,118,0.65)"/>
+        </svg>
+        <span class="s6-arr-lbl" style="color:rgba(0,230,118,.65)">top-K</span>
+      </div>
+
+      <!-- col 6 : GPT-4o → Answer -->
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-node hl">💬</div>
+          <div class="pipe-label">GPT-4o</div>
+          <span class="pipe-chip">LangChain</span>
+          <span class="pipe-chip">RetrievalQA</span>
+        </div>
+        <div class="pipe-arr">
+          <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+            <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,230,118,0.5)" stroke-width="1.5"/>
+            <polygon points="17,3 26,7 17,11" fill="rgba(0,230,118,0.7)"/>
+          </svg>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-node gl">💡</div>
+          <div class="pipe-label" style="color:var(--green)">Answer</div>
+          <span class="pipe-chip">Grounded</span>
+          <span class="pipe-chip">With sources</span>
+        </div>
+      </div>
+
+      <!-- ══ CHROMADB — spans col 4, rows 1–3 ════════════════ -->
+      <!-- Placed last so explicit placement overrides auto-flow -->
+      <div class="s6-chroma">
+        <span style="font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(0,150,255,.7)">write ↓</span>
+        <div class="s6-chroma-vline write"></div>
+        <div class="pipe-node hl" style="width:80px;height:80px;font-size:34px;flex-shrink:0">🗄️</div>
+        <div class="pipe-label" style="margin-top:8px;margin-bottom:6px">ChromaDB</div>
+        <span class="pipe-chip">Persistent</span>
+        <span class="pipe-chip">Local DB</span>
+        <div class="s6-chroma-vline read"></div>
+        <span style="font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(0,230,118,.7)">read →</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 7 — CHUNKING & EMBEDDING
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s7">
+    <h2 class="section-title">✂️ Chunking &amp; <span class="accent">Embedding</span></h2>
+    <p class="section-sub">How raw text becomes searchable intelligence</p>
+
+    <div class="two-col">
+
+      <!-- LEFT: Chunking -->
+      <div class="col-card">
+        <div class="col-title">✂️ Chunking</div>
+        <span class="col-tool-tag">Per-source-type strategy — 3 different approaches</span>
+        <ul class="feat-list">
+          <li>
+            <span class="fi">💻</span>
+            <div>Code — C# semantic parser
+              <span class="sub">1 chunk per method / class header · preserves full function body</span>
+            </div>
+          </li>
+          <li>
+            <span class="fi">🎫</span>
+            <div>Tickets — 1 ticket = 1 chunk
+              <span class="sub">Each ADO ticket stored whole · short enough to fit</span>
+            </div>
+          </li>
+          <li>
+            <span class="fi">📄</span>
+            <div>Documents — RecursiveCharacterTextSplitter
+              <span class="sub">chunk_size: 1,000 · overlap: 150 · Paragraph → Sentence → Word</span>
+            </div>
+          </li>
+        </ul>
+        <div class="meta-box">
+          <div class="meta-title">📌 Metadata tagged on every chunk</div>
+          <div class="meta-tags">
+            <span class="meta-tag">source_type</span>
+            <span class="meta-tag">filename</span>
+            <span class="meta-tag">filepath</span>
+            <span class="meta-tag">ticket_id</span>
+            <span class="meta-tag">file_mtime_iso</span>
+            <span class="meta-tag">ingested_at</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Embedding -->
+      <div class="col-card">
+        <div class="col-title">🔢 Embedding</div>
+        <span class="col-tool-tag">SentenceTransformer · all-MiniLM-L6-v2 · local / free</span>
+        <ul class="feat-list">
+          <li>
+            <span class="fi">📐</span>
+            <div>384-dimensional dense vectors
+              <span class="sub">Rich semantic representation per chunk</span>
+            </div>
+          </li>
+          <li>
+            <span class="fi">🧠</span>
+            <div>Captures meaning, not just keywords
+              <span class="sub">Understands intent &amp; context</span>
+            </div>
+          </li>
+          <li>
+            <span class="fi">🔍</span>
+            <div>Cosine similarity search
+              <span class="sub">Finds contextually relevant chunks</span>
+            </div>
+          </li>
+          <li>
+            <span class="fi">💰</span>
+            <div>FREE — runs locally, no API calls
+              <span class="sub">No cost, no latency from network</span>
+            </div>
+          </li>
+        </ul>
+        <div class="meta-box">
+          <div class="meta-title">🔍 Metadata-filtered retrieval</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;">
+            Query only code chunks, only tickets, or all at once — metadata enables precise scoped retrieval without re-embedding
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 8 — QUERY INTELLIGENCE
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s8">
+    <h2 class="section-title">🔍 Query <span class="accent">Intelligence</span></h2>
+    <p class="section-sub">How a question becomes a grounded, multi-source answer</p>
+
+    <div class="query-flow">
+      <div class="qstep">
+        <div class="qstep-num">1</div>
+        <span class="qstep-icon">💬</span>
+        <div class="qstep-content">
+          <strong>User Question</strong>
+          <span>Free-text query entered in the chat interface</span>
+        </div>
+        <span class="qstep-tag">Chat UI</span>
+      </div>
+      <div class="qstep">
+        <div class="qstep-num">2</div>
+        <span class="qstep-icon">🔢</span>
+        <div class="qstep-content">
+          <strong>Query Embedding</strong>
+          <span>Question converted to a vector using SentenceTransformer all-MiniLM-L6-v2 (local)</span>
+        </div>
+        <span class="qstep-tag">Local / Free</span>
+      </div>
+      <div class="qstep">
+        <div class="qstep-num">3</div>
+        <span class="qstep-icon">🗄️</span>
+        <div class="qstep-content">
+          <strong>4-Stage Smart Retrieval</strong>
+          <span>① Ticket ID match &nbsp;② ALL-CAPS acronym search &nbsp;③ Class/method metadata filter &nbsp;④ Per-source similarity search — k = 8, budget shifts dynamically by intent: default (code 4 · ticket 3 · doc 1) → ticket keywords (2 · 5 · 1) → doc keywords (2 · 3 · 3)</span>
+        </div>
+        <span class="qstep-tag">ChromaDB</span>
+      </div>
+      <div class="qstep">
+        <div class="qstep-num">4</div>
+        <span class="qstep-icon">🧩</span>
+        <div class="qstep-content">
+          <strong>Context Assembly</strong>
+          <span>Retrieved chunks from code + tickets + docs merged into a single prompt context window</span>
+        </div>
+        <span class="qstep-tag">LangChain</span>
+      </div>
+      <div class="qstep">
+        <div class="qstep-num">5</div>
+        <span class="qstep-icon">🧠</span>
+        <div class="qstep-content">
+          <strong>GPT-4o Synthesis</strong>
+          <span>Generates a grounded answer from context — with source attribution</span>
+        </div>
+        <span class="qstep-tag">GPT-4o</span>
+      </div>
+    </div>
+
+    <div class="query-hl-row">
+      <div class="qhl">
+        <span class="qhl-icon">🎯</span>
+        <p><strong>Multi-source</strong><br>One answer drawn from code, tickets &amp; docs simultaneously</p>
+      </div>
+      <div class="qhl">
+        <span class="qhl-icon">🛡️</span>
+        <p><strong>Hallucination-resistant</strong><br>Every answer grounded in real retrieved context</p>
+      </div>
+      <div class="qhl">
+        <span class="qhl-icon">📎</span>
+        <p><strong>Source attribution</strong><br>Shows which file or ticket the answer comes from</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 9 — AUTO-SYNC & INCREMENTAL INGESTION
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s9">
+    <h2 class="section-title">⏰ Auto-Sync &amp; <span class="accent">Incremental</span> Ingestion</h2>
+    <p class="section-sub">Always fresh — only new data gets processed</p>
+
+    <div class="sync-flow">
+      <div class="sync-step">
+        <div class="ss-icon">⏰</div>
+        <div class="ss-label">Scheduler</div>
+        <div class="ss-sub">Task Scheduler<br>/ Manual trigger</div>
+      </div>
+      <div class="sync-arr">
+        <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+          <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,150,255,0.4)" stroke-width="1.5"/>
+          <polygon points="17,3 26,7 17,11" fill="rgba(0,150,255,0.6)"/>
+        </svg>
+      </div>
+      <div class="sync-step">
+        <div class="ss-icon">🔍</div>
+        <div class="ss-label">Scan Sources</div>
+        <div class="ss-sub">ADO API + local<br>file system</div>
+      </div>
+      <div class="sync-arr">
+        <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+          <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,150,255,0.4)" stroke-width="1.5"/>
+          <polygon points="17,3 26,7 17,11" fill="rgba(0,150,255,0.6)"/>
+        </svg>
+      </div>
+      <div class="sync-step">
+        <div class="ss-icon">📊</div>
+        <div class="ss-label">Change Detection</div>
+        <div class="ss-sub">Code: git diff<br>Docs: mtime + hash</div>
+      </div>
+      <div class="sync-arr">
+        <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+          <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,230,118,0.45)" stroke-width="1.5"/>
+          <polygon points="17,3 26,7 17,11" fill="rgba(0,230,118,0.65)"/>
+        </svg>
+      </div>
+      <div class="sync-step">
+        <div class="ss-icon green">📥</div>
+        <div class="ss-label">New Only</div>
+        <div class="ss-sub">Skip unchanged<br>files entirely</div>
+      </div>
+      <div class="sync-arr">
+        <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+          <line x1="0" y1="7" x2="20" y2="7" stroke="rgba(0,230,118,0.45)" stroke-width="1.5"/>
+          <polygon points="17,3 26,7 17,11" fill="rgba(0,230,118,0.65)"/>
+        </svg>
+      </div>
+      <div class="sync-step">
+        <div class="ss-icon green">🗄️</div>
+        <div class="ss-label">Embed &amp; Store</div>
+        <div class="ss-sub">New chunks added<br>to ChromaDB</div>
+      </div>
+    </div>
+
+    <div class="sync-features">
+      <div class="sf">
+        <span class="sf-icon">🔄</span>
+        <h4>Code &amp; Tickets — Per Sprint</h4>
+        <p>Both scheduled every 21 days. Code: git pull → only changed <code>.cs</code> files re-ingested. Tickets: current sprint fetched from ADO, old sprints don't touch.</p>
+      </div>
+      <div class="sf">
+        <span class="sf-icon">📄</span>
+        <h4>Docs — Incremental</h4>
+        <p>mtime + hash check on every run — only modified or new files are re-chunked and re-embedded. Unchanged files skipped entirely.</p>
+      </div>
+      <div class="sf">
+        <span class="sf-icon">⚙️</span>
+        <h4>Fully Automated</h4>
+        <p>Both syncs run via Windows Task Scheduler — no manual steps. Can also trigger on-demand anytime.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 10 — FUTURE ROADMAP & PRODUCTION
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s10">
+    <div class="tag">Roadmap</div>
+    <h2 class="section-title">💡 Ideas &amp; <span class="accent">Future Growth</span></h2>
+    <p class="section-sub">From prototype → production-ready product</p>
+
+    <div class="road-grid">
+
+      <div class="road-card highlight">
+        <span class="rc-tag soon">Short-term</span>
+        <span class="rc-icon">🌐</span>
+        <h4>Internal Deployment</h4>
+        <p>Move from localhost to an internal server — whole team accesses via browser, no Python install needed on each machine.</p>
+      </div>
+
+      <div class="road-card">
+        <span class="rc-tag later">Mid-term</span>
+        <span class="rc-icon">⚡</span>
+        <h4>CI/CD Trigger</h4>
+        <p>Connect ADO webhook to trigger sync on every merge or new sprint start — instead of waiting 21 days. Knowledge base stays fresh automatically.</p>
+      </div>
+
+      <div class="road-card highlight2">
+        <span class="rc-tag prod">Long-term</span>
+        <span class="rc-icon">🤖</span>
+        <h4>Agentic RAG</h4>
+        <p>Use multiple specialized agents to handle complex, multi-step queries across multiple data sources — each agent owns a domain, orchestrated by a planner instead of a single fixed retrieval pipeline.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 11 — Q&A
+  ═══════════════════════════════════════════════════════ -->
+  <section class="slide" id="s11">
+    <div class="qa-ring">❓</div>
+    <h2>Q&amp;A</h2>
+    <p class="qa-sub">Questions &amp; Discussion</p>
+  </section>
+
+</div><!-- /deck -->
+
+
+<!-- ─── NAVIGATION ────────────────────────────────────── -->
+<nav class="nav">
+  <button class="nbtn" id="prev">&#8249;</button>
+  <div class="dots">
+    <div class="dot active" data-i="0"></div>
+    <div class="dot"        data-i="1"></div>
+    <div class="dot"        data-i="2"></div>
+    <div class="dot"        data-i="3"></div>
+    <div class="dot"        data-i="4"></div>
+    <div class="dot"        data-i="5"></div>
+    <div class="dot"        data-i="6"></div>
+    <div class="dot"        data-i="7"></div>
+    <div class="dot"        data-i="8"></div>
+    <div class="dot"        data-i="9"></div>
+    <div class="dot"        data-i="10"></div>
+  </div>
+  <button class="nbtn" id="next">&#8250;</button>
+</nav>
+
+<div class="counter"><span id="cur">1</span>&thinsp;/&thinsp;11</div>
+
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots   = [...document.querySelectorAll('.dot')];
+  const curEl  = document.getElementById('cur');
+  let idx = 0, busy = false;
+
+  function go(to) {
+    if (to < 0 || to >= slides.length || to === idx || busy) return;
+    busy = true;
+    const from = idx; idx = to;
+
+    slides[from].classList.remove('active');
+    slides[from].classList.add('out');
+    dots[from].classList.remove('active');
+
+    requestAnimationFrame(() => {
+      slides[idx].classList.add('active');
+      dots[idx].classList.add('active');
+      curEl.textContent = idx + 1;
+    });
+
+    setTimeout(() => {
+      slides[from].classList.remove('out');
+      busy = false;
+    }, 460);
+  }
+
+  document.getElementById('prev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('next').addEventListener('click', () => go(idx + 1));
+  dots.forEach(d => d.addEventListener('click', () => go(+d.dataset.i)));
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown',' '].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+    if (['ArrowLeft', 'ArrowUp'      ].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+  });
+</script>
+</body>
+</html>

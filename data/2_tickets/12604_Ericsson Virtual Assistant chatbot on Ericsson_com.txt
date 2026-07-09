@@ -1,0 +1,52 @@
+# User Story: Ericsson Virtual Assistant chatbot on Ericsson.com - Implementation
+
+**ID:** 12604
+
+## Description
+As a technical manager I want to start implementing the new Virtual Assistant chatbot on Ericsson.com.   Background  the virtual assistant chatbot on Ericsson.com under My Ericsson on 25th July as Avaamo services  will be shutdown by 26th July. We have started working on the same features on Glean and we are planning to release first phase on 26th August.The Glean
+chatbot to find answers to my product manual and other related questions
+quickly and easily. This will
+allow me to get accurate and relevant information without confusion or delay,
+improving my overall experience.
+
+## Acceptance Criteria
+Accurate Responses: The chatbot must provide
+     accurate and relevant answers drawn from our product documentation and
+     knowledge base. 
+ Suggested Queries: The chatbot should suggest
+     related queries or topics to help me better understand and resolve my
+     issues. 
+ Seamless Integration: The Glean chatbot must be
+     successfully integrated into the "My Ericsson" platform,
+     replacing the current AVAAMO chatbot.      
+
+  Milestones 
+
+  Target Date 
+
+  Connector development kick off 
+
+  July 7, 2025 
+
+  Start data ingestion  
+
+  Aug 6, 2025 
+
+  Start development of agent 
+
+  Aug 6, 2025 
+
+  UAT 
+
+  Aug 18, 2025 – Aug 21, 2025 
+
+  Go live 
+
+  Aug 26, 2025 
+
+  Hypercare 
+
+  Aug 27, 2025 – Sep 1, 2025
+
+## Technical Solution
+N/A

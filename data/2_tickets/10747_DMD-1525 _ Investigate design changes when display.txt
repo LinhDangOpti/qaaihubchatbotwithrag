@@ -1,0 +1,12 @@
+# User Story: DMD-1525 : Investigate design changes when displaying parent page in left-side navigation
+
+**ID:** 10747
+
+## Description
+As a site owner I want to investigate any design changes, if we decide to display parent page in left-side navigation, so that we can improve usability and avoid any unforseen events  BackgroundOur left-side navigation has two options: 1) display entire structure from this level: 'Show left menu'. or 2) display structure from this parent page: 'Show left menu with this page as parent'. But the second option only displays the parent page's subpages - not the parent page itself. This makes it fail usability rules. We therefore want to investigate, if we need to do any additional adjustments, if we add the parent page to the displayed left-side menu. Is the width of the menu enough? Do we need to reduce the content area, the text length of the menu headings, truncate them, let menu text break down into a new row, or something else? Channel partner start page is out of scope, it should work and remain as is.
+
+## Acceptance Criteria
+Investigation should state the impact the change will have on the page design, e.g. menu and content area width. First level of menu, i.e. parent page, should be expanded by default. Mobile view should display the added level, but not change of design. This regard Section start and Article pages.
+
+## Technical Solution
+N/A

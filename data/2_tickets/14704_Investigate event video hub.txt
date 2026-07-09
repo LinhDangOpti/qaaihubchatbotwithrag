@@ -1,0 +1,13 @@
+# User Story: Investigate event video hub
+
+**ID:** 14704
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to investigate the possibility to have a event video hub, so that visitors can find on-demand videos from previous events and enroll to them.  Background  Ericsson is closing down the on24 event platform. This is currently used, with an integration to Marketo, to serve on-demand videos for older events and webinars. The current set-up support both restriction to specific companies, for attendees to the original event and normal gated content for every one that give their user information.
+
+## Acceptance Criteria
+ACC will be updated slightly after follow-up meeting.We should support authentication and authorization We should support a listing page of all videos a specific visitor should have access to Simple filtering should be possible on the listing page, maybe some push for specific webinars (latest added) or coming. Personal data need to be stored securely It should not be possible to share a video URL to third party if they shouldn't have access to it When you have signed in you can view all videos you have access to. We should collect analytics on usage, maybe per company Etc.
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: CPI external users not able to access documents links
+
+**ID:** 13767
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+Changing the way we call tracking APIs

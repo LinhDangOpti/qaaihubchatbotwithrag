@@ -1,0 +1,12 @@
+# User Story: Replace Obsolete Grunt Utilities (FE)
+
+**ID:** 13060
+
+## Description
+As a Frontend developer for an Optimizely CMS 12 site, I want to replace our obsolete Grunt-based frontend utilities with a modern, maintainable build system, so that we have faster builds, improved developer DX, predictable production bundles, and easier integration with Optimizely CMS 12 deployment pipelines.Background: The project currently uses Grunt tasks for compiling CSS/JS, bundling, minification, linting, and producing assets that are consumed by Optimizely CMS 12. Grunt is no longer commonly maintained and limits use of modern JS tooling and performance optimizations. Optimizely CMS 12 runs on .NET 6/7 and prefers static web assets delivered from wwwroot or via ASP.NET Core static file mechanisms; modern bundlers (Webpack, Rollup, Vite) integrate better with npm/yarn, support tree shaking, module federation, and produce deterministic hashed bundles for cache busting. Replacing Grunt will reduce technical debt, improve build speed, enable modern toolchain features (ES modules, PostCSS, Tailwind integration if needed), and simplify CI/CD.  5. Replace Obsolete Grunt Utilities (FE)  Replace legacy Grunt-related utilities with modern equivalents or remove if no longer required.  Packages to Remove/Replace:concat-files, foreach-cli, grunt-*, jit-grunt, time-grunt.
+
+## Acceptance Criteria
+Identify replacement tools or refactor build process. Validate build tasks continue to function as expected. Clean up obsolete configurations.
+
+## Technical Solution
+N/A

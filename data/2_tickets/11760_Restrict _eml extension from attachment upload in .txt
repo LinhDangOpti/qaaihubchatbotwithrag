@@ -1,0 +1,12 @@
+# User Story: Restrict .eml extension from attachment upload in EPIforms
+
+**ID:** 11760
+
+## Description
+As a site owner, to be able to restrict .eml extension from attachment upload in EPIforms, so that sourcing team won't have problems to push the message to their ticketing tool. Background The sourcing team has problem to include files with .eml extension in their tool after it has been included in the mail from the different sourcing forms. Since their tool can't manage it we would need a way to restrict this extension from the attachment upload. If we do it by adding logic in the attachment block or if we add the restriction to the existing global list need to be decided.
+
+## Acceptance Criteria
+We should be able to restrict the .eml extension in for attachment This regards the EPI forms file upload/attachment block
+
+## Technical Solution
+N/A

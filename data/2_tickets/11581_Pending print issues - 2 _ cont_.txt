@@ -1,0 +1,12 @@
+# Bug: Pending print issues - 2 , cont.
+
+**ID:** 11581
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

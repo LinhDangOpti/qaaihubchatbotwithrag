@@ -1,0 +1,12 @@
+# Bug: Console log shows error on pages that don't have mega menu
+
+**ID:** 11767
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

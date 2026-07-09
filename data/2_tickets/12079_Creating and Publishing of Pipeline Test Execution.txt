@@ -1,0 +1,12 @@
+# User Story: Creating and Publishing of Pipeline Test Execution Report in JUnit format
+
+**ID:** 12079
+
+## Description
+As a user, I want to view the test execution report in Pipeline run itself instead of downloading the complete execution report everytime.
+
+## Acceptance Criteria
+Report should be published and displayed in Pipeline run in Junit format along with HTML format
+
+## Technical Solution
+N/A

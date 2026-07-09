@@ -1,0 +1,17 @@
+# User Story: Site search page updates tracking
+
+**ID:** 14432
+
+## Description
+As a business tech lead I would like to improve the site search experience on the site, so that people that use site search find the content they look for earlier.  Background Search behavior is changing to more prompt like queries, which mean that we need to prepare for this and make the visitor support on the search page better so that they understand, and can use functionality provided in a good way.
+
+## Acceptance Criteria
+When a visitor click a link in the result list we should ass a datalayer push for link position and domain Event name searchresultClick
+
+  <script> 
+  dataLayer.push({ 
+    'event': 'searchresultClick', 
+    'resultPosition': '3',   'resultDomain': 'www.ericsson.com' ); </script>
+
+## Technical Solution
+N/A

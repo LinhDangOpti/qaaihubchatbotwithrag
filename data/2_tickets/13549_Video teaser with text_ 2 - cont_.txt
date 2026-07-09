@@ -1,0 +1,16 @@
+# User Story: Video teaser with text, 2 - cont.
+
+**ID:** 13549
+
+## Description
+As a techlead I want to add a new video teaser with text block, so that the pages feel more "living" for visitors.  Background This is a rest ticket #13398   For this year’s MWC, 
+Ericsson plans to launch a centralized hub—a curated collection of event
+ pages — designed to mirror the on-site visual identity, so visitors who
+ attended or saw our social media promos immediately recognize the look 
+and feel.  The video teaser should be a video background show casing the highlight from the event with text on top.    Design  Components – Figma
+
+## Acceptance Criteria
+Following input are needed Eyebrow heading (plain text) Heading (possibility to bold part of the heading) Background image/video Alt text   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) Should only be 100% Video should be able to pause with a11y icon
+
+## Technical Solution
+N/A

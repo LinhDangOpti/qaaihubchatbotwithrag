@@ -1,0 +1,12 @@
+# User Story: Add new styling option for Big hero block
+
+**ID:** 11319
+
+## Description
+As a stakeholder I want a new hero block for Start page, so that we can use it for MWC in February.  Design Desktop: https://zpl.io/7Gwqeqv Mobile: https://zpl.io/p01DPRj  Background A new design agency has created design for a redesigned Dotcom start page, which will be launched at MWC in February. Part of it is a hero with centered elements. We therefore need to redesign our Big hero block to align more with the design. Some parts of the attached design will not be consider, e.g. that mobile design is left-aligned and percentage of colors. And we should always use Dotcom's EDS web colors, e.g. #242424 and #ffffff.
+
+## Acceptance Criteria
+Hero heading should be in Ericsson Hilda Light: desktop 88/96/300 120/116/300, mobile 60/68/300.  Preamble should be in Ericsson Hilda Regular: desktop 20/28/400, mobile 19/26/400. Hero heading and preamble text should use white #ffffff. Hero height should remain as is (500 px). New version of Primary button - with white background - from Dotcom EDS web component should be used, see ticket #11321 . Dark gradient centered and out: from 54% of #000000.  On option for using this styling - with centered text, preamble, new button style and overlay - should be added to the current variant with left-aligned elements.  The block should be restricted to Admin only. This regard Big hero block.
+
+## Technical Solution
+???

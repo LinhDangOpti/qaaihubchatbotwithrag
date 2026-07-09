@@ -1,0 +1,12 @@
+# User Story: Event hub page
+
+**ID:** 13390
+
+## Description
+5As a tech lead I want to add an event hub page, so different event speakers or sessions can be listed in an engaging way.  Background  For this year’s MWC, Ericsson plans to launch a centralized hub—a curated collection of event pages — designed to mirror the on-site visual identity, so visitors who attended or saw our social media promos immediately recognize the look and feel.  The event hub page have connections to the speaker and the session pages. It contain a hero section and content areas where you can pull in speaker or session pages that will then render as blocks on the page according to the design. It should also be possible to add other block types in the content areas if needed. The menu component should be possible to add to this page. The hero is like a small hero with an extra small heading (Event name). Current design show all content display in 33/66 layout, so container block can be used to some extent.  Design Components – FigmaComponents – Figma
+
+## Acceptance Criteria
+Following input are needed Event name (plain text) Heading (name, possibility to bold part of the heading) Text (plain text) Background image Alt text Page heading (4 col, optional) Preamble (8 col, optional) Content areas   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) The menu component should be possible to add It should be possible to get a design where blocks are aligned according to this design Components – Figma , maybe through a checkbox for the content area (offset alignment)?
+
+## Technical Solution
+Base the page template on section start page.

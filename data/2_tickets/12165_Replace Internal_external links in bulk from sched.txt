@@ -1,0 +1,12 @@
+# User Story: Replace Internal/external links in bulk from scheduled job. 2 - cont
+
+**ID:** 12165
+
+## Description
+As a site owner I want to be able to find and replace any link on the site internal/external, even if it is a 200 link. Backgroundthis is a rest ticket to #11985 There are multiple clean-up activities that need a site-wide find-and-replace function. Doing this by external crawl and manual edits is too time-consuming, which is why this function is needed.
+
+## Acceptance Criteria
+Be able to find placement of any internal or external link on the site, irrespective of status (200, 301, 404, etc.) Find-and-replace function should include all block types Be able to replace said link with new URL
+
+## Technical Solution
+We will be integrating and modifying existing plugin tool created for existing link in admin mode, which will give option for admins to select link to be replaced and link to replace with for more than 100 pages using scheduled job. There will be 2 options. 1. Replace internal link with internal link 2. Replace external link with external link. We will store the same in database in case if pages are more than 100/sitesetting. We will create schedule job which will run after 15 min of new entry to db and keep result in blob storage and show it in a plugin page as history.   Limitation: Can not replace anylink to anylink. We can replace with same type. Internal->Internal and External->External.

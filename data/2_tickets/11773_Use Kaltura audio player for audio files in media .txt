@@ -1,0 +1,12 @@
+# User Story: Use Kaltura audio player for audio files in media block, 2 - impl.
+
+**ID:** 11773
+
+## Description
+As a site owner I want to start using the new Kaltura audio player for the stand-alone audio files, so that we can easily add and remove built-in functionality in the player based on need.  this is a rest ticket to implement the solution found in sprint 143 #11658
+
+## Acceptance Criteria
+We should base our investigation on the player called "56254812" in Kaltura.   We should include the css used in the player, so that we can reuse player on other sites.(For the test player, this is currently used https://acc.wcm.ericsson.net/assets/local/1teststartcarousel/audioplayer.css) We should make sure datalayer push works We should make sure that it's possible to add and remove functionality in the player We should make sure the player work properly in all devices and screen widths We should see if we can override the thumbnail, and use a default if non existing We should see if we can or need to change background image to solid color We need to test that it's WCAG compliant We should decide if we need to add a third player in site-settings or if we can combine two
+
+## Technical Solution
+We will investigate on built in functionalities and JS integration with the new Kaltura player. Also, we will check for built in possibility for datalayer push in Kaltura.   Add need player in site settings Add a link CSS to player: test.wcm.ericsson.net/static/styles/audio-player-media-block.css Need a way to add custom class(JK is confirming with kaltura support) Need to choose between fallback thumbnail image or background color (business will choose)

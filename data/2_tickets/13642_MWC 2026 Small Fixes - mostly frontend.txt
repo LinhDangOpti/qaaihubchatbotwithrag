@@ -1,0 +1,14 @@
+# User Story: MWC 2026 Small Fixes - mostly frontend
+
+**ID:** 13642
+
+## Description
+Issue 1- The Event topics page has an extra h1 tag in the markup, which is empty.   Issue 2 - Background colorsIn the speaker page, if no content extra is added and the automatic speakers list with its grey area is the last section. The grey need to go all the way down to the footer.   For all new MWC pages, if the last used content area has a grey background this grey background need to go all the way down to the footer.   For
+ all new MWC pages, one use grey background color in two content areas directly after each other, there should be no white line between the content areas.    For
+ all new MWC pages, In the prototypes Components – Figma it show that a full area content area directly follow by the same background color as for the content area below. In our case we have two options, if we chose to use a different color in the full width content area it will have a "border" of this color below, and if we chose to have the same color in the full width content this color will also be shown in "border" of this color above.I am not sure about the best way to solve this, with a gradient background, "before" "after" style or something else, please suggest something that could be used. If needed we can use a quick-fix now and do something more sustainable later.
+
+## Acceptance Criteria
+- Hero section must be successfully merged across speaker page, session page, and event page components - HTML structure should be standardized and consistent across all three page types - Spacing in light grey background areas must be properly adjusted for visual consistency - Empty string h1 elements should be handled appropriately to avoid accessibility issues - Session page HTML must be properly merged into the unified structure - Event hub page HTML must be properly merged into the unified structure - Speaker page HTML must be properly merged into the unified structure - All merged components should maintain responsive design principles - Cross-browser compatibility must be ensured after merging - No visual regressions should occur in existing page layouts - Page load performance should be maintained or improved - All frontend components should follow established design system guidelines - Merged code should pass existing test suites and quality checks
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Create a scheduled job to reindex specific content types/ languages
+
+**ID:** 13235
+
+## Description
+As a tech architect, I want to create a custom job for reindexing specific page content types / languages for Search & Navigation, so that it will be faster and scoped reindexing.  Background: As of now even if we want to reindex small amount of pages in Search & Novigation, we have to do whole reindexing which takes long times (few hours). We want to scope the indexing and do it for small subset of pages instead to make it faster implementation.
+
+## Acceptance Criteria
+New custom job should be used, runs manually on demand which will reindex content. Should be possible to select specific pages types/languages Should run only on selected pages types/languages. Should show summary report on which pages it ran after success.
+
+## Technical Solution
+N/A

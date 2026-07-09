@@ -1,0 +1,12 @@
+# User Story: Include Google Pagespeed insight web vitals in CI CD pipeline -3, implement
+
+**ID:** 12650
+
+## Description
+As a site owner, I want to include PageSpeed Insights as part of the CI/CD pipeline, so that we can monitor and maintain optimal site performance. This is a rest ticket to #11578Background  Website performance is critical for user experience, SEO, and business outcomes. Integrating Google PageSpeed Insights into the CI/CD pipeline ensures that every code change is automatically evaluated for its impact on site speed. This proactive approach helps maintain high performance standards and prevents performance regressions from reaching production
+
+## Acceptance Criteria
+Pagespeed inight should be checked and alerted if commited code does not follow the min score mentioned.  PageSpeed Insights is automatically triggered as part of the CI/CD pipeline for every commit or pull request.  The pipeline checks the main site pages (e.g., homepage, key landing pages) for both mobile and desktop performance. A minimum PageSpeed score threshold (e.g., 85/100) is defined and documented. The pipeline fails and alerts the team if the score falls below the minimum threshold. Results and alerts are visible in the build logs and sent to the relevant Slack/Teams channel or email group.  Documentation is updated to describe the PageSpeed check process, thresholds, and remediation steps. The solution is tested to ensure it blocks deployments when performance criteria are not met.
+
+## Technical Solution
+----------------------------------------------------------------------------------   see less

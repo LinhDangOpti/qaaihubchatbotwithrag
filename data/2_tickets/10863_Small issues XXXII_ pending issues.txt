@@ -1,0 +1,12 @@
+# Bug: Small issues XXXII, pending issues
+
+**ID:** 10863
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+drawBubbleChart.js drawScatterPlot.js generictogglemanager.js

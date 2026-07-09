@@ -1,0 +1,12 @@
+# Bug: Bug 5: ETR article does not work in the same way as Section start page
+
+**ID:** 11617
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

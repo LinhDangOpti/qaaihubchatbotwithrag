@@ -1,0 +1,12 @@
+# User Story: Add referrer policy to YT video embeds
+
+**ID:** 13851
+
+## Description
+As a business tech lead I want to add a referrer policy to the YouTtube embed/iframe, so that videos from YouTube play properly.  Background We see that when we add new YouTube videos in blocks/pages, it currently give some problems when playing them. Adding ' "referrerpolicy="strict-origin-when-cross-origin" ' to the embed code seems to solve the problem, so we want this to be added automatically. on all YouTube videos we have on the site (not manually iframed). https://ewstest.ericsson.com/en/internet-of-things
+
+## Acceptance Criteria
+Add referrer policy in the YT embed/iframe - referrerpolicy="strict-origin-when-cross-origin" Newly added Youtube videos should be possible to play
+
+## Technical Solution
+N/A

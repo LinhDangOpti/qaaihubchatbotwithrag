@@ -1,0 +1,12 @@
+# User Story: Update language selection design
+
+**ID:** 14204
+
+## Description
+As a business technical lead I want the language selection design to be updated, so that it is cleaner and easier to read.  Background Design team want the language selector to be a bit cleaner in design and make it consistent through the site.  Design Ericsson DotCom – XD team – Figma
+
+## Acceptance Criteria
+Update language switch to new design on all pages Listing pages should continue to use "Also available..." and same logic, but with updated design
+
+## Technical Solution
+N/A

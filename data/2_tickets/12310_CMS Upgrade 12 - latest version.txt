@@ -1,0 +1,16 @@
+# User Story: CMS Upgrade 12 - latest version
+
+**ID:** 12310
+
+## Description
+Upgrading the CMS to versions 12 and 13 is necessary to ensure long-term support, improved stability, and compatibility with modern tools and libraries. This upgrade is also a prerequisite for future enhancements and integrations planned in upcoming sprints Output Version 12 Version 13 Some product issues will be fixed https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/8304 https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/8332 https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/11214
+
+## Acceptance Criteria
+- CMS is upgraded to Optimizely CMS 12 -latest.
+- All existing functionalities work as before (no regression).
+- Product issues referenced in the work items are resolved.
+- Solution is compatible with modern tools/libraries.
+- Upgrade is documented and communicated to stakeholders.
+
+## Technical Solution
+- Review Optimizely official upgrade guides for CMS 12 and 13: https://docs.developers.optimizely.com/content-management-system/docs/upgrading-to-cms-12 https://docs.developers.optimizely.com/content-management-system/docs/upgrading-to-cms-13  - Analyze breaking changes and deprecated APIs.  - Update .NET Framework to .NET 6+ (required for CMS 12+).  - Update all NuGet packages to compatible versions.  - Refactor custom code for API changes (e.g., initialization modules, routing, dependency injection).  - Test all integrations and custom add-ons for compatibility.  - Run automated and manual regression tests.  - Fix referenced product issues:  - [8304](https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/8304)  - [8332](https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/8332)  - [11214](https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/11214)  - Update deployment pipelines for new build/runtime requirements.    Plan 1. Audit current solution and dependencies. 2. Create a branch for upgrade work. 3. Upgrade to CMS 12, resolve issues, test. 4. Upgrade to CMS 13, resolve issues, test. 5. Address referenced product issues. 6. QA and UAT. 7. Document changes and communicate to team. 8. Deploy to production. Next Steps - Assign upgrade tasks to developers. - Schedule code freeze for upgrade window. - Set up test environments for validation. - Begin upgrade process per plan.

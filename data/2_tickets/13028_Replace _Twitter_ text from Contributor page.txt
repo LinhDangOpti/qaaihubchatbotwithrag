@@ -1,0 +1,12 @@
+# User Story: Replace "Twitter" text from Contributor page
+
+**ID:** 13028
+
+## Description
+As a technical manager I want to replace "Twitter" text from Contributor page
+
+## Acceptance Criteria
+Replace "Twitter URL" with X URL
+
+## Technical Solution
+N/A

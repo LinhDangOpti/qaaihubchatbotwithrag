@@ -1,0 +1,58 @@
+# User Story: Update of the Promo block
+
+**ID:** 12056
+
+## Description
+As site owner, I want to make sure that the design and functionality of the promo block is updated, so that it match the design teams specs. Background The design team is working on improving the experience of the start page. Some adjustments of design and more flexibility in the block has been requested.
+
+## Acceptance Criteria
+We should not allow the block to be used when someone select "narrow" width option for the content area. The text/button section should vertically be center aligned on the image (like on the hero). It should be possible to chose between normal and wide width of the text section. Regardless of the content area width, the text/button section should always align with the normal content section, on the left side for the normal width and on both sides for the wide and full width. Add datalayer push for the link click.
+
+  Parameter
+  name 
+
+  Possible
+  values 
+
+  Data
+  type 
+
+  Note 
+
+  event 
+
+  promoNavigation 
+
+  string 
+
+  Event
+
+  promoName 
+
+  [promoName] 
+
+  string 
+
+  Name
+  of Promo block  
+
+  promoItem 
+
+  [promoItem] 
+
+  string 
+
+  Label
+  on submit button  
+
+  promoLink 
+
+  [promoLink] 
+
+  string 
+
+  Target
+  URL for submit button
+
+## Technical Solution
+N/A

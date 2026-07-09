@@ -1,0 +1,12 @@
+# User Story: Make sure that inline thank you message from Marketo form stand-out from the normal content
+
+**ID:** 11747
+
+## Description
+As a site owner, I want the inline thank you message for Marketo forms to stand-out, so that it's clear what belong to the original page and what is a thank you message. BackgroundNow that we have added a better way of showing content after someone submit a form, it's important that the content that is part of the thank you message stand-out, so that returning visitors understand that it's not part of the page.
+
+## Acceptance Criteria
+Add a border and padding around the inline thank you message. Use 1.2rem padding and 1px solid #242424 border This regards the inline thank you message on for the Marketo block
+
+## Technical Solution
+N/A

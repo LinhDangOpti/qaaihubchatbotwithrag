@@ -1,0 +1,12 @@
+# Bug: Filter issue on Search page
+
+**ID:** 11803
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

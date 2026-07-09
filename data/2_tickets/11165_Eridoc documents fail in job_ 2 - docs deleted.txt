@@ -1,0 +1,12 @@
+# Bug: Eridoc documents fail in job, 2 - docs deleted
+
+**ID:** 11165
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

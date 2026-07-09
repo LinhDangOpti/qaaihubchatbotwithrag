@@ -1,0 +1,16 @@
+# User Story: Quote block with highlighted background
+
+**ID:** 13395
+
+## Description
+As a techlead I want to add a new quote block with image background that highlight mouse movement, so that the quote feel more "living" for visitors.  Background  For this year’s MWC, 
+Ericsson plans to launch a centralized hub—a curated collection of event
+ pages — designed to mirror the on-site visual identity, so visitors who
+ attended or saw our social media promos immediately recognize the look 
+and feel.  The background is interactive and should move and light up slightly according to mouse movement. Valtech developer has done something similar with three.js or pixi.jsI created a lightweight example with chatgpt https://kiosan.com/bildtest.htmlAttached video to visualize movement    Design Components – Figma digest-fact-rank-exit
+
+## Acceptance Criteria
+Following input are needed Quote text (plain text) Originator text (plain text) Background image Alt text   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) Investigate if we can easily add circular clip path to 1:1 image
+
+## Technical Solution
+N/A

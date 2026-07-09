@@ -1,0 +1,12 @@
+# User Story: Removal of Twitter/X link code
+
+**ID:** 14477
+
+## Description
+The "Twitter/X link replacement job - customized" and "Twitter/X link audit report job - customized" are one-time jobs. They have now been completed.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

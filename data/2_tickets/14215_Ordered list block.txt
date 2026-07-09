@@ -1,0 +1,12 @@
+# User Story: Ordered list block
+
+**ID:** 14215
+
+## Description
+As a business tech lead I want a new block for ordered lists, so that we have a clean and modern way to display numbered lists for our visitors.  Background Many of our topic and offering pages will get a face list and this is one of the blocks that will support creating the new look and feel of the pages.  Design Design delivery – Figma
+
+## Acceptance Criteria
+Follow the design in Figma The block should take 2 - 8 items Each item should have a heading and text The numbers come from the position of the item in the list Each item is 50%, 33% or 25% on front-end 2 = 2 x 50%3 = 3 x 33%4 = 4 x 25%5 = 5 x 33%6 = 6 x 33%7 = 7 x 25%8 = 8 x 25% Height should be the same per row
+
+## Technical Solution
+N/A

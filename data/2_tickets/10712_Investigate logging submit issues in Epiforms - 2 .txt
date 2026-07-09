@@ -1,0 +1,12 @@
+# User Story: Investigate logging submit issues in Epiforms - 2 cont
+
+**ID:** 10712
+
+## Description
+As a site owner I want to investigate if we can log submit issues in EpiForms, so that the responsible team can get notified when something goes wrong  Backgroundthis is a rest ticket #10613  We have had EpiForms submit issues that hasn't been identified by the responsible team. It's serious as the attached files can be important basics for invoicing and payments. We therefore want to investigate, if we somehow can log submitted forms that fail, so we can use that data for email notifications to the team.
+
+## Acceptance Criteria
+Submit issues should be logged. Issue type should be specified, e.g. attachment issues. Log info should be possible to reuse, e.g. for email notifications. This regard EpiForms.
+
+## Technical Solution
+???

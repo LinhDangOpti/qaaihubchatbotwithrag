@@ -1,0 +1,13 @@
+# Bug: Search page autocomplete show extra spacing between words
+
+**ID:** 14720
+**Sprint:** Sprint 166
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

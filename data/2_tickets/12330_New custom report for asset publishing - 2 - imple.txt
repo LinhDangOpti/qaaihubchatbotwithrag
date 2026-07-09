@@ -1,0 +1,12 @@
+# User Story: New custom report for asset publishing - 2 - implement
+
+**ID:** 12330
+
+## Description
+As site manager, I need to be able to review all new images and videos that are updated.  Background This is a rest ticket #12089   With WCAG, all assets have higher requirements to be met in order to be compliant. Since this cannot be managed by pre-approvals, we need a report that we can use in governance work instead.
+
+## Acceptance Criteria
+New custom report for updated Qbank IDs (similar to "Changed pages report"): Should include Qbank ID, Source URL, Last changed, Changed by, Language, Block type Should list all updated Qbank references within stated timeframe
+
+## Technical Solution
+N/A

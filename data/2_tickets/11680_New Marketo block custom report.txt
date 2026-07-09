@@ -1,0 +1,12 @@
+# User Story: New Marketo block custom report
+
+**ID:** 11680
+
+## Description
+As a site owner, I want to be able to find all Marketo blocks we are using across the site. BackgroundDuring clean-up activities or monthly web governance, we need to be able to identify all Marketo IDs that are being used on the site and where those have been added.
+
+## Acceptance Criteria
+New custom report for "Marketo block usage" Should work the same as "Video with Kaltura Id" report Include a field for Marketo ID search Show a found list based on the above search (Content ID; URL; Marketo ID): Include an exportable full list of all Marketo blocks (Content ID; URL; Marketo ID):  This report should only pick up Marketo blocks
+
+## Technical Solution
+N/A

@@ -1,0 +1,13 @@
+# User Story: Implement Job-Based Bulk Update for Browser/Page Titles
+
+**ID:** 14722
+**Sprint:** Sprint 166
+
+## Description
+As a Web Manager, I want to replace existing browser/page titles in bulk with approved AI-optimized titles by triggering a bulk update job, so that SEO improvements can be deployed efficiently and consistently across multiple pages while maintaining control over when the changes are published. The AI optimization process generates improved browser/page titles based on the existing page title and page context. To publish these approved titles, a manually triggered bulk job is required to update the browser/page titles in the CMS.  The solution should: Accept an approved input file containing the Page URL and corresponding Optimized Title for each page to be updated. Allow an ADMIN to manually trigger the bulk update job once the input file has been validated and approved. Use the Page URL to identify the target page in the CMS and replace the existing browser/page title with the value provided in the Optimized Title column. Validate that each page exists and that the Optimized Title is present and meets the required title constraints before updating. Skip invalid or unsuccessful records without interrupting the processing of the remaining pages. Generate a job execution report summarizing the total number of records processed, successful updates, skipped records, and failures, along with the reason for each failure.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

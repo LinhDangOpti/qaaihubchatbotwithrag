@@ -1,0 +1,12 @@
+# User Story: Update favicon to adapt to browser theme
+
+**ID:** 13948
+
+## Description
+As a business tech lead I want to make sure that the favicon adapts to the browser theme, so that visitors can see this when they use darker themes as well.  Background Currently the favicon is only properly visible when using a lighter theme in the browser. Brand theme want this to be visible if the visitors chose darker themes as well.Example on SVG that adjust:https://eds.internal.ericsson.com/public/vanilla-components/favicon.svg (preferred and also attached) other implementation examples https://favicon.im/blog/favicon-for-light-dark-modes
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

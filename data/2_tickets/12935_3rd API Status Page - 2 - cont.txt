@@ -1,0 +1,12 @@
+# User Story: 3rd API Status Page - 2 - cont
+
+**ID:** 12935
+
+## Description
+As a system administrator or product manager, I want a centralized API Status Page within the admin or dashboard area, So that I can quickly assess the real-time health, response times, and availability of all critical third-party APIs we depend on, and be alerted to issues promptly.   Backgroundthis is a rest ticket #12313  Our application relies heavily on multiple third-party APIs for essential functionalities such as portfolio management, GST processing, user info, and others. When these external services experience outages, slowdowns, or degraded performance, it can negatively affect user experience and system stability. Currently, there is no centralized way to monitor the health and availability of these dependencies in real-time. Implementing a dedicated 3rd Party API Status Page will enable proactive monitoring, improve incident response times, and provide transparency to stakeholders.
+
+## Acceptance Criteria
+The Status Page displays real-time indicators for each third-party API, including statuses like "Operational," "Degraded," or "Down." The page shows response times and error rates for each API if such metrics are available. The page displays the last checked timestamp for each API and auto-refreshes at a configurable interval. The system periodically checks API endpoints at defined intervals to update status information automatically. Alerting mechanisms are set up to notify designated team members via email or other channels when an API is unreachable or returns errors. The Status Page is accessible within the admin or dashboard area and is user-friendly and easy to interpret. Documentation exists for setting up and configuring API monitoring, alert thresholds, and notification preferences. The implementation is extensible to add or remove monitored APIs as needed.
+
+## Technical Solution
+N/A

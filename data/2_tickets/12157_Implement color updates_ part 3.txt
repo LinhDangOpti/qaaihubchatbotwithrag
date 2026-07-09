@@ -1,0 +1,12 @@
+# User Story: Implement color updates, part 3
+
+**ID:** 12157
+
+## Description
+As Brand owner, I want to reduce and/or alter color options in blocks and pages, so that the site is up-to-date with the latest Brand guidelines. Background Brand team has pushed out new brand guidelines. It will include reduced number of secondary colors, which will have an impact of our blocks and page templates. Some colors have also gotten a slightly updated tint.
+
+## Acceptance Criteria
+This is the new palette for charts: https://eds.internal.ericsson.com/foundations/colors/dv-palette/design#categorical-palettes      Color picker in all charts needs to be updated with this new palette 5x4 Existing charts should be washed of the current colors and then be auto-picked in order 1-20 Current brand colors should remain in order to make sure other blocks won't be impacted but EDS needs to be updated with this new "Categorical palette" This is related to all chart blocks (Area, Bar, Bubble, Donut, Line)
+
+## Technical Solution
+Remove old style for old color Remove old attribute for old color Remove old class for old color remove old color on EDS component

@@ -1,0 +1,13 @@
+# User Story: Investigation - Improve internal linking for crawlers that can't execute javascript
+
+**ID:** 14520
+**Sprint:** Sprint 165
+
+## Description
+As a business tech lead I want to investigate if we can provide a solution that show internal links for crawlers that can't execute javascript, so that internal link values will be improved in indexes.  BackgroundSEO team have been looking into what type of links on Ericsson.com are rendered with JavaScript. Most AI (and traditional search) bots lack the capability to run/execute JavaScript, so anything rendered with JavaScript is essentially invisible inaccessible to most bots.  To summarize findings of most common element and higher priority elements to look into (and ideally address):  •	The Card element/class: Vast majority of JS rendered links (~72k instances, ~90% of found JS links total ) are due to the “card” element/class that promotes related content items, e.g. at the bottom of blog posts and press releases. These generally come in pairs of 2 with 2 JS rendered elements per link (image link + text link). For example at the bottom of https://www.ericsson.com/en/blog/2026/5/europes-6g-edge   •	The feed-item element/class: The automated list for content feeds (blog posts, news, etc), for example the “From the Ericsson blog” on https://www.ericsson.com/en/small-cells . ~1.8k instances, ~2.2% of found JS links total     •	The product-custom-tabs element/class:  The tabs that contain with automated event feeds. For example “Upcoming events” and "Past events" on https://www.ericsson.com/en/events . These are relatively few (113 instances in total) but as the links point to (likely) important pages and this should be addressed
+
+## Acceptance Criteria
+Investigate and suggest a way forward that  Make it possible for crawlers that doesn't support javascript to find internal links Is as close to the dynamical links as possible Improves internal link value in search engine indexes Doesn't affect rendering, core web vitals or similar
+
+## Technical Solution
+N/A

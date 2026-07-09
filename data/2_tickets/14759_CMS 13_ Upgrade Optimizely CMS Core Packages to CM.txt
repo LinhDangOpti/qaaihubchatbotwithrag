@@ -1,0 +1,240 @@
+# User Story: CMS 13: Upgrade Optimizely CMS Core Packages to CMS 13 - cont
+
+**ID:** 14759
+**Sprint:** Sprint 166
+
+## Description
+As a Product Architect, I want to upgrade EPiServer/Optimizely.CMS NuGet packages to CMS 13 So that the solution runs on the latest CMS major version.  Rest ticket for #14577
+
+## Acceptance Criteria
+All EPiServer.* / Optimizely.* CMS packages updated to CMS 13 GA versions. Solution restores and builds without errors. Application starts and CMS edit/admin UI loads. Configuration (appsettings.json, startup) updated per CMS 13 requirements.
+
+  Package 
+  Current Version 
+  Used In 
+  CMS 13 Impact 
+
+  EPiServer.CMS.Core 
+  12.22.8 
+  Core, Website, AIAssistant, Tools 
+  ⬆️ Must upgrade to 13.x — breaking API changes expected 
+
+  EPiServer.CMS.AspNetCore 
+  12.22.8 
+  Website, Core, Application.Contracts 
+  ⬆️ Must upgrade — middleware/startup changes 
+
+  EPiServer.CMS.AspNetCore.HtmlHelpers 
+  12.22.8 
+  Website, Core, EPiBootstrapArea 
+  ⬆️ Must upgrade — Razor helper changes possible 
+
+  EPiServer.CMS.AspNetCore.Mvc 
+  12.22.8 
+  Website, Core 
+  ⬆️ Must upgrade 
+
+  EPiServer.CMS.AspNetCore.Routing 
+  12.22.8 
+  Website, Core, CdnSupport 
+  ⬆️ Must upgrade — routing API changes possible 
+
+  EPiServer.CMS.AspNetCore.Templating 
+  12.22.8 
+  Website, Core 
+  ⬆️ Must upgrade 
+
+  EPiServer.CMS.UI 
+  12.33.3 
+  Core 
+  ⬆️ Must upgrade — editor UI overhaul in CMS 13 
+
+  EPiServer.CMS.UI.Core 
+  12.33.3 
+  Website, AIAssistant 
+  ⬆️ Must upgrade 
+
+  EPiServer.CMS.UI.AspNetIdentity 
+  12.33.3 
+  Website 
+  ⬆️ Must upgrade — identity changes possible 
+
+  EPiServer.Framework 
+  12.22.8 
+  Website, Core, AIAssistant 
+  ⬆️ Must upgrade — DI, initialization changes 
+
+  EPiServer.Framework.AspNetCore 
+  12.22.8 
+  Website 
+  ⬆️ Must upgrade 
+
+  EPiServer.Hosting 
+  12.22.8 
+  Core 
+  ⬆️ Must upgrade 
+
+  EPiServer.Find.Cms 
+  16.6.0 
+  Website, Core 
+  ⬆️ Must upgrade to CMS 13 compatible version 
+
+  EPiServer.CloudPlatform.Cms 
+  1.7.3 
+  Website, Core 
+  ⬆️ Must upgrade — DXP hosting integration 
+
+  --- 
+
+  Package 
+  Current Version 
+  Used In 
+  Notes 
+
+  Microsoft.EntityFrameworkCore 
+  8.0.7 
+  Core, Infrastructure 
+  May need 9.x if CMS 13 targets .NET 9 
+
+  Microsoft.EntityFrameworkCore.Abstractions 
+  8.0.7 
+  Infrastructure 
+  Same as above 
+
+  Microsoft.EntityFrameworkCore.Analyzers 
+  8.0.7 
+  Infrastructure 
+  Same 
+
+  Microsoft.EntityFrameworkCore.Design 
+  8.0.7 
+  Infrastructure 
+  Same 
+
+  Microsoft.EntityFrameworkCore.InMemory 
+  8.0.7 
+  Infrastructure 
+  Same 
+
+  Microsoft.EntityFrameworkCore.Relational 
+  8.0.7 
+  Infrastructure 
+  Same 
+
+  Microsoft.EntityFrameworkCore.SqlServer 
+  8.0.7 
+  Infrastructure 
+  Same 
+
+  Microsoft.EntityFrameworkCore.Tools 
+  8.0.7 
+  Infrastructure 
+  Same 
+
+  Microsoft.AspNetCore.Authentication.JwtBearer 
+  8.0.7 
+  Website, Core 
+  Must match target framework version 
+
+  Microsoft.AspNetCore.Authentication.OpenIdConnect 
+  8.0.7 
+  Website, Core 
+  Must match target framework version 
+
+  Microsoft.AspNetCore.Http 
+  2.2.2 
+  Website 
+  ⚠️ Legacy — should be removed (provided by framework) 
+
+  Microsoft.AspNetCore.Mvc.Abstractions 
+  2.2.0 
+  Website 
+  ⚠️ Legacy — should be removed (provided by framework) 
+
+  Microsoft.AspNetCore.Mvc.Formatters.Json 
+  2.2.0 
+  Website 
+  ⚠️ Legacy — should be removed (provided by framework) 
+
+  Microsoft.AspNetCore.Mvc 
+  2.2.0 
+  Core 
+  ⚠️ Legacy — should be removed (provided by framework) 
+
+  Microsoft.Extensions.Caching.Memory 
+  10.0.5 
+  Website 
+  ✅ Forward-compatible 
+
+  Microsoft.Extensions.Caching.SqlServer 
+  10.0.5 
+  Website 
+  ✅ Forward-compatible 
+
+  Microsoft.Extensions.Configuration.Abstractions 
+  10.0.5 / 8.0.0 
+  Website, Configuration 
+  Align versions 
+
+  Microsoft.Extensions.Configuration.Binder 
+  8.0.2 
+  Configuration 
+  May need update 
+
+  Microsoft.Extensions.DependencyInjection.Abstractions 
+  8.0.0 
+  AIAssistant 
+  May need update 
+
+  Microsoft.Identity.Web 
+  1.18.0 
+  Website 
+  ⚠️ Very outdated — latest is 3.x, should upgrade 
+
+  Microsoft.Graph 
+  4.34.0 
+  Core 
+  ⚠️ Outdated — v5.x is current, v4 may still work 
+
+  Microsoft.ApplicationInsights.AspNetCore 
+  2.22.0 
+  Infrastructure 
+  ✅ Should be compatible 
+
+  Microsoft.ApplicationInsights.TraceListener 
+  2.22.0 
+  Infrastructure 
+  ✅ Should be compatible 
+
+  Microsoft.Data.SqlClient 
+  5.1.5 
+  Application (HintPath ref) 
+  ⚠️ Direct DLL reference — should be a PackageReference 
+
+  System.Configuration.ConfigurationManager 
+  8.0.0 
+  Configuration 
+  May need update 
+
+  System.Linq.Async 
+  6.0.1 
+  Website, Core 
+  ✅ No framework dependency 
+
+  Microsoft.Extensions.Configuration 
+  8.0.0 
+  Configuration.Tests 
+  Tests only 
+
+  Microsoft.Extensions.Configuration.Json 
+  8.0.0 
+  Configuration.Tests 
+  Tests only 
+
+  Microsoft.NET.Test.Sdk 
+  17.1–17.14 
+  All test projects 
+  ✅ Test infra, versions vary
+
+## Technical Solution
+N/A

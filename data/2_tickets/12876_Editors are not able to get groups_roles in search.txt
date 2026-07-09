@@ -1,0 +1,12 @@
+# Bug: Editors are not able to get groups/roles in search in Access rights section in CMS
+
+**ID:** 12876
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

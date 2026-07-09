@@ -1,0 +1,12 @@
+# Bug: User login report shows wrong information
+
+**ID:** 11864
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

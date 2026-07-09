@@ -1,0 +1,12 @@
+# User Story: Redis Subscription Cost Optimization
+
+**ID:** 12878
+
+## Description
+As a Technical Manager, I want to change our Azure Redis Cache subscription from the current higher-tier to a lower-cost tier, so that we reduce our monthly infrastructure costs without degrading caching performance or impacting the Optimizely CMS 12 user experience.  Background:  Our Optimizely CMS 12 implementation relies on Azure Redis Cache for session state, distributed caching of published content and navigation data, and as a backing store for some real-time features. We are currently on a XXX tier, but recent telemetry from Azure Monitor shows sustained memory and CPU headroom. By right-sizing to a smaller SKU (for example Standard S2 or S1), we can reduce spend. This change must be seamless, with zero downtime, and maintain existing Redis persistence, firewall settings, and TLS‐encryption.
+
+## Acceptance Criteria
+Application with logged in information should work as is with new Redis cache connection. The solution should reduce overall Redis subscription costs by a specified percentage or amount. All existing Redis functionalities must remain unaffected after the optimization. The optimization should be validated through performance benchmarks showing no degradation. Documentation of implemented changes and cost savings must be provided. The solution should be compatible with the current infrastructure and deployment processes. Acceptance testing to confirm that all Redis-dependent applications operate correctly post-optimization.
+
+## Technical Solution
+A- change connection string in production to a new redis instance  that will be provided accordingly - Primary Connection string:-  eridotcom-prod.redis.cache.windows.net:6380,password=xx=,ssl=True,abortConnect=False   B- redis connect string in all environment except production should be changed to eridotcom-prep redis instance. C- delete eridotcom-inte  redis instance   D - move these connection strings in paas portal key vault

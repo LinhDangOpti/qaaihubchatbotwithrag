@@ -1,0 +1,39 @@
+# User Story: Add new expanding text block with heading
+
+**ID:** 13723
+
+## Description
+As a tech lead I want to add an expanding text block, so that visitors can chose if they want to dig deeper into the subject or scroll by easily.    Background Some sections on pages have a lot text which will mean a lot of scrolling for visitors that may want to skip a section. The initial use-case is to show it next to the small carousel block on history/150year page, which mean we should make it look nice next to a block of this height. To make this flexible we could look at different options, either hiding content after a specific height (or if we want to have 3-4 heights to chose from in the block), or set a specific number of characters/rows.Attaching video
+
+## Acceptance Criteria
+Add a new block that contain field for heading and text (need to allow paragraphs) Flexible height/text amount to match different block types   Design should follow prototype Ericsson DotCom – XD team – Figma "View more" should support WCAG best practices "View more" should push information to the data layer when it's opened
+
+  Parameter
+  name 
+
+  Possible
+  values 
+
+  Data
+  type 
+
+  Note 
+
+  event 
+
+  expandingtextClick 
+
+  string 
+
+  Event
+
+  expandingtextItem 
+
+  [expandingtextItem] 
+
+  string 
+
+  The ID and name of the block
+
+## Technical Solution
+N/A

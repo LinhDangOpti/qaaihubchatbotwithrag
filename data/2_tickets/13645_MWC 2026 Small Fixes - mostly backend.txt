@@ -1,0 +1,13 @@
+# User Story: MWC 2026 Small Fixes - mostly backend
+
+**ID:** 13645
+
+## Description
+Issue 1- By default, the event speaker/ event topic page width should be at 33% when pulled into Content Area of any Page type. And, it is allowed to have 25/33/50 percent widths ONLY when pulled into Content area. Remove rest of the %width from the selection list. 
+Currently, it works fine when pulled into content area of Session details page but incorrect when pulled into the Content Area of EVENT HUB page.   Issue 2- The pulled in speaker pages appear on the right of the heading when heading is entered in the Content area heading space. But, it works fine if the heading is added in the same content area using Heading block instead. Irrespective of how we include a heading (using heading block or Content area heading field), it should work in same consistent manner i.e. the pulled in pages/ blocks should start from the next new line only. This logic must be implemented on all the page templates. https://acc.wcm.ericsson.net/en/events/mwc-march-2026/event-hub-test-page    Issue 3- Page template name should be 'Session page'.    Issue 4In the hub event page you are no longer allowed to use the "small hub hero"Issue 5In the updated prototypes, I realize that we would need one more content areas with belonging fields in the sessions page to create the page correct. Issue 6We will need a listing image, similar to what we have in article page, in the topic page. This should be the image used in listings when the page is used in the content areas, and fall back to the main image if this is missing. Reason for this is that the design show an "econ image" as main image, but a square image in the listings.
+
+## Acceptance Criteria
+- Session Page name template must be properly configured and functional - Listing image display in Topic page must work correctly - Content area in Session page must be properly structured and accessible - Small hub hero component in event hub page must display correctly - Speaker Page Heading must be properly formatted and visible - All backend fixes should not break existing functionality - Components should load efficiently without performance degradation - Backend changes should be compatible with frontend implementations - All child components should be properly integrated with the overall MWC site structure
+
+## Technical Solution
+N/A

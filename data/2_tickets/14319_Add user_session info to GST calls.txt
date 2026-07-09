@@ -1,0 +1,15 @@
+# User Story: Add user/session info to GST calls
+
+**ID:** 14319
+**Sprint:** Sprint 165
+
+## Description
+As a Business tech lead I would like to add logic to forward user and session information to GST, so that we can get better search insights per user/sessions.  Background We
+ expect that people will start using more and more prompt like input in 
+the site search similar to what is possible in external search engines. To be able to see if visitors are happier with changes we do, we also need to understand their behavior better.
+
+## Acceptance Criteria
+Send information about user/session to GSTin each search call GST team suggested the name "sessionID" Send information about visitor local language settings to GST so that we can prioritize language going forward
+
+## Technical Solution
+Maybe this can be used to start with to avoid setting new cookies?

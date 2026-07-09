@@ -1,0 +1,12 @@
+# User Story: Remove Stock ticker och Quick links blocks from Dotcom
+
+**ID:** 11419
+
+## Description
+As a site owner I want to remove Stock ticket and Quick links blocks from Dotcom, so that the blocks are not enabled anymore as they are not used  BackgroundInvestor relations is no longer using our Stock ticket block - and either do no one else. So we can remove the block type from the site.
+
+## Acceptance Criteria
+Remove the block from code and cleanup from it in AdminGUI. This regard Stock ticket and Quick links blocks.
+
+## Technical Solution
+N/A

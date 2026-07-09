@@ -1,0 +1,12 @@
+# User Story: Blog post page - Contributor Load improvement
+
+**ID:** 13221
+
+## Description
+As a blog reader visiting the CMS 12 blog post page, I want the contributor dropdown to load items incrementally via an API with pagination, So that the initial page load is faster, reduces server/database load, and avoids long-running queries.BackgroundThis user story aims to address a performance bottleneck found in our CMS 12 blog post page. The dropdown for contributors currently loads around 1,500 records on initial page load, causing unnecessary strain on the
+
+## Acceptance Criteria
+Only the first page of contributors is loaded at page initialization. User can request more contributors via scroll or 'Load more' control. Backend supports pagination parameters (page, pageSize). Use caching where applicable to reduce repeated load. Page load performance improves measurably without reducing dropdown functionality.
+
+## Technical Solution
+N/A

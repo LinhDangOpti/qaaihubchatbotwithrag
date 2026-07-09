@@ -1,0 +1,12 @@
+# Bug: Text issues in Blocks/ Pages
+
+**ID:** 13606
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

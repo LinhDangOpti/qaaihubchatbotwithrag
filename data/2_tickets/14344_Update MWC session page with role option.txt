@@ -1,0 +1,12 @@
+# User Story: Update MWC session page with role option
+
+**ID:** 14344
+
+## Description
+As a Business tech lead I would like to add role option for the session page, so that editors can select which role the person has on the event.  Background During MWC we ran several tests for MWC pages and now it's time to implement the design/logic for the winners.
+
+## Acceptance Criteria
+Session page should get a role option in the template  It should be possible to select a "role" in the speaker template, preferably the roles should be possible to configure in site-settings, but if that isn't possible we can start with "Speaker" and "Moderator".  The selected role should then be visible on the page and when the page is pulled-in to a content area, and on the sessions page.
+
+## Technical Solution
+N/A

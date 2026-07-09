@@ -1,0 +1,12 @@
+# User Story: DMD-1529 : Investigate scope of reducing color options in blocks and pages
+
+**ID:** 10767
+
+## Description
+As a site owner I want to investigate the scope of reducing color options in blocks and pages, so that we know what to expect when new Brand guidelines are set Background Brand team has given us a heads-up that they are working on some new brand guidelines. It will include reduced number of secondary colors, which will have an impact of our blocks and page templates. We don't yet know which colors that will stay and which have to go, but we need to investigate how to do this and how big the scope will be when we do know.
+
+## Acceptance Criteria
+Blocks and page templates with color themes and background color options should have a reduced number of color options to choose from. Colors that have to be removed should be switched to allowed colors. The investigation should include which blocks and page templates are impacted and how this switch should be performed. This regard an investigation of the scope of future reduction of color options for Dotcom blocks and pages.
+
+## Technical Solution
+N/A

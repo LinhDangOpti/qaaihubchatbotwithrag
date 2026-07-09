@@ -1,0 +1,12 @@
+# User Story: DMD-1535 : Add media player option in Site settings, 2 - cont.
+
+**ID:** 11172
+
+## Description
+As a site owner I want to add a media player option in Site settings, so that we can test different variants of the Kaltura player  Backgroundthis is a rest ticket #10893 Fixing the following: The latest version of the video player (with the same, current settings) stops working, while the podcast is OK (as we load without the overlay). When turning on other features on the media player, they don't seem to be active.   Please use these IDs on ACC:Ericsson.com audio v7 (Copy) - 55813612 Ericsson.com v7 (Copy) - 55813602  They have same configuration as the production ones, but with the latest version.
+
+## Acceptance Criteria
+Video and audio should work with the new versions, e.g. with speed option.  Chapters should display, if a video have such, e.g. "1_4dbil8dp"  It should be possible to use keyboard navigation to the video and to use all controls within the player with it.  This regard media players in blocks and pages.
+
+## Technical Solution
+We will add property for kaltura player ID to be added in site settings. We will read it in code from this kaltura player id.

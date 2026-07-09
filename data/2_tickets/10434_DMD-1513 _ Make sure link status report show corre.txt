@@ -1,0 +1,12 @@
+# User Story: DMD-1513 : Make sure link status report show correct status code
+
+**ID:** 10434
+
+## Description
+As a site owner I want to make sure that we have a link status report with correct link status, so that editors can get information and correct broken or redirect links.  Background Links status report is currently inactive since it show several links with incorrect link status, which make it cumbersome to work with.
+
+## Acceptance Criteria
+Link status report should show correct status codes  Investigate  If we can download the report in xlsx format  Add report per page, so that editors can see directly that this page contain broken links when they work with the page
+
+## Technical Solution
+.

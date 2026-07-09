@@ -1,0 +1,12 @@
+# User Story: Update Users and Roles in CMS - 3 - cont.
+
+**ID:** 12791
+
+## Description
+As a technical manager I want to update the list of users and roles that will be changed
+
+## Acceptance Criteria
+Change Hard coded names in code remove old names and test everything works fine
+
+## Technical Solution
+N/A

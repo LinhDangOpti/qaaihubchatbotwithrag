@@ -1,0 +1,12 @@
+# Bug: Safari preview video bug
+
+**ID:** 13784
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

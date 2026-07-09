@@ -1,0 +1,12 @@
+# Bug: Kaltura video share layout should sync with newest Kaltura version
+
+**ID:** 10627
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

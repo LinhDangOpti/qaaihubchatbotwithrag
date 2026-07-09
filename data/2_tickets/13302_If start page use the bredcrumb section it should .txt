@@ -1,0 +1,19 @@
+# User Story: If start page use the bredcrumb section it should be same backgound colour as first section
+
+**ID:** 13302
+
+## Description
+As a technical business responsible I want the background 
+color/theme of the breadcrumb section to follow that of the first 
+content section of the start page, so that the breadcrumb section look 
+more aligned with the content.  Background There
+ are some upcoming use-cases that may require us to use the start page 
+template to present other content on the site. This will mean that the 
+breadcrumb become visible and then we need to have it look more aligned 
+with content. Current example  Wanted example
+
+## Acceptance Criteria
+Background color and theme of breadcrumb section should follow that of the first content section in the startpage template.  remarks UAT  (in presence of language translation area) Page with language translation: That area of the page continues to have white background irrespective of the section 1's selected background color. Only breadcrumb area and 1st section area has the selected background color.
+
+## Technical Solution
+N/A

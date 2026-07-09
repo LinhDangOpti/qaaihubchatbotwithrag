@@ -1,0 +1,12 @@
+# Bug: "Could not save property" error message displayed when delete a block from TinyMCE
+
+**ID:** 12586
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

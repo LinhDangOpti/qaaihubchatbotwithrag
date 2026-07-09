@@ -1,0 +1,13 @@
+# User Story: Upgrade of GST
+
+**ID:** 13069
+**Sprint:** Sprint 166
+
+## Description
+As a site owner, I want to align with GST with upgraded version of it, so it can be faster.  Background: GST team wants to upgrade their platform. Omnichannel team is facilitating it.
+
+## Acceptance Criteria
+GST global search should work as is. Autocomplete should work as is. NOP ID should work as is.
+
+## Technical Solution
+N/A

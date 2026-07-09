@@ -1,0 +1,12 @@
+# Bug: Small issues XXXIX, 2 - Cont
+
+**ID:** 11685
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

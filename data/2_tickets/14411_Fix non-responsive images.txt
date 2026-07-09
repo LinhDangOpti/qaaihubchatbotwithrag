@@ -1,0 +1,12 @@
+# Bug: Fix non-responsive images
+
+**ID:** 14411
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

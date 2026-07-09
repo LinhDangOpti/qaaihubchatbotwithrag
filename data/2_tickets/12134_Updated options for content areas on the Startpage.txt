@@ -1,0 +1,12 @@
+# User Story: Updated options for content areas on the Startpage, 2 - cont
+
+**ID:** 12134
+
+## Description
+As design owner, I want to continue with tweaks to the startpage template and blocks. BackgroundThis is a rest ticket to #12045  The startpage was revamped in the beginning of the year and now we will continue to introduce new options and blocks.
+
+## Acceptance Criteria
+Startpage template will get two new options to its content areas The content area width will get the 'Narrow' option in addition to the rest. The 'Narrow' option should be the same as on Sectionstartpage (default=Normal): The content area should also get the same Content area background color as Sectionstart page has, but with one extra option of 'Dark grey' which should be #242424 (default=white): When 'Dark grey' is used, all block texts and content area headings need to be changed to #ffffff When 'Dark grey' is used, any hyperlinks must change to subtle link (like in Teaser editorial with blue background enabled) This only relates to the Start page template
+
+## Technical Solution
+N/A

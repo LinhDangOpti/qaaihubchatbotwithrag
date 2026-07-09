@@ -1,0 +1,12 @@
+# User Story: AT: New testcases for Desktop Playwright - sprint 152
+
+**ID:** 12934
+
+## Description
+As a technical product owner I want to Add more automated test cases for Block Types, new Page Types, new Mini Site using Playwright (for both desktop and mobile viewport)    Backgroundthe sites i changing all the time and to prevent unwanted changes we are developing automated test .
+
+## Acceptance Criteria
+All​ automated test cases for desktop must run in Playwright      Test should work and be performed in at least the following devices: tablet (iPad), mobile (Samsung, iPhone). Automate all smoke tests pre / post deployment  All​ automated test cases for desktop run on Selenium must also run normally on Playwright
+
+## Technical Solution
+N/A

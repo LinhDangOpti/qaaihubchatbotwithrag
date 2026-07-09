@@ -1,0 +1,12 @@
+# Bug: b2: Issues printing pages with Lazy loading - 2 - Implementation
+
+**ID:** 11684
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+We will be implenting combination of soloution to give better user experience.  Right click event when user tries to print along with unveil from lazysizes Key press event to idnetify ctrl+ p when user tries  to print along with unveil from lazysizes beforeprint event with unveil method from lazysizes for other ways to print

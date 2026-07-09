@@ -1,0 +1,12 @@
+# User Story: Migrate all Social links type from text to Url
+
+**ID:** 11974
+
+## Description
+As a site owner I want to migrate text links created in social links block to url, so that those can be of proper type and can be replaceable using external links tool from admin.  Background: this is a rest ticket to #11881 We have created a tool in admin by which we can replace all external links existing in blocks. Social media block though have text field used by editors as links. Technically its not possible to search for such links. So,we have to convert type from text field to url field.
+
+## Acceptance Criteria
+All Social media text field should be converted to url type. All Social media block data should be as is with converted urls.
+
+## Technical Solution
+We will hide text field for now and create another field of url type. We will migrate data from text field to url.

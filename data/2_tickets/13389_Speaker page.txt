@@ -1,0 +1,12 @@
+# User Story: Speaker page
+
+**ID:** 13389
+
+## Description
+As a techlead I want to add a event speaker page, so different event speakers can be presented in an engaging way.  Background  For this year’s MWC, Ericsson plans to launch a centralized hub—a curated collection of event pages — designed to mirror the on-site visual identity, so visitors who attended or saw our social media promos immediately recognize the look and feel.  The speaker page need to have a connection with the event session page, in a similar way as relations between contributor and blogpost. The menu component should be possible to add to this page. There need to be a specific rendering if the speaker page is pulled in to a content area (see second design).   Design Components – Figma   Components – Figma
+
+## Acceptance Criteria
+Following input are needed Event name (plain text) Heading (name, possibility to bold part of the heading) Title Image Alt text Back ground image Alt text Text (about, plain text) Link field for all sessions page? Automatic listing for all session associated with the speaker content area to pull in related content (speakers should be slightly offset according to design)   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) The menu component should be possible to add Video should be able to pause with a11y icon
+
+## Technical Solution
+N/A

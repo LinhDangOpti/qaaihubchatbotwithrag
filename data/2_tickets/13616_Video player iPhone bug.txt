@@ -1,0 +1,12 @@
+# Bug: Video player iPhone bug
+
+**ID:** 13616
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

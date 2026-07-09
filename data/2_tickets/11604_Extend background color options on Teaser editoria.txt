@@ -1,0 +1,12 @@
+# User Story: Extend background color options on Teaser editorial block
+
+**ID:** 11604
+
+## Description
+As a site owner, I want there to be more color options to choose from as background in the Teaser editorial block.  Background: New page type guidelines are mandating a more muted use of colors. To make sure editors can use this new layout design, the Teaser editorial block needs one more option for background color.
+
+## Acceptance Criteria
+Expand background color selection to also include 'Light grey' The same grey as for 'Content area - background' should be used (#f2f2f2) When the Light grey option has been selected, font color should be #242424 This relates to the Teaser editorial block only
+
+## Technical Solution
+N/A

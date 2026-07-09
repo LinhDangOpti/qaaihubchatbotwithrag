@@ -1,0 +1,12 @@
+# User Story: DMD-1530 : Add total video length in click events
+
+**ID:** 10768
+
+## Description
+As an Analytic team we want to add total video length in click events, so that we can recommend a 'best practice' length for videos  BackgroundThe Analytic team and Brand want to be able to recommend an optimal length of video, based on the data we have for clicked and seen videos on Dotcom. Currently they only display a percentage of the time visitors spend on looking at a video in GA. But now they want to also be able to show the total length of the video. We therefore want to add total video time length to the click events we send to GA.
+
+## Acceptance Criteria
+Total length of videos should be part of the data sent to datalayer using "entry_length". This regard all events for videos, clicks and percentage push.
+
+## Technical Solution
+N/A

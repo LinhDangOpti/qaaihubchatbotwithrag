@@ -1,0 +1,12 @@
+# Bug: Fields have random, inconsistent widths after migration to Epi12, 2  - cont.
+
+**ID:** 10809
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

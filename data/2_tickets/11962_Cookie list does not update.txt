@@ -1,0 +1,12 @@
+# Bug: Cookie list does not update
+
+**ID:** 11962
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

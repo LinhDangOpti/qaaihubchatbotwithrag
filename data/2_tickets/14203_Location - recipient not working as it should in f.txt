@@ -1,0 +1,12 @@
+# Bug: Location - recipient not working as it should in forms
+
+**ID:** 14203
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

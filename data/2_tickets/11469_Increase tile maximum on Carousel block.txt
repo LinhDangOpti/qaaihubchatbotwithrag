@@ -1,0 +1,12 @@
+# User Story: Increase tile maximum on Carousel block
+
+**ID:** 11469
+
+## Description
+1As site owner, I want to increase the maximum of tiles of the Carousel block, so that the usage for MWC will be facilitated.  Background As the Event speaker carousel was set to pause, the stakeholders want to use the current Carousel block for speakers. But they need to use more tiles for that, so we want to increase the maximum of tiles from 6 > 7 in the Carousel block.
+
+## Acceptance Criteria
+Maximum of tiles allowed should be increased to 7. Only regards the Carousel block
+
+## Technical Solution
+N/A

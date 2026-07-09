@@ -1,0 +1,12 @@
+# Bug: Unable to move down in parent list in top navigation using arrows
+
+**ID:** 11878
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

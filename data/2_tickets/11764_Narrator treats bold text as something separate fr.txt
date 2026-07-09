@@ -1,0 +1,12 @@
+# Bug: Narrator treats bold text as something separate from the sentence it is part of
+
+**ID:** 11764
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

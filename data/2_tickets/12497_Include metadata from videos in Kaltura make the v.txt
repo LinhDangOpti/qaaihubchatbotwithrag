@@ -1,0 +1,12 @@
+# User Story: Include metadata from videos in Kaltura make the video content searchable - 3, cont.
+
+**ID:** 12497
+
+## Description
+As a site owner, make sure that metadata from the Kaltura videos are visible for search engines, , so that the video content can be searchable. Background this is a rest ticket #11977                             When uploading videos to Kaltura or Qbank there are many fields that can be used to tag the video and write descriptions. Many videos also have captions/transcripts that can be analyzed. We would like to investigate how we can make the video content searchable in a good way.
+
+## Acceptance Criteria
+Content about the video should be visible for search engines No significant performance decrease for pages with videos We still need to be able to control the thumbnail from blocks and pages  Sprint 149  implement language versions make sure that the we follow the same logic for the metadata as for the logic for which video we show. If I have both kalturaID in text field and in the connector, the connector one is the one that should be shown and the one that we should get metadata for. When creating or updating video ID, we should call  the API and update the data directly
+
+## Technical Solution
+N/A

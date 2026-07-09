@@ -1,0 +1,12 @@
+# User Story: Converting JS to Typescript, 19 - cont
+
+**ID:** 10711
+
+## Description
+As a Technical Product owner, I want to convert native javascript code to typescript, so that we can improve maintainability, etc.  Background:rest ticket #10656   We have written most of our code in plain JavaScript. TypeScript is better than JavaScript in terms of language features, reference validation, collaboration within our dev teams, developer coding easiness, and code maintainability. Using Typescript will ease our code maintainability and cleanliness and development time.
+
+## Acceptance Criteria
+Scope pending sprint 135 drawBubbleChart.js drawScatterPlot.js faq.js feedback-manager.js generictogglemanager.js globalizationutil.js gstautocomplete.js
+
+## Technical Solution
+Scope pending sprint 135 drawBubbleChart.js drawScatterPlot.js faq.js feedback-manager.js generictogglemanager.js globalizationutil.js gstautocomplete.js  Future sprints**portalnotificationsfeedmanager.js pressreleasesubscriptionformmanager.js reference-tooltips.js relatedblogsmanager.js relatedcontentsmanager.js relatedpodcastmanager.js responsive-table-wrapper.js searchmanager.js socialmediafeedsblockmanager.js storytelling.js swiper-bundle.min.js tabsmanager.js topnav.js videoplayermanager.js    Scope for sprint 131: kaltura-gtm-plugin.js  latesteventsmanager.js  listingpageextension.js  marketdetectionmanager.js  marketplacerequestquotemanager.js  menuGtm.js

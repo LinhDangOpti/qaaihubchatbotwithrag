@@ -1,0 +1,12 @@
+# User Story: DMD-1212 : Investigate flat structure for Portfolio, 2 - cont
+
+**ID:** 11273
+
+## Description
+As a site owner I want to investigate if we can use a flat structure in current Optimizely 12, so that we can use it for Portfolio pages this is a rest ticket #11230     Background From time to time we run into difficulties with Portfolio pages, due to that section owners restructure their pages in Hybris which create broken links on Dotcom. To avoid this, we have been looking for ways of using a flat structure for Portfolio, e.g. by using the grid view of Content manager. But after 2 years, this functionality still isn't ready to use - latest news is that it may be part of the CMS 13 during 2025, which mean another lost year for us.  We therefore want to investigate, if we can create and use a flat structure within the current setup of Optimizely 12 and the tree structure in the CMS. Can we use a folder with an invisible structure under? Page ID without the tree structure? Or something else?
+
+## Acceptance Criteria
+Parent node to check how many max pages can content manager handle:  3000 pages 5000 pages 7000 pages  10000 pages   Parent node to check how many max pages can Epi can handle: in normal edit mode tree structure:  1000 pages 2000 pages 3000 pages   Possibility to hide parent page and product pages OR restricting parent page from expanding in tree structure   Investigate which options we have to use a flat structure for Portfolio, with current setup.
+
+## Technical Solution
+???

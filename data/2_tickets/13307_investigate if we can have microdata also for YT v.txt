@@ -1,0 +1,16 @@
+# User Story: investigate if we can have microdata also for YT videos
+
+**ID:** 13307
+
+## Description
+As a tech lead I want to investigate if we can add microdata for youtube videos, so that search engines can index and understand the content.  Background We have implemented some microdata on our Kaltura videos, so that they can be indexed. Right now these give a good result in Search consoles, but we are getting some errors for our YT videos, which is why we should try to implement the same for these videos.Suggestion from GPT1. YouTube Data API (best / most reliable) This is the official way and gives you exactly what you’re asking for: You can get Title  Description  Duration  Thumbnails  Channel name  Publish date  Tags  View count, etc.   How it works Create a Google Cloud project  Enable YouTube Data API v3  Get an API key  Extract the video ID from the URL  Call:      https://www.googleapis.com/youtube/v3/videos
+  ?part=snippet,contentDetails,statistics
+  &id=VIDEO_ID
+  &key=YOUR_API_KEY
+  Notes Duration comes as ISO 8601 (PT5M32S) → you’ll want to parse it  Rate-limited, but generous for normal sites
+
+## Acceptance Criteria
+Have the same type of microdata that we currently have on Kaltura videos, also on YT videos.
+
+## Technical Solution
+N/A

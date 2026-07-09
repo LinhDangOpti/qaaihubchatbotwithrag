@@ -1,0 +1,12 @@
+# User Story: Extend Content area background and width option on Sectionstart page
+
+**ID:** 11579
+
+## Description
+As site owner, I want to extend the background option and add a new option for width on the Section start page.  Background: The current limited usage of the light grey background color on certain content areas will impair editors to follow new content guidelines that are being rolled out. To make sure that they can follow the guidelines in an easy way, the option will need to be added to all content areas on the template.We should also enable "Full width" as an option, with similar same logic as for the start page, where we get a warning if we try to use the wrong block.
+
+## Acceptance Criteria
+Add the option of 'Content area - background' to all content areas. Add "Full width" to 'Content area - width' with same logic as for the start page (only full width blocks may be placed there) This is relevant for the Sectionstart page template
+
+## Technical Solution
+N/A

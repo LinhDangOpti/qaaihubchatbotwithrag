@@ -1,0 +1,12 @@
+# User Story: Mock API for portfolio import
+
+**ID:** 12311
+
+## Description
+As a developer or QA engineer, I want to use a mock API that simulates the external portfolio data API,So that I can test the import feature reliably under various scenarios without dependence on the real API.   Background  During development and testing of the portfolio import feature, relying on the actual external API poses challenges: the data is unchangeable by our team, and external API availability or stability can impact testing. To facilitate comprehensive testing and development in isolation, a mock API is needed. This mock API will simulate different scenarios such as successful imports, partial failures, and malformed data, enabling frontend, backend, and QA teams to validate the import functionality under controlled conditions.
+
+## Acceptance Criteria
+The mock API returns data in the same format as the actual external API used for portfolio import. The mock API can simulate different scenarios, including successful data retrieval, partial failures, malformed data, and error responses. The system allows toggling between the mock API and the real external API via configuration settings or environment variables. The mock API is accessible locally or in the test environment and is easy to set up and configure. Documentation is provided on how to enable/disable the mock API and how to customize the simulated responses. Automated tests can switch between mock and real endpoints seamlessly to ensure consistent testing workflows. The mock API implementation is maintainable and extendable to support additional scenarios as needed.
+
+## Technical Solution
+N/A

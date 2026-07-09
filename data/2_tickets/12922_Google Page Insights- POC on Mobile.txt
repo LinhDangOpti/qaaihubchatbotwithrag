@@ -1,0 +1,12 @@
+# User Story: Google Page Insights- POC on Mobile
+
+**ID:** 12922
+
+## Description
+As a Frontend/Performance Engineer, I want a proof-of-concept integration that runs Google PageSpeed Insights (Lighthouse) analysis for our mobile pages from within the CMS, so that authors and developers can measure mobile performance, identify regressions, and get actionable recommendations without leaving our development/preview workflow.  Background: We are using Optimizely CMS 12 (EPiServer -> Optimizely) to manage content and render pages for multiple sites. Mobile performance is a high-priority non-functional requirement. A lightweight, maintainable POC that integrates Google PageSpeed Insights (Lighthouse) for mobile will help determine feasibility for exposing performance metrics to content authors, CI pipelines, or automated monitoring. The POC should respect Optimizely’s extension points, security model, rendering pipeline, and be suitable for later adoption into staging/production workflows.
+
+## Acceptance Criteria
+A CMS admin/editor action (button or scheduled job) triggers PageSpeed Insights analysis for a selected page URL (preview or live). The POC uses Google PageSpeed Insights API (or Lighthouse CLI in a sandboxed environment) to get mobile-first metrics: Performance (Lighthouse score), FCP, LCP, CLS, TTFB, FID/INP, and suggestions. Results are rendered in the CMS UI for the page (e.g., a modal or side panel) with summary scores and top actionable recommendations. The action must validate the target URL (only allowed hostnames/environments) before analysis. Cross-browser/device validation The UI component functions correctly in supported admin browsers (latest Chrome, Edge, Firefox; Safari optional) and on desktop-sized admin contexts. Mobile view of admin is not required. Performance benchmarks  Security/permissions Only CMS users in a specified role (e.g., administrators or performance reviewers) can trigger analysis. API key and results access adhere to least privilege; no API key leak in client-side code.  Test coverage Unit tests for controller/service logic, and at least one integration test that mocks PSI responses. E2E test (optional in POC) that verifies UI trigger, async flow, and result rendering using Playwright or Selenium.  Documentation & deployment A README documenting setup, required API keys/config entries, rate limits, known limitations, and how to run the POC locally and in staging. Deployment validation steps (how to configure API key, toggles to enable/disable POC).
+
+## Technical Solution
+N/A

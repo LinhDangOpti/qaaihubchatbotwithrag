@@ -1,0 +1,12 @@
+# User Story: Improvement of Image block for screen readers
+
+**ID:** 11748
+
+## Description
+As site owner, I want to update the Image block to allow for longer descriptions of complex images. BackgroundDue to stakeholder need to add complex images, we want to improve the Image block to allow for a long description that screen readers can access while still being hidden for sighted. Ref: Complex Images | Web Accessibility Initiative (WAI) | W3C
+
+## Acceptance Criteria
+Add a field for long description (non-mandatory)  Field should be tied to 'longdesc' (ref: https://www.w3.org/WAI/tutorials/images/complex/) Help text: Complex images like graphs, diagrams, or maps need a second hidden text alternative apart from a short caption. Use this field to add a long description that conveys detailed information for screen readers. This is only related to the Image block
+
+## Technical Solution
+We will add one more text field for long description to be added in image block and will add the tag while rendering in image block.

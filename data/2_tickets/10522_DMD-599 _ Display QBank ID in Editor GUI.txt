@@ -1,0 +1,12 @@
+# User Story: DMD-599 : Display QBank ID in Editor GUI
+
+**ID:** 10522
+
+## Description
+As an editor I want to be able to see which QBank ID an image has directly in Editor GUI, so that I don't have to open QBank..   BackgroundWe have functionality for opening an used image directly in QBank by clicking it (twice) in EditorGUI. But it fails from time to time. We therefore want to add a tooltip displaying the QBank ID in EditorGUI.
+
+## Acceptance Criteria
+QBank ID should display in Editor GUI, e.g. in a tool tip when hovering over the image. No compulsion to open QBank to see the ID. This regard all QBank images visible in blocks and pages in EditorGU
+
+## Technical Solution
+N/A

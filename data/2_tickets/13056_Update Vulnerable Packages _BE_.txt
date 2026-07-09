@@ -1,0 +1,12 @@
+# User Story: Update Vulnerable Packages (BE)
+
+**ID:** 13056
+
+## Description
+As a Backend Developer (or Build/Release Engineer), I want all vulnerable NuGet packages used by the Optimizely CMS 12 solution to be identified and updated to non-vulnerable, supported versions, so that the application remains secure, stable, and compatible with our production environments and third‑party integrations.BackgroundOptimizely CMS 12 projects commonly rely on a mixture of Optimizely/EPiServer packages, Microsoft/.NET libraries, and third‑party dependencies. Vulnerable or outdated packages expose the site to security risks (e.g., remote code execution, deserialization issues), compatibility problems with .NET runtime or Optimizely core APIs, and can prevent the project from receiving security or bug fixes. This ticket covers the backend dependency updates that are required to bring the CMS 12 solution into a secure state while preserving functionality and runtime compatibility.1. Update Vulnerable Packages (BE)  Several packages contain known vulnerabilities as reported by Mend.io.coverlet.collector v6.0.0 contains security vulnerabilities. Microsoft.Extensions.Caching.Memory v8.0.0 is reported as vulnerable. SixLabors.ImageSharp v3.1.7 contains vulnerabilities.
+
+## Acceptance Criteria
+Update all affected dependencies to secure versions. Verify compatibility and run regression tests. All NuGet packages flagged as having known vulnerabilities are either updated to a secure version or have an approved compensating control documented.   Updates do not break build: solution compiles successfully in CI.  Automated test suite (unit + integration) passes in CI after package updates.  Manual smoke tests for key CMS features pass in a lower environment (dev/integration):
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Add "more info" link to heading block
+
+**ID:** 12445
+
+## Description
+As site owner I want to be able to add a "more info" link next to the heading, so that visitors can navigate quickly to related content.  Background As part of the startpage revamp, the design team introduced a new way of linking to related content, by adding a link next to the heading of a section.  Ericsson.com – XD New Landing Page - 🎯 Landing Page Design (For review)
+
+## Acceptance Criteria
+New link field should be added New link text with max. 35 chars. Link text should be right aligned, class h5 and subtle link
+
+## Technical Solution
+N/A

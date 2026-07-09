@@ -1,0 +1,13 @@
+# User Story: AI‑Assisted User Story & Acceptance Criteria Creation
+
+**ID:** 14383
+
+## Description
+As a Tech Architect, I want to explore AI‑assisted generation of user stories and acceptance criteria so that stories are consistent, complete, and ready for development faster.  Background: Story writing and acceptance criteria definition is manual and quality varies by author. GitHub Copilot is available but not systematically leveraged at this stage.
+
+## Acceptance Criteria
+Standard AI prompt templates for user stories are defined. Acceptance criteria generation approach is documented. Limitations and risks of AI‑generated stories are identified. Clear guidance exists on when AI‑generated content can be used.
+
+## Technical Solution
+Explore GitHub Copilot capabilities for:
+Generating structured user story descriptions. Proposing acceptance criteria in Given/When/Then format.   Define reusable prompt templates for common story types. Assess integration feasibility with Azure Boards workflows.

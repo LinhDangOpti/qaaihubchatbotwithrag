@@ -1,0 +1,12 @@
+# User Story: 150 year logotype and banner
+
+**ID:** 13303
+
+## Description
+As a technical business responsible I want to have the possibility to add a promotion link in the mega menu and an extra top banner on the start page, so that it's possible to promote special happenings on the site.  Background Ericsson is turning 150 years old next year so there will be some celebration  Menu promotion link.     Top banner on start page.
+
+## Acceptance Criteria
+Menu promotion link  Background image (with alt text) Animated logotype (with alt text) Link (with tooltip - whole area should be clickable) Should be configurable per site (site-settings) Size 145 x 56px width same space as other menu components logotyp 28px height centered on background   Top banner on start page  https://f.io/LOpRH-9d Background image (with alt text) Animated logotype (with alt text) Link (with tooltip - whole area should be clickable) Should be possible to configure per site and per start page if more start pages are used The top banner should hide when you scroll down When the banner is completely visible the "Menu promotion" should be hidden When the banner is completely hidden the  "Menu promotion" should be visible height of banner 136px width of animated logotype 94px
+
+## Technical Solution
+N/A

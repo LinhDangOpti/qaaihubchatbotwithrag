@@ -1,0 +1,12 @@
+# User Story: Adjust heading block width to align with content area title
+
+**ID:** 12907
+
+## Description
+As an editor, I want the HeadingBlock to render at the same width as the standard content area title container. Background Currently, the HeadingBlock does not align with the width of the standard content area title container.
+
+## Acceptance Criteria
+HeadingBlock width matches the standard content area title container. Alignment is consistent across normal, wide, and full-width content areas.
+
+## Technical Solution
+N/A

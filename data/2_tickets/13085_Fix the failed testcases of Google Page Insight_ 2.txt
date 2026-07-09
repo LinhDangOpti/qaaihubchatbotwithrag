@@ -1,0 +1,12 @@
+# User Story: Fix the failed testcases of Google Page Insight, 2 - cont.
+
+**ID:** 13085
+
+## Description
+As a Scrum Master and Optimizely CMS 12 expert, I want to fix the failed Google Page Insight test cases for the podcast page, so that the page meets performance, accessibility, and SEO standards, improving user experience and compliance with best practices. Background: rest ticket to #12988   Google Page Insight is a critical tool for measuring web page performance, accessibility, and SEO metrics. Within the Optimizely CMS 12 environment, ensuring these tests pass is essential for delivering high-quality, optimized content pages. The podcast page has reported failures in these tests, indicating issues that affect site speed, accessibility, or SEO. This task involves addressing those issues in the context of Optimizely CMS 12 frameworks, APIs, and integration points to maintain the platform's reputation and user satisfaction.
+
+## Acceptance Criteria
+All Google Page Insight test failures related to the podcast page are resolved. The page loads within defined performance benchmarks (e.g., Largest Contentful Paint under 2.5s). Accessibility compliance with WCAG 2.1 AA standards is achieved. Cross-browser and device compatibility is verified and maintained. Security permissions and roles are properly handled, ensuring no regressions. Automated tests cover the fixed issues (unit and integration tests). Documentation is updated with the changes and instructions for future maintenance. Deployment to staging and production environments passes validation without regressions.
+
+## Technical Solution
+N/A

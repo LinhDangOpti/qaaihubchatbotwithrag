@@ -1,0 +1,13 @@
+# User Story: Add new tab block
+
+**ID:** 14702
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to add a new tab block, so editors can create content in tabs to reduce the length of pages.  Background  Design team want a new way to reduce the length of pages, presenting content in tabs support this.  DesignDesign delivery – Figma
+
+## Acceptance Criteria
+Tab block should rendered according to design (chevron usage will be reviewed again) The block should only use 100% width The block should contain the following properties for each tab Heading Text field (rich text see below) Image Alt text Video fields (same as usual replace image and use image as cover) Option to chose left/right media placement (same default as teaser editorial)  Image/Video is not mandatory and if these are not used the text displays in 66% view on desktop Should not be possible to use in any narrow content areas or in Tiny
+
+## Technical Solution
+N/A

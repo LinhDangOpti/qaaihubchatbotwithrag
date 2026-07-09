@@ -1,0 +1,14 @@
+# User Story: Add account tracking on all access restricted pages
+
+**ID:** 11980
+
+## Description
+As a site
+owner, I want to add a data layer push for each logged in user, so that we can
+track which company is logging in to access restricted pages.   Background We already collect account data on My Ericsson, but we are missing that data on other access restricted pages (such as /en/industry-analysts/industry-analysts-restricted-area).
+
+## Acceptance Criteria
+Add GTM data layer push of 'userAccount' on all access restricted pages Preferred event to trigger the code: on page load after a user has signed in and lands on the access restricted page Should be set in the same way as when a user logs in via 'Sign in' in the top navigation
+
+## Technical Solution
+We will add datalayer push when sign in event happens and page loads. Information to be fetched from Azure token.

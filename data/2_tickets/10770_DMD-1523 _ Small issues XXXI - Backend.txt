@@ -1,0 +1,12 @@
+# Bug: DMD-1523 : Small issues XXXI - Backend
+
+**ID:** 10770
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Migrate inline raw sql queries to store procedures, 2 - cont
+
+**ID:** 12132
+
+## Description
+As a site owner, I want to have clean code and all calls to DB with queries should be done in SP in database.  Background: This is a rest ticket to #12087   We have written queries to db using inline code. We should follow to use best practices and write SP in database.
+
+## Acceptance Criteria
+All inline queries should be moved to SP.
+
+## Technical Solution
+We will write SP for queries written in code. CustomContentSoftLinkDB.cs  CustomReferencedContentResolver.cs  CacheToBePurgedRepository.cs  EricssonLogRepository.cs  EriRelatedLinkService.cs  LinkStatusMigrationJob.cs  MarketplaceRepository.cs  PlpBoosterReadWriteRepository.cs  SearchAssetPaneController.cs   SendJobFailNotification.cs VideoWithKalturaIdReportController.cs

@@ -1,0 +1,12 @@
+# User Story: Text with icon block
+
+**ID:** 14216
+
+## Description
+As a business tech lead I want a new text with icon block, so that it's possible to add clarifying icons with moderns design to text sections.  Background Many of our topic and offering pages will get a face list and this is one of the blocks that will support creating the new look and feel of the pages.  Design Design delivery – Figma
+
+## Acceptance Criteria
+Follow the design in Figma The block should take 2 - 6 items Each item should have a heading, text, image and alt tag. (If we have a good way to list images from a folder we can upload to this in the CMS, otherwise we go for normal Qbank image.) Each item is 50% or 33% on front-end 2 = 2 x 50%3 = 3 x 33%4 = 4 x 50%5 = 5 x 33%6 = 6 x 33% Height should be the same per row
+
+## Technical Solution
+N/A

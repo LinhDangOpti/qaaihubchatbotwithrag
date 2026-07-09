@@ -1,0 +1,12 @@
+# Bug: Content references management plugin issue
+
+**ID:** 11902
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

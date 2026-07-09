@@ -1,0 +1,12 @@
+# User Story: Add new button variant to Dotcom EDS web
+
+**ID:** 11321
+
+## Description
+As a designer I want button variant with white background, so that we can use it for MWC in February.  Design See the white 'Primary' button on BrandHouse: https://brandhouse.ericsson.net/en/experiences/ericsson-design-system-for-web-eds-web/component-library/buttons   Background Our current Secondary button component uses transparent background (which is correct according to EDS). But new designers have used a version with white background and no frame, that can be found on BrandHouse EDS web, so we need to add that version to our component library.
+
+## Acceptance Criteria
+Add a new variant of EDS button. The button should use default background state color: white #ffffff with hover: #f2f2f2, and active: #e0e0e0. The button should not have any frame. Button text should be #242424. This regard a new variant of the Dotcom EDS web component.
+
+## Technical Solution
+???

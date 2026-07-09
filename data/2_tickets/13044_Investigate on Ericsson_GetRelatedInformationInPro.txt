@@ -1,0 +1,12 @@
+# User Story: Investigate on Ericsson_GetRelatedInformationInPropertyList gives timeout on local machine
+
+**ID:** 13044
+
+## Description
+As a technical architect I want to investigate on why Ericsson_GetRelatedInformationInPropertyList store procedure is slow to execute and find optimization ways or alternate ways to inplement it.
+
+## Acceptance Criteria
+Store procedure should execute faster and should not take more than couple of secs
+
+## Technical Solution
+N/A

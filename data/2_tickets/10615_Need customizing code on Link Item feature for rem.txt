@@ -1,0 +1,12 @@
+# User Story: Need customizing code on Link Item feature for remove 'Link title' in show Dialog
+
+**ID:** 10615
+
+## Description
+As a CMS editor, I want to Update the label of the existing field currently named 'Link title' so that it reads 'Tool tip' in the CMS interface. This change will improve clarity for editors by reflecting the intended purpose of the field in providing tooltip text for links.  Background: The current CMS configuration contains a field labeled 'Link title'. During discussions with the backend team, it was confirmed that its intended function is to provide tooltip text for links, which is displayed when a user hovers over a hyperlink. To improve usability and clarity for content editors, the label name will be updated from 'Link title' to 'Tool tip'. This change involves only a label update and does not alter any underlying logic, data structures, or functionality.   1 support case has created on Jira for remove 'Link title' in show dialog, I will observe it [CMS-35635] Need customizing code on LinkItem feature for remove 'Link title' in show Dialog - Episerver Jira     @Somali Pal Chaudhuri @Linh Dang A @Ngan Thi Dinh @Alejandro Gomez @Vuong Nguyen  1 support case has created on Jira for remove 'Link title' in show dialog, I will observe it [CMS-35635] Need customizing code on LinkItem feature for remove 'Link title' in show Dialog - Episerver Jira     @Somali Pal Chaudhuri @Linh Dang A @Ngan Thi Dinh @Alejandro Gomez @Vuong Nguyen
+
+## Acceptance Criteria
+The label 'Link title' is replaced with 'Link tool tip' in all relevant CMS editing interfaces where the field appears. The underlying field functionality, data binding, and storage remain unchanged. The label update is applied consistently for all content types where this field is present. The change is deployed to and validated in the staging/ACC environment before UAT. UAT testers and stakeholders confirm the label is correctly updated and no regressions are introduced.
+
+## Technical Solution
+N/A

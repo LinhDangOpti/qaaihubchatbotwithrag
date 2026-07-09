@@ -1,0 +1,12 @@
+# Bug: Small issues XLI, 2 - cont.
+
+**ID:** 11775
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

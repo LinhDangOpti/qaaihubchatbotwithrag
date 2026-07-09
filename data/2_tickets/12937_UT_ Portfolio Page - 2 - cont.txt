@@ -1,0 +1,12 @@
+# User Story: UT: Portfolio Page - 2 - cont
+
+**ID:** 12937
+
+## Description
+As a Product owner I want to add proper test cases for Portfolio page, so that we can use it for unit testing.  Write Unit test cases for Product page: ProductCatalogImportJob.cs ProductPageController.cs EriDocHelper.cs ProductImportHelper.cs  ProductPageCreatorHelper.cs  ProductPageDeleteHelper.cs  ProductReaderHelper.cs ProductSearchHelper.cs
+
+## Acceptance Criteria
+Unit testing should be added to :    ProductReaderHelper.cs #12945  ProductSearchHelper.cs #12998  EriDocHelper.cs #12999  ProductPageController.cs #13000
+
+## Technical Solution
+We will refactor and add unit test cases for Product page code.

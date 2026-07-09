@@ -1,0 +1,12 @@
+# Bug: Accessibility icon and share icon shouldn't be displayed ontop of an expanded video
+
+**ID:** 13529
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

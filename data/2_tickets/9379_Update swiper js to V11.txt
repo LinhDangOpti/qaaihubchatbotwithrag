@@ -1,0 +1,12 @@
+# User Story: Update swiper js to V11
+
+**ID:** 9379
+
+## Description
+As a developer I want to update Swiper.js, so that Dotcom is up-to-date  Background The new version comes with some improvements and fixes some bugs on the previous version including:A new solution on loop mode, it's reduces the DOM need to load at the initialization state => improves performance Separate any Swiper event with a prefix to help fix conflict when using the Swiper event and native event with the same name Support ES module and separate modules import so we can import easy Swiper in the typescript or browser => reduce page loading size
+
+## Acceptance Criteria
+The new version of Swiper.js should be implemented. It should fix previous issues with DOM, typescript and event conflicts. Dotcom elements should work as expected, e.g. carousel functionality.
+
+## Technical Solution
+???

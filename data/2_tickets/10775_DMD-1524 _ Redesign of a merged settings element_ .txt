@@ -1,0 +1,12 @@
+# User Story: DMD-1524 : Redesign of a merged settings element, 2 - impl.
+
+**ID:** 10775
+
+## Description
+As a site owner I want to investigate a redesign of a merged sharing/settings element, so that design doesn't break on certain pages. This is a rest ticket #10732         DesignUnder development - first version of sketches are attached. BackgroundCurrently, there are 2-5 separate icons in the bottom right corner of the Dotcom pages. However, because they appear differently on different pages, it's hard to cover for all these scenarios. This means that we find problems with empty spaces all the time, which we try to fix. We want to look at a redesign of all the elements into a merged unit, so that we can avoid that. See also the attached video with the different scenarios of display.
+
+## Acceptance Criteria
+Icons should be merged into one element. Keyboard navigation should be possible to use to interact with the icons. Steps for interacting with icons should be the same, or fewer than with current solution. Requirements for WCAG, accessibility, responsiveness and page load should be met. Social media icons should comply to respective organization's brand guidelines. This regards Share to Facebook, LinkedIn, X, and email icons, but also Chatbot and Accessibility icon which is also futureproofed for additional icons. New icon for Cookie selection will be introduced, connected to the same function as 'Update cookie consent' link in the footer has today. New icon for Print will be introduced (based on investigation made in https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/11581) The Accessibility part of the element will get one new feature (aside from 'Pause animation'): 'Hide images'. Function should hide/skip all image content on the site. Feedback buttons should NOT be included, but will instead appear outside of this settings menu
+
+## Technical Solution
+N/A

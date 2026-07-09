@@ -1,0 +1,12 @@
+# User Story: CmsAdmin and WebAdmins differentiation
+
+**ID:** 12807
+
+## Description
+As a Tech owner, I want to check and setup role for CmsAdmin and WebAdmins correctly in CMS.  Background: It is unclear on how we have handled CMS system roles in Editor GUI and code. We have to investigate it and check the roles responsibilities.
+
+## Acceptance Criteria
+Should know roles uses for CmsAdmin and WebAdmins Check if those has been applied correctly in code.
+
+## Technical Solution
+N/A

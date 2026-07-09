@@ -1,0 +1,12 @@
+# User Story: Redesign of Start page
+
+**ID:** 11159
+
+## Description
+As stakeholder I want to update Start page, so that it will look neater  Design Desktop: https://zpl.io/Prql1E6 Mobile: https://zpl.io/p01DPRj Example of look and feel, see attached images and video (all is not approved yet, though).  Background A new design agency has created design for a redesigned Dotcom start page that should be launched for MWC in February.   We therefore need to cater for a completely new look of our start page, which means new blocks, grid and/or style. We need to support this look and the old for the mini-sites and we need to make sure that the start page can be populated with content before we make the switch from the current start page. Can we do it with a switch, or what is the best way of doing it?
+
+## Acceptance Criteria
+We need to support two different designs of the start page, as mini-sites doesn't have to change to start with. We need to be able to work with the content while the current page is still alive. We need to be able to switch to the new design without downtime. Grid changes, three content area widths for blocks: DESKTOP on 1920px screen- Normal with ca 202px margins.- (Very) Wide with ca 32px margins.- Full bleed without margins.MOBILE- Normal with = as is.- (Very) Wide = as is.- Carousels = only margins to the left, without margins the right.- Full bleed without margins. Free text block should be enabled on the page template. New and adjusted blocks should be enabled on the page template, see ticket: #11319 , #11323 , #11318 and #11324 . This regard redesign of the Start page for Dotcom (and mini-sites).
+
+## Technical Solution
+???

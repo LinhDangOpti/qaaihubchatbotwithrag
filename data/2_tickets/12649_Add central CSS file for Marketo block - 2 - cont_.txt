@@ -1,0 +1,12 @@
+# User Story: Add central CSS file for Marketo block - 2 - cont.
+
+**ID:** 12649
+
+## Description
+As a site owner I want to add a centrally managed CSS file to the Marketo block, so that Marketo design team can update all forms at once instead of going in to each form individually.   Background rest ticket to #12576  Currently our forms from Marketo is a combination of style from Marketo default, inline CSS and some .com overrides. For the Marketo team to work easier with the style from there end and eventually get rid of a lot of inline style, we can support them by loading a central CSS that they can control.   File to use: https://foryou.ericsson.com/rs/891-BLC-619/images/MasterCSS_v1.css
+
+## Acceptance Criteria
+Add a property in site-settings for a URL to the external CSS file, so that we can have different files on different environments. Make sure that this stylesheet is loaded on all pages that have Marketo blocks. (if site-settings field is empty, nothing should be loaded). Verify that there is nothing in the CSS file that conflicts with our overrides.
+
+## Technical Solution
+N/A

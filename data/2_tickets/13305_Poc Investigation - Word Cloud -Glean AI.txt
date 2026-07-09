@@ -1,0 +1,13 @@
+# User Story: Poc Investigation - Word Cloud -Glean AI
+
+**ID:** 13305
+**Sprint:** Sprint 166
+
+## Description
+As a solutions architect, I want to replace the legacy GST‑based word‑cloud with an AI‑powered service (e.g., Glean AI) that provides semantic analysis, clustering and scalable performance, So that the platform stays modern, reduces technical debt and can be extended with future AI features (personalisation, multi‑language support, etc.)BackgroundLegacy Limitation – The current word‑cloud only provides raw frequency counts, resulting in generic clouds that lack context and often surface irrelevant words.   Performance & Technical Debt – processing slows as the content repository grows and is tightly coupled to the CMS, making future enhancements costly and risky.   Business Need – Stakeholders require a richer, AI‑enhanced discovery experience to improve user engagement, SEO performance, and editorial insight.   Opportunity – AI platforms such as Glean AI deliver semantic extraction, clustering and real‑time analytics, aligning with the organization’s digital‑transformation roadmap and reducing long‑term maintenance overhead.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+Acc- Glean Agent - Keyword Extraction Agent | Glean Agent API: https://apigwy-acc.ericsson.net/glean-intelligentassistant/v2/rest/api/v1/agents/runs/wait Method: POSTCallback Url: https://oauth.pstmn.io/v1/callbackRest details are same as of Prod App registry for tokenScope: clientid/.default  ::  Header to pass:X-Glean-Auth-Type:OAUTH  Body:{     "agent_id": "ae8ff67b82e44ee7a87b710a75b34a90",     "input": {         "html": "Page Html or Url"     },     "metadata": {} }

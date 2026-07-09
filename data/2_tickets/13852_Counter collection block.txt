@@ -1,0 +1,12 @@
+# User Story: Counter collection block
+
+**ID:** 13852
+
+## Description
+As a business tech lead I would like a new counter collection block, so that we can get a visually improved experience for counter tickers.  Background We have well functioning counter tickers already, but now the design team would like to have something that is more in line with the designs we have added lately where background images, key visuals, play an important role.Design is in progressEricsson DotCom – XD team – Figma
+
+## Acceptance Criteria
+The block should take the followings items Heading Background image Input fields for counter values (3 to ?) (same input as for current counters)  Only 100% width for the block Max. width 33% and min. width 20% for each item, otherwise adjusting to the full area.So two items would give two 33% and five would give five 20% items on the row by default   Alt text "" should be added  automatically on frontend
+
+## Technical Solution
+N/A

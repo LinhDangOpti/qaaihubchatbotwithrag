@@ -1,0 +1,12 @@
+# Bug: Customized page reports only export first tab
+
+**ID:** 10838
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

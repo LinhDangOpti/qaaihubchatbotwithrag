@@ -1,0 +1,12 @@
+# Bug: Content analysis bulk update job fails with shortcut page
+
+**ID:** 10860
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

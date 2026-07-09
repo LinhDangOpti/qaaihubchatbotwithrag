@@ -1,0 +1,12 @@
+# User Story: Investigate if select input in EPI form can show either label or value in mails
+
+**ID:** 11897
+
+## Description
+As a site owner, I want to be able to chose if label or value should be sent in mails, so that receivers can get the data they need. Background Today, if a select form item is used, one can set a normal text label and a value that is an email address. Based on which item you select you can then use the value as the recipient so that mail is forwarded to different receivers depending on selection.In the mail body of such cases, it would be better to get the label instead of the value to make it more clear what was selected.
+
+## Acceptance Criteria
+Make it possible to chose if value or label should be used for select items in EPIforms
+
+## Technical Solution
+N/A

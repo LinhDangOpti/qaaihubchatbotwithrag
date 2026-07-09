@@ -1,0 +1,13 @@
+# User Story: Remove ericssonfederaltechnologiesgroup.com
+
+**ID:** 13619
+**Sprint:** Sprint 165
+
+## Description
+As a tech lead , I want to remove the ericssonfederaltechnologiesgroup.com site and all its associated content, so that we can clean up obsolete sites and reduce maintenance overhead
+
+## Acceptance Criteria
+ericssonfederaltechnologiesgroup.com site is completely removed from CMS- All associated content, pages, and media are deleted - No broken links or dependencies remain in the system - Appropriate redirects are implemented for existing traffic - Content audit confirms no critical information will be lost
+
+## Technical Solution
+N/A

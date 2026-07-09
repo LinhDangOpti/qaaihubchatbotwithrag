@@ -1,0 +1,12 @@
+# User Story: Mega menu updates
+
+**ID:** 13282
+
+## Description
+As Brand owner, I want to update to mega menu, so content align better. Background Brand and design team has reviewed the design of mega menu and have requested a couple of minor updates.
+
+## Acceptance Criteria
+In mobile view the Ericsson logo should also align with content. In desktop: The right margin for the sign-in link is not the same as the left margin for the Ericsson logo. These should be equal and consistent, add some space to the right of the sign-in link.
+
+## Technical Solution
+N/A

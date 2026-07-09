@@ -1,0 +1,12 @@
+# User Story: UT-BE:  Ericsson.core - Helpers -4
+
+**ID:** 11694
+
+## Description
+As a site owner I want to set unit test cases for business logic for helpers classes in code.  Background: We are covering functionality of features tested by manual as well as automated testing by writing down test cases for visual testing. But we are lacking unit testing for code written. In order to be code validation for feature testing, we need to have unit test cases written for code as well as much as we can do.
+
+## Acceptance Criteria
+Unit testing should cover for: ImageDecoderExtensions.csISiteDefinitionRepositoryExtensions.cs JobHelper.cs
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: DMD-1531 : Improve accessibility for elements and components
+
+**ID:** 10849
+
+## Description
+As a site owner I want to improve accessibility for elements and components, so that we comply to w3 and accessibility rules  BackgroundPeople have done accessibility tests on Dotcom and found some deviations that we want to adjust according to w3 and EDS product code:  'Keyboard accessibility', 'Focus order' and 'Name, role, value': https://www.w3.org/TR/WCAG22/#keyboard-accessible  and https://www.w3.org/TR/WCAG22/#focus-order and https://www.w3.org/TR/WCAG22/#name-role-value Table headers: https://www.w3.org/TR/WCAG22/#keyboard-accessible and  https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/table/  Video and audio player: https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#pause-stop-hide  Date picker/Calendar: https://www.w3.org/TR/WCAG22/#focus-order and https://www.w3.org/TR/WCAG22/#info-and-relationships  Drop-downs: https://www.w3.org/TR/WCAG22/#name-role-value and https://www.w3.org/TR/WCAG22/#keyboard-accessible  Removable pills: https://www.w3.org/TR/WCAG22/#name-role-value and https://www.w3.org/TR/WCAG22/#keyboard-accessible  Pagination: https://design-system.w3.org/components/pagination.html     Example page with video, audio, image hotspots and lightbox: https://ewstest.ericsson.com/en/dmd-tests/visualtests/sectionstart102#page
+
+## Acceptance Criteria
+Video and audio player should be accessible with keyboard navigation and for screen readers. KALTURA? Video and audio player should have option for subtitles/close caption.  Date picker/Calendar should be accessible with keyboard navigation, e.g. 'Esc' key to close the calendar, and for screen readers. Drop-downs on listing pages should be accessible for screen readers. Removable pills should be accessible with keyboard navigation. Selects should have an associated label. EPIFORM? MARKETO? 'Sign in' should work on Safari. 'Focus order' and 'Name, role, value' should be considered. Updated code snippets for EDS product components: Date picker/Calendar, Pagination and Table should be used, if applicable. Otherwise Table headers should at least use <th>. This regard accessibility and keyboard navigation on Dotcom.
+
+## Technical Solution
+scope to be delivered sprint 137 Removable pills should be accessible with keyboard navigation. Fix the keyboard navigation issues for Podcast (Gunilla and Son mentioned in the bellow comments).

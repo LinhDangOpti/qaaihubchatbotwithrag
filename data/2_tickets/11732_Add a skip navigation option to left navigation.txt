@@ -1,0 +1,12 @@
+# User Story: Add a skip navigation option to left navigation
+
+**ID:** 11732
+
+## Description
+As site owner, I want to enable option to skip left navigation, so that accessibility guidelines can be met. Background According to web accessibility guidelines, we need to provide a 'skip navigation' option for screen readers. This has already been implemented on top navigation, but should now also be added to the left navigation element (when used).  Design should look like a tooltip (but 3px round corners only at the bottom) with white (#ffffff) background and link blue text, see Brandhouse: https://brandhouse.ericsson.net/en/experiences/ericsson-design-system-for-web-eds-web/component-library/tooltip.  The tooltip will push the left navigation down when activated by tabbing.
+
+## Acceptance Criteria
+Skip navigation for left navigation should be enabled. Tabbing on a page with left navigation should present the option right before the left nav is processed and should push the navigation down to show the option like this:    Selecting 'enter' while focus is on the new function, will make the reader jump straight to the heading and main content. Design should be (3px round corners at the bottom) with white (#ffffff) background and blue (#0069C2) link. This is related to templates that have the option of showing a left nav: Article page and Section startpage.
+
+## Technical Solution
+Accessibility Skip links

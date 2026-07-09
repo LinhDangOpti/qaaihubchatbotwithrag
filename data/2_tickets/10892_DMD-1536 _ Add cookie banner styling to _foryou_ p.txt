@@ -1,0 +1,12 @@
+# User Story: DMD-1536 : Add cookie banner styling to 'foryou' pages
+
+**ID:** 10892
+
+## Description
+As a site owner I want to add cookie banner styling to 'foryou' pages, so that it can be specific for these pagesBackground Marketo's 'foryou' pages use our cookie banner, but have requests for a different behavior. So we need to style it specific for these pages together with Marketo's product owner. Basically, half the screen width for larger screens, except when you open to see "options", heading 18px and text 16px.
+
+## Acceptance Criteria
+Cookie banner styling should be updated specific for Marketo's 'foryou' pages. Ericsson Hilda font should be used, heading 18px and text 16px. This regard Consent manager cookie banner on Marketo's 'foryou' pages.
+
+## Technical Solution
+N/A

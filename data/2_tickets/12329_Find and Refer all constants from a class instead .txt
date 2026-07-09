@@ -1,0 +1,12 @@
+# User Story: Find and Refer all constants from a class instead writing those inline in code - 2 - implement
+
+**ID:** 12329
+
+## Description
+As a technical product owner I want to list down all constants and refer those from separate class.  Background: this is a rest ticket to #12154 We should as clean code, should not write values directly in class. Instead lets keep it at one places or relevant places from where we can refer. By this we can know inline constant values and does not need to find those in code.
+
+## Acceptance Criteria
+List down all constant values and refer those from separate class.
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Content recommendation block, 3 - implementation
+
+**ID:** 13198
+
+## Description
+As a technical manager I want to investigate if we can build our own content recommendation engine, so that we can serve visitors with content that would be in their interest. Backgroundthis is a rest ticket #13083  We want to be able to get more automated recommendations for further reading, so that visitors stay longer on the site and read more pages. We primarily need to do this in a completely anonymous way. For example use a cookie with random identifier that is used to collect information about the user activity. It could be a new cookie, or if we already have cookies that span over several sessions that we can use. We need to have some clean-up mechanism for data, for example if an cookie ID hasn't been active for 6 months we can remove the ID.
+
+## Acceptance Criteria
+We need to collect information about visitor activity, for example page views or site search We to store information about the topic/content of pages (for now content analysis) No personal information should be stored Based on the visitors activity we should be able to recommend further reading in a "pop-up" or similar We should not recommend pages that the visitor has already visited  Further improvement of these suggestions could be Involve location as a parameter to the recommendation (people from Asia also visited this page) Involve content type as a parameter (frequent blog post readers may get an extra boost for blog posts, or even get a suggestion to subscribe) For authenticated visitors Company/UserAccount could be involved as a parameter (people from Vodafone also visited this page)
+
+## Technical Solution
+N/A

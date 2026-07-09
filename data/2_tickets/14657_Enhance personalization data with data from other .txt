@@ -1,0 +1,26 @@
+# User Story: Enhance personalization data with data from other sources
+
+**ID:** 14657
+**Sprint:** Sprint 166
+
+## Description
+As a Product Architect, we aim to deliver personalized content recommendations to website users in real time based on their behavioral, demographic, and intent signals. Currently: User profile data is structured in Google BigQuery Optimizely CMS is used for content delivery Cloudflare caches full pages, but recommendation components are excluded  To enable dynamic personalization: A scalable, low-latency recommendation service is required Profiles are pushed into Azure Cache for Redis The service must process user profile JSON (User 360 View) and generate recommendations in real time The solution must support high traffic (million+ users)  Objective:  Develop a stateless recommendation API hosted on Azure Container Apps that: Reads user profile data from Redis using _ga (anonymous ID) Determines relevant content using segments, affinity, and intent signals Retrieves content from Optimizely Graph or Search & Navigation Returns ranked recommendations via API (<100ms latency)
+
+## Acceptance Criteria
+Functional ✅ API endpoint is available:  GET /api/recommendations?userId={_ga_id}
+✅ System retrieves user profile from Redis:  user:{profile_id}
+✅ Recommendation logic uses:  content_affinity.top_topics intent_signals.solutions_interest behavior_summary preferred_content_type  ✅ Response returns:  Top N recommended content items (configurable) Content IDs and metadata (title, URL placeholder)  ✅ Segment-based mapping is supported:  segment:{topic} → content list
+ Scalability & Reliability ✅ Azure Container Apps auto-scales based on load ✅ Service is stateless (no session storage) ✅ Retry logic implemented for Redis/Optimizely failures ✅ Graceful fallback:  Return generic recommendations if user not found
+
+## Technical Solution
+User Request (Cloudflare)
+        ↓
+Azure Container Apps (Recommendation API)
+        ↓
+     Redis (User Profiles + Segments)
+        ↓
+Optimizely Graph / Search API
+        ↓
+   JSON Response (Recommendations)  Recommendation API (.NET preferred) Stateless microservice Hosted in Azure Container Apps   Recommendation Logic Read user profile Extract:
+topics intent signals content preferences   Map to segments Fetch segment-based content from Redis Rank using:
+frequency recency content type match   Return top N items

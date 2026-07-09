@@ -1,0 +1,12 @@
+# Bug: Horizontal bar shows on AR language when chatbot is enable
+
+**ID:** 11667
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

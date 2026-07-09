@@ -1,0 +1,13 @@
+# User Story: Increase max character allowance on buttons
+
+**ID:** 11565
+
+## Description
+As site owner, I
+want to increase the character limit on all buttons, so that editors may use more specific call-to-actions.  Background: Editors have a tendency to use generic terms on buttons across the site, which is not optimal from an SEO perspective. Increasing the maximum character allowance will permit them to be more specific. This will also alleviate when translating pages to other languages.
+
+## Acceptance Criteria
+Increase character allowance on buttons to 35 char. Help text needs to be updated to reflect the change This is relevant for all blocks that allow for buttons to be added (teaser editorial, carousel, generic feeds, highlighted teaser, tile teaser, promo, list editorial, pop-up, carousel hero, big hero, small hero) This is also relevant for the templates Events page, ETR volume page, and Mini-content journey
+
+## Technical Solution
+N/A

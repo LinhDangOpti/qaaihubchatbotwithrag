@@ -1,0 +1,17 @@
+# User Story: Make sure we send correct "last modified" header
+
+**ID:** 14205
+
+## Description
+As a business technical lead I want to make sure we send 
+correct last modified header when the page is rendered, so that crawlers
+ can easily identify when pages has been updated.  Background We
+ see unreasonably many requests from search engines and AI crawlers to 
+some pages, one reason could be that we are not sending correct last 
+modified headers. We can also see that dates are incorrect in for example Glean when filtering on dates.
+
+## Acceptance Criteria
+Send last modified headers that correspond to when the main content was last updated We should keep logic for news, press etc. since small corrections should not affect the actual date of this type of content.
+
+## Technical Solution
+N/A

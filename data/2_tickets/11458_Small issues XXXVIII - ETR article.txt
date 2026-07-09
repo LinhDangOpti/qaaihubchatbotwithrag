@@ -1,0 +1,12 @@
+# Bug: Small issues XXXVIII - ETR article
+
+**ID:** 11458
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Media block images doesn't display as they should
+
+**ID:** 13836
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

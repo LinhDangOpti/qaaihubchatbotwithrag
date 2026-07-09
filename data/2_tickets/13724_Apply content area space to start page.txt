@@ -1,0 +1,12 @@
+# User Story: Apply content area space to start page
+
+**ID:** 13724
+
+## Description
+As a tech lead I want to implement consistent spacing on the start page template, so that the spaces around content areas have a better flow.  Background We had some comments on the spacing for the content areas on the new MWC pages and we earlier got comments on the spaces we use on the start page Ericsson DotCom – XD team – Figma. We should try to align the spacing on the start page so that it is similar design and behavior with content areas on the new MWC pages.
+
+## Acceptance Criteria
+Align content area design/functionality on start page with that of the new MWC pages.(Also use the Figma link as a reference.) The same spacing should be there independent on background color. If two content areas directly after each other have the same background color, there should be no border between.
+
+## Technical Solution
+N/A

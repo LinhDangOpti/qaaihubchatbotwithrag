@@ -1,0 +1,12 @@
+# User Story: DMD-1522 : Change filter design on listing pages
+
+**ID:** 10733
+
+## Description
+As a site owner I want to change filter design on listing pages, so that we avoid WAVE contrast errors   DesignFilter redesign: https://zpl.io/W4rNN07  BackgroundDuring tests we found that we get WAVE contrast errors on Marketplace filters, due to the current design. We therefore want to change it, so that it passes WAVE: Default filters should use #242424 text color, frame and accordion. Active filters should use the same (with number of selection in parenthesis) and inactive filters should use #767676 text color with light grey #a0a0a0 frame and accordion. All filters should always use white background #ffffff.
+
+## Acceptance Criteria
+Default filters should use #242424 text color. Default filters should use #242424 on frame and accordion. Active filters should use #242424 text color. Active filters should use #242424 on frame and accordion. Inactive filters should use #767676 text color. Inactive filters should use #a0a0a0 on frame and accordion. Background color should always be white #ffffff.  This regard filter design on Blog start, Generic list, Latest news, Marketplace list, and Search pages.
+
+## Technical Solution
+N/A

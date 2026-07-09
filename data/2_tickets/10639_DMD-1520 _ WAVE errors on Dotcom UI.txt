@@ -1,0 +1,12 @@
+# Bug: DMD-1520 : WAVE errors on Dotcom UI
+
+**ID:** 10639
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

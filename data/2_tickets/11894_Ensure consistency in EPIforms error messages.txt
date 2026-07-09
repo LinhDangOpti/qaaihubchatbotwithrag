@@ -1,0 +1,12 @@
+# User Story: Ensure consistency in EPIforms error messages
+
+**ID:** 11894
+
+## Description
+As a site owner, I want to ensure consistency in EPIforms error messages, so that visitors easily understand what need to be corrected if a submission fails. Background Depending on type of error we display errors differently in EPIForms, making it hard for visitors to understand what was wrong and how to correct the error.
+
+## Acceptance Criteria
+Show all errors with relevant information Show the errors in a consistent and accessible way Make sure that the error come in focus when they appear so that we don't have to guess what went wrong in a long form.
+
+## Technical Solution
+N/A

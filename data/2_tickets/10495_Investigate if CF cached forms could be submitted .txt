@@ -1,0 +1,12 @@
+# User Story: Investigate if CF cached forms could be submitted correctly another way
+
+**ID:** 10495
+
+## Description
+As a tech manager I want to find a way to automate creating and submitting forms, so that they work even if the page is cached.  Backgroundissue with form. Unable to submit the form if the page is cached in CF. Forms cached in CF are not submitted/ correctly. The current solution isn't sufficient, so we need to investigate if we can solve it another way.
+
+## Acceptance Criteria
+Forms should be submitted correctly also when pages are cached in CloudFlare. This regard forms in Marketo and EpiForm blocks.
+
+## Technical Solution
+???

@@ -1,0 +1,12 @@
+# User Story: Update internalSearch datalayer push
+
+**ID:** 14402
+
+## Description
+As a business tech lead I want to update the datalayer push for internalSearch to include the match, so that it's possible to see analytics for which match type is used the most.
+
+## Acceptance Criteria
+Add "filterMatch" with the values "any", "all" or "exact" depending on which match filter is used in the internalSearch datalayer push.    {"event":"internalSearch", "searchPage":"Search", "searchTerm":"wcdma for this purpose", "filterSource":"", "filterContenttype":"", "filterCategory":"" "filterMatch":"any"  }
+
+## Technical Solution
+N/A

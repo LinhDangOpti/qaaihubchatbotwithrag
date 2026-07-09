@@ -1,0 +1,12 @@
+# Bug: Curtain block images are not responsive
+
+**ID:** 13514
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: "Could not save property" message is displayed when a block is added to tinyMCE then delete it in the trash
+
+**ID:** 11739
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

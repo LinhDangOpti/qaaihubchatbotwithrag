@@ -1,0 +1,12 @@
+# User Story: Validate "Remove old blocks without references - customized" still works as expected
+
+**ID:** 11986
+
+## Description
+As a site owner I want to make sure that the "Remove old blocks without references - customized" job still works as expected, so that we can run the job without the risk of loosing blocks that still have references.  Background: We have not used the job for a more than a year and at the same time we have introduced some new blocks, pages and ways to work with content, like row blocks etc.
+
+## Acceptance Criteria
+The job should remove old blocks without references according to the previously decided rules. The job must not remove blocks that have a reference to it, special considerations for blocks in blocks and when blocks are referenced in other ways than in Tiny and in normal content areas.
+
+## Technical Solution
+N/A

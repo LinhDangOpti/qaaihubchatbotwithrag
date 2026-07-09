@@ -1,0 +1,145 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260616152913
+Username: EP\LiDa
+RunAs User: EP\LiDa
+Configuration Name: 
+Machine: LIDA658 (Microsoft Windows NT 10.0.26200.0)
+Host Application: PowerShell.exe -ExecutionPolicy Bypass -File E:\Ericsson_QA_Hub_AI\scripts\run_code_sync.ps1
+Process ID: 42192
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\Ericsson_QA_Hub_AI\data\sync_code.log
+From https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_git/dotcom-net5
+ * branch                main       -> FETCH_HEAD
+Already up to date.
+  [DELETE] Old chunks for src/Ericsson.Core/Models/Pages/StoryTellingPage.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Core/Models/Pages/VideoPage.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Core/Models/ViewModels/Blocks/VideoModel.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Core/Models/ViewModels/VideoDataModel.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Core/Models/ViewModels/YoutubeMetadataModel.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Core/Schedulers/YoutubeMetadataJob/JobResult.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Core/Schedulers/YoutubeMetadataJob/YoutubeDataScheduleJob.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Website/Controllers/Blocks/SubmenuBlockComponent.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Website/Extensions/ServiceCollectionExtensions.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Website/Initialization/EventsInitialization.cs
+Failed to send telemetry event CollectionDeleteEvent: capture() takes 1 positional argument but 3 were given
+  [DELETE] Old chunks for src/Ericsson.Website/Plugins/BulkTagging/ScheduledJobs/BulkTaggingJob.cs
+  [ADD] 177 new chunks
+
+[DONE] Incremental update completed
+  Updated: 89 files, 177 chunks
+**********************
+Windows PowerShell transcript end
+End time: 20260616153024
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20260616154016
+Username: EP\LiDa
+RunAs User: EP\LiDa
+Configuration Name: 
+Machine: LIDA658 (Microsoft Windows NT 10.0.26200.0)
+Host Application: PowerShell.exe -ExecutionPolicy Bypass -File E:\Ericsson_QA_Hub_AI\scripts\run_code_sync.ps1
+Process ID: 42456
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\Ericsson_QA_Hub_AI\data\sync_code.log
+From https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_git/dotcom-net5  * branch                main       -> FETCH_HEAD Already up to date.
+[SKIP] No new commits. Skipping ingestion.
+**********************
+Windows PowerShell transcript end
+End time: 20260616154018
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20260616154119
+Username: EP\LiDa
+RunAs User: EP\LiDa
+Configuration Name: 
+Machine: LIDA658 (Microsoft Windows NT 10.0.26200.0)
+Host Application: PowerShell.exe -ExecutionPolicy Bypass -File E:\Ericsson_QA_Hub_AI\scripts\run_code_sync.ps1
+Process ID: 41836
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\Ericsson_QA_Hub_AI\data\sync_code.log
+From https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_git/dotcom-net5  * branch                main       -> FETCH_HEAD Already up to date.
+[SKIP] No new commits. Skipping ingestion.
+**********************
+Windows PowerShell transcript end
+End time: 20260616154120
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20260616154155
+Username: EP\LiDa
+RunAs User: EP\LiDa
+Configuration Name: 
+Machine: LIDA658 (Microsoft Windows NT 10.0.26200.0)
+Host Application: PowerShell.exe -ExecutionPolicy Bypass -File E:\Ericsson_QA_Hub_AI\scripts\run_code_sync.ps1
+Process ID: 32936
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\Ericsson_QA_Hub_AI\data\sync_code.log
+From https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_git/dotcom-net5  * branch                main       -> FETCH_HEAD Already up to date.
+[SKIP] No new commits. Skipping ingestion.
+**********************
+Windows PowerShell transcript end
+End time: 20260616154156
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20260707104502
+Username: EP\LiDa
+RunAs User: EP\LiDa
+Configuration Name: 
+Machine: LIDA658 (Microsoft Windows NT 10.0.26200.0)
+Host Application: PowerShell.exe -ExecutionPolicy Bypass -File E:\Ericsson_QA_Hub_AI\scripts\run_code_sync.ps1
+Process ID: 14404
+PSVersion: 5.1.26100.8655
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8655
+BuildVersion: 10.0.26100.8655
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\Ericsson_QA_Hub_AI\data\sync_code.log

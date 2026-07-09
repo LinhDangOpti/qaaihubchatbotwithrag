@@ -1,0 +1,12 @@
+# Bug: Invisible dependent fields creates empty space on EpiForms
+
+**ID:** 11315
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

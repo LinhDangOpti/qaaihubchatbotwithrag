@@ -1,0 +1,12 @@
+# Bug: Cookie buttons, link and list don't work in PROD
+
+**ID:** 10815
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

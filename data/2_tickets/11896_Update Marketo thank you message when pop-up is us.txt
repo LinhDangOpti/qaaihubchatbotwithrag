@@ -1,0 +1,12 @@
+# User Story: Update Marketo thank you message when pop-up is used for Automated highlight
+
+**ID:** 11896
+
+## Description
+As a site owner, update the style for Marketo thank you message in pop-up when automated highlight is used, so that it's easier to read the heading and interact with the close button for visitors. Background Currently the max-width used for the pop-up is 40rem on desktop, which make the headings in the automated highlight hard to read since there are too many lines. The close "X" also need a bit more space down to the images.
+
+## Acceptance Criteria
+Update max-width to 60 rem when automated highlight is used Add 8px of extra space between close "x" and images This regards Marketo block  (If we have other standard values that would give similar affect, please use this instead.)
+
+## Technical Solution
+N/A

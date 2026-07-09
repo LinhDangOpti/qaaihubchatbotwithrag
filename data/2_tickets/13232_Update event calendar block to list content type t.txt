@@ -1,0 +1,15 @@
+# User Story: Update event calendar block to list content type tag instead of checkbox for digital events
+
+**ID:** 13232
+
+## Description
+The
+ events calendar block list digital event based on the checkbox and not 
+the content type tag which is different from for example the generic 
+list page.
+
+## Acceptance Criteria
+Make sure the content type tag is visible in the list
+
+## Technical Solution
+N/A

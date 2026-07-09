@@ -1,0 +1,12 @@
+# User Story: Story block - 4 - improvement
+
+**ID:** 13195
+
+## Description
+As a site owner, I want to investigate how to implement a story block, so that visitors can see a step-wise presentation in one view.    Backgroundthis is a rest ticket #13082  We had an experiment running earlier to see if we got some extra interaction/focus if we used a "story block" to present information that should be shown in a specific sequence but stay within the same view: https://ewstest.ericsson.com/en/cloud-infrastructure This was a test approved by Brand and now we want to see if we could do something similar, but with a code/design that is more in line with the rest of .com. I attach the html, css and javascript that was used for the test for reference. Will keep the test live on the ACC URL above.
+
+## Acceptance Criteria
+- Site owners can add a "Story Block" in Optimizely CMS 12.  - The block displays content in a step-wise, sequential format within a single view.  - The design and code align with .com branding and component standards.  - The block is fully editable in the CMS (steps, text, images).  - Responsive and accessible (keyboard navigation, ARIA labels).  - No page reloads between steps.  - Confirm design requirements with Brand team.  - Set up development branch and create block models.  - Develop and test the block.  - Schedule review/demo with stakeholders.
+
+## Technical Solution
+N/A

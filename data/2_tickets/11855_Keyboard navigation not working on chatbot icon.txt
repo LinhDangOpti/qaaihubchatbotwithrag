@@ -1,0 +1,12 @@
+# Bug: Keyboard navigation not working on chatbot icon
+
+**ID:** 11855
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: DMD-1526 : Investigate option for word cloud keywords in automatic feeds
+
+**ID:** 10774
+
+## Description
+As a site owner I want to investigate how to add an option for word cloud keywords in automatic feeds, so that we don't have to rely on editors manual tagging to find topic specific content.  BackgroundWe want to move away from manual tagging of Category tags to more relevant keywords in the word cloud. Therefore we want to investigate how we can do that in the best way, and what pro's and con's this will have.
+
+## Acceptance Criteria
+Investigation should include how and what input field to use for the editors to add the information they are looking for Investigation should include how performance is impacted by different ways forward, for example if we limit the search to the content analysis field or if we do a full epifind search to find the relevant content This regards automated feeds , starting with Automated highlight block.
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Blocks fail to align correctly when placed under styled web element on ETR article page
+
+**ID:** 11602
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

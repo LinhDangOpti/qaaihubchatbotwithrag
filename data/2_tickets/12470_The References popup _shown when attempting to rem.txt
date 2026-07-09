@@ -1,0 +1,12 @@
+# Bug: The References popup (shown when attempting to remove a page, block, or media) displays references from the Trash
+
+**ID:** 12470
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

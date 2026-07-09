@@ -1,0 +1,13 @@
+# User Story: Add background image to highlighted teaser block
+
+**ID:** 14700
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to add background image to highlighted teaser block, so editors can decide if they want to have a more "living" background.  Background  Thoughtfully chosen colors and high-quality images are the most effective way to make a website visually attractive.  DesignDesign delivery – Figma
+
+## Acceptance Criteria
+Add an option to use a background image to the block. If no image is used it should fall back to grey (current color). Automatically add a blank alt tag for the background image. Keep other design elements as is.
+
+## Technical Solution
+N/A

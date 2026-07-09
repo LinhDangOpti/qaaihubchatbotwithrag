@@ -1,0 +1,13 @@
+# User Story: Enable Big hero video for everyone
+
+**ID:** 14701
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to enable the video option for everyone in big hero block, so even editors can add videos if they need it on their pages.  Background  We currently restrict some properties in the big hero block, which make it impossible for editors to work with the block if they want to add a video. Since it has been decided that we want a more "living" site it should be possible for editors to use videos in the big hero.
+
+## Acceptance Criteria
+Remove role specific access to properties in the big hero block that prevent the editors to create this block with a video background. All editors should be able to create and update the big hero block with a video without restrictions.
+
+## Technical Solution
+N/A

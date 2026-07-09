@@ -1,0 +1,16 @@
+# User Story: Main MWC hub hero component
+
+**ID:** 13388
+
+## Description
+As a techlead I want to add a new hero component with image background that highlight on mouse movement, so that the hero feel more "living" for visitors.  Background  For this year’s MWC, 
+Ericsson plans to launch a centralized hub—a curated collection of event
+ pages — designed to mirror the on-site visual identity, so visitors who
+ attended or saw our social media promos immediately recognize the look 
+and feel.  The background is interactive and should move and light up slightly according to mouse movement. Valtech developer has done something similar with three.js or pixi.jsAttached video to visualize movement. To start  with we can use only the background video and the moving effect can come as a secondary thing.    Design Components – Figma
+
+## Acceptance Criteria
+Following input are needed Event name (plain text) Heading (possibility to bold part of the heading) Text (plain text) Two buttons with labels and links Background image/video Alt text   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) The hero component should be possible to add on the main "MWC" Event hub page Video should be able to pause with a11y icon
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Update Users and Roles in CMS - 2 - cont.
+
+**ID:** 12651
+
+## Description
+As a technical manager I want to update the list of users and roles that will be changed
+
+## Acceptance Criteria
+"MEMA" group is renamed to "EMEA" in Optimizely CMS.  - All references to "MEMA" in code, configuration, and CMS UI are updated to "EMEA".  - New/updated user groups are visible and assignable in the CMS.  - Old/unused groups are removed after validation.  - Changes are reflected in both production and ACC environments.  - No user access or permissions are lost during the transition.  - All stakeholders (technical, business) are informed and have validated the changes
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Fields have random, inconsistent widths after migration to Epi12
+
+**ID:** 8926
+
+## Description
+Steps to reproduce 5 Go to any page or block template, e.g. Article page or Tile teaser block. Check the field widths.    Expected behavior The fields should have the same width (except for short texts as listing headings and button texts). Actual behavior The fields have random, inconsistent widths after the migration to Epi12. ----------------------
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

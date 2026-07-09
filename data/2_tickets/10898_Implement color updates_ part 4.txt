@@ -1,0 +1,12 @@
+# User Story: Implement color updates, part 4
+
+**ID:** 10898
+
+## Description
+As Brand owner, I want to reduce and/or alter color options in blocks and pages, so that the site is up-to-date with the latest Brand guidelines. Background Brand team has pushed out new brand guidelines. It will include reduced number of secondary colors, which will have an impact of our blocks and page templates. Some colors have also gotten a slightly updated tint.
+
+## Acceptance Criteria
+Carousel block needs to be updated with new colors:  The purple should be updated to #976cf4, coupled to black text (#000000) Add new 'Teal' option (#23969a) coupled to black text (#000000) Update yellow to new tint: #f4d353  The Highlighted text block needs to be updated with new colors: The purple should be updated to #976cf4 but keep text color Add new 'Teal' option (#23969a) coupled to black text (#000000) Update yellow to new tint: #f4d353
+
+## Technical Solution
+N/A

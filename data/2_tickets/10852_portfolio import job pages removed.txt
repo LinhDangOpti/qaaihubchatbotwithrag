@@ -1,0 +1,12 @@
+# Bug: portfolio import job pages removed
+
+**ID:** 10852
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

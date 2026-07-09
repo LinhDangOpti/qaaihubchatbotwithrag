@@ -1,0 +1,12 @@
+# Bug: Previous slide of Hero carousel doesn't appear when using keyboard navigation
+
+**ID:** 10624
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

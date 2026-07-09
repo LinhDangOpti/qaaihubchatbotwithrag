@@ -1,0 +1,12 @@
+# User Story: Safeworker - Remove Safe Worker Site
+
+**ID:** 12888
+
+## Description
+As a CMS administrator, I want the obsolete Safe Worker site removed from Optimizely CMS 12, so that the system configuration remains accurate, clean, and free of unused references. Background:  The Safe Worker site (safeworker.ericsson.com) has been decommissioned, and its domain no longer exists. Keeping it in Optimizely CMS 12 presents potential problems including broken links, unnecessary content items, lingering configurations, and potential confusion for editors. It also wastes resources and could introduce admin UI clutter or deployment complexity.
+
+## Acceptance Criteria
+All references to the Safe Worker site are removed from Optimizely CMS 12 configuration files, site definitions, and host mappings. Any content items or blocks specific to the site are archived or permanently deleted (based on retention policy). DNS/host settings for safeworker.ericsson.com are cleared. References in initialization modules or custom routing logic are updated/removed. Removal confirmed in both staging and production environments. Regression tests confirm existing sites function as expected. System documentation updated to reflect removal.
+
+## Technical Solution
+N/A

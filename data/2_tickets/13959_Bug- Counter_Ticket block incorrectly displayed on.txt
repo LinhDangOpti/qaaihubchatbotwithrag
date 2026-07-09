@@ -1,0 +1,12 @@
+# Bug: Bug- Counter/Ticket block incorrectly displayed on Storytelling page
+
+**ID:** 13959
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

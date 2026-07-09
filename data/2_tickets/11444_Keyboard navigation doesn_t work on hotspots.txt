@@ -1,0 +1,12 @@
+# Bug: Keyboard navigation doesn't work on hotspots
+
+**ID:** 11444
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

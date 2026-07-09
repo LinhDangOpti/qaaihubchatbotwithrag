@@ -1,0 +1,12 @@
+# User Story: How to replace references for existing page with another, 1 - implement
+
+**ID:** 11483
+
+## Description
+As a site owner I want to investigate how we can replace all the references of a page with another existing page  A common problem for us is broken links after deleted page. Due to such we get new broken links. We want to investigate a situation where we know that we will have to delete a page or update it with another page. In this case instead of getting 404s and fixing it later, we want to fix it earlier than the page gets deleted. By this we can avoid getting 404s.
+
+## Acceptance Criteria
+Investigate how can find all references of a page and replace those with another page. This regard a solution for avoiding ~links on Dotcom.
+
+## Technical Solution
+We will investigate on: create and save simple addresses in a separate table in CMS Table will have actual url, simple address and date of page removal.  We will create admin site setting option for admins to select page types on which they want to apply this feature. We will create an event on page removal and add an entry in the table. We will investigate on creating a plugin for editors to show the pages which has been in the table with page name, url and date of deletion, simple address.  But, we will also need to investigate on feasibility on when new page for example is created with same name, to make and entry in the same table for matching it up and when refernce link is called to check the table.

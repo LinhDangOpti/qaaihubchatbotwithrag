@@ -1,0 +1,13 @@
+# User Story: CMS 13: Identify & Refactor CMS 13 Breaking Changes & Deprecated APIs-cont
+
+**ID:** 14761
+**Sprint:** Sprint 166
+
+## Description
+As a Product Architect, I want to address all CMS 13 breaking changes and deprecated APIs So that the solution compiles and behaves correctly on CMS 13.  Rest ticket for #14578
+
+## Acceptance Criteria
+All compiler errors/warnings from deprecated APIs resolved. Obsolete initialization modules, scheduled jobs, and content APIs refactored. Custom CMS UI extensions validated/migrated (Dojo → React where applicable). Content type definitions and templates render correctly. Refactoring documented in upgrade log.
+
+## Technical Solution
+N/A

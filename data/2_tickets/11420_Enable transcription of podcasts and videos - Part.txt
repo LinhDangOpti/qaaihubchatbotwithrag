@@ -1,0 +1,12 @@
+# User Story: Enable transcription of podcasts and videos - Part 1
+
+**ID:** 11420
+
+## Description
+As an editor I want to provide accessibility to videos and podcasts for disabilities, so that they can take part of the content.  BackgroundWhen capturing requirements for a Podcast block, requests emerged for enabling the possibility to also add transcription to a podcast. To make the site more accessible for disables we also should consider providing such option to videos. Transcriptions should be stored with audio and video files in QBank and displayed together with the playback of the podcast/video in Kaltura (as items stored in Kaltura will be removed after two years). We have a pending issue with this, as RequireJS doesn't work with the new Kaltura player and the Ericsson's current process for videos (publishing in Ericsson Play) needs to be changed. Either we go back to copy ID and paste it in CMS, or QBank have to fetch video from Play. Example (new v7 player):  https://wcm-acc.ericsson.net/en/test/test-video-with-transcript
+
+## Acceptance Criteria
+Make sure we can use the newest version of the player- basically making it work with require.js
+
+## Technical Solution
+???

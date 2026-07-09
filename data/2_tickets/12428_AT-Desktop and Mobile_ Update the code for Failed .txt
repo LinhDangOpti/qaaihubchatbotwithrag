@@ -1,0 +1,12 @@
+# User Story: AT-Desktop and Mobile: Update the code for Failed testcases - sprint 148
+
+**ID:** 12428
+
+## Description
+As an Automation tester, I want to Fix the failed testcases of desktop and mobile  BackgroundThe locator/data for few testcases changed due to new development
+
+## Acceptance Criteria
+All failed testcases to be working fine in desktop and mobile
+
+## Technical Solution
+N/A

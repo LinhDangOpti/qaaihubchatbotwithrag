@@ -1,0 +1,12 @@
+# Bug: Small issues XLIII
+
+**ID:** 11761
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

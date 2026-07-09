@@ -1,0 +1,12 @@
+# Bug: DMD-1519 : Updated document on two parent pages is failing, 2 - cont
+
+**ID:** 10779
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

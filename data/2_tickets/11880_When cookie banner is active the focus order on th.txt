@@ -1,0 +1,12 @@
+# Bug: When cookie banner is active the focus order on this should be directly after "skip menu" and then move to accessibility
+
+**ID:** 11880
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

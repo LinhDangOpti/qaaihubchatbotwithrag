@@ -1,0 +1,12 @@
+# Bug: A draft version is shown when user focus the mouse on Main body in the Press release page
+
+**ID:** 14057
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

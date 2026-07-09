@@ -1,0 +1,12 @@
+# User Story: Improvement of Section menu and anchor links
+
+**ID:** 11743
+
+## Description
+As site owner, I want to alter the destination of Section menu and anchor links so that the H2 is always visible. Background During the recent tickets making ETR anchors work like Section startpage, it became apparent that the anchors need more air around them to make sure that the H2 is always visible.
+
+## Acceptance Criteria
+Anchor links and Section menu links should allow for more space from the menu to ensure that users can see the H2 All anchors should lead to a fixed place (48px) calculated from the bottom of nearest menu: either top nav or section menu. This relates to both Section startpage and ETR article page for the section menu, but also for all places that can create anchors in the GUI.
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: CMS 13 - visual builder - investigation
+
+**ID:** 12314
+
+## Description
+As a product owner, I want to investigate how we can use the Visual Builder in CMS13 non-headless mode, So that we can assess whether it fits our needs, understand what is required to enable it, and plan any necessary changes to incorporate it into our platform.  Background With the upcoming release of CMS13, a new Visual Builder feature is introduced that promises enhanced page-building capabilities. As a product team, we need to understand whether and how we can leverage this Visual Builder within our existing non-headless CMS setup. This investigation will help us determine the feasibility, requirements, and potential impact of integrating the Visual Builder into our current workflows and architecture.
+
+## Acceptance Criteria
+We identify if the Visual Builder is compatible with our current CMS13 non-headless setup. We determine what prerequisites, configurations, or dependencies are needed to activate and use the Visual Builder feature. We clarify whether the Visual Builder can be used without transitioning to a headless setup or if it is exclusive to headless configurations. We document the steps, technical requirements, and any limitations or constraints involved in enabling and using the Visual Builder. We evaluate the impact on existing workflows, customizations, and integrations if the Visual Builder is adopted. A report is created summarizing our findings, including recommendations on whether to proceed with implementation and what actions are needed to do so.
+
+## Technical Solution
+N/A

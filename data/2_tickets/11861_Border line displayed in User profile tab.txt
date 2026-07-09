@@ -1,0 +1,12 @@
+# Bug: Border line displayed in User profile tab
+
+**ID:** 11861
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

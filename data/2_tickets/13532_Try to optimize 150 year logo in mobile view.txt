@@ -1,0 +1,12 @@
+# Bug: Try to optimize 150 year logo in mobile view
+
+**ID:** 13532
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

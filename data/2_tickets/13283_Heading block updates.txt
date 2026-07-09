@@ -1,0 +1,12 @@
+# User Story: Heading block updates
+
+**ID:** 13283
+
+## Description
+As Brand owner, I want to update heading block, so content align better. Background Brand and design team has reviewed the design of heading block and have requested a minor update.
+
+## Acceptance Criteria
+The link text should be bottom aligned with the heading text
+
+## Technical Solution
+N/A

@@ -1,0 +1,29 @@
+# User Story: Investigate to use GST APIGWY instead of Dotcom search DNS
+
+**ID:** 11398
+
+## Description
+As a site owner I want to switch from NetScaler DNS to GST APIGWY, so that Dotcom can use that instead for Dotcom search   Background Please be informed that we
+have created one APIGWY (https://apigwy.ericsson.net/gstsearch/...)
+for Dotcom search(https://dotcom.search.ericsson.com/rest/apps...)
+ and deployed in non-prod and prod apigwy servers. So instead of  use
+NetScaler DNS ( https://dotcom.search.ericsson.com/...
+) please use our APIGWY .  Please share your plan or
+timeline then we will share all the details of our apigwy (non-prod and prod)
+and we will help you to configure it if you need. We need to investigate and clarify what will need to be updated on our end. Is it only search queries, or will redirect functionality on search page, content analysis etc. also change? Since we have had some problems with API gateway in the past, will we need to introduce some new logic for downtime or similar?
+
+## Acceptance Criteria
+Investigation should be done before starting the work, see Background.  NetScaler DNS should be switched to APIGWY. This regard Dotcom Search on all environments that currently use GST.
+
+## Technical Solution
+URI : https://apigwy-acc.ericsson.net/globalsearch/v2/app/www/controller/searchers/controllername/default?q=5g&userToken=5kLLGmtdsjgvStxgkchfjdvR9r&hits=10&offset=0&criteria=all&sort=score_desc&collapse!0!deduplication_secondary=secondary_hits&user=ericsson\eamepkx&app=www   Auth type : OAuth2.0    Grant Type : Client
+Credentials    Access Token URL : https://login.microsoftonline.com/92e84ceb-fbfd-47ab-be52-080c6b87953f/oauth2/v2.0/token   Client ID :
+b047ef97-3465-4a75-90a7-7889c29ebfb7     Scope:
+da031e96-b238-4e2b-bbfd-d5d21786c728/.default    Parameters details -------------------------- App: application name(ex:
+app/www) Controller : searchers or
+completers Controllername : source
+name(ex: default or default_with_popular)    For Clicklogs please use
+the below URL with the same credential –   URI: https://apigwy-acc.ericsson.net/globalsearch/v2/app/www/controller/searchers/controllername/default/
+{ _clickurl} &userToken=5kLLGmtdsjgvStxgkchfjdvR9r&app=www    Example:   https://apigwy-acc.ericsson.net/globalsearch/v2/app/www/controller/searchers/controllername/default/click?timeOfSearch=1741678687611&stats=%7B%22totalHits%22%3A8801%2C%22searchEngineTimeInMillis%22%3A45%2C%22searchEngineRoundTripTimeInMillis%22%3A54%2C%22searchProcessingTimeInMillis%22%3A1072%7D&searchId=1c6fdbbb-9d4e-4e6d-842e-9271895387ae&userQuery=%22app%3Dwww%26q%3D5g%22&query=%22app%3Dwww%26q%3D5g%26user%3Dericsson%255Ceamepkx%26q_original%3D5g%26query_upper%3D5G%22&misc=%7B%7D&hitNo=1&target=https%3A%2f%2fwww.ericsson.com%2fen%2f5g&doc=%7B%22format%22%3A%22HTML%22%2C%22source%22%3A%22Ericsson.com%22%2C%22title%22%3A%22What%20is%205G%3F%20How%20will%20it%20transform%20our%20world%3F%20-%20Ericsson%22%2C%22type%22%3A%22Article%22%7D&userToken=5kLLGmtdsjgvStxgkchfjdvR9r&app=www     _________________________________________________________________  For Clicklogs please use
+the below URL with the same credential –   URI: https://apigwy-acc.ericsson.net/globalsearch/v2/app/www/controller/searchers/controllername/default/
+{ _clickurl} &userToken=5kLLGmtdsjgvStxgkchfjdvR9r&app=www   Example:   https://apigwy-acc.ericsson.net/globalsearch/v2/app/www/controller/searchers/controllername/default/click?timeOfSearch=1741678687611&stats=%7B%22totalHits%22%3A8801%2C%22searchEngineTimeInMillis%22%3A45%2C%22searchEngineRoundTripTimeInMillis%22%3A54%2C%22searchProcessingTimeInMillis%22%3A1072%7D&searchId=1c6fdbbb-9d4e-4e6d-842e-9271895387ae&userQuery=%22app%3Dwww%26q%3D5g%22&query=%22app%3Dwww%26q%3D5g%26user%3Dericsson%255Ceamepkx%26q_original%3D5g%26query_upper%3D5G%22&misc=%7B%7D&hitNo=1&target=https%3A%2f%2fwww.ericsson.com%2fen%2f5g&doc=%7B%22format%22%3A%22HTML%22%2C%22source%22%3A%22Ericsson.com%22%2C%22title%22%3A%22What%20is%205G%3F%20How%20will%20it%20transform%20our%20world%3F%20-%20Ericsson%22%2C%22type%22%3A%22Article%22%7D&userToken=5kLLGmtdsjgvStxgkchfjdvR9r&app=www   ___________________________________  autocomplete Url : https://apigwy-acc.ericsson.net/globalsearch/v2/app/www/controller/completers/controllername/typeahead?q=5G&userToken=5kLLGmtdsjgvStxgkchfjdvR9r&user=ericsson\eamepkx&app=www

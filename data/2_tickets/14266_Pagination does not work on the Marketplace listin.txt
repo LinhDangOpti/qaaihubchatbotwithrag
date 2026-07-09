@@ -1,0 +1,12 @@
+# Bug: Pagination does not work on the Marketplace listing page if the user clicks "Request Quote" first
+
+**ID:** 14266
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

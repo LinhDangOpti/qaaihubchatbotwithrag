@@ -1,0 +1,12 @@
+# User Story: Rollback Portfolio While Importing in Case of Failure
+
+**ID:** 12305
+
+## Description
+As a user performing a portfolio import, I want the import process to either fully succeed or fully fail without saving partial data, So that I do not encounter data inconsistencies and avoid manual cleanup .  BackgroundDuring the portfolio import process, there have been cases where partial data gets saved even when the import ultimately fails due to errors (e.g., invalid data, connection timeouts, or system exceptions). This leads to data inconsistency and requires manual cleanup. To improve the reliability and integrity of the import process, we need to implement a rollback mechanism that ensures no data is persisted if the import operation does not complete successfully.
+
+## Acceptance Criteria
+If the portfolio import completes successfully, all relevant data is persisted correctly. If the portfolio import fails due to any error (e.g., invalid data, connection timeouts, system exceptions), no partial data is saved in the system. The import process includes a rollback mechanism that atomicity of the import operation. Users receive a clear error message indicating the failure cause without any partial data being visible in the system. Logs capture sufficient details about the failure to aid in troubleshooting without exposing sensitive data. The rollback mechanism is tested and verified in automated tests covering various failure scenarios.
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Issues in Bulk Content Tagging Report - cont
+
+**ID:** 14631
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

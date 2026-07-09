@@ -1,0 +1,12 @@
+# User Story: UT-FE: Typescript - MyEricsson 2
+
+**ID:** 11577
+
+## Description
+As a site owner, I want to have unit testing done on front end typescript.  Background: We are covering functionality of features tested by manual as well as automated testing by writing down test cases for visual testing. But we are lacking unit testing for code written. In order to be code validation for feature testing, we need to have unit test cases written for code as well as much as we can do.
+
+## Acceptance Criteria
+my-user-profile-manager.ts mycommunitites-feed-manager.ts notification-feed-manager.ts
+
+## Technical Solution
+N/A

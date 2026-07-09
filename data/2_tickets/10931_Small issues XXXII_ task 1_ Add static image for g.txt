@@ -1,0 +1,12 @@
+# Bug: Small issues XXXII, task 1: Add static image for gif image
+
+**ID:** 10931
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

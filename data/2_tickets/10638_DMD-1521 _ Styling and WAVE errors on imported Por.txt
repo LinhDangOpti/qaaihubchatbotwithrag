@@ -1,0 +1,12 @@
+# Bug: DMD-1521 : Styling and WAVE errors on imported Portfolio pages
+
+**ID:** 10638
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

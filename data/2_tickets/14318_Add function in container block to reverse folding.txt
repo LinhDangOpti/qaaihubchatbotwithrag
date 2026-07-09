@@ -1,0 +1,13 @@
+# User Story: Add function in container block to reverse folding order
+
+**ID:** 14318
+**Sprint:** Sprint 166
+
+## Description
+As a Business tech lead I would like to add logic to container block to chose which order the columns should fold, so that editors can decide in which order the content should be displayed in mobile . Background Some content may be presented in a good way in desktop, but in mobile you want to have a specific block with more importance shown before the other block. This could be enabled using a fold logic to container block.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

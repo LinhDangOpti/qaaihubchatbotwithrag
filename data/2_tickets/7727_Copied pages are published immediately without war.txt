@@ -1,0 +1,12 @@
+# Bug: Copied pages are published immediately without warning
+
+**ID:** 7727
+
+## Description
+Steps:  Go to EditorGUI. Copy any page, e.g. a Blog post. Check it's status. Go to frontend and check a listing page, e.g. Blog start.    Expected Behavior:  The page's content should only be copied, not published. OR at least warn you that the content will be published directly, when copied.  Actual Behavior: The page's content is published directly, without any warning in EditorGUI. Please, see atttached video.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Scheduled job - empty issue
+
+**ID:** 11268
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

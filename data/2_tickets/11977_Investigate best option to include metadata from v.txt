@@ -1,0 +1,12 @@
+# User Story: Investigate best option to include metadata from videos in Kaltura make the video content searchable
+
+**ID:** 11977
+
+## Description
+As a site owner, make sure that metadata from the Kaltura videos are visible for search engines, , so that the video content can be searchable. Background When uploading videos to Kaltura or Qbank there are many fields that can be used to tag the video and write descriptions. Many videos also have captions/transcripts that can be analyzed. We would like to investigate how we can make the video content searchable in a good way.
+
+## Acceptance Criteria
+Content about the video should be visible for search engines No significant performance decrease for pages with videos We still need to be able to control the thumbnail from blocks and pages
+
+## Technical Solution
+N/A

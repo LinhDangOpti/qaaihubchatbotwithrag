@@ -1,0 +1,12 @@
+# Bug: Connection towards Sharepoint giving an error while logging in
+
+**ID:** 12286
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

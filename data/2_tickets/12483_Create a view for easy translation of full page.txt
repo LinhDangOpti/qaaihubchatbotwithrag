@@ -1,0 +1,23 @@
+# User Story: Create a view for easy translation of full page
+
+**ID:** 12483
+
+## Description
+As site owner I want to to be able to get a complete "view" of a page, so that editors can use this in Glean AI translation agents and use the translated output easily when creating a language version.  Background Editors and content owners are increasingly interested in working with 
+translated content. To support this, they have been developing AI 
+translation agents that maintain an accurate tone of voice and adhere to
+ Ericsson's writing guidelines. These agents take input documents, such 
+as PDFs, but to facilitate smooth translation workflows within 
+Optimizely CMS, the content must be well-structured. This means it 
+should conform to the specific input templates, including the 
+appropriate use of blocks, metadata, and any hidden elements required by
+ the templates.
+
+## Acceptance Criteria
+It should be possible to render a full-page view that includes metadata and other "hidden" data. This view should display block names and related information to 
+clearly indicate which blocks or sections correspond to specific content
+ updates. Users should be able to save this view as a file or export it as a 
+PDF (or similar format) to serve as input for the translation agents. Importantly, this view must not be accessible through www.ericsson.com.
+
+## Technical Solution
+N/A

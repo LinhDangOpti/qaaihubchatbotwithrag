@@ -1,0 +1,12 @@
+# User Story: DMD-1517 : Add datalayer push for internalUser
+
+**ID:** 10734
+
+## Description
+As a site owner I want to a data layer push for internalUser, so that it will be easier to separate employees from external visitors in GA. BackgroundWe are currently relying on an old list of IP addresses that should correspond to Ericsson offices. Since a lot of people are working from home now the reports in GA is most likely not very accurate. We have asked internal.ericsson.com team to set a cookie called "dotcomUserInfo" with the domain .ericsson.com, when people are browsing the site. This cookie will be forward to www.ericsson.com and we can create a data layer push based on the existence of this cookie.
+
+## Acceptance Criteria
+A data layer push should be added, based on the existence of "dotcomUserInfo" cookie, yes if it exists, no if it doesn't exist.dataLayer.push( { 'internalUser': 'yes/no' });  The data layer push should be added before GTM tag is triggered (similar to the "userAccount" data layer push) Data layer push for internalUser should happen correctly for all users and on all pages.
+
+## Technical Solution
+N/A

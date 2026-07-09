@@ -1,0 +1,13 @@
+# User Story: Audience for portal/account access 
+
+**ID:** 14656
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to add an audience (visitor group) that check all portals you belong to, so visitors doesn't need to switch to the right portal to get relevant content.  Background  We currently have a visitor group that can be used to show content for an active portal. So if I have two different portals the content will be hidden if one is active and shown if the other is active. Now we want to add an audience that look at if a visitor belong to this portal at all, active or not and based on this show content.  This is based on a request from the Extranet team
+
+## Acceptance Criteria
+We should have an additional portal audience which should look at all portals a visitor belong to rather than just the active one. If a block is using this audience all visitors that have access to the mentioned portal(s) should see the block, even if mentioned portal isn't active at the moment.
+
+## Technical Solution
+N/A

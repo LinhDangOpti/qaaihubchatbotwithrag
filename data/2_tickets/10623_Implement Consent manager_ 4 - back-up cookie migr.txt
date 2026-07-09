@@ -1,0 +1,12 @@
+# User Story: Implement Consent manager, 4 - back-up cookie migration
+
+**ID:** 10623
+
+## Description
+As a site owner I want to complete tasks for Consent manager, so that we can implement it on Dotcom  Backgroundthis is a rest ticket  #10844  When we now move over from Cookiebot to Consent manager, we still have some tasks to complete.
+
+## Acceptance Criteria
+Pending issues found on test banner on https://ericssonfederaltechnologiesgroup.com/en  This regard our new Consent manager solution.
+
+## Technical Solution
+???

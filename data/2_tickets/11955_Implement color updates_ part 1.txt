@@ -1,0 +1,12 @@
+# User Story: Implement color updates, part 1
+
+**ID:** 11955
+
+## Description
+As Brand owner, I want to reduce and/or alter color options in blocks and pages, so that the site is up-to-date with the latest Brand guidelines. Background Brand team has pushed out new brand guidelines. It will include reduced number of secondary colors, which will have an impact of our blocks and page templates. Some colors have also gotten a slightly updated tint.
+
+## Acceptance Criteria
+Font color of #242424 should be updated to #0C0C0C EDS update needed This relates to site-wide font color usage
+
+## Technical Solution
+N/A

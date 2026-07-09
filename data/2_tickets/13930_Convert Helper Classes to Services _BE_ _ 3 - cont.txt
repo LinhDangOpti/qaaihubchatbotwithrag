@@ -1,0 +1,12 @@
+# User Story: Convert Helper Classes to Services (BE) , 3 - cont -
+
+**ID:** 13930
+
+## Description
+As a backend developer, I want existing static/helper classes converted into injectable services, so that code is testable, follows DI best practices in Optimizely CMS 12, and can be overridden or extended safely across the solution. Background: rest ticket: #13192   The project is on Optimizely CMS 12 (ASP.NET Core pipeline, .NET 6/7/8 depending on solution). Historically some logic (e.g., content helpers, URL/route helpers, caching helpers, mapping and formatting utilities) has been implemented as static helper classes. Static classes make unit testing and swapping implementations harder, can cause hidden global state, and do not leverage the IServiceCollection / dependency injection container introduced with Optimizely CMS 12. Converting these helpers to services brings benefits: testability (mocking), lifecycle control (singleton/transient/scoped), clearer dependencies, and consistent use of Optimizely services (ContentRepository, IContentLoader, IUrlResolver, IContentRouteHelper, IContentRepositoryCache, IContentVersionRepository, IContentSecurityDescriptor, etc.). This change touches backend code, DI registration, and possibly controller/service consumers.  7. Convert Helper Classes to Services (BE)  Refactor helper classes into proper services to align with the current architecture and improve testability.  Acceptance Criteria:Identify helper classes used across the project. Move logic into dependency-injected services. Ensure all references are updated and tests pass.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

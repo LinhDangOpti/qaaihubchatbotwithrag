@@ -1,0 +1,12 @@
+# Bug: DMD-1519 : Updated document on two parent pages is failing
+
+**ID:** 10523
+
+## Description
+Steps to reproduce: In Hybris, update a document belonging to two parent pages. Go to Dotcom CMS and run Portfolio import. Check the document version on the two pages.    Expected behaviorBoth pages should have the latest version of the document. Actual behaviorOnly one of the pages get the latest version of the document. The error message states that the file wasn't imported and then that it already exists:  TroubleshootingRunning the import several times often fix the issue, but it will be optimal if it works at the first import.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

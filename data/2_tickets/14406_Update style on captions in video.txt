@@ -1,0 +1,12 @@
+# User Story: Update style on captions in video
+
+**ID:** 14406
+
+## Description
+As a business tech lead I would like to have the caption style for the Kaltura player updated, so that it is easier to read the text.
+
+## Acceptance Criteria
+Tried with the below values and it seems to work ok, but maybe there is something more that need to be adjusted as well, maybe there are ways to make sure that the text use more of the video width so that it doesn't use two rows directly.  more space between to lines a bit more padding around the text use more width of the video before going to second row, if possible  https://acc.wcm.ericsson.net/en/test-video  .video-player .playkit-player * {     font-family: "Ericsson Hilda",Helvetica,Arial,sans-serif !important;     font-weight: 400 !important;     line-height: 1.3 !important; }  .playkit-subtitles div { 	padding: 1px !important; }
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Add new option to divider block
+
+**ID:** 11907
+
+## Description
+As a site owner I want to have an option in divider block that doesn't include the line, so that editors for example can separate two 50% blocks on separate rows without the need for a line or extra spacing between.   Background  We have new "content types" templates for offerings and topics, that will be based on the section start page template.Many sections will, use heading, 66% text block followed by 3 teaser editorial blocks 33%.To make sure that the first teaser doesn't end up beside the 66% text block, we today need to do a work around.To avoid this, it would be good if we can create a consistent way of working with these situations. One idea is to add a check-box to the divider block that divide the content without the use of a line or the extra spacing.
+
+## Acceptance Criteria
+It should be possible to separate to rows within a content area in a consistent way, for example two 33% blocks. The divider should not add any extra space to the content below. For the divider block we should remove the heading div if no heading is used. The editor GUI should include an option for hiding line visibility (with default = unchecked)
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: DMD-1531 : Improve accessibility for elements and components, 3 - cont
+
+**ID:** 11335
+
+## Description
+As a site owner I want to improve accessibility for elements and components, so that we comply to w3 and accessibility rules this is a rest ticket #11280      BackgroundPeople have done accessibility tests on Dotcom and found some deviations that we want to adjust according to w3 and EDS product code:  'Keyboard accessibility', 'Focus order' and 'Name, role, value': https://www.w3.org/TR/WCAG22/#keyboard-accessible  and https://www.w3.org/TR/WCAG22/#focus-order and https://www.w3.org/TR/WCAG22/#name-role-value Table headers: https://www.w3.org/TR/WCAG22/#keyboard-accessible and  https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/table/  Video and audio player: https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1#pause-stop-hide  Date picker/Calendar: https://www.w3.org/TR/WCAG22/#focus-order and https://www.w3.org/TR/WCAG22/#info-and-relationships  Drop-downs: https://www.w3.org/TR/WCAG22/#name-role-value and https://www.w3.org/TR/WCAG22/#keyboard-accessible  Removable pills: https://www.w3.org/TR/WCAG22/#name-role-value and https://www.w3.org/TR/WCAG22/#keyboard-accessible  Pagination: https://design-system.w3.org/components/pagination.html     Example page with video, audio, image hotspots and lightbox: https://ewstest.ericsson.com/en/dmd-tests/visualtests/sectionstart102#page
+
+## Acceptance Criteria
+pending tasks:'Sign in' should work on Safari/iPhone/Apple computers. - Still pending Video and audio player should have option for subtitles/close caption. - OK. Solved! Video and audio player should have option for transcription. - See ticket: #11420  Keyboard navigation should work also on hotspots. - See ticket #11444  Screen readers should work as expected on Dotcom pages. - See ticket: #11421  'Focus order' and 'Name, role, value' should be considered in keyboard navigation, according to w3: https://www.w3.org/TR/WCAG22/#focus-order and https://www.w3.org/TR/WCAG22/#name-role-value This regard accessibility and keyboard navigation on Dotcom.
+
+## Technical Solution
+N/A

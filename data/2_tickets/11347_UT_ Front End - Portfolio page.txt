@@ -1,0 +1,12 @@
+# User Story: UT: Front End - Portfolio page
+
+**ID:** 11347
+
+## Description
+As a site owner, I want to implement Unit testing framework, so that we can start using it for implementing on Portfolio page.
+
+## Acceptance Criteria
+Unit testing framework should be implemented for ts files. Unit test cases should be written for Portfolio page.
+
+## Technical Solution
+We will implement framework for unit test for Porfolio page: tabs-manager.ts feedback-manager.ts portfolio-page.ts add-event-to-calendar.ts faq.ts notification-feed-manager.ts

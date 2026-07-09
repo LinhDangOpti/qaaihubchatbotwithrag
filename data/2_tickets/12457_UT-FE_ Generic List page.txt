@@ -1,0 +1,12 @@
+# User Story: UT-FE: Generic List page
+
+**ID:** 12457
+
+## Description
+As a site owner I want to have unit test cases for code written.  Background: Along with Automation testing and visual regression testing, we should also write unit testing for code coverage.
+
+## Acceptance Criteria
+Generic List Page
+
+## Technical Solution
+scope for sprint 148: generic-list-manager.ts globalization-util.ts dataLayerService.ts paginator.ts loading.ts string-extensions.ts listing-page-extension.ts

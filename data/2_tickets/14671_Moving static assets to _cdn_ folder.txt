@@ -1,0 +1,13 @@
+# User Story: Moving static assets to /cdn/ folder
+
+**ID:** 14671
+**Sprint:** Sprint 166
+
+## Description
+During a recent traffic spike the site went down, part of the optimization we can do is to move static assets to the /cdn/ folder that is always served from Cloudflare R2 Storage. Investigate and Move files that are static. Suggested paths of interest to investigate files that can be moved, /static//.../
+
+## Acceptance Criteria
+Static files not changing on build moved to R2.
+
+## Technical Solution
+N/A

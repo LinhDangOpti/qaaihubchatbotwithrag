@@ -1,0 +1,12 @@
+# User Story: Restrict .eml extension from attachment upload in EPIforms - Part 2
+
+**ID:** 11900
+
+## Description
+N/A
+
+## Acceptance Criteria
+1, we show all errors with relevant information2, we show the errors in a consistent and accessible way 3, we make sure that the error come in focus when they appear so that we don't have to guess what went wrong in a long form.
+
+## Technical Solution
+N/A

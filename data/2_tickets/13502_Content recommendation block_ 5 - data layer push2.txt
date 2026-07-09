@@ -1,0 +1,12 @@
+# User Story: Content recommendation block, 5 - data layer push2
+
+**ID:** 13502
+
+## Description
+As a technical manager I want to add a datalayer for recommendedcontentShown, so that it's possible to compare clicks to how many time a visitor sees the links. Background We need to be able to analyze the usage to improve the logic.
+
+## Acceptance Criteria
+Add datalayer push for when the recommendation is shown in an expanded mode.event:"recommendedcontentShown"
+
+## Technical Solution
+N/A

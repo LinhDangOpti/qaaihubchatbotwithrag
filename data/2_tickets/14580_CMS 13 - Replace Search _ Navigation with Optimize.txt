@@ -1,0 +1,580 @@
+# User Story: CMS 13 - Replace Search & Navigation with Optimizely Graph
+
+**ID:** 14580
+**Sprint:** Sprint 166
+
+## Description
+As a Solution Architect I want a feature-by-feature mapping from Find to Optimizely Graph So that we identify parity gaps before implementation.
+
+## Acceptance Criteria
+1. NuGet Packages to Remove / Replace 
+
+  Package 
+  Version 
+  Project(s) 
+  Action 
+
+  EPiServer.Find.Cms 
+  16.6.0 
+  Ericsson.Website, Ericsson.Core 
+  ❌ Remove 
+
+  EPiServer.Find 
+  (transitive) 
+  All Find-dependent projects 
+  ❌ Remove 
+
+  EPiServer.Find.Framework 
+  (transitive) 
+  All Find-dependent projects 
+  ❌ Remove 
+
+  Add: Optimizely Graph client NuGet package
+  (e.g., Optimizely.ContentGraph.Cms or equivalent). 
+
+  --- 
+
+  🔧 2. Startup / DI Configuration 
+
+  File 
+  What to Change 
+
+  src/Ericsson.Website/Startup.cs (line ~123) 
+  Remove services.AddFindCms(), services.AddFindStatistics(),
+  services.AddFind(), services.AddFindFramework(), services.AddFindCore().
+  Replace with GraphQL service registration. 
+
+  src/Ericsson.Website/Extensions/ServiceCollectionExtensions.cs
+  (lines ~341, ~394, ~487, ~738) 
+  Update DI registrations for IFindHelper, IWebsiteSearchProvider,
+  BlogListingService, ContentRecommendationService and any other Find-dependent
+  services. 
+
+  src/Ericsson.Website/appsettings.json 
+  Remove/replace Find connection config (ServiceUrl, DefaultIndex,
+  API key). Add GraphQL endpoint configuration. 
+
+  --- 
+
+  🏗️ 3. Initialization Modules (Indexing
+  Conventions & Configuration) 
+
+  File 
+  Lines 
+  What It Does 
+  Migration Impact 
+
+  src/Ericsson.Website/Initialization/FindIndexerInitialization.cs 
+  1–160 
+  Configures ContentIndexer.Instance.Conventions (ShouldIndex
+  rules), SearchClient.Instance.Conventions (IncludeField, NestedConventions),
+  ShouldIndexInContentAreaConvention 
+  Entire file must be rewritten or removed. GraphQL uses
+  schema-based content modeling, not convention-based indexing. Custom fields
+  (EricssonStartPublish, DisplayHashTags, VisibleAssignedMarketIDs,
+  SearchEngineVisibility) need to be exposed via content types or GraphQL
+  schema extensions. 
+
+  src/Ericsson.Core/Injection/Find/FindInitialization.cs 
+  1–48 
+  Configures FindOptions (IndexQueueInterval), registers
+  CustomContentChangedEventStore as override for ContentChangedEventStore 
+  Remove entirely. GraphQL indexing is managed by Optimizely's
+  Content Graph service, not local event stores. 
+
+  src/Ericsson.Core/Injection/Find/CustomContentChangedEventStore.cs 
+  1–100+ 
+  Custom override of ContentChangedEventStore — clears cache
+  before indexing, tracks indexed items, updates cache version after index 
+  Remove entirely. No equivalent in GraphQL — indexing is
+  server-side. 
+
+  --- 
+
+  🔍 4. Core Search Infrastructure
+  (FindHelper — ~1700 lines) 
+
+  This is the largest single impact area.
+  FindHelper is a partial class split across 3 files: 
+
+  File 
+  Lines 
+  Responsibility 
+  Types Used 
+
+  src/Ericsson.Core/Services/Implementations/Search/FindHelper.cs 
+  ~1700 
+  Main search logic — GetRelatedBlogPosts, GetRelatedContents,
+  GetGenericPages, GetNewsPages, GetEventPages, GetPodcasts,
+  GetMarketplaceProducts, etc. 
+  IClient, ITypeSearch<T>, SearchClient.Instance,
+  Language.None, FilterBuilder<T>, IContentResult<T>,
+  SearchResults<T> 
+
+  src/Ericsson.Core/Services/Implementations/Search/FindHelper.Filters.cs 
+  ~475 
+  All filter builders — BuildRootNodeFilter,
+  BuildCategoryTagsFilter, BuildContentTypeTagFilter, BuildHashTagsFilter,
+  BuildMarketFilter, AddCommonFilters, AddDefaultOrderAndPaging,
+  ExcludeCurrentPageFilter 
+  FilterBuilder<T>, ITypeSearch<T>,
+  _client.BuildFilter<T>(), .Ancestors().Match(), .MatchContained() 
+
+  src/Ericsson.Core/Services/Implementations/Search/FindHelper.PagedResult.cs 
+  ~120 
+  Paged result helpers — GetPagedResult,
+  GetPagedResultAllLanguage, GetPagedResultAllLanguageForRelatedContent,
+  GetPagedResultAllLanguageForRAppProduct 
+  ITypeSearch<T>, .FilterForVisitor(), .GetContentResult(),
+  .ExcludeDeleted(), .CurrentlyPublished(), .FilterOnReadAccess() 
+
+  Interface:
+  src/Ericsson.Core/Services/Interfaces/Search/IFindHelper.cs — exposes ~20+
+  methods all returning PagedResultModel<T> from Find queries. 
+
+  Migration: All 3 files + interface must be
+  completely rewritten to use GraphQL queries instead of ITypeSearch<T>
+  fluent API. 
+
+  --- 
+
+  🧩 5. Find Extension Methods 
+
+  File 
+  Lines 
+  What It Provides 
+  Types Used 
+
+  src/Ericsson.Core/Business/Extensions/Find/FindQueryExtension.cs 
+  ~580 
+  Paging<T>(), WithAncestor<T>(),
+  ApplyCommonFilter<T>(), AddWildCardQuery<T>(), LogSearchQuery(),
+  plus Lazy<IClient> and Lazy<IContentRepository> statics 
+  ITypeSearch<T>, IClient, FilterBuilder<T>,
+  IQueriedSearch<T>, SearchClient.Instance 
+
+  src/Ericsson.Core/Business/Extensions/Find/FindFilterBuilderExtension.cs 
+  ~150+ 
+  GetAncestorFilter<T>(),
+  BuildCategoryTagsFilter<T>(), BuildAuthorTagsFilter<T>() 
+  FilterBuilder<T>, IClient.BuildFilter<T>(),
+  .Ancestors().Match(), .MatchContained() 
+
+  src/Ericsson.Core/Business/Extensions/Find/TagQueryExtension.cs 
+  ~132 
+  WithContentTags<T>(), WithContentTypeTag<T>(),
+  WithContentInternalTags<T>(), WithMarketTags<T>(), static
+  BuildContentTagsFilter<T>(), BuildContentTypeTagFilter<T>(), etc. 
+  ITypeSearch<T>, FilterBuilder<T>,
+  SearchClient.Instance.BuildFilter<T>() 
+
+  src/Ericsson.Core/Business/Extensions/FindFilterBuilderExtensions.cs 
+  ~50 
+  Exists() filter for ContentReference, Count() script filter,
+  AddWildCardQuery<T>() 
+  DelegateFilterBuilder, ExistsFilter, ScriptFilter,
+  ITypeSearch<T> 
+
+  src/Ericsson.Core/Business/Extensions/FindClientExtensions.cs 
+  ~35 
+  GetFieldNameInFind<T>() — gets analyzed/lowercase field
+  names from Find conventions 
+  IClient.Conventions.FieldNameConvention 
+
+  Migration: All 5 files are Find-specific
+  abstractions — must be removed or rewritten as GraphQL query builders. 
+
+  --- 
+
+  🌐 6. Full-Text / Unified Search Provider 
+
+  File 
+  Lines 
+  What It Does 
+
+  src/Ericsson.FindSearch/EpiFindSearchProvider.cs 
+  ~160 
+  Implements IWebsiteSearchProvider using
+  SearchClient.Instance.UnifiedSearchFor() — full-text search with boosting,
+  synonyms, best bets, DNT tracking, hit highlighting, statistics 
+
+  src/Ericsson.Core/Services/Interfaces/Search/IWebsiteSearchProvider.cs 
+  ~8 
+  Interface definition 
+
+  src/Ericsson.Core/Factories/SearchProviderFactory.cs 
+  ~35 
+  Selection factory that discovers IWebsiteSearchProvider and
+  IGstSearchProvider implementations for search page config 
+
+  Migration: EpiFindSearchProvider uses the
+  heaviest Find APIs (UnifiedSearchFor, BoostMatching, UsingSynonyms,
+  ApplyBestBets, Track, HitSpecification, StaticallyCacheFor). This must be
+  completely rewritten. The IWebsiteSearchProvider interface itself can remain
+  if the return types (IWebsiteSearchResult, IWebsiteSearchHit) don't reference
+  Find types. 
+
+  --- 
+
+  📄 7. Generic Search (Content Search
+  Block) 
+
+  File 
+  Lines 
+  What It Does 
+
+  src/Ericsson.Core/Services/Search/GenericSearch/GenericSearchService.cs 
+  ~230 
+  BaseFindWithCache<GenericSearchItem> — builds Find queries
+  for GenericSearchBlock using SearchClient.Instance.Search<T>(),
+  full-text query, filters, facets 
+
+  src/Ericsson.Core/Services/Search/GenericSearch/IGenericSearchService.cs 
+  Interface 
+
+  src/Ericsson.Core/Services/Search/GenericSearch/Models/SearchContentResponse.cs 
+  ~50 
+  Response DTO — references EPiServer.Find.Helpers.Text 
+
+  src/Ericsson.Core/Services/Search/GenericSearch/Models/BaseSearchDetailItem.cs 
+  (likely) 
+  Base class for search result items 
+
+  src/Ericsson.Core/Services/Search/BaseFindWithCache.cs 
+  ~120 
+  Base class for all cached Find searches —
+  ISearch<T>.Skip().Take().GetResult(), SearchResults<T>,
+  SearchHit<T> 
+
+  src/Ericsson.Core/Services/Search/IUsingFindTagFilter.cs 
+  ~35 
+  Interface for tag-based filter parameters 
+
+  Migration: BaseFindWithCache<T> is a base
+  class used by GenericSearchService and potentially others. Its QueryAsync()
+  method directly calls ISearch<T>.GetResult(). Must be replaced with
+  GraphQL query execution. 
+
+  --- 
+
+  ⏰ 8. Scheduled Jobs Using Find 
+
+  File 
+  Job Name 
+  Find Usage 
+
+  src/Ericsson.Core/Schedulers/CustomIndexContents/CustomIndexContentsJob.cs 
+  Custom index contents job 
+  IClient — indexes specific content types/languages using
+  _client.Index(), _client.Delete() 
+
+  src/Ericsson.Core/ContentProviders/Jobs/NewsProviderIndexJob.cs 
+  Content cloning - Re-index content 
+  IClient — _client.Delete<T>(), _client.Index() for news
+  provider content 
+
+  src/Ericsson.Core/Schedulers/Cision/Helpers/PressReleaseSearchHelper.cs 
+  Used by Cision import job 
+  SearchClient.Instance.Search<PressReleasePage>(Language.None)
+  — searches existing press releases before import 
+
+  src/Ericsson.Core/Schedulers/Marketplace/Helpers/MarketplaceSearchHelper.cs 
+  Used by Marketplace import jobs 
+  SearchClient.Instance.Search<CompanyPage/MarketplaceProductPage>(Language.None)
+  — searches for existing pages during import 
+
+  src/Ericsson.Core/Schedulers/ProductCatalog/Helper/ProductSearchHelper.cs 
+  Used by Product Catalog job 
+  SearchClient.Instance.Search<ProductPage>(Language.None) —
+  finds product pages by code 
+
+  Migration: Jobs that write to Find index
+  (CustomIndexContentsJob, NewsProviderIndexJob) may not need equivalents since
+  GraphQL indexing is automatic. Jobs that read from Find must be converted to
+  GraphQL queries or switched to database queries (fallback paths already exist
+  for some). 
+
+  --- 
+
+  📰 9. Content Providers (News Provider) 
+
+  File 
+  Find Usage 
+
+  src/Ericsson.Core/ContentProviders/Services/NewsProviderIndexService.cs 
+  IClient, IContentIndexer — manages indexing of provider content 
+
+  src/Ericsson.Core/ContentProviders/Services/NewsProviderManagerService.cs 
+  IClient — uses Find for provider content operations 
+
+  src/Ericsson.Core/ContentProviders/Services/LocalEventService.cs 
+  ContentIndexer.Instance — re-indexes content after local events 
+
+  src/Ericsson.Core/ContentProviders/Initialization/ContentProviderInitialization.cs 
+  References ContentIndexer 
+
+  --- 
+
+  🖥️ 10. Controllers & API Controllers
+  Using Find 
+
+  File 
+  Find Dependency 
+
+  src/Ericsson.Website/WebAPI/Controllers/ContentListingApiController.cs 
+  Injects IFindHelper — calls GetGenericPages, GetNewsPages,
+  GetBlogPosts, GetEventPages, GetRelatedContents, etc. 
+
+  src/Ericsson.Website/WebAPI/Controllers/SearchController.cs 
+  Injects IWebsiteSearchProvider 
+
+  src/Ericsson.Website/WebAPI/Controllers/BlogListingApiController.cs 
+  Injects IBlogListingService (which uses IClient) 
+
+  src/Ericsson.Website/WebAPI/Controllers/ContentRecommendation/ContentRecommendationController.cs 
+  Injects IContentRecommendationService (which uses IClient) 
+
+  src/Ericsson.Website/Controllers/Pages/ChannelPartnerListPageController.cs 
+  Injects IFindHelper 
+
+  src/Ericsson.Website/Controllers/Pages/CompanyPageController.cs 
+  Injects IFindHelper 
+
+  src/Ericsson.Website/Controllers/Pages/BlogStartPageController.cs 
+  Injects IBlogListingService 
+
+  src/Ericsson.Website/Controllers/Pages/MiniContentJourneyPageController.cs 
+  Injects IFindHelper 
+
+  src/Ericsson.Website/Reports/TagPages/TagPagesReportController.cs 
+  Direct SearchClient.Instance usage —
+  _client.Search<TagPage>() 
+
+  src/Ericsson.Website/Reports/Marketo/MarketoReportController.cs 
+  Uses Find search results 
+
+  src/Ericsson.Website/Controllers/SitemapController.cs 
+  Injects IFindHelper via SitemapXmlGenerator 
+
+  --- 
+
+  🗺️ 11. Sitemap Generator 
+
+  File 
+  Find Usage 
+
+  src/Ericsson.Core/Schedulers/Sitemap/Helpers/SitemapXmlGenerator.cs 
+  Injects IFindHelper — uses Find to get all pages for sitemap
+  generation 
+
+  --- 
+
+  🤖 12. Application Layer Services 
+
+  File 
+  Find Usage 
+
+  src/Ericsson.Application/ContentRecommendation/ContentRecommendationService.cs 
+  IClient, ITypeSearch<T>, EPiServer.Find.Cms — builds Find
+  queries for content recommendation with tag-based filtering and boosting 
+
+  src/Ericsson.Website/WebAPI/Services/BlogListing/BlogListingService.cs 
+  IClient — builds Find queries for blog listing with filtering,
+  sorting, paging 
+
+  --- 
+
+  🧪 13. Test Projects 
+
+  File 
+  What to Change 
+
+  tests/Ericsson.FindSearch.Tests/EpiFindSearchProviderTests.cs 
+  Mocks IClient, ISearchContent, IQueriedSearch<T> — entire
+  test must be rewritten 
+
+  tests/Ericsson.FindSearch.Tests/Ericsson.FindSearch.Tests.csproj 
+  References Find packages — update project references 
+
+  tests/Ericsson.FindSearch.Tests/appsettings.json 
+  Find configuration — update 
+
+  tests/Ericsson.Core.Tests/Helpers/Portfolio/ProductImportHelperTests.cs 
+  Mocks IContentIndexer 
+
+  tests/Ericsson.Core.Tests/Helpers/Portfolio/ProductSearchHelperTests.cs 
+  Mocks Find-related search 
+
+  --- 
+
+  📁 14. Models & DTOs 
+
+  File 
+  Find Dependency 
+
+  src/Ericsson.Core/Models/ViewModels/Paging/PagedResultModel.cs 
+  Has SearchResult property typed as Find's SearchResults<T> 
+
+  src/Ericsson.Core/Models/EpiFinds/RelatedContentDetail.cs 
+  Model used with Find score results 
+
+  src/Ericsson.Core/Models/QuerySourceType.cs 
+  Enum with Find member — used to track data source 
+
+  src/Ericsson.Core/Models/Search/ 
+  Search request/result models — verify no Find type leakage 
+
+  src/Ericsson.Core/Models/ViewModels/Blocks/GenericSearch/GenericSearchItem.cs 
+  Used by GenericSearchService 
+
+  --- 
+
+  📄 15. Views & Resources 
+
+  File 
+  What to Change 
+
+  src/Ericsson.Website/Views/Shared/FindTemplateHint.cshtml 
+  Razor view for Find template hints — may be removable 
+
+  src/Ericsson.Website/Resources/LanguageFiles/FindViews.xml 
+  Localization resources for Find UI — review if still needed 
+
+  --- 
+
+  📊 Impact Summary 
+
+  Category 
+  File Count 
+  Estimated Effort 
+
+  Startup / DI configuration 
+  3 
+  Low 
+
+  Initialization modules (conventions, indexing) 
+  3 
+  Medium — remove entirely 
+
+  Core search infrastructure (FindHelper +
+  interface) 
+  4 
+  Very High — ~1,700 lines of query logic 
+
+  Find extension methods 
+  5 
+  High — ~950 lines 
+
+  Unified search provider 
+  3 
+  High 
+
+  Generic search service + base class 
+  6 
+  High 
+
+  Scheduled jobs + search helpers 
+  5 
+  Medium 
+
+  Content provider indexing 
+  4 
+  Medium 
+
+  Controllers / API controllers 
+  11 
+  Medium — mostly interface consumers 
+
+  Application layer services 
+  2 
+  Medium 
+
+  Test projects 
+  5 
+  Medium 
+
+  Models / DTOs 
+  5 
+  Low 
+
+  Views / Resources 
+  2 
+  Low 
+
+  Total 
+  ~58 files 
+
+  --- 
+
+  🔑 Key Find API Types to Replace 
+
+  Find Type 
+  Usage Count 
+  GraphQL Equivalent 
+
+  IClient 
+  12+ injections 
+  GraphQL client / IContentGraphClient 
+
+  ITypeSearch<T> 
+  30+ queries 
+  GraphQL queries 
+
+  FilterBuilder<T> 
+  20+ filter builders 
+  GraphQL where clauses 
+
+  SearchClient.Instance 
+  15+ static calls 
+  DI-injected client 
+
+  IContentResult<T> 
+  10+ result handlers 
+  GraphQL response types 
+
+  ContentIndexer.Instance 
+  5+ indexing calls 
+  No equivalent — automatic in Graph 
+
+  UnifiedSearchFor() 
+  1 (EpiFindSearchProvider) 
+  GraphQL full-text search 
+
+  SearchResults<T> / SearchHit<T> 
+  5+ result mappings 
+  GraphQL response DTOs 
+
+  Language.None 
+  10+ cross-language searches 
+  GraphQL locale parameter 
+
+  .FilterForVisitor() 
+  5+ 
+  GraphQL access control handling 
+
+  .GetContentResult() 
+  8+ 
+  GraphQL query execution 
+
+  .Ancestors().Match() 
+  10+ 
+  GraphQL ancestors filter 
+
+  .MatchContained() 
+  10+ 
+  GraphQL nested filters 
+
+  HitSpecification 
+  1 
+  GraphQL highlighting (if supported) 
+
+  FindOptions 
+  1 
+  GraphQL configuration 
+
+  ContentChangedEventStore 
+  1 custom override 
+  Remove — no equivalent
+
+## Technical Solution
+N/A

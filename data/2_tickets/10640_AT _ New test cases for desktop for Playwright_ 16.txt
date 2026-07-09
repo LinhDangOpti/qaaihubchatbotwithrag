@@ -1,0 +1,12 @@
+# User Story: AT : New test cases for desktop for Playwright, 16 - cont
+
+**ID:** 10640
+
+## Description
+5Add more automated test cases for Block Types, new Page Types, new Mini Site using Playwright (for both desktop and mobile viewport)  this is a rest ticket
+
+## Acceptance Criteria
+Test should work and be performed in at least the following devices: tablet (iPad), mobile (Samsung, iPhone). Automate all smoke tests pre / post deployment  All​ automated test cases for desktop run on Selenium must also run normally on Playwright
+
+## Technical Solution
+Below is the list of all automated testcases based on manual checklist:        Automation_Regression_Testcases.xlsx (Sprint 133 and Metadata testcases tab)  Scope for this sprint:  + Test cases of Sprint 133 + Test cases for Metadata tags (with fallback logic) + Maintain automated test cases for Admin GUI impacted by ticket upgrade CMS

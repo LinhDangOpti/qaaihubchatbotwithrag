@@ -1,0 +1,14 @@
+# User Story: 150 year page update image components
+
+**ID:** 13304
+
+## Description
+As a technical business responsible I want to have the possibility 
+to add large and small image gallery to a web page, so that it's possible to promote special happenings or products in an interactive way on the 
+site.  Background Ericsson is turning 150 years old next year so there will be some celebration
+
+## Acceptance Criteria
+Large gallery block Image (with alt text) Text area for information about the image (min. formatting should be line breaks and font size/weight) Only 100% allowed The function the look for should be similar to this lightGallery - Full featured javascript gallery for web and mobile.       Small gallery block Image (with alt text) Text area for information about the image (min. formatting should be line breaks and font size/weight) 50% and above in size Clicking any asset, the main image or the ones in the carousel Should open a similar overlay as for the large gallery block(if it's easier to implement that you first click the carousel item to replace main image and then clicking the main image to open the overlay, let's start with this)
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: New Curtain/Drawer block
+
+**ID:** 12057
+
+## Description
+As startpage owner, I want to be able to highlight three aspects of a topic in an engaging way.  Background As part of the startpage revamp, new content blocks will be introduced with the aim of increase the interactivity while offering a sense of newness.  Ericsson.com – XD New Landing Page - 🎯 Landing Page Design (For review)
+
+## Acceptance Criteria
+Max/min of drawers/curtains = 3 Block may only be used at 100% width Block is only be allowed to be added into Start page template Each drawer/curtain should contain heading (h3), sub-heading (styled as H3 but with #6a6a6a), preamble, image, and alt text Add option for selecting which drawer/curtain should show by default On the curtains that are not fully visible, a 50% #ffffff overlay should be placed on over the entire curtain (image and heading should be visible in desktop, while only image is visible on mobile) Clicking anywhere on the non-visible drawers/curtains should expand it while contracting the curtain that was visible before
+
+## Technical Solution
+N/A

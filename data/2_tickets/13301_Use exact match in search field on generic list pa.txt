@@ -1,0 +1,12 @@
+# User Story: Use exact match in search field on generic list page
+
+**ID:** 13301
+
+## Description
+As a technical business responsible I want to make sure that the free text search in generic list page use exact match, so that visitors find it easier to discover the pages that they are looking for.  Background Many users and stakeholders seems to expect that separated words should result in an exact match in generic list page, so that for example 5g ran gave the same result as "5g ran" and not all for both 5g and ran.
+
+## Acceptance Criteria
+Change free text search so that it use exact match instead of either word in a phraseFor example Thishttps://www.ericsson.com/en/videos?query=Mobile+Financial+Services&locs=68304,47171Should give same result as thishttps://www.ericsson.com/en/videos?query=%22Mobile+Financial+Services%22&locs=68304,47171(If you think it's better to use AND between words instead of OR that could be an alternative as well)
+
+## Technical Solution
+N/A

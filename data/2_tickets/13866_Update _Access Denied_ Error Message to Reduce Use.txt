@@ -1,0 +1,13 @@
+# User Story: Update "Access Denied" Error Message to Reduce User Confusion and Support Tickets
+
+**ID:** 13866
+
+## Description
+As a logged-in Extranet user I want to see a clear, descriptive message when I don't have permissions to access a page So that I understand the issue is related to permissions rather than a technical error or login problem  Background The Extranet support team has received multiple tickets regarding "Access Denied" errors. Analysis shows that the current generic wording causes confusion among visitors, who often interpret it as: A technical system error An incorrect password issue A login failure    This leads to unnecessary support tickets and user frustration, even though users are successfully authenticated but simply lack the required permissions for specific pages.
+
+## Acceptance Criteria
+Suggested message: "Sorry,
+you do not have permission to view this page."
+
+## Technical Solution
+N/A

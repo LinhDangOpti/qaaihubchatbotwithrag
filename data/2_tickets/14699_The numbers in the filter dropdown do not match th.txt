@@ -1,0 +1,13 @@
+# Bug: The numbers in the filter dropdown do not match the results on the rApp listing page.
+
+**ID:** 14699
+**Sprint:** Sprint 166
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

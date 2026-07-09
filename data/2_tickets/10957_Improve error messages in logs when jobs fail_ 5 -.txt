@@ -1,0 +1,12 @@
+# User Story: Improve error messages in logs when jobs fail, 5 - cont
+
+**ID:** 10957
+
+## Description
+As a site owner I want to improve error messages in logs when any of the jobs fails, so that we get a better understanding of it.  Background this is a rest ticket #10785  Some of error messages in our logs are not informative, so we want to improve it so we get a better understanding of what's wrong. Portfolio/Product catalog's messages are fine, so they are out of scope for now.  This ticket should preferable be worked on together with #10502
+
+## Acceptance Criteria
+The information should include a detailed error description with the cause of the error. This regard error messages from jobs logs in AdminGUI.
+
+## Technical Solution
+Sprint 137  @Tuan Pham Van  please add the jobs   Sprint 137    Product catalog import - customized Purge updated content's cache - customized Update PLP flag - customized      sprint 136  jobs will be picked Content analysis bulk update word cloud - customized Extract list all pdfs - customized Remove selected pdfs - customized   Sprint 134Content owner email update job Migrate Chart TinyMce Color Selector Remove all images cropping unused   Sprint 133  Generate search engine sitemap Remove old blocks without reference Content analysis update word cloud on publish

@@ -1,0 +1,16 @@
+# User Story: Teaser with background image, 2 - cont.
+
+**ID:** 13547
+
+## Description
+As a techlead I want to add a teaser with background image, so that the teaser is more engaging for visitors.  Background rest ticket #13397    For this year’s MWC, 
+Ericsson plans to launch a centralized hub—a curated collection of event
+ pages — designed to mirror the on-site visual identity, so visitors who
+ attended or saw our social media promos immediately recognize the look 
+and feel.  The teaser with background image is a block similar to current quote block except for background and tagging possibilities. The tags in the block should be linking to a filtered view of the topic page. Images doesn't need to use a clippath, content team will be creating ready to use images.   Design Components – Figma
+
+## Acceptance Criteria
+Following input are needed Heading (plain text) Text (plain text) Button label Link Image Alt text category tag field (including link to topic page?) Background image Alt text   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) Should only be 100% Should be possible to chose left or right media, left media align left bottom corner, right media align top right corner
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Make it possible to configure match setting for search page
+
+**ID:** 14320
+
+## Description
+As a Business tech lead I would like to add logic to the search page, so that we can chose with "match" that is default.  Background We expect that people will start using more and more prompt like input in the site search similar to what is possible in external search engines. The assumption is that "all" will be the one that is easiest/best to use to serve good content independent on the search phrase, but we would like to setup tests for this. One idea is to set up an AB redirect test in experiment tool, so that we can have 3 different variants (one per match) and compare the results from these tests.
+
+## Acceptance Criteria
+It should be possible to chose which "match" that is default in the search page configuration It should be possible to enable thee different search pages so that we can set-up a redirect test in experiment tool All match variants should still work like they do today if you select a different value that the initial one.
+
+## Technical Solution
+N/A

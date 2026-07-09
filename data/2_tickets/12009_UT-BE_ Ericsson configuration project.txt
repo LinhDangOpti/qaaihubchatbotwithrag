@@ -1,0 +1,19 @@
+# User Story: UT-BE: Ericsson configuration project
+
+**ID:** 12009
+
+## Description
+As a site owner I want to have unit test cases for code written.  Background: Along with Automation testing and visual regression testing, we should also write unit testing for code coverage.
+
+## Acceptance Criteria
+Ericsson.Configuration
+  - CloudflareConfiguration
+  - CmsEditorPluginConfig
+  - CmsEditorPluginConfiguration
+  - GeneralConfiguration
+  - MarketplaceConfigruration
+  - PcatConfiguration
+  - QbankApiServiceConfiguration
+
+## Technical Solution
+We will use nunit to write down test cases

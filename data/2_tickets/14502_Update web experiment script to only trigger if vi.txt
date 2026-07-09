@@ -1,0 +1,13 @@
+# User Story: Update web experiment script to only trigger if visitor have consented to statistics
+
+**ID:** 14502
+**Sprint:** Sprint 165
+
+## Description
+As a business tech lead I want the script for web experiment to be executed only if the visitor has consented to statistics cookies, so that we don't set cookies for visitors that haven't been accepted.
+
+## Acceptance Criteria
+When the web experiment script is enabled in a page, we should still only execute this if the visitor have consented to statistics cookies. No web experiment cookies should be set for visitors that visit a page in an experiment and the original page should be shown.
+
+## Technical Solution
+N/A

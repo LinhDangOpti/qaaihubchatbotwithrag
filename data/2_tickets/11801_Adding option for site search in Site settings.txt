@@ -1,0 +1,12 @@
+# User Story: Adding option for site search in Site settings
+
+**ID:** 11801
+
+## Description
+As site owner, I want to add an option for hiding/showing Search in the top navigation. Background With all of the new minisites being added, there is a need to make sure we can hide the search icon in the top bar if the site is really small (without adding a temporary script).
+
+## Acceptance Criteria
+Add Search icon option to Configuration tab: This relates to Site settings page
+
+## Technical Solution
+N/A

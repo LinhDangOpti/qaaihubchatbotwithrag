@@ -1,0 +1,12 @@
+# User Story: Update Users and Roles in CMS - 5 - cont
+
+**ID:** 13411
+
+## Description
+As a technical manager I want to update the list of users and roles that will be changed  rest ticket to #12938
+
+## Acceptance Criteria
+Change Hard coded names in code and remove old hardcoded names from app settings remove old names from CMS and test everything works fine remove legacy code admin report improvements - login report from graph should filter based on "Prod-cms-"
+
+## Technical Solution
+N/A

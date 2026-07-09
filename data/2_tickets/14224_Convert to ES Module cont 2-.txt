@@ -1,0 +1,12 @@
+# User Story: Convert to ES Module cont 2-
+
+**ID:** 14224
+
+## Description
+As a front‑end developer working on the Optimizely CMS 12 project, I want to replace the RequireJS  module loading strategy with native ES Modules (or a modern ESM bundler output), so that our client-side code is simpler, smaller, better aligned with modern toolchains, has improved performance and maintainability, and is consistent with ASP.NET Core / Optimizely CMS 12 conventions.Backgroundrest ticket #14031 Optimizely CMS 12 runs on ASP.NET Core and targets modern browsers; RequireJS  is an older client‑side module loader that adds runtime overhead and complicates modern build/tooling. Moving to ES Modules (native or bundled ESM) enables tree-shaking, simpler imports, better TypeScript support, faster cold start times, and easier integration with modern bundlers (webpack, Rollup, Vite). This change affects front‑end assets delivered by CMS layouts, UI plugins/blocks that currently rely on require.config/data‑main, and any admin or editor UI customizations that still load AMD modules. 3. Replace RequireJS with ES Modules (FE)  Migrate module loading from RequireJS to native ES module syntax to modernize the frontend build and improve maintainability.
+
+## Acceptance Criteria
+All require() and define() calls replaced with import/export. Build process updated to support ES modules.
+
+## Technical Solution
+scope for this sprint: tabs-manager.ts Portfolio  page Tab and Event Block   portfolio-page.ts Portfolio page  eds-dropdown-custom-event.ts Dont use anywhere  hash-scroll Global function that scrolls to an element. e.g: when access the link Smart manufacturing with seamless connectivity - Ericsson, the body will scroll to the thesmartmanufacturingimperative section  account-menu.js Account menu  modal Carousel block Market place listing page hostpot rapp top navigation marketo form user profile

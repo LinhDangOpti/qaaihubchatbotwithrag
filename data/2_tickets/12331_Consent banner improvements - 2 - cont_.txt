@@ -1,0 +1,12 @@
+# User Story: Consent banner improvements - 2 - cont.
+
+**ID:** 12331
+
+## Description
+As site owner, I want to make sure that the design of the new consent banner is in line with the rest of Ericsson.com. Background Rest ticket to #11800              The consent banner has been replaced with a new design which also prevent the visitor to interact with the site before making an active choice.This variant was chosen after an A/B/C test in consent manager. The goal is now to make the design more in line with components we already use on ericsson.com.
+
+## Acceptance Criteria
+Make sure, font-family, size and line-height follow site standard Make sure dialogue box, buttons, check-boxes, etc. follow ericsson.com Margins and padding should be reviewed and updated where needed. Use built-in configuration options as far as possible and add needed styling as a last step. Keyboard navigation should work.
+
+## Technical Solution
+N/A

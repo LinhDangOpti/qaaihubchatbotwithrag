@@ -1,0 +1,12 @@
+# User Story: Update datalayer push on carousels
+
+**ID:** 12482
+
+## Description
+As site owner I want to disable the datalayer for navigation in all carousels, so that we don't send too many events to GA that are not used.  Background Initially we needed numbers on how people used/navigated the carousels on ericsson.com, to ensure the design full-filled visitors when browsing between items in the carousels. Now we mostly use automatic updating of carousel items, and the numbers for if bullets or arrows are used is not as important, so we can disable the "nav" part of the datalayer push for all carousels.
+
+## Acceptance Criteria
+Remove all "Nav" datalayer pushes from carousels, like "smallCarouselNav" or "CarouselNav" All other pushes should work like they do today. This regards all carousel blocks.
+
+## Technical Solution
+N/A

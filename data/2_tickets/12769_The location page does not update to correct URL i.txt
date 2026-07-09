@@ -1,0 +1,12 @@
+# Bug: The location page does not update to correct URL in the market selector after change its folder
+
+**ID:** 12769
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

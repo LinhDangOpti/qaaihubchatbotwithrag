@@ -1,0 +1,12 @@
+# User Story: FE build improvement - Investigation
+
+**ID:** 12642
+
+## Description
+As a developer,I want the outdated build-related packages (uglifyjs-folder, xcopy, onchange, run-when-change) to be updated to their latest compatible versions and the JavaScript generation process from TypeScript to be improved and documented, So that the build pipeline is modern, maintainable, efficient, and reliable.  Background The current build pipeline for TypeScript to JavaScript conversion relies on older package versions and manual setups. The package updates had become necessary to ensure compatibility with the latest Node.js environments, security patches, and performance improvements. Alongside the updates, the build and deployment process has been streamlined and documented, including validations through regression and smoke tests. The improvements reduce maintenance overhead, ensure consistency across environments, and enable developers to troubleshoot and maintain the pipeline more effectively.1) Update old packages: uglifyjs-folder xcopy onchange run-when-change  2) Improve the steps to generate JS from TS
+
+## Acceptance Criteria
+- All listed packages (uglifyjs-folder, xcopy, onchange, run-when-change) are updated to their latest compatible versions.  - The process to generate JavaScript from TypeScript is streamlined and documented.  - All build and deployment scripts function correctly after updates.  - Regression and smoke tests pass for JS/TS build pipeline.  - A comprehensive test list is created and reviewed
+
+## Technical Solution
+

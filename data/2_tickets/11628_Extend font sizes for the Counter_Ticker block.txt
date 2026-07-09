@@ -1,0 +1,12 @@
+# User Story: Extend font sizes for the Counter/Ticker block
+
+**ID:** 11628
+
+## Description
+As a site owner, I want there to be more sizing options to choose from in the Counter/Ticker block.  Background: New page type guidelines are mandating larger font sizes in more places. To make sure editors can use this new layout design, the Counter/Ticker block needs one more option for font size.
+
+## Acceptance Criteria
+Extend font sizes to also include 88px (88/96/300) The dropdown should be updated to look similar to Free text or Quote blocks with spelled out Font sizes (see attached mock-up: 40px, 52px, 88px)  'Prefix' field should have 5 character limit 'Suffix' field should have 10 character limit This relates to the Counter/Ticker block only
+
+## Technical Solution
+N/A

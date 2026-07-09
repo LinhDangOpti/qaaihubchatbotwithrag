@@ -1,0 +1,12 @@
+# User Story: Investigate benefits of Find vs GraphQL
+
+**ID:** 11846
+
+## Description
+As platform owner, I want to investigate if we should move from Find to GraphQL. Background Since we're not allowed to use both GraphQL and Find at the same time, we need to compare benefits and drawbacks with both solutions, as well as document what will need to be migrated/rebuilt if a change is recommended.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

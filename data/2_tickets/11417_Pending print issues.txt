@@ -1,0 +1,12 @@
+# Bug: Pending print issues
+
+**ID:** 11417
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+???

@@ -1,0 +1,12 @@
+# User Story: PoC Investigation AI Assistant - Glean
+
+**ID:** 13849
+
+## Description
+As a Product Architect, I want an AI assistant available inside the CMS editor interfaceSo that I can quickly perform tasks like summarization, metadata generation, grammar correction, and general chat contextual to the content I am working on.   Background: We are moving to wards AI era. To make editors work more easier and fast, we should implement and give option of AI help for editors to ease their task and keep  governance in content management.
+
+## Acceptance Criteria
+Tool should appear in bottom bar in CMS editor. It should give default option of chat for editor. It should show predefined actions in chat window to perform by editor (ex. Content Summary/Metadata Generator/Grammar check etc) It should read the page content and pass it to AI assistant agent called in and give response based on that.Tasks:Design AI Assistant UI (icon + panel) Implement React-based chat window Build CMS extension for UI injection Create content extraction service Build backend endpoint to call AI provider Implement predefined AI actions Create error/retry UX Permission configuration
+
+## Technical Solution
+N/A

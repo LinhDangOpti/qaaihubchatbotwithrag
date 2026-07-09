@@ -1,0 +1,12 @@
+# Bug: Ericsson badge logo is not displayed
+
+**ID:** 12298
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

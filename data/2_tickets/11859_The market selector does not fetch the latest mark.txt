@@ -1,0 +1,12 @@
+# Bug: The market selector does not fetch the latest markets from the CMS
+
+**ID:** 11859
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

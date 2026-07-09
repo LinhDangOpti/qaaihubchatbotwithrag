@@ -1,0 +1,12 @@
+# User Story: Investigate a revisit Polly retry policy for token generation
+
+**ID:** 10635
+
+## Description
+As a technical architect, I want to investigate a revisit Polly retry policy, so that we can check Polly library promoted by Microsoft.   Background We are getting login issue where users are not able to login. Log shows errors related to Polly library. It happens probably because API GW takes time to create token. We want to investigate Microsoft promoted library and check how can we solve the issue.
+
+## Acceptance Criteria
+Microsoft promoted Polly library should be introduced. Token should be generated at server level and kept globally accessible. Circuit breaker pattern with httpclientfactory should be checked for implementation. Async communication should be used. Polly bulkhead isolation policy should be used to set upper bound on queued requests. Token should be set accessible on each server and globally accessible only on one instance.
+
+## Technical Solution
+Implement HTTP call retries with exponential backoff with Polly - .NET | Microsoft Learn

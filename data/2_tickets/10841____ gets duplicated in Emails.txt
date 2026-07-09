@@ -1,0 +1,12 @@
+# Bug: "$" gets duplicated in Emails
+
+**ID:** 10841
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+It might be adding an additional "$" sign as we are using from code to set/replace field names/values.

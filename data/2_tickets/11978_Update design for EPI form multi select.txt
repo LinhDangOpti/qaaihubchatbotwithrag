@@ -1,0 +1,12 @@
+# User Story: Update design for EPI form multi select
+
+**ID:** 11978
+
+## Description
+As a site owner, I want the EPI form multi select design to be updated, so that it aligns with the design for multi select on other places on the website. Background Today, if a select form item is used with multi select option, the design differs from other places were we use multi select on the web site for example listing pages. We want to try to make the design for multi select as close as possible to our normal design. Currently it look like this in EPI forms.
+
+## Acceptance Criteria
+Make it possible to chose if value or label should be used for select items in EPIforms
+
+## Technical Solution
+N/A

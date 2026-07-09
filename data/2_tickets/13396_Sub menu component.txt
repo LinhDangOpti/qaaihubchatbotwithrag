@@ -1,0 +1,12 @@
+# User Story: Sub menu component
+
+**ID:** 13396
+
+## Description
+As a techlead I want a new sub menu component, so that it is possible to group pages in a visitor journey.  Background  For this year’s MWC, Ericsson plans to launch a centralized hub—a curated collection of event pages — designed to mirror the on-site visual identity, so visitors who attended or saw our social media promos immediately recognize the look and feel.The sub menu component have one part which is to be able to select the pages that you need in the menu.One of the menu labels, will be dynamic.If you haven't created your own "horizon" the label would read "create your horizon" If you then click this link, if you haven't already accepted functional cookies, you will be prompted to approve functional cookies before you continue. If you close or say no, the button and its function remains. If you say yes or have cookies already, you will come to a poll with some questions, based on the answers you will be associated with an audience group and it will open the My Horizon page filtered for this page. Now the menu label also change to "My Horizon" and next time you click you will go directly to the filtered page.     Design Components – Figma
+
+## Acceptance Criteria
+We should have a menu component where you can add pages and labels The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) The "dynamic" link need to be in place When you create your horizon and the visitor approve cookies we need to make sure CMP is updated accordingly It should be possible to add the menu to its designated place of the page(s) that need it.
+
+## Technical Solution
+N/A

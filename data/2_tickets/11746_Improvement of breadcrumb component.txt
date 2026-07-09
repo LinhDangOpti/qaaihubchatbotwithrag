@@ -1,0 +1,12 @@
+# User Story: Improvement of breadcrumb component
+
+**ID:** 11746
+
+## Description
+As site owner, I want to update the breadcrumb component to improved version..   DesignCopied from Brandhouse/EDS Web, updates coming in Q3 BackgroundWhen the breadcrumb grows too long or is viewed in a zoomed-in browser window or mobile, it shifts to a dropdown that enables visitor to reach alternate levels of the site section. What levels will be shown and how much they will be truncated will be updated.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

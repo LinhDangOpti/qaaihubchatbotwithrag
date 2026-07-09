@@ -1,0 +1,12 @@
+# User Story: EPI12 : DMD-1212 : Investigate new gridview add-on, 3 - impl
+
+**ID:** 6818
+
+## Description
+As a site owner I want to investigate Epi/Optimizely's new Content manager/Grid View, so that we can use it e.g. for Portfolio or MarketPlace  BackgroundThis is a holder to continue the implementation of Gridview on EPI12: see original ticket for more info: #6471          Grid view and Content manager enable a different way of working with content. It uses tagging and search instead of traditional tree structure. We want to investigate if we can use this for Dotcom, e.g. for Portfolio or MarketPlace with it's flat structure and a lot of content.   https://world.optimizely.com/blogs/bartosz-sekula/dates/2020/4/content-manager---lightweight-editing-ui/
+
+## Acceptance Criteria
+Parent node to check how many max pages can content manager handle:  3000 pages 5000 pages 7000 pages  10000 pages   Parent node to check how many max pages can Epi can handle: in normal edit mode tree structure:  1000 pages 2000 pages 3000 pages   Possibility to hide parent page and product pages OR restricting parent page from expanding in tree structure   Investigate if/how to use Grid View/Content manager. This regard Grid View and Content manager.  Columns for right side pane view:Columns like these can be shown at right side pane:NameBrowser titlePage typePublished dateModified dateEditPreview
+
+## Technical Solution
+We will implement EPiServer.Labs Gridview as a gridview and test the stress test with that add-on. How to Configure Content Grid View Plugin in Optimizely/Episerver CMS - CDIS (cdisol.blog)

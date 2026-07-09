@@ -1,0 +1,12 @@
+# User Story: Expanding highlight block investigation
+
+**ID:** 12606
+
+## Description
+As a site owner, I want to investigate how to implement an expanding highlight block, so that visitors interact with highlights in a new way on the site..    Background The ericsson.com design team has suggested a new way to show three highlights, that expand when you click the and give you more information about the topic. https://www.figma.com/proto/Rm2WaTXPlH83tdIAtw0Mz8/Ericsson.com-%E2%80%93-XD-New-Landing-Page?node-id=1019-3041&starting-point-node-id=1019%3A3041&t=gRoP3tcyJ6xn9vxe-1 This was a test approved by Brand and now we want to see if we could do something similar with code that is more in line with the rest of .com.Input is very close to the new curtain block as far as I can see it.
+
+## Acceptance Criteria
+- Three highlight blocks displayed.  - Each block expands on click to reveal more information.  - Interaction matches design prototype.  - Consistent with existing .com styling and behavior.  - Accessible and responsive across devices.
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Video hero display with black top and bottom
+
+**ID:** 11422
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

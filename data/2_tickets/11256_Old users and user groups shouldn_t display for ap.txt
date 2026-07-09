@@ -1,0 +1,12 @@
+# Bug: Old users and user groups shouldn't display for approval process
+
+**ID:** 11256
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

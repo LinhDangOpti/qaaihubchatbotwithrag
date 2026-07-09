@@ -1,0 +1,12 @@
+# Bug: The User group report page gets something went wrong after refreshing the page
+
+**ID:** 12994
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

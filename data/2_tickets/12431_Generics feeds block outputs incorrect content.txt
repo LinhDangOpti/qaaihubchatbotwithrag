@@ -1,0 +1,12 @@
+# Bug: Generics feeds block outputs incorrect content
+
+**ID:** 12431
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

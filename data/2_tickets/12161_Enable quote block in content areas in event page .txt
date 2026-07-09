@@ -1,0 +1,12 @@
+# User Story: Enable quote block in content areas in event page template
+
+**ID:** 12161
+
+## Description
+As site manage I want to enable quote block in content areas in event page template, so that correctly styled quotes can be added.  Background We want to have quotes with similar design throughout the whole site.
+
+## Acceptance Criteria
+It should be possible to add quote block to content area in event page template.  This regards event page template and quote blocks.
+
+## Technical Solution
+N/A

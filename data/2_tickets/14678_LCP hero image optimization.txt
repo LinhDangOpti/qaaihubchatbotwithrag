@@ -1,0 +1,30 @@
+# User Story: LCP hero image optimization
+
+**ID:** 14678
+**Sprint:** Sprint 166
+
+## Description
+The
+issue 
+ The
+     hero image preloads sit inside <main>, not <head>, so the
+     browser’s preload scanner discovers them late. 
+ No
+     fetchpriority="high" is set on the preloads or the <img>.
+     You can see it in the Network tab: the priority flips from Low to High
+     while the page is being loaded, too late to avoid a higher LCP score.
+
+## Acceptance Criteria
+Recommended
+solution 
+ Move
+     all <link rel="preload" as="image"> tags from
+     <main> into <head>. 
+ Add
+     fetchpriority="high" to all the hero image preloads, and to
+     the <img> element inside the <picture>.     check which page templates use this hero banner and apply the fix to those   the hero.css preload sits in <main>, while the
+other stylesheet preloads are in <head>. Does it make sense to move it up
+with the others?
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Optimize query to call related content in blog post, new page etc
+
+**ID:** 13281
+
+## Description
+As a Tech architect, I want to optimize query we are calling for related content in blog post page and news page so that we dont call DB and Find with too many requests.  Background: We are using word cloud tags to get all related content pages in blog post and news items. Doing this for each tag we are calling find and db to get related pages. We should instead aggregate all requests and send it once to find and not call db for it.
+
+## Acceptance Criteria
+Blog post should work as is and show related content as is. News item should work as is and show related content as is.
+
+## Technical Solution
+We will agregate all calls in once request and get data from Find instead of database.

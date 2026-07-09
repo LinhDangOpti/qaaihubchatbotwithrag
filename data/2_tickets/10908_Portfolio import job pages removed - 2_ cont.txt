@@ -1,0 +1,12 @@
+# Bug: Portfolio import job pages removed - 2, cont
+
+**ID:** 10908
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

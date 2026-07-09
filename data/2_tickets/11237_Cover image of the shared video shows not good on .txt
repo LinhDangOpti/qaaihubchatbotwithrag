@@ -1,0 +1,12 @@
+# Bug: Cover image of the shared video shows not good on iPhone/iPad
+
+**ID:** 11237
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Bullets input in preamble not working as expected
+
+**ID:** 11973
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

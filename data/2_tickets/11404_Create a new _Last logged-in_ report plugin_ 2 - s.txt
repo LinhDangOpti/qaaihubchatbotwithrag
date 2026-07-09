@@ -1,0 +1,12 @@
+# User Story: Create a new 'Last logged-in' report plugin, 2 - sorting
+
+**ID:** 11404
+
+## Description
+Copied from Repro Steps when changed from Bug to User Story As a dev team we want to develop a new Last logged-in plugin, so that we can log the login history for the new login system (OIDC), migrate data from the old plugin and be able to remove users with the new plugin  Description After investigating and discussing with the backend team, I found that since we started logging in using OIDC, the 'Last logged-in users' plugin has become outdated. This plugin records history from the Memberships system, which we no longer use.A  We should develop a new plugin to log the login history for the new login system (OIDC), which is already supported by Microsoft. A new ticket should be created to implement this plugin, and we may also need to migrate data from the old plugin to the new one.  Below is how the new system works, which is built into Microsoft:  https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-9.0&tabs=visual-studio
+
+## Acceptance Criteria
+A new plugin should be developed. The plugin should log history for the new login system (OIDC). Data should be migrated from the old to the new plugin. New and old users and user groups should be reflected in the report. This regard a new 'Last logged-in' report plugin.
+
+## Technical Solution
+What this ticket should do: change input source of the 'Last logged in users' report and migrate old entries of old table to new table.   What this ticket impacts: 'Last logged in users' report 'Remove old user of last login user' scheduled job.

@@ -1,0 +1,12 @@
+# User Story: AT : New test cases for desktop for Playwright, 19 - cont
+
+**ID:** 10903
+
+## Description
+Add more automated test cases for Block Types, new Page Types, new Mini Site using Playwright (for both desktop and mobile viewport)  this is a rest ticket #10709
+
+## Acceptance Criteria
+Test should work and be performed in at least the following devices: tablet (iPad), mobile (Samsung, iPhone). Automate all smoke tests pre / post deployment  All​ automated test cases for desktop run on Selenium must also run normally on Playwright
+
+## Technical Solution
+Below is the list of all automated testcases based on manual checklist:          Automation Regression Testcase  Scope for this sprint:  Test cases of Sprint 136: (tab Sprint 136): Completed for these below cases:  Verify that the gtag should be set, if the URL has the query parameter "li_fat_id" Verify that the gtag should not be set if the Marketing cookie does not accept Verify that the gtag should not be set, if the URL has not the query parameter "li_fat_id": Verify that "$" is not duplicated in email after submit form [Admin] Verify that the 'Changed pages' report should export full records  [Admin] Verify that the 'Published pages' report should export full records Verify total video length should be added in data layer push of video Verify total audio length should be added in data layer push of podcast Verify the table of details cookie in Cookie banner Verify the 'Link status' report should be maintained:    Write Unit test for all current page and block types (to check default value) (tab Unit tests Default Value). Scope for this sprint is the below blocks (start from this sprint): All remaining block types (refer to: Automation Regression Testcase - tab Unit tests Default Value)

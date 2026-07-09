@@ -1,0 +1,12 @@
+# User Story: UT-BE: Find and CDN Support
+
+**ID:** 12010
+
+## Description
+As a site owner I want to have unit test cases for code written. Background: Along with Automation testing and visual regression testing, we should also write unit testing for code coverage.
+
+## Acceptance Criteria
+Ericsson.FindSearch  - EpiFindSearchProvider  EPiServer.CdnSupport   - DependencyInjectionExtensions   - UrlRewriter
+
+## Technical Solution
+We will use unit for writting test cases

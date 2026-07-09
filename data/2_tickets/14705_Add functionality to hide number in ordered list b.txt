@@ -1,0 +1,13 @@
+# User Story: Add functionality to hide number in ordered list block
+
+**ID:** 14705
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to add an option to hide the numbers in ordered list block, so editors can keep the same design/functionality without the number.  Background  Content team like the blocks that auto adjust on the same row, since it look a bit cleaner.
+
+## Acceptance Criteria
+Add an option to hide the numbers The block should be displayed without the number but keeping the same design otherwise The regards the ordered list block
+
+## Technical Solution
+N/A

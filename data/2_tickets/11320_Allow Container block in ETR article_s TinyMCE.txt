@@ -1,0 +1,12 @@
+# User Story: Allow Container block in ETR article's TinyMCE
+
+**ID:** 11320
+
+## Description
+As a stakeholder I want to enable Container block in ETR article's TinyMCE, so that we can add several blocks side-by-side in main body field.  Background ETR editors want to use several blocks side-by-side inside the main body field. As our TinyMCE only allows blocks in full width, we want to allow the Container block in ETR article's TinyMCE. These blocks also need to be zoomed, as this is specific for the ETR article page.
+
+## Acceptance Criteria
+Container block should be enabled in ETR article's TinyMCE. All blocks on ETR article page should be zoomed, see also ticket #11163  This regard ETR article page.
+
+## Technical Solution
+???

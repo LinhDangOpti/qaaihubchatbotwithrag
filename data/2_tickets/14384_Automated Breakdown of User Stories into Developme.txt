@@ -1,0 +1,14 @@
+# User Story: Automated Breakdown of User Stories into Development Tasks
+
+**ID:** 14384
+**Sprint:** Sprint 166
+
+## Description
+As a Tech Architect, I want to explore AI‑assisted task breakdown from user stories so that development tasks are created faster and more consistently.  Background Developers currently interpret stories individually and manually create tasks, leading to inconsistent granularity and missed work items.
+
+## Acceptance Criteria
+Example AI‑generated task breakdowns are documented. Task taxonomy and naming conventions are defined. Risks of over‑ or under‑scoping by AI are identified. Recommended governance for task creation is agreed.
+
+## Technical Solution
+Assess how GitHub Copilot can:
+Analyze story descriptions and acceptance criteria. Suggest technical tasks (frontend, backend, testing, integration).   Define a standard task taxonomy aligned with team practices. Provide recommended workflow for task generation and validation.

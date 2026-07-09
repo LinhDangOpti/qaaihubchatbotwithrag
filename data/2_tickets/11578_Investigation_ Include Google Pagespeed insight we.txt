@@ -1,0 +1,12 @@
+# User Story: Investigation: Include Google Pagespeed insight web vitals in CI CD pipeline
+
+**ID:** 11578
+
+## Description
+As a site owner I want to include Page speed insights as part of CI CD pipeline, so that we make sure to monitor and follow site performance.
+
+## Acceptance Criteria
+Pagespeed inight should be checked and alerted if commited code does not follow the min score mentioned.
+
+## Technical Solution
+N/A

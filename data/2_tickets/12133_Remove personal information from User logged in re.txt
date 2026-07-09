@@ -1,0 +1,12 @@
+# User Story: Remove personal information from User logged in report, 2 - cont
+
+**ID:** 12133
+
+## Description
+As a site owner, I want to remove all personal information being saved in database.  Background:This is a rest ticket to #12088  As per GDPR and Ericsson policy, we should not save user personal information like Firstname, last name, email address in external systems like DB. We should remove those.
+
+## Acceptance Criteria
+User logged in report should not store email address in DB.
+
+## Technical Solution
+We will remove all user information stored in DB and either get email from graph API or hide the column.

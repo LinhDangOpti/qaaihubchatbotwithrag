@@ -1,0 +1,12 @@
+# Bug: The menu on www domain points to a hidden URL
+
+**ID:** 12444
+
+## Description
+We have a similar problem that Linda reported earlier for the menu. https://wcm.ericsson.net/en https://www.ericsson.com/en The public sector link under industries look ok for me on wcm, but on www it's still pointing to hidden.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

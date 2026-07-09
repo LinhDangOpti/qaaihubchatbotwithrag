@@ -1,0 +1,12 @@
+# User Story: EDS LayoutMarkUp : Update 'Date picker'/'Calendar' component
+
+**ID:** 11265
+
+## Description
+As a site owner I want Dotcom EDS web to use the latest EDS product code, so that Dotcom's EDS components can be accessed by keyboard navigation and comply to EDS product.   During the work with keyboard navigation, we found that selects, inputs, drop-downs and combo-boxes haven't been updated according to EDS product in a long time. Which makes it hard to navigate using keyboard navigation. We therefore want to do such an update during a longer sprint, to have time for all page and block types that will be affected by this.   This update is also connected to 'Input' #11266 ticket.   EDS product: https://eds.internal.ericsson.com/library/components/date-picker/design
+
+## Acceptance Criteria
+EDS product's 'Date picker' and 'Calendar' should be used. This regard the following page templates: Generic list and Latest news pages.
+
+## Technical Solution
+N/A

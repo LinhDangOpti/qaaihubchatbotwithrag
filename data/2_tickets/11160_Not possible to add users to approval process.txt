@@ -1,0 +1,12 @@
+# Bug: Not possible to add users to approval process
+
+**ID:** 11160
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

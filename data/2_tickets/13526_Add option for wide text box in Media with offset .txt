@@ -1,0 +1,12 @@
+# User Story: Add option for wide text box in Media with offset info block
+
+**ID:** 13526
+
+## Description
+As a techlead I want to add the possibility to chose a wide text area for the Media with offset info block, so that the editor can use wider text area when there is a lot of content.  Background  For this year’s MWC, Ericsson plans to launch a centralized hub—a curated collection of event pages — designed to mirror the on-site visual identity, so visitors who attended or saw our social media promos immediately recognize the look and feel.  The Media with offset info block have two different designs one with a narrow text box and wider image and one with a wider text box and narrower image. This ticket is to enable the version with wide text box and narrow image.   DesignComponents – Figma
+
+## Acceptance Criteria
+Add an option in the block to use a wide text box Implement the design according to the figma link
+
+## Technical Solution
+N/A

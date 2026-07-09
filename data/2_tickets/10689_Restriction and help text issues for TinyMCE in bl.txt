@@ -1,0 +1,12 @@
+# Bug: Restriction and help text issues for TinyMCE in blocks
+
+**ID:** 10689
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Create gadget for broken link in a page
+
+**ID:** 10636
+
+## Description
+As a site owner, I want to show editors broken links in a page as a gadget, so that it will be easier for them to check links validity  Background Link status validity job and report does not give correct information. This ticket is connected to #10434 and need to be synced with it.
+
+## Acceptance Criteria
+Editor should be able to see broken links in a page as a gadget on right side pane for each page. If we can download the report in xlsx format Add report per page, so that editors can see directly that this page contain broken links when they work with the page
+
+## Technical Solution
+We will create gadget on a page which will show broken links in a page.

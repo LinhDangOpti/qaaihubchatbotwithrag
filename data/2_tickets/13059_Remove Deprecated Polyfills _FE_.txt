@@ -1,0 +1,12 @@
+# User Story: Remove Deprecated Polyfills (FE)
+
+**ID:** 13059
+
+## Description
+As a Frontend Developer working on the Optimizely CMS 12 project, I want to remove deprecated JavaScript/CSS polyfills from the frontend build and runtime so that the client bundle is smaller, modern browser features are used natively, and maintenance/complexity from obsolete polyfills is eliminated.  BackgroundOptimizely CMS 12 runs on modern .NET and targets modern browsers. Over time our frontend codebase accumulated polyfills for legacy browsers (for example IE11 or older vendor-specific behaviors) which are no longer required given browser support targets and Optimizely CMS 12 minimum platform requirements. Removing deprecated polyfills reduces bundle size, improves runtime performance, reduces security surface from third-party polyfill code, and simplifies the build configuration.     4. Remove Deprecated Polyfills (FE)  Remove @babel/polyfill and core-js@2 which are deprecated and replaced by modern browser support and targeted polyfills.
+
+## Acceptance Criteria
+Remove both packages from dependencies. Verify compatibility with modern browsers. Confirm no console or runtime errors.
+
+## Technical Solution
+N/A

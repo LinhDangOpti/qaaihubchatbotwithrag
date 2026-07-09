@@ -1,0 +1,12 @@
+# Bug: Small issues XXXVI
+
+**ID:** 11326
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+???

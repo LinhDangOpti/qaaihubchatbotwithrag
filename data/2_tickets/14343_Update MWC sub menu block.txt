@@ -1,0 +1,12 @@
+# User Story: Update MWC sub menu block
+
+**ID:** 14343
+
+## Description
+As a Business tech lead I would like to implement new logic to the sub menu, so that visitors can see which section they're in.  Background During MWC we ran several tests for MWC pages and now it's time to implement the design/logic for the winners.
+
+## Acceptance Criteria
+Highlight parent in submenu for children.  Current submenu underline the menu item when you are on the current page.If the page in the menu also have children, the underline should also be visible on the children.
+
+## Technical Solution
+N/A

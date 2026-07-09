@@ -1,0 +1,17 @@
+# User Story: Add a hub hero small component
+
+**ID:** 13525
+
+## Description
+As a techlead I want to add a hub hero small component, so that can use this as hero option for event hub page when used as listing pages.  Background  For this year’s MWC, Ericsson plans to launch a centralized hub—a curated collection of event pages — designed to mirror the on-site visual identity, so visitors who attended or saw our social media promos immediately recognize the look and feel.  The background is either a background image or transparent.    DesignComponents – Figma
+
+## Acceptance Criteria
+Following input are needed 
+            Eyebrow heading
+             (plain text) Heading (possibility to bold part of the heading) 
+            Preamble
+
+        (plain text) Background image Image alt text   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) The hub hero small component should be possible to add on the "MWC" Event hub page
+
+## Technical Solution
+N/A

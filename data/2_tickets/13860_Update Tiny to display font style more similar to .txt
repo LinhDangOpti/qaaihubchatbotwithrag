@@ -1,0 +1,12 @@
+# Bug: Update Tiny to display font style more similar to the live page
+
+**ID:** 13860
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

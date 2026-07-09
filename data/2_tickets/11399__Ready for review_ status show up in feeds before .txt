@@ -1,0 +1,12 @@
+# Bug: "Ready for review" status show up in feeds before approval
+
+**ID:** 11399
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

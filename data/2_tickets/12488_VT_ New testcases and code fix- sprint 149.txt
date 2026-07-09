@@ -1,0 +1,12 @@
+# User Story: VT: New testcases and code fix- sprint 149
+
+**ID:** 12488
+
+## Description
+As an Automation tester, I want to Add more visual test cases and update the screen shots of the existing tests.   Backgroundthe sites keep changing all the time and to prevent unwanted changes we are developing automated test .
+
+## Acceptance Criteria
+All the failed testcases should be working fine.
+
+## Technical Solution
+N/A

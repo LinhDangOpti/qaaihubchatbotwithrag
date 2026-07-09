@@ -1,0 +1,13 @@
+# User Story: Update Marketing landing page with same "econ" link a normal menu
+
+**ID:** 14708
+**Sprint:** Sprint 166
+
+## Description
+As a business technical lead I want to update the link in Market landing page econ to point directly to the start page, so we don't get the redirect step the link currently have.  Background  SEO team pointed out that we on the Marketing landing page link to a URL that is redirected to the start page. Since internal redirect URLs is something they want to avoid, we should link directly to the start page instead.
+
+## Acceptance Criteria
+Make sure that the Econ on marketing landing page link directly to the start page, like on the menu on other pages, instead of going via a redirect.
+
+## Technical Solution
+N/A

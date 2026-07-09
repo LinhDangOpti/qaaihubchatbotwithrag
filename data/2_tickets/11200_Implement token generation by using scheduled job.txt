@@ -1,0 +1,12 @@
+# User Story: Implement token generation by using scheduled job
+
+**ID:** 11200
+
+## Description
+As a site owner, I want to generate token using scheduled job, so that we dont end up in situation where we are getting error for token refresh when current token gets expired.  Background: We had issues with token generation impacting portfolio pages for example, where current token was expired in between job running and new token was not generated on time.  This applies for all tokens we have for login.
+
+## Acceptance Criteria
+Token should be generated every 30 min. We should get email in case if we get error generating token. We should keep current code as a backup for generating token and we should check if token exists.
+
+## Technical Solution
+We will create a job to generate a token, which will run every 30 min. We will send an email if it gets failed.

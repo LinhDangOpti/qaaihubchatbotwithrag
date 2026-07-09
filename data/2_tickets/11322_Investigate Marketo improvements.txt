@@ -1,0 +1,19 @@
+# User Story: Investigate Marketo improvements
+
+**ID:** 11322
+
+## Description
+As a site owner I want to investigate if we can make changes to our Marketo block, so that we can improve the Marketo form experience  Background The
+Marketo block isn’t used on the training site, because they think it lacks the
+"pop-up" option. You can add a tick "text" to the script
+directly on the Marketo side (which in theory could be a block or just a text
+field on our side) ‘Show Thank You Message Without a Follow-Up Landing Page -
+Marketo Developers’. Also, an option to display different thank you messages
+depending on what you selected in the ‘Set a Form Thank You Page | Adobe
+Marketo Engage’.
+
+## Acceptance Criteria
+Investigate if we can use the same landing page for both form and thank you page (inline or as a popup after submit). Investigate if we can add more than simple text in the message, for example suggested content like a Teaser editorial block.  Investigate what we need to do on our side to make it work. This regard the Marketo block.
+
+## Technical Solution
+???

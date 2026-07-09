@@ -1,0 +1,13 @@
+# Bug: Issues in Bulk Content Tagging Report cont
+
+**ID:** 14634
+**Sprint:** Sprint 166
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

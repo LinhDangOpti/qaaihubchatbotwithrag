@@ -1,0 +1,12 @@
+# User Story: Add watermark icon on top of images with a specific AI tag from Qbank -3, cont
+
+**ID:** 14370
+
+## Description
+As a tech responsible I want to display an icon like a watermark on top of AI generated images, so that it's clear for visitors that it's not a "real" image.   Rest ticket #13855
+
+## Acceptance Criteria
+We need to read from a tag in Qbank API to see if the image is AI generated.   ai_generated - if this tag have the value "Yes" we need to have the icon  We need to display an "watermark" icon on top of the image. The icon should always be visible independent on cropping or screen width. The icon should be added through site-setting as a property. We need a job that check images imported after 2025-10-01
+
+## Technical Solution
+N/A

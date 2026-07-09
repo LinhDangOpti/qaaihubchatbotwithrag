@@ -1,0 +1,12 @@
+# Bug: Listing page - filtering issues , 3 - implement
+
+**ID:** 13327
+
+## Description
+
+
+## Acceptance Criteria
+All require() and define() calls replaced with import/export. Build process updated to support ES modules.
+
+## Technical Solution
+scope for this sprint: Podcast list Blog list Channel partnel listing Market place listing Latest news listing Generic list

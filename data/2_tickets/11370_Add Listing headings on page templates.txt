@@ -1,0 +1,12 @@
+# User Story: Add Listing headings on page templates
+
+**ID:** 11370
+
+## Description
+As a site owner I want to add Listing heading on Storytelling, ETR article and ETR volume pages, so that we don't run into trouble when converting pages to these page types  Background During conversion of pages from a Section start page to Storytelling template, the linking heading became a value that was hard to remove, due to that Storytelling doesn't have that element. So we need to add Listing heading to these new page templates.
+
+## Acceptance Criteria
+Listing heading should be added to the page template. This regard Storytelling, ETR article and ETR volume pages.
+
+## Technical Solution
+???

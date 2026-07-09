@@ -1,0 +1,12 @@
+# User Story: Small link card block
+
+**ID:** 14415
+
+## Description
+As a business tech lead I want to introduce a new link card block, so that we can have a common way to link to initiatives and partnership work that Ericsson do.   Designs:https://www.figma.com/design/1lEnMYctAEbaUiFkdT9hpG/Design-delivery?node-id=87-382&t=VHA4hhobEJ24sCKc-1  https://www.figma.com/proto/1lEnMYctAEbaUiFkdT9hpG/Design-delivery?page-id=1%3A40&node-id=196-1928&viewport=-1533%2C-3342%2C0.75&t=zRMFdtc6IBXhjbuL-1&scaling=min-zoom&content-scaling=fixed
+
+## Acceptance Criteria
+Block should contain following input: Heading Preamble Link items Heading Text Image Alt text (use this for title as well) Link
+
+## Technical Solution
+N/A

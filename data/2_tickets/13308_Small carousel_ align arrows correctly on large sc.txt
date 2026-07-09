@@ -1,0 +1,12 @@
+# Bug: Small carousel: align arrows correctly on large screens, and when zooming out and in
+
+**ID:** 13308
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

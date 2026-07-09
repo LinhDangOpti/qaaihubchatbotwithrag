@@ -1,0 +1,12 @@
+# User Story: DMD-1528 : Investigate adding a featured area in mega menus
+
+**ID:** 10773
+
+## Description
+As a site owner I want to investigate how we can add a featured area option in mega menus, so that it will be easy to administer and not have to big impact on performance Design In working progress. Screen shoots of the current state of design is attached.  BackgroundBrand has given Ericsson UX team the task to update the design of Dotcom's top navigation and mega menus. The final design is not ready yet, but a decision has been taken to add a featured area in the mega menus. We therefore want to start with investigation how we can implement that, so it will be easy to work with and not impact the performance of Dotcom to much.
+
+## Acceptance Criteria
+The option should provide 2-3 featured elements to the mega menus. Featured elements should include heading, preamble and a square thumbnail image. Featured elements should also be part of 'tabular design' menu option. Featured elements should not be part of mobile view. Mega menus should be closed also with 'Esc' key. 'Close' should be the last tabbing in keyboard navigation. This regard a featured area option in mega menus.
+
+## Technical Solution
+N/A

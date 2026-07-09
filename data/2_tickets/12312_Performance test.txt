@@ -1,0 +1,12 @@
+# User Story: Performance test
+
+**ID:** 12312
+
+## Description
+We aim to measure system behavior in terms of response time, throughput, resource usage, and scalability under different test scenarios.    Output: Define performance testing objectives, scope, and key metrics (e.g., response time, latency, CPU/memory usage)  Set up test scenarios and scripts using tools such as JMeter, k6, Locust, or equivalent  Execute load testing, stress testing, and endurance testing on critical endpoints and workflows  Identify and document any performance bottlenecks or areas needing optimization  Provide a summary report including: Test scenarios  Metrics and results  Observed issues (if any)  Recommendations for improvements
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

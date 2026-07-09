@@ -1,0 +1,12 @@
+# User Story: WCAG improvement for breadcrumb
+
+**ID:** 11603
+
+## Description
+As a site owner, I want to update design of breadcrumb dropdown to comply with WCAG contract guidelines.   DesignCurrent vs future: BackgroundWhen the breadcrumb grows too long or is viewed in a zoomed-in browser window, it shifts to a dropdown that enables visitor to reach alternate levels of the site section. The hover state is throwing a WCAG warning which is what the improvement will fix.
+
+## Acceptance Criteria
+Upon hover, the blue hyperlink behavior should change to only display a grey row background This relates to the breadcrumb element only EDS update needed
+
+## Technical Solution
+N/A

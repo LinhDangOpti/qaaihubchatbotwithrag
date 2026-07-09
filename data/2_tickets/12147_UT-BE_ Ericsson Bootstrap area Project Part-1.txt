@@ -1,0 +1,12 @@
+# User Story: UT-BE: Ericsson Bootstrap area Project Part-1
+
+**ID:** 12147
+
+## Description
+As a site owner I want to have unit test cases for code written.  Background: Along with Automation testing and visual regression testing, we should also write unit testing for code coverage.
+
+## Acceptance Criteria
+Ericsson bootstrap area project.  EricssonContentAreaLoader.cs"FormsHtmlHelperExtensions.cs" HtmlAwareStringWriter.cs" HtmlContentAwareStringWriter.cs" HtmlHelperExtensions.cs" IControlVisibility.cs" ICustomCssInContentArea.cs" IDictionaryExtensions.cs" IDisplayModeFallbackProvider.cs" ListOfDisplayModeFallbackExtensions.cs" RouteDictionaryExtensions.cs" StringExtensions.cs"
+
+## Technical Solution
+We will write down test cases using nunit.

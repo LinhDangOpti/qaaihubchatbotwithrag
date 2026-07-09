@@ -1,0 +1,16 @@
+# User Story: Media with offset info component
+
+**ID:** 13393
+
+## Description
+As a techlead I want a new media with offset info component, so that it is possible show "full with media" content in new appealing way.  Background  For
+ this year’s MWC, Ericsson plans to launch a centralized hub—a curated 
+collection of event pages — designed to mirror the on-site visual 
+identity, so visitors who attended or saw our social media promos 
+immediately recognize the look and feel.The media with offset info component is a new way of showing video or image with a slightly offset information section in full width. The component should be possible to tag with category tags. The tags will display and link to a "topic page" that is pre-filtered for the tag clicked. Potentially the component itself need to show up on a listing page automatically going forward, but it need to be cleared out.   Design Components – Figma
+
+## Acceptance Criteria
+Following input are needed  Main image/video Alt text (for main asset) Heading (plain text) Sub heading (plain text ) Text (plain text) Tagging field Button with label and link Background image (for the text) Alt text (for the text background)   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) Should be possible to have the text box to the left or the right Should only be allowed with 100%
+
+## Technical Solution
+

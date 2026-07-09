@@ -1,0 +1,12 @@
+# User Story: New Promo block
+
+**ID:** 11323
+
+## Description
+As a stakeholder I want a new banner block, so that we can use it for MWC in Feruary.  Design Desktop: https://zpl.io/dRxBXpl Mobile: https://zpl.io/EdmDRB8  Background A new design agency has created design for a redesigned Dotcom start page that should be launched for MWC in February. Part of it is a big banner/promotion block with very left-aligned elements. We therefore need to create a new Promo block for Start page.
+
+## Acceptance Criteria
+Block heading should be in Ericsson Hilda Light: desktop 88/96/300, Ericsson Hilda Regular: mobile 30/36/400.  Block heading should not use H tag.   Preamble should be in Ericsson Hilda Regular: desktop 20/28/400, mobile 16/22/400.  Block heading and preamble text should use white #ffffff.  Block height should be 700 px.  Block should have an Image option, i.e. QBank connector. Dark gradient from darker left to lighter right: from 54% of #000000, see hero gradient.  New version of Primary button - with white background - from Dotcom EDS web should be used, see ticket #11321 .  This regard a new Promo block.
+
+## Technical Solution
+???

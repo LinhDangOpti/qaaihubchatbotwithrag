@@ -1,0 +1,12 @@
+# User Story: DMD-1528 : Implement redesign of mega menus with featured area
+
+**ID:** 10885
+
+## Description
+As brand and UX team we want to redesign mega menus and add a featured area option, so that it will look betterDesignDesktop - mega menus: https://zpl.io/Bw1PlMkDesktop - tabular design: https://zpl.io/o01AArZMobile: https://zpl.io/JQEBBAW App launcher: https://zpl.io/RmMwKG0App launcher - mobile: https://zpl.io/gg81560 Profile menu: https://zpl.io/5NEjmGJProfile menu - mobile: https://zpl.io/xnm9qRX Top nav, breaking points: https://zpl.io/Edm8ZQx BackgroundBrand has given Ericsson UX team the task to update the design of Dotcom's top navigation and mega menus. The final design is now available, including a featured area in the mega menus.
+
+## Acceptance Criteria
+The option should provide 2 featured elements to the mega menus.  Featured elements should include heading, preamble and a square thumbnail image.  Featured elements should also be part of 'tabular design' menu option.  Mega menus should be possible to close also with 'Esc' key. 'Close' should be the last tabbing in keyboard navigation.  Menu headings and text color should be almost black #242424.  Featured area text color should be grey #767676.  Right-pointed arrows should be used on desktop and mobile. Menu headings should be 22px (not 20px or 24px). Text should be 16px (not 18px). New Ericsson logo should be used. Menus background color should be white #fafafa. Page behind menus should have a dark layer 54% of #000000. Econ should be used instead of Ericsson logo on mobile view under 375px. When the top navigation hits 1280px in width, the margin in the menu item boxes should double to 24px on each side. This regard a redesign of mega menus including 'tabular design'.  Mobile Search element should be the top element in mobile view. Menu headings should be pushed down under it.
+
+## Technical Solution
+N/A

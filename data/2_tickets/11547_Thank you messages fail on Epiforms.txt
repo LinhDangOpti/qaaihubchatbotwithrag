@@ -1,0 +1,12 @@
+# Bug: Thank you messages fail on Epiforms
+
+**ID:** 11547
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

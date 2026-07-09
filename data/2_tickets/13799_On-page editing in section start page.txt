@@ -1,0 +1,12 @@
+# Bug: On-page editing in section start page
+
+**ID:** 13799
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

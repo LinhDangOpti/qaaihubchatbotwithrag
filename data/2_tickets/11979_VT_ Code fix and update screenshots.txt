@@ -1,0 +1,32 @@
+# User Story: VT: Code fix and update screenshots
+
+**ID:** 11979
+
+## Description
+Update the media testcases screenshots and the failed testcases
+
+## Acceptance Criteria
+All the failed testcases should be working fine.
+
+## Technical Solution
+Scope for the sprint:  
+ Section Start Page 1  
+ Section Start Page 2 
+ Section Start Page 3 
+ Location Page EN 
+ Location Page JP 
+ Location Page UK 
+ Podcast Page EN 
+ Podcast Page ES 
+ Press Release Page JP 
+ Press Release Page KO 
+ Top Navigation Page 
+ Blog Start Page 
+ Blog Post Page EN 
+ Blog Post Page AR 
+ Blog Post Page 2 
+ Blog Post Page 3 
+ Event Start Page 
+ Event Page CH 
+ Marketplace Listing Page 
+ Marketplace Product Page

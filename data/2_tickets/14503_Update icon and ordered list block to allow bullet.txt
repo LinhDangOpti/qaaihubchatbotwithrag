@@ -1,0 +1,13 @@
+# User Story: Update icon and ordered list block to allow bullets and line breaks
+
+**ID:** 14503
+**Sprint:** Sprint 165
+
+## Description
+As a business tech lead I want to be able to add line breaks and bullet lists in the Icon and ordered list block, so that longer texts can be showed in a more structured way.
+
+## Acceptance Criteria
+Replace the plain text input with a rich text editor The editor should contain, bullet and numbered lists, and format cleanup
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: Session page, 2 - cont.
+
+**ID:** 13544
+
+## Description
+As a techlead I want to add a event sessions page, so different event sessions can be presented in an engaging way.  Backgroundrest ticket #13391    For this year’s MWC, Ericsson plans to launch a centralized hub—a curated collection of event pages — designed to mirror the on-site visual identity, so visitors who attended or saw our social media promos immediately recognize the look and feel.  The session page need to have a connection with the event speaker page, in a similar way as relations between blogpost and contributor. The menu component should be possible to add to this page. There need to be a specific rendering if the session page is pulled in to a content area (see second design).   Design Components – FigmaComponents – Figma
+
+## Acceptance Criteria
+Following input are needed Event name (plain text) Heading (name, possibility to bold part of the heading) Text (plain text) Date/time selects Text plain text Automatic listing of all speakers content area to pull in related content (speakers should be slightly offset according to design)   The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with) The menu component should be possible to add
+
+## Technical Solution
+N/A

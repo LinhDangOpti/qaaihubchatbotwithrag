@@ -1,0 +1,12 @@
+# Bug: Custom FE of EPI form should follow EDS, 2 - cont.
+
+**ID:** 10643
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

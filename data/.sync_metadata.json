@@ -1,0 +1,171 @@
+{
+  "last_incremental_sync": "2026-06-16T15:30:23.951403",
+  "files_updated": 89,
+  "chunks_updated": 177,
+  "files": {
+    "./data/3_docs\\'Cision feed' plugin.docx": {
+      "mtime": 1781661546.220701,
+      "hash": "fd37b02b6fcf6fde6d60b4993356cb6b",
+      "synced_at": "2026-06-17T10:48:26.185348"
+    },
+    "./data/3_docs\\'EpiForm element sorting' plugin.docx": {
+      "mtime": 1781661557.4410348,
+      "hash": "1915a005a687d7ea6192d1273f422f64",
+      "synced_at": "2026-06-17T10:48:26.186346"
+    },
+    "./data/3_docs\\Chart logic outline.docx": {
+      "mtime": 1781661539.5705726,
+      "hash": "b9a307e078d57859b8924c1615d473f0",
+      "synced_at": "2026-06-17T10:48:26.188044"
+    },
+    "./data/3_docs\\Cleanup_Qbank_media.xlsx": {
+      "mtime": 1781661551.7630842,
+      "hash": "f010e56b5da4d6ebca9af80f9c128918",
+      "synced_at": "2026-06-17T10:48:26.188994"
+    },
+    "./data/3_docs\\Ericsson_dotcom_dataLayer_techspec_myEricssonAccount.docx": {
+      "mtime": 1781661866.815503,
+      "hash": "4cccd897c07bcae49c6651aa66de377a",
+      "synced_at": "2026-06-17T10:48:26.188994"
+    },
+    "./data/3_docs\\Hero section in pages.docx": {
+      "mtime": 1781661566.8458428,
+      "hash": "b238221f7c76b9d63b0074313e2583da",
+      "synced_at": "2026-06-17T10:48:26.198728"
+    },
+    "./data/3_docs\\How to create an encryption form and decrypt it.docx": {
+      "mtime": 1781661514.2372873,
+      "hash": "f9ab233384078aa78512b330b07dcf52",
+      "synced_at": "2026-06-17T10:48:26.207569"
+    },
+    "./data/3_docs\\How to create and use language version in blocks content and pages content.docx": {
+      "mtime": 1781661539.6102724,
+      "hash": "37dec84a0a22e983cb69a87a41f789dc",
+      "synced_at": "2026-06-17T10:48:26.207569"
+    },
+    "./data/3_docs\\How to create ETR pages.docx": {
+      "mtime": 1781661543.5138621,
+      "hash": "c1232cc22148b8c920116870857df07f",
+      "synced_at": "2026-06-17T10:48:26.212109"
+    },
+    "./data/3_docs\\How to create Storytelling page.docx": {
+      "mtime": 1781661543.5227664,
+      "hash": "fc89b6f9471041989447bc18e743123f",
+      "synced_at": "2026-06-17T10:48:26.216131"
+    },
+    "./data/3_docs\\How to replace broken links.docx": {
+      "mtime": 1781661528.4006934,
+      "hash": "89a85d28c496ed965ffee50597fc9c17",
+      "synced_at": "2026-06-17T10:48:26.220953"
+    },
+    "./data/3_docs\\How to test data layer push.docx": {
+      "mtime": 1781661528.4077334,
+      "hash": "b85f0c72b9468c130020ed030349b3aa",
+      "synced_at": "2026-06-17T10:48:26.223961"
+    },
+    "./data/3_docs\\How to test transfer cookieconsent from Cookiebot to Consent Manager.docx": {
+      "mtime": 1781661530.4143865,
+      "hash": "4f08e570130462cf3c101fb4b5a2b304",
+      "synced_at": "2026-06-17T10:48:26.223961"
+    },
+    "./data/3_docs\\How to use 'Content analysis bulk update word cloud' scheduled job.docx": {
+      "mtime": 1781661503.5747523,
+      "hash": "ebb33c28b7c8d2e023b9a10da57e7170",
+      "synced_at": "2026-06-17T10:48:26.225469"
+    },
+    "./data/3_docs\\How to use 'Content analysis update word cloud on publish' scheduled job.docx": {
+      "mtime": 1781661517.555882,
+      "hash": "2a39257f2e127556ba6c4977eeccbd58",
+      "synced_at": "2026-06-17T10:48:26.225469"
+    },
+    "./data/3_docs\\How to use 'Content mail owner report'.docx": {
+      "mtime": 1781661520.5675077,
+      "hash": "941690605341e1131d99a57263ff09c1",
+      "synced_at": "2026-06-17T10:48:26.226480"
+    },
+    "./data/3_docs\\How to use 'Content owner email job'.docx": {
+      "mtime": 1781661520.6090693,
+      "hash": "7085ec8ba75ffd0834eeffaa15281f66",
+      "synced_at": "2026-06-17T10:48:26.227477"
+    },
+    "./data/3_docs\\How to use 'Send Failing job notification' schedule job.docx": {
+      "mtime": 1781661509.7105196,
+      "hash": "c35b8046e24824c38d3542144d946784",
+      "synced_at": "2026-06-17T10:48:26.227477"
+    },
+    "./data/3_docs\\How to use boosting PLPs.docx": {
+      "mtime": 1781661532.5941093,
+      "hash": "9abb293095147faecd5e040210e05890",
+      "synced_at": "2026-06-17T10:48:26.228476"
+    },
+    "./data/3_docs\\How to use mock API to test Portfolio.docx": {
+      "mtime": 1781661525.3824127,
+      "hash": "f622a30d54ece1fac930d4771bcb37bb",
+      "synced_at": "2026-06-17T10:48:26.231498"
+    },
+    "./data/3_docs\\How to use Orphans page report job schedule job.docx": {
+      "mtime": 1781661507.6220808,
+      "hash": "5daee3ba4f786bfdf2bbf5d7fd08705c",
+      "synced_at": "2026-06-17T10:48:26.232504"
+    },
+    "./data/3_docs\\Left side menu.docx": {
+      "mtime": 1781661511.5242229,
+      "hash": "df4bfd7bc6a220a605706d87c0ad1eb0",
+      "synced_at": "2026-06-17T10:48:26.237154"
+    },
+    "./data/3_docs\\List of custom GTM.docx": {
+      "mtime": 1781661503.1358523,
+      "hash": "57b21be5a0fe6444cab76bde9612ba4b",
+      "synced_at": "2026-06-17T10:48:26.239671"
+    },
+    "./data/3_docs\\Marketplace.docx": {
+      "mtime": 1781661495.2320247,
+      "hash": "64ffed880cc827f3376f5ff57abe4fcd",
+      "synced_at": "2026-06-17T10:48:26.255765"
+    },
+    "./data/3_docs\\metadata-all-new_rev3.xlsx": {
+      "mtime": 1781661494.370008,
+      "hash": "a2c48ebede68ea6969d99fbec5091959",
+      "synced_at": "2026-06-17T10:48:26.255765"
+    },
+    "./data/3_docs\\PLP_Boosting_Example.xlsx": {
+      "mtime": 1781661498.303127,
+      "hash": "f2d980768c13ea97416cc1287aca5438",
+      "synced_at": "2026-06-17T10:48:26.255765"
+    },
+    "./data/3_docs\\Using the fake API portfolio import workflow.docx": {
+      "mtime": 1781661488.953333,
+      "hash": "edd4c046048b47ab8e5b68c26f96d2d4",
+      "synced_at": "2026-06-17T10:48:26.255765"
+    },
+    "./data/3_docs\\Word cloud keywoard in automatic feeds.docx": {
+      "mtime": 1781661491.8787894,
+      "hash": "26e67c488fcbcbdae240144d6a69db2d",
+      "synced_at": "2026-06-17T10:48:26.259925"
+    },
+    "./data/3_docs\\[dotcom] Add to calendar download - Data Layer Specification.docx": {
+      "mtime": 1781661866.8290904,
+      "hash": "8bbafc67539881fcc04d116709fbbbb0",
+      "synced_at": "2026-06-17T10:48:26.260961"
+    },
+    "./data/3_docs\\[dotcom] Blog Subscription Popup - Data Layer Specification.docx": {
+      "mtime": 1781661866.8398292,
+      "hash": "872131285810380ab8ac38348a784c01",
+      "synced_at": "2026-06-17T10:48:26.260961"
+    },
+    "./data/3_docs\\[dotcom] Expandable Block Clicks - Data Layer Specification.docx": {
+      "mtime": 1781661866.8575833,
+      "hash": "50762da9791bbe0b68cfa2f5f1ffc360",
+      "synced_at": "2026-06-17T10:48:26.264502"
+    },
+    "./data/3_docs\\[Marketplace] Custom tracking - Data Layer Specification.docx": {
+      "mtime": 1781661866.8686104,
+      "hash": "6289cd5b2edfea25687c553ce3592e67",
+      "synced_at": "2026-06-17T10:48:26.264502"
+    }
+  },
+  "last_sync": "2026-06-24T13:13:45.921703",
+  "files_processed": 0,
+  "chunks_processed": 0,
+  "files_deleted": 1
+}

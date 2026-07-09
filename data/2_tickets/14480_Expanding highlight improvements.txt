@@ -1,0 +1,12 @@
+# User Story: Expanding highlight improvements
+
+**ID:** 14480
+
+## Description
+As a business technical lead I want to make some improvements to expending highlight block, so that editors can use it with more flexibility.
+
+## Acceptance Criteria
+Remove the option to chose which item that should be expanded, instead always have the 1 item expanded and list 2-3-(4) beside this, and in same order i mobile.  Add an option to have the expanded item to the left or the right, when going to tablet and mobile the correct order should still be used and if one select the below option "Disable expanding animation" this will be ignored. (make sure this is mentioned in help text) Add an option to "Disable expanding animation" this will use the design for tablet also in desktop, so either 3 i 33% items or 4 25% items, and tablet/mobile design will continue as is. Enable block in section start page  Would it be possible to allow line breaks and/or bullet lists in the text of this?
+
+## Technical Solution
+N/A

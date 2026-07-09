@@ -1,0 +1,12 @@
+# User Story: AT-Desktop and Mobile: Update the code for Failed testcases
+
+**ID:** 11994
+
+## Description
+Fix the failed testcases of desktop and mobile which are failing due to change in locators or url
+
+## Acceptance Criteria
+All failed testcases to be working fine in desktop and mobile
+
+## Technical Solution
+Scope  1) Verify user can play video from QbankId 2) Verify schema of dotcom site 3) Verify schema of lg mini site 4) Verify feature items with personalized content 5) Verify user can play video from Kaltura 6) Verify data layer pushed after clicking to "Add to calendar" link 7) Verify user can play podcast 8) Verify data layer push for user account 9) Verify Notification block 10) Verify left side menu with current page as parent 11) Mobile: Verify podcast is loaded 12) Verify left side menu displayed correctly 13) Mobile: Verify video is loaded 14) Mobile: Verify left menu only shows children not sibling 15) Mobile: Verify "Subscribe Now" button 16) Mobile: Verify small hero block 17) Mobile: Verify menu section 18) Mobile: Verify "Register here" link of event 19) Mobile: Verify result title

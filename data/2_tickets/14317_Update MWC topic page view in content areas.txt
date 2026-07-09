@@ -1,0 +1,12 @@
+# User Story: Update MWC topic page view in content areas
+
+**ID:** 14317
+
+## Description
+As a Business tech lead I would like to update the topic page view in content area, so that design follow the winning experiment version.  Background During MWC we ran several tests for MWC pages and now it's time to implement the design/logic for the winners.
+
+## Acceptance Criteria
+New view for the Topics page in content areas. Instead of current design with a "view topic" link everything should be made into a card and when hovering the card the heading turn link blue and underlined.  Pills should remain as is, even if they are not displayed in the design.  Current  Updated
+
+## Technical Solution
+N/A

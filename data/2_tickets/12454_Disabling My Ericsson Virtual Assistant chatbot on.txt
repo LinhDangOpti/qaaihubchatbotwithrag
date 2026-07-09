@@ -1,0 +1,44 @@
+# User Story: Disabling My Ericsson Virtual Assistant chatbot on Ericsson.com
+
+**ID:** 12454
+
+## Description
+As a technical manager I want to disable Disabling My Ericsson Virtual Assistant chatbot on Ericsson.com so it is not available . Background as a first step we need to uncheck so that the visual assistant is not  displayed and publish the site-settings file in the system.
+
+## Acceptance Criteria
+We need to
+disable virtual assistant chatbot on Ericsson.com under My Ericsson on 25th
+July as Avaamo services  will be shutdown by 26th July. We have
+started working on the same features on Glean and we are planning to release
+first phase on 26th August   
+
+  Milestones 
+
+  Target Date 
+
+  Connector development kick off 
+
+  July 7, 2025 
+
+  Start data ingestion  
+
+  Aug 6, 2025 
+
+  Start development of agent 
+
+  Aug 6, 2025 
+
+  UAT 
+
+  Aug 18, 2025 – Aug 21, 2025 
+
+  Go live 
+
+  Aug 26, 2025 
+
+  Hypercare 
+
+  Aug 27, 2025 – Sep 1, 2025
+
+## Technical Solution
+N/A

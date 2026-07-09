@@ -1,0 +1,12 @@
+# User Story: Investigate possibility of replacing any link
+
+**ID:** 11679
+
+## Description
+As a site owner I want to be able to find and replace any link on the site, even if it is a 200 link. BackgroundThere are multiple clean-up activities that need a site-wide find-and-replace function. Doing this by external crawl and manual edits is too time-consuming, which is why this function is needed.
+
+## Acceptance Criteria
+Be able to find placement of any internal or external link on the site, irrespective of status (200, 301, 404, etc.) Be able to replace said link with new URL
+
+## Technical Solution
+We will be integrating and modifying existing plugin tool created for existing link in admin mode, which will give option for admins to select link to be replaced and link to replace with. There will be 2 options. 1. Replace internal link with internal link 2. Replace external link with external link. We will store the same in database. We will create schedule job which will run after 5 min of new entry to db and keep result in blob storage and show it in a plugin page as history.   Limitation: Can not replace anylink to anylink. We can replace with same type. Internal->Internal and External->External.

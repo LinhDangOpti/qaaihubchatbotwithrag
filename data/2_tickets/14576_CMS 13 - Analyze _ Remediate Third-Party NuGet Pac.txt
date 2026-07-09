@@ -1,0 +1,74 @@
+# User Story: CMS 13 - Analyze & Remediate Third-Party NuGet Packages (CMS 13)
+
+**ID:** 14576
+**Sprint:** Sprint 166
+
+## Description
+As a Product Architect, I want all third-party packages validated and upgraded/replaced for CMS 13 So that there are no incompatible or vulnerable dependencies.
+
+## Acceptance Criteria
+Acceptance Criteria Each third-party package upgraded to a CMS 13–compatible version. Packages with no compatible version flagged with a replacement strategy. No version conflicts in dependency graph. Vulnerability scan passes (no high/critical).
+
+  Package 
+  Current Version 
+  Used In 
+  CMS 13 Impact 
+
+  EPiServer.CMS.UI.VisitorGroups 
+  12.33.3 
+  Website 
+  ⬆️ Must upgrade 
+
+  EPiServer.CMS.TinyMce 
+  5.0.0 
+  Website, AIAssistant 
+  ⬆️ Must upgrade — TinyMCE version may change in CMS 13 
+
+  EPiServer.Forms 
+  5.10.4 
+  Website, Core 
+  ⬆️ Must upgrade — Forms may have new major version 
+
+  EPiServer.Forms.Core 
+  5.10.4 
+  Website, EPiBootstrapArea 
+  ⬆️ Must upgrade 
+
+  EPiServer.Labs.LanguageManager 
+  5.5.0 
+  Website 
+  ⚠️ Check CMS 13 compatibility — Labs packages often lag behind 
+
+  EPiServer.ImageLibrary.ImageSharp 
+  2.0.5 
+  Core 
+  ⬆️ Must upgrade 
+
+  --- 
+
+  🟡 Category 2: Optimizely
+  Ecosystem / Add-ons — Compatibility Check Required 
+
+  Package 
+  Current Version 
+  Used In 
+  CMS 13 Impact 
+
+  Advanced.CMS.AdvancedReviews 
+  1.3.6 
+  Website, EPiBootstrapArea 
+  ⚠️ Must verify CMS 13 support — community add-on, may need new version or
+  replacement 
+
+  Eshn.ContentTypeUsage 
+  2.2.0 
+  Website 
+  ⚠️ Community add-on — verify CMS 13 compatibility or find alternative 
+
+  QBankModule6 
+  1.8.1 
+  Website, Core 
+  ⚠️ DAM integration — contact QBank vendor for CMS 13 support timeline
+
+## Technical Solution
+N/A

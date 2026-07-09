@@ -1,0 +1,12 @@
+# Bug: Portfolio Page redirects to 404 page although this page does still exist in CMS
+
+**ID:** 10598
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

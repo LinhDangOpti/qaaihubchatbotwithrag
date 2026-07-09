@@ -1,0 +1,12 @@
+# Bug: User is not able to see the access which he is supposed to do
+
+**ID:** 12877
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

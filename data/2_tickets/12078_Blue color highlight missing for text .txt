@@ -1,0 +1,12 @@
+# Bug: Blue color highlight missing for text 
+
+**ID:** 12078
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

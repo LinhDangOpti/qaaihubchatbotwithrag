@@ -1,0 +1,12 @@
+# User Story: Add configuration to hide specific content type tag pages from front-end
+
+**ID:** 13070
+
+## Description
+As a technical manager I want to implement a way to hide specific content type tag pages from front-end, so that they aren't visible but still can be used for analytics.     Background Some content types aren't relevant for visitors, but still interesting from an analytics point of view.
+
+## Acceptance Criteria
+Add a way to hide specific content type tag from pages and listings  Tag must still be available in data layer pushes for analytics purposes
+
+## Technical Solution
+N/A

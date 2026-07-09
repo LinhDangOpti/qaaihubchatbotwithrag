@@ -1,0 +1,15 @@
+# User Story: Event topic page
+
+**ID:** 13527
+
+## Description
+As a techlead I want to add an event topic page, so different topics that will be covered in the event can be presented in a good way.  Background  For this year’s MWC, Ericsson plans to launch a centralized hub—a curated collection of event pages — designed to mirror the on-site visual identity, so visitors who attended or saw our social media promos immediately recognize the look and feel.  The event topic page should be possible to add to content areas and the container block and should then render as the second design below.   Design   PageComponents – Figma Rendering as a block in a content area ("view topic" instead of "view profile"): Components – Figma
+
+## Acceptance Criteria
+Following input are needed 
+            Eyebrow heading
+             (plain text) Heading (name, possibility to bold part of the heading) Preamble (plain text) 
+            Submenu Area (for the sub menu block) Main image Alt text Content areas (including Staggered layout checkbox, width and background color)We need to decide how to achieve the design that cover a combination of the left aligned headings, the full width sections and the content sections that have a 33% padding to the left. In theory it can be done if we allow for the container block to be used with content on only one side, but I am not sure we want to do this?       The attached design should be followed (but for simplicity we can use our already existing sizes and spaces to start with)
+
+## Technical Solution
+N/A

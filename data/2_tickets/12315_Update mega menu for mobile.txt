@@ -1,0 +1,12 @@
+# User Story: Update mega menu for mobile
+
+**ID:** 12315
+
+## Description
+As site owner, I want to update the mega menu for mobile users, so that user experience will be improved. Background The design team is working on improving the experience for visitors. Some adjustments of links and click areas for mobile users has been requested.
+
+## Acceptance Criteria
+For mobile menu we should  The whole area should be clickable to open next level if a label doesn't have its own link and have children. Labels should be underlined if it has a link
+
+## Technical Solution
+N/A

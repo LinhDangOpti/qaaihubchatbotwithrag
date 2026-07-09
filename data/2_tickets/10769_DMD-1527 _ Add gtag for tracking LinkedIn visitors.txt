@@ -1,0 +1,12 @@
+# User Story: DMD-1527 : Add gtag for tracking LinkedIn visitors
+
+**ID:** 10769
+
+## Description
+As an Analytics team we want to add a gtag to all Dotcom pages, so that we can track LinkedIn visitors  BackgroundThe Analytics team wants to be able to follow LinkedIn visitors on Dotcom. So they want us to add the following code snippet on all Dotcom pages, if the query parameter "li_fat_id" is in the URL and the visitor has accepted Marketing cookies: gtag('set', 'user_data', { linkedinFirstPartyId: (new URL(window.location.href)).searchParams.get('li_fat_id') } )
+
+## Acceptance Criteria
+Add a gtag to all Dotcom pages, if the visitor has accepted Marketing cookies. The gtag should be set, if the URL has the query parameter "li_fat_id".
+
+## Technical Solution
+N/A

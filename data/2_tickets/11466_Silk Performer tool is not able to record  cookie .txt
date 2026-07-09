@@ -1,0 +1,12 @@
+# Bug: Silk Performer tool is not able to record  cookie banner
+
+**ID:** 11466
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+We will create a test page and add similar dom element like cookie banner in our ewtest site to identify root cause.

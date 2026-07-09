@@ -1,0 +1,12 @@
+# User Story: POC- Add Google Analytics add-on in CMS
+
+**ID:** 13236
+
+## Description
+As a tech architect, I want to add Google Analytics add-on in CMS, so that editors can see statistics in real time.  Background: Right now, there is limited knowledge for editors/content creators on how their page is performing in terms of tracking analysis. Having add-on in CMS directly, will give an opportunity for editors of how their content is behaving in real time.
+
+## Acceptance Criteria
+Add-on should be added in CMS. Editor/Admin should be able to see the tracking data.
+
+## Technical Solution
+N/A

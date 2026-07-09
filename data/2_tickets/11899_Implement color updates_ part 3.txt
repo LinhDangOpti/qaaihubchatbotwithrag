@@ -1,0 +1,12 @@
+# User Story: Implement color updates, part 3
+
+**ID:** 11899
+
+## Description
+As Brand owner, I want to reduce and/or alter color options in blocks and pages, so that the site is up-to-date with the latest Brand guidelines. Background Brand team has pushed out new brand guidelines. It will include reduced number of secondary colors, which will have an impact of our blocks and page templates. Some colors have also gotten a slightly updated tint.
+
+## Acceptance Criteria
+#767676 should be updated to #6A6A6A This relates to Contributor job title (blogpost page and contributor page) and inactive filters (pills)
+
+## Technical Solution
+N/A

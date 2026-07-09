@@ -1,0 +1,12 @@
+# User Story: Add share button on MWC site
+
+**ID:** 14314
+
+## Description
+As a Business tech lead I would like to add share button to MWC pages, so that visitors can share easily.  Background Currently only possible to share by copying the URL
+
+## Acceptance Criteria
+All MWC pages should have the share option available
+
+## Technical Solution
+N/A

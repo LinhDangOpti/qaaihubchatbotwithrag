@@ -1,0 +1,12 @@
+# User Story: AT : New test cases for desktop for Playwright, 24 - cont
+
+**ID:** 11584
+
+## Description
+Add more automated test cases for Block Types, new Page Types, new Mini Site using Playwright (for both desktop and mobile viewport)  this is a rest ticket #11462
+
+## Acceptance Criteria
+Test should work and be performed in at least the following devices: tablet (iPad), mobile (Samsung, iPhone). Automate all smoke tests pre / post deployment  All​ automated test cases for desktop run on Selenium must also run normally on Playwright
+
+## Technical Solution
+Below is the list of all automated testcases based on manual checklist:            Automation Regression Testcase  Scope for this sprint:  Test cases of Sprint 141 (tab Sprint 141):  Verify location link should be hidden when market is Global (related issue 1 of ticket Small Issues XXXVII) Verify X button in modal should be focused when tapping Verify disabled fields should not be focused when using keyboard navigation Verify sorting should work correctly for 'Last Logged In User' report  Verify keyboard navigation should work on hotspot: can navigate link in hotspot Verify keyboard navigation should work on hotspot: can navigate link in hotspot Verify keyboard navigation should work on hotspot: can close hotspot modal Verify keyboard navigation should work on hotspot: can play video in hotspot modal

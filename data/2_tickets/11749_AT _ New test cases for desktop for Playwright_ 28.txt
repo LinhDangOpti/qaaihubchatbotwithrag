@@ -1,0 +1,12 @@
+# User Story: AT : New test cases for desktop for Playwright, 28 - cont
+
+**ID:** 11749
+
+## Description
+Add more automated test cases for Block Types, new Page Types, new Mini Site using Playwright (for both desktop and mobile viewport)
+
+## Acceptance Criteria
+All​ automated test cases for desktop must run in Playwright Test should work and be performed in at least the following devices: tablet (iPad), mobile (Samsung, iPhone). Automate all smoke tests pre / post deployment  All​ automated test cases for desktop run on Selenium must also run normally on Playwright
+
+## Technical Solution
+Below is the list of all automated testcases based on manual checklist:                 Automation Regression Testcase  Scope for this Sprint:   1) Verify Marketo block plugin can search without issue 2) [Admin] Verify the report should work properly 3) Verify that the Marketo ID list should be consistent with export file 4) Mobile-Verify that just show grey row background when hovering on a breadcrumb element in the drop-down list 5) Verify horizontal bar should not show regardless language version and enable/disable chatbot 6) Verify that Teaser editorial block should have light grey background color 7) Verify that the keyboard navigation will be focus on delete button when it's active 8) Verify that the font size of Counter/ticker should have 88px 9) Verify that line chart should be have limit X and Y axis

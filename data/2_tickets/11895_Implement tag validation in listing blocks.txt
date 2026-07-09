@@ -1,0 +1,12 @@
+# User Story: Implement tag validation in listing blocks
+
+**ID:** 11895
+
+## Description
+As a site owner I want to implement validation on which tags are used where in listing blocks, so that we don't get unexpected results if tags are placed in wrong area.  Background We currently don't have any validation that you are placing the correct tag in the different content areas, which could lead to unexpected listing results. We should add similar logic as we have for the tags tab in page templates, so that editors see directly if they made a mistake.
+
+## Acceptance Criteria
+Implement tag validation for listing blocks similar to tags tab in page templates. This regards Automated highlight block, Generic feeds block and Event calendar block
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# User Story: AT : Creation of Scripts in Playwright for EPI and Encryption mail validation
+
+**ID:** 12293
+
+## Description
+As an Automation tester, I want to validate whether the email is received to me and its contents are displayed when EPI and Encryption forms are submitted, so that I can ensure the email functionality and content integrity are working as expected.  Background:  Currently, the automation team is unable to validate emails triggered by EPI and Encryption form submissions because the existing Power Automate flow or API is not functioning. This gap prevents automated verification of email delivery, content, and attachments, which are critical for ensuring reliable communication and compliance. Addressing this will improve test coverage and confidence in the system’s email-related features.
+
+## Acceptance Criteria
+1) Should be able to validate once mail is received from EPI and Encryption forms. 2) Should be able to validate the attachments  3) Should be able to validate email contents.  - Email is received when EPI and Encryption forms are submitted.  - Email content matches the expected template and includes all required information.  - All expected attachments are present and accessible in the received email.  - Automated tests can programmatically verify email receipt, content, and attachments.  - Test results are logged and reported in the test management system.  - Documentation is updated to reflect the new validation process.  - Solution is compatible with Optimizely CMS 12 and integrates with existing CI/CD pipelines.  - No sensitive data is exposed during automated validation.
+
+## Technical Solution
+N/A

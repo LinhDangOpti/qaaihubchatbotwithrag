@@ -1,0 +1,12 @@
+# Bug: Eridoc documents fail in job
+
+**ID:** 10888
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

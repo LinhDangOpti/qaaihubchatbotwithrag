@@ -1,0 +1,13 @@
+# User Story: CMS 13: Upgrade Target Framework to .NET 10
+
+**ID:** 14579
+**Sprint:** Sprint 165
+
+## Description
+As a Product Architect, I want to retarget all projects to net10.0 So that the solution runs on the latest .NET runtime.
+
+## Acceptance Criteria
+All .csproj TFMs updated to net10.0. SDK/runtime installed on build agents and target environments. Solution restores and builds on .NET 10.
+
+## Technical Solution
+N/A

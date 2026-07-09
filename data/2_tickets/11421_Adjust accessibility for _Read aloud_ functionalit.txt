@@ -1,0 +1,12 @@
+# User Story: Adjust accessibility for 'Read aloud' functionality
+
+**ID:** 11421
+
+## Description
+As a site owner, I want to adapt our Dotcom pages for screen reading, so that accessibility will be improved    BackgroundFrom the end of June 2025 EU's Accessible Act will be active. We have done some work on improving keyboard navigation on Dotcom, but we also need to verify that Dotcom pages support screen readers. A quick test revealed that ETR article and volume pages didn't work as expected, so this is a ticket for adjusting things that fail using screen reader. Tests have been performed using Edge web browser built-in 'Read aloud'.
+
+## Acceptance Criteria
+The following page and block types need to be adjusted for working better on screen readers and reading mode: Page types: ETR article and volume page should start to read from hero. Event page should start to read from hero Section start should start to read from hero, even if hero is H2  Block types - the following needs to be considered: Heros: Carousel, Small - should be read first on any page: heading, preamble and button text. Carousel - should be read: heading, preamble and button text.
+
+## Technical Solution
+N/A

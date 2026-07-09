@@ -1,0 +1,12 @@
+# User Story: WCAG improvement: tab index update, 2 - implement
+
+**ID:** 11991
+
+## Description
+As site owner, I want to investigate if we can improve WCAG by reviewing our tab index. Backgroundthis is  rest ticket #11666 We have seen some cases where testing using Narrator exposes some "annoyances" for users. Example: Teaser editorial is interpreted by Narrator as having two links: one on the heading/button and one on the image. This can probably be mitigated by reworking our tab index.
+
+## Acceptance Criteria
+When Narrator is used, it should only read the link when tabbing to heading/button Narrator should only read alt text and link in image if arrows are used but not tabbing Aria label should be added to buttons, images and other non/less descriptive linkshttps://www.w3.org/WAI/WCAG21/Techniques/aria/ARIA8 Some cases may need additional fields, some can be picked from associated headings
+
+## Technical Solution
+N/A

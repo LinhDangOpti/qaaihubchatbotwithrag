@@ -1,0 +1,12 @@
+# Bug: Issue 4 - Page change to print view, but menu items are overlapping page
+
+**ID:** 11374
+
+## Description
+
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

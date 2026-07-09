@@ -1,0 +1,12 @@
+# User Story: investigate why ericsson.com was down
+
+**ID:** 12253
+
+## Description
+As a technical manager i want to understand why the site was down on 2025-06-12 am, so we can prevent it from happening again.   Background  A schedule was run at time of the failure "clean remove tag pages customized" could this have been the responsible of the issue. The site was down and unresponsive for a while.  What cause this issue?  was it as schedule job? was it a spike in memory and what cause it?
+
+## Acceptance Criteria
+Determine reasons for the downtime Take actions to prevent it from happening again Check if the schedule job was the cause and correct it.
+
+## Technical Solution
+N/A

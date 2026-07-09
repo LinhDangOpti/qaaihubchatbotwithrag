@@ -1,0 +1,12 @@
+# User Story: Improvement of 'Published pages' custom report
+
+**ID:** 11652
+
+## Description
+As site owner, I want to be able to create a report detailing more info regarding published pages, such as ownership and tag usage.  Background There is a need to be able to get an export of who owns all URLs with a specific tag or in a specific site section and when these were published/modified. In response, we want to add more details into the existing 'Published pages' custom report.
+
+## Acceptance Criteria
+The report should get a new 'All' selection that disregards the date filter:  The report should contain: Source url Content owner email Publication date Last changed Changed by Language Content type Category Market tag Internal tag Search engine visibility Redirected to URL  It should be possible to download the report in xlsx format The report no longer needs 'Page name', 'Publication stopped', and 'Page type'
+
+## Technical Solution
+N/A

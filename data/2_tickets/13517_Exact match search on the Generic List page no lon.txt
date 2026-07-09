@@ -1,0 +1,12 @@
+# Bug: Exact match search on the Generic List page no longer works
+
+**ID:** 13517
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

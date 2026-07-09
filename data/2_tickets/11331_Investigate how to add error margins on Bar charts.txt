@@ -1,0 +1,12 @@
+# User Story: Investigate how to add error margins on Bar charts
+
+**ID:** 11331
+
+## Description
+As a site owner I want to investigate if we can add a error margin for average/mean values on Bar charts, so that we can provide that option for stakeholders  Background From time to time we get requests for displaying error margins on our chart blocks. For average values, the error margins are usually the same on both sides, but for mean values, this is rarely the case, as it requires both under and over values (as in the right picture below). But unfortunately, this option is not available on EDS product data visualization components, so we want to investigate if we can add it ourselves to our Bar chart blocks.
+
+## Acceptance Criteria
+Investigate if we can add an option for adding error margins on Bar charts. The error margins should display as black 'staples' on a separate layer. This regard Bar chart block. Helptext update: Copy a table from Excel or create one here. Chart colors are auto-selected but can be edited by highlighting values and choosing 'Text color.' Error bars can be added by entering values like '10/1' (10 +/- 1) or '10/1/4' (showing the variation from 6 to 11).
+
+## Technical Solution
+N/A

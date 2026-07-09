@@ -1,0 +1,12 @@
+# User Story: DMD-1535 : Add media player option in Site settings
+
+**ID:** 10893
+
+## Description
+As a site owner I want to add a media player option in Site settings, so that we can test different variants of the Kaltura player  BackgroundAt the moment we have a fixed version of the media player that is  available in our environments. From time to time we get requests for new functionality and updates, that is hard for us to test with this set up. So we would like to have options to activate several alternative Kaltura players in Site settings, preferable under the 'Configuration' tab.
+
+## Acceptance Criteria
+An option for selecting which media player the environment should use, should be added. This regard a media player option in Site settings.
+
+## Technical Solution
+We will add property for kaltura player ID to be added in site settings. We will read it in code from this kaltura player id.

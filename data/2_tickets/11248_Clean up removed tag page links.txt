@@ -1,0 +1,12 @@
+# User Story: Clean up removed tag page links
+
+**ID:** 11248
+
+## Description
+As a site owner I want to clean up removed tag page links, so that we don't get any issues with the current hiding of them   BackgroundThis is a rest ticket to #11171                           During the work with the 'Links status' report we found that the report display broken links from removed tag pages. These links seem only to be hidden, not totally removed from the CMS. So we decided to log exceptions and clean this up later on. This ticket is a placeholder for this.
+
+## Acceptance Criteria
+Links to removed tag pages should be totally removed from the CMS - not only hidden.
+
+## Technical Solution
+.

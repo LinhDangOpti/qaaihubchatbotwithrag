@@ -1,0 +1,12 @@
+# Bug: The Tag tab information report exports identical files
+
+**ID:** 14281
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

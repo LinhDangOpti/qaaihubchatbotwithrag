@@ -1,0 +1,12 @@
+# Bug: DMD-1510 : Keyboard navigation, 5 - cont.
+
+**ID:** 10782
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

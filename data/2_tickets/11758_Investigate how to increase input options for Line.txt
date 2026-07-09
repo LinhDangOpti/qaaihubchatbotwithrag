@@ -1,0 +1,15 @@
+# User Story: Investigate how to increase input options for Line chart block
+
+**ID:** 11758
+
+## Description
+As site owner, I want to add more options to the Line chart block in order to meet stakeholder's needs. Background Follow-up ticket from last sprint (https://ericsson-web.visualstudio.com/ericssondotcom-vnext/_workitems/edit/11653), where generic text could not be added on X-axis.
+
+## Acceptance Criteria
+Investigate options for making text input possible for X-axis, e.g., spelled-out months Depending on solution, update helptext with necessary information Helptext for new field:Use
+this to display data as text instead of numbers. Format dates as YYYY-MM or
+YYYY-MM-DD and then choose abbreviated (Jan, Mon) or full names (January,
+Monday) for months and weekdays in your chart. This relates to the Line chart block
+
+## Technical Solution
+N/A

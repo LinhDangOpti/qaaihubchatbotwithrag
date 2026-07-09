@@ -1,0 +1,12 @@
+# User Story: DMD-1534 : Investigate how to list videos with Kaltura ID
+
+**ID:** 10894
+
+## Description
+As a site owner I want to investigate how we can list videos with Kaltura ID, so that we can match it with a list from Mediabanken  BackgroundWe get a list of old retired Kaltura videos, that we need to check if they are still used on Dotcom. We need to check the Kaltura video IDs that we still use, so the files doesn't need to still be in the system. So we need to also find those that only use a Kaltura ID in the block without the QBank connector. Can this be done as a report with an upload of file which can be matched with the videos (Kaltura ID) in the system? Or a report of used videos with Kaltura ID for download? Or by reuse of any jobs or plugins? The dev team has confirmed, that we can get it with videos that have no file in the system by checking properties of video in the blocks or pages.
+
+## Acceptance Criteria
+All Dotcom videos with Kaltura ID should be possible to list. Videos that are obsolete should be possible to remove. This regard an investigation about Kaltura videos used on Dotcom.
+
+## Technical Solution
+We will add Video ID property for Find crawling. We will create a tool in admin where we will accept excel file with Kaltura IDs as input. We will then read all kaltura Ids and check those from Find Video IDs from our system. We will then show result, for each kaltura ID, It is used/not used, Block/PageID. We will also give option for admin to list down all videos in a list.

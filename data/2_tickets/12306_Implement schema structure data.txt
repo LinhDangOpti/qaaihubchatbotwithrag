@@ -1,0 +1,12 @@
+# User Story: Implement schema structure data
+
+**ID:** 12306
+
+## Description
+As a technical manager, I want the CMS Event page to include schema structured data markup, So that search engines can better understand the event content and display rich results that improve user engagement and visibility.  Background Structured data using schema vocabulary improves how content is understood by search engines and other external services. Applying schema structured data to CMS pages, such as Event pages, enhances SEO, enables rich search results (like event details appearing directly in search), and improves content discoverability. Currently, the CMS Event pages lack structured data markup, which limits these benefits.    Apply for: Event page Product page
+
+## Acceptance Criteria
+The Event page includes valid schema structured data markup according to the Event schema specification. The structured data covers all relevant event details such as event name, start date, end date, location, description, and organizer. The structured data is embedded in the page using JSON-LD format within the HTML <head> or appropriate section. The structured data passes validation using Google's Rich Results Test and Schema Markup Validator without errors or warnings. The implementation is configurable or extendable to support future schema enhancements or additional event attributes. Documentation is provided for developers on how the structured data is implemented and how to update it if event fields change. Automated tests verify the presence and correctness of the schema markup on Event pages.
+
+## Technical Solution
+N/A

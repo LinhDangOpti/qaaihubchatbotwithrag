@@ -1,0 +1,12 @@
+# Bug: Direct links to search page doesn't work when consent banner shows first
+
+**ID:** 14401
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

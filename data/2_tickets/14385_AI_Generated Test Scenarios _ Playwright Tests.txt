@@ -1,0 +1,14 @@
+# User Story: AI‑Generated Test Scenarios & Playwright Tests
+
+**ID:** 14385
+**Sprint:** Sprint 166
+
+## Description
+As a Tech Architect, I want to evaluate AI‑generated test scenarios and Playwright tests so that automated testing is faster and more tightly aligned with acceptance criteria.  Background Test cases are often written manually and late in the lifecycle, resulting in gaps between requirements and test coverage.
+
+## Acceptance Criteria
+Acceptance Criteria Mapping between acceptance criteria and test scenarios is defined. Sample AI‑generated Playwright tests are reviewed and validated. Test generation limitations are documented. Recommendations for human review and test ownership are defined.
+
+## Technical Solution
+Solution Overview Explore using GitHub Copilot to:
+Generate test scenarios from acceptance criteria. Generate Playwright test code.   Define traceability from acceptance criteria → test scenarios → tests. Validate test quality and maintainability.

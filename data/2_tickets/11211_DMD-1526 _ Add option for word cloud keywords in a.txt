@@ -1,0 +1,12 @@
+# User Story: DMD-1526 : Add option for word cloud keywords in automatic feeds, 2 - issues
+
+**ID:** 11211
+
+## Description
+As a site owner I want to investigate how to add an option for word cloud keywords in automatic feeds, so that we don't have to rely on editors manual tagging to find topic specific content. Background We want to move away from manual tagging of Category tags to more relevant keywords in the word cloud. After the last deploy, we have spotted some deviations that we want to adjust:   When creating a page with word cloud keywords, e.g. 5G: https://acc.wcm.ericsson.net/EPiServer/CMS/?language=en#context=epi.cms.contentdata:///9915&viewsetting=viewlanguage:///en , the keyword metadata has been copied from the EN master. It should not - these fields should be empty on language versions. 'Is prioritized landing page' should be moved above the keyword metadata fields, so that the keyword metadata fields are connected to each other. If Word cloud doesn't find the 2-3 set items for the block, it should display a warning in the CMS: 'There don't seem to be enough items to display with this configuration, consider an adjustment.' Automated highlight block should consider 'prioritized landing page' (PLP pages) in the feed, like 'Related content'. Feeds block, e.g. Automated highlight and Generic feeds block, should listen to the settings in 'Use published date for content type' in Site settings, and display modified date for all page types and content types that are not in this settings, i.e. same solution as on 'Related content'. Events should remain as is (display event date).
+
+## Acceptance Criteria
+Keyword metadata fields should be empty on language versions of page templates. 'Is prioritized landing page' should be moved above the keyword metadata fields in the page templates. CMS should display a warning, if Word cloud doesn't find the set items for the block. Feeds block should listen to the settings in 'Use published date for content type' in Site settings. This regards keyword metadata for automated feeds, e.g. in Automated highlight and Generic feeds blocks.
+
+## Technical Solution
+We will use content analysis keywords to check for relevant information. We will check matching keywords in pages in system. We will check with priority to combination of keywords + number of occurrences of keywords in a page.

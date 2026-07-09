@@ -1,0 +1,12 @@
+# User Story: Update active color on Secondary button
+
+**ID:** 11330
+
+## Description
+As a site owner I want to update the active color on Secondary button in Dotcom EDS web, so that we sync with BrandHouse EDS web  Background  The Secondary button colors for default, hover and active state should be the same on BrandHouse and Dotcom. The active state is #3a3a3a on Dotcom, but #242424 on BrandHouse EDS web. We should update our active state color, so Dotcom also uses that. (The color states for Primary button is not in this scope, currently we align with EDS product there. So Brand and EDS product need to decide and sync their colors between them first.)  Example:  https://brandhouse.ericsson.net/en/experiences/ericsson-design-system-for-web-eds-web/component-library/buttons https://ewstest.ericsson.com/static/eds/index.html
+
+## Acceptance Criteria
+Active state should be #242424. This regard Secondary button on Dotcom EDS web.
+
+## Technical Solution
+N/A

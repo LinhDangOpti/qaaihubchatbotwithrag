@@ -1,0 +1,12 @@
+# Bug: Old twitter logo displayed in 5G video page
+
+**ID:** 12090
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

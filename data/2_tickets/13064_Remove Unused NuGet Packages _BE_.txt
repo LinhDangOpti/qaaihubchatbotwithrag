@@ -1,0 +1,12 @@
+# User Story: Remove Unused NuGet Packages (BE)
+
+**ID:** 13064
+
+## Description
+As a Scrum Master coordinating backend maintenance, I want unused NuGet packages removed from the Optimizely CMS 12 solution so that the codebase is smaller, builds faster, has fewer security surface areas, and is easier to maintain and upgrade.Background: Optimizely CMS 12 runs on .NET and depends on a mixture of first-party Optimizely packages and third‑party NuGet packages. Over time unused or redundant packages accumulate (direct or transitive) which increase attack surface, prolong restore/build times, complicate upgrades, and may lead to package-version conflicts. Removing unused packages reduces deployment artifact size, reduces security risk, and simplifies future upgrades (for example to newer CMS or .NET versions). This task is a backend maintenance ticket focusing on cleaning NuGet references while preserving all runtime and compile-time behavior of the Optimizely site and integrations. 9. Remove Unused NuGet Packages (BE)  Clean up unused NuGet dependencies to reduce security risks and improve maintainability.   -
+
+## Acceptance Criteria
+Packages to Remove:ClosedXML NPOI RestSharp
+
+## Technical Solution
+N/A

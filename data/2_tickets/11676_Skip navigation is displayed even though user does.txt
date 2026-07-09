@@ -1,0 +1,12 @@
+# Bug: Skip navigation is displayed even though user does not use keyboard navigation
+
+**ID:** 11676
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

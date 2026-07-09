@@ -1,0 +1,14 @@
+# User Story: Fading text Block - 2 - implementation
+
+**ID:** 12653
+
+## Description
+As a product manager i want to have a block that should be available for the start page, for text that fade in letter by letter on scroll.      Backgroundrest ticket #12594  The landing page should include a text block that displays its content by fading in each letter sequentially shortly after it enters the viewport during scrolling. When the visitor stops scrolling, the animation should pause, and it should resume once scrolling starts again. Additionally, if the accessibility (A11y) animation pause setting is enabled, the text should switch to the "active" color to indicate this state.  https://www.figma.com/proto/Rm2WaTXPlH83tdIAtw0Mz8/Ericsson.com-%E2%80%93-XD-New-Landing-Page?node-id=1019-3041&starting-point-node-id=1019%3A3041&t=gRoP3tcyJ6xn9vxe-1
+
+## Acceptance Criteria
+The text block must only be available on the start page initially. The text should fade in letter by letter at a speed that mimics natural typing. The color transition should go smoothly from light gray to the normal text color during the animation. The block must support different font weights on individual words. The animation should pause when the user stops scrolling and resume 
+when scrolling continues, with support for accessibility settings that 
+apply an "active" color if animation pause is enabled.
+
+## Technical Solution
+N/A

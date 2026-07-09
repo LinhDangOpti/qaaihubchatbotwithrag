@@ -1,0 +1,12 @@
+# User Story: Small fixes for early deploy
+
+**ID:** 13796
+
+## Description
+Adding the development team chat comments in this ticket.  The speaker images doesn't seem to be optimized as they should in listings https://wcm.ericsson.net/en/hidden-pages/events-temp/mwc-new is that something we can look at?  Some images are scaled in the CDN some are not but the width isn't optimized for 33% usage. One more thing, it seems like editors can't see one of the image components in the "offset" block. This is set in code right? Menu in desktop get cut off if text is too long or too many items.Think this problem appeared after we removed the scrollbar from mobile view? On the speaker page when we list sessions, will use plural "s" when there is only one speakers. This works well when you go to the sessions page.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

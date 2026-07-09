@@ -1,0 +1,12 @@
+# User Story: DMD-1516 : Create job to replace broken links, 3 - impl.
+
+**ID:** 10899
+
+## Description
+As a site owner I want to have a job to replace links, so that it's possible to replace large number of links easier.  Background this is a rest ticket #10535 We have some broken and/or redirected links available on older press releases, which are available on a large number of pages. Instead of going in to all pages and correct them one by one, it would be good if we can investigate a way to replace URL with another from a job. An example could be that we want to replace all links that look like this http://ericsson.com/ to https://www.ericsson.com/en
+
+## Acceptance Criteria
+Large number of links should be possible to replace automatically. If several blocks on the same page have broken links and one of them is fixed, the page should remain in the report with all the blocks until all of them are fixed. If a page have broken links in several language versions, the master page should remain in the report until all of the language versions are fixed. When all blocks/language versions are fixed, the page should disappear from the report. This report should only concern links that display on frontend. This regard a new job.
+
+## Technical Solution
+???

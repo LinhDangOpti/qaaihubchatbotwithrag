@@ -1,0 +1,12 @@
+# User Story: DMD-1528 : Implement redesign of mega menus with featured area, 4 - cont
+
+**ID:** 11438
+
+## Description
+As brand and UX team we want to redesign mega menus and add a featured area option, so that it will look betterthis is a rest ticket #11275  DesignDesktop - mega menus: https://zpl.io/Bw1PlMkDesktop - tabular design: https://zpl.io/o01AArZMobile: https://zpl.io/JQEBBAW App launcher: https://zpl.io/RmMwKG0App launcher - mobile: https://zpl.io/gg81560 Profile menu: https://zpl.io/5NEjmGJProfile menu - mobile: https://zpl.io/xnm9qRX Top nav, breaking points: https://zpl.io/Edm8ZQx BackgroundBrand has given Ericsson UX team the task to update the design of Dotcom's top navigation and mega menus. The final design is now available, including a featured area in the mega menus.
+
+## Acceptance Criteria
+Featured item element should be available also on parent menu item. If there are content on the grandparent's featured, it will display on all parents. If content is added to a parent's featured, it should override that grandparent's featured. Featured area should use elements with editable text for headline, preamble, image and link - asset should be allowed (no automatic display via drag-and-drop).  Featured area heading should use class (not h6 tag as shown in WAVE).   This regard pending issues on the redesign of mega menus including 'tabular design'. Featured item's image should display as cropped in QBank. Featured sub items should override all of the overlaying level's items. I.e. if there are 2 parent items and 1 child item, only the child item should display on the sub level. Global globe shouldn't display with GL characters when empty/in default mode.
+
+## Technical Solution
+???

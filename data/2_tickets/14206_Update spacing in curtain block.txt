@@ -1,0 +1,12 @@
+# User Story: Update spacing in curtain block
+
+**ID:** 14206
+
+## Description
+As a business technical lead I want to update spacing to the link in curtain block, so spacing is more consistent.  Background Design team have requested an update to the spacing above the link in the curtain block.
+
+## Acceptance Criteria
+Update marked spacing above, so that it's 1rem
+
+## Technical Solution
+N/A

@@ -1,0 +1,14 @@
+# User Story: rApps tags  in Hybris API and plan for list page for rApps, 4 - implementation
+
+**ID:** 13769
+
+## Description
+As a technical manager I want to implement a list page for rApps based on new tags in Hybris API, so visitors can filter and find rApps easier.     Backgroundrest ticket  #13651  rApps directory is growing a lot and it make it hard to find the relevant products
+
+## Acceptance Criteria
+Add listing page for rApps Add new tags on rApps pages (portfolio) etc.  the dynamic update of the filters groups,
+
+## Technical Solution
+This is the
+endpoint for our S2/Acc environment for the category details https://apigwy-acc.ericsson.net/catalog-structure/v1/category   For the
+category list you use: https://apigwy-acc.ericsson.net/catalog-structure/v1/categories

@@ -1,0 +1,12 @@
+# Bug: The “Replace Broken Links” folder in Media Assets doesn’t sort report files in any specific order
+
+**ID:** 12473
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

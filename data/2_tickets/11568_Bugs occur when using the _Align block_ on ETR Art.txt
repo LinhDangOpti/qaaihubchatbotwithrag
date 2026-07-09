@@ -1,0 +1,12 @@
+# Bug: Bugs occur when using the 'Align block' on ETR Article page
+
+**ID:** 11568
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

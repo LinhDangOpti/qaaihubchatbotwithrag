@@ -1,0 +1,12 @@
+# Bug: The pagination works incorrectly in the listing page
+
+**ID:** 13713
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

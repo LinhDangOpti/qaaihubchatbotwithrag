@@ -1,0 +1,12 @@
+# User Story: DMD-1524 : Investigate redesign of a merged share element
+
+**ID:** 10732
+
+## Description
+As a site owner I want to investigate a redesign of a merged sharing element, so that design doesn't break on certain pages  DesignUnder development - first version of sketches are attached. BackgroundCurrently, there are 2-5 separate icons in the bottom right corner of the Dotcom pages. However, because they appear differently on different pages, it's hard to cover for all these scenarios. This means that we find problems with empty spaces all the time, which we try to fix. We want to look at a redesign of all the elements into a merged unit, so that we can avoid that. See also the attached video with the different scenarios of display.
+
+## Acceptance Criteria
+Icons should be merged into one element. Keyboard navigation should be possible to use to interact with the icons. Steps for interacting with icons should be the same, or fewer than with current solution. Requirements for WCAG, accessibility, responsiveness and page load should be met. Social media icons should comply to respective organization's brand guidelines. This regards Share to Facebook, LinkedIn, Twitter and email icons, Chatbot, Feedback icons and Accessibility icon - also futureproofed for additional icons.
+
+## Technical Solution
+N/A

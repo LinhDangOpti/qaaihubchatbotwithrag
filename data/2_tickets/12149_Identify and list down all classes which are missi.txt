@@ -1,0 +1,12 @@
+# User Story: Identify and list down all classes which are missing Interfaces/Abstract classes for Factory design pattern
+
+**ID:** 12149
+
+## Description
+As a technical product owner. I want to follow factory design pattern in code. So as to decouple and encapsulate actual implementation from calling.  Background: It is advisable to follow design pattern. In order to follow design pattern, we should have interfaces/abstract classes. This will help us encapsulate actual implementation with outside world help us to decouple code.
+
+## Acceptance Criteria
+Identify and list down all classes which are missing with interfaces/abstract classes and check for factory design pattern and singleton design pattern implemention.
+
+## Technical Solution
+N/A

@@ -1,0 +1,12 @@
+# Bug: Search results page keeps on loading after clicking Accept all cookies button
+
+**ID:** 14311
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

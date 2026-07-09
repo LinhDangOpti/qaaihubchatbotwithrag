@@ -1,0 +1,12 @@
+# Bug: Small issues XXXVII
+
+**ID:** 11441
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+???

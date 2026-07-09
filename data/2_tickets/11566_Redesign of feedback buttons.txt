@@ -1,0 +1,12 @@
+# User Story: Redesign of feedback buttons
+
+**ID:** 11566
+
+## Description
+As a site owner I want to update design of feedback buttons to match the new settings element.   DesignUnder development BackgroundThe settings menu is a merged element that introduces an updated design language. To make sure the feedback buttons aren't mismatched to that, they will get a different placement as well as an updated design.
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+N/A

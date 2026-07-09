@@ -1,0 +1,12 @@
+# Bug: Related content does not get crawled by google, 2 - cont.
+
+**ID:** 10546
+
+## Description
+N/A
+
+## Acceptance Criteria
+N/A
+
+## Technical Solution
+Could be because of syntax, time to load of script be an issue, we need to investigate.
